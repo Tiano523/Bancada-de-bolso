@@ -24,7 +24,7 @@ O aplicativo só conversa com endereços HTTPS. `localhost` não serve, porque n
 **Pelo APK pronto**
 
 1. No celular, abra <https://github.com/Tiano523/Bancada-de-bolso/releases/tag/apk-teste>.
-2. Toque em `FaroPC-3.0.0.apk`. O arquivo é assinado com chave de teste, por isso o Android avisa que ele não veio da loja.
+2. Toque em `FaroPC-3.0.1.apk`. O arquivo é assinado com chave de teste, por isso o Android avisa que ele não veio da loja.
 3. No Xiaomi, se o Android bloquear: **Configurações > Permitir desta fonte**, para o navegador que você usou. Volte e toque em **Instalar**. Pode aparecer uma verificação de segurança da Xiaomi antes; os nomes mudam conforme a versão do sistema.
 4. Depois de instalar, desligue a permissão do navegador.
 

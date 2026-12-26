@@ -88,7 +88,7 @@ await etapa('Girar', async () => {
 });
 await etapa('Modo escuro', async () => {
   sh('cmd uimode night yes'); sh(`am force-stop ${PKG}`); await espera(1500); await abrir(); await p.waitForSelector('.troca'); await espera(1500); foto('11-escuro');
-  const cor = await p.evaluate(() => getComputedStyle(document.body).backgroundColor); ok('Modo escuro', cor === 'rgb(22, 21, 19)', cor);
+  const cor = await p.evaluate(() => getComputedStyle(document.body).backgroundColor); ok('Modo escuro', cor === 'rgb(9, 23, 41)', cor);
 });
 writeFileSync('saida-teste/resultados.json', JSON.stringify(resultados, null, 1));
 await aparelho.close();

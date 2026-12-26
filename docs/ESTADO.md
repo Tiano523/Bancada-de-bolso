@@ -1,4 +1,4 @@
-# Estado do FaroPC 3.0.0
+# Estado do FaroPC 3.0.1
 
 Situação em 26/12/2026. As provas, com entrada e saída de cada teste, estão em [ACEITE.md](ACEITE.md).
 

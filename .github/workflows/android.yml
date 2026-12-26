@@ -30,7 +30,7 @@ jobs:
       # APK de entrega: só aceita HTTPS com certificado reconhecido pelo Android.
       - run: ./gradlew assembleDebug --no-daemon
         working-directory: android
-      - run: mkdir -p saida && cp android/app/build/outputs/apk/debug/app-debug.apk saida/FaroPC-3.0.0.apk && sha256sum saida/*.apk | tee saida/SHA256.txt
+      - run: mkdir -p saida && cp android/app/build/outputs/apk/debug/app-debug.apk saida/FaroPC-3.0.1.apk && sha256sum saida/*.apk | tee saida/SHA256.txt
       - uses: actions/upload-artifact@v4
         with: { name: FaroPC-apk, path: saida, retention-days: 90 }
       # APK de teste: mesmo código, mais a autoridade certificadora descartável criada aqui para o servidor de teste.
@@ -57,4 +57,4 @@ jobs:
         run: |
           [ -d saida-teste ] && zip -qr saida/teste-android.zip saida-teste
           gh release delete apk-teste --cleanup-tag -y || true
-          gh release create apk-teste saida/* --prerelease --target "$GITHUB_SHA" --title "FaroPC 3.0.0, APK de teste" --notes "Gerado do commit $GITHUB_SHA. Assinado com chave de depuração, para teste. Instalação em docs/INSTALAR.md."
+          gh release create apk-teste saida/* --prerelease --target "$GITHUB_SHA" --title "FaroPC 3.0.1, APK de teste" --notes "Gerado do commit $GITHUB_SHA. Assinado com chave de depuração, para teste. Instalação em docs/INSTALAR.md."

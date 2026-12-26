@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mesma cor da tela, para as barras do Android não destoarem. -->
+    <color name="fundo">#091729</color>
+</resources>

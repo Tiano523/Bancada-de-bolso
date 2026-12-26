@@ -1,1 +1,1 @@
-{ "appId": "app.faropc", "appName": "FaroPC", "webDir": "dist", "backgroundColor": "#f7f4ee", "android": { "allowMixedContent": false } }
+{ "appId": "app.faropc", "appName": "FaroPC", "webDir": "dist", "backgroundColor": "#091729", "android": { "allowMixedContent": false } }

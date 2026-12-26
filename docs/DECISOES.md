@@ -14,3 +14,4 @@
 12. **Android com Capacitor**, para reaproveitar a tela. O APK é compilado no GitHub Actions porque a máquina de desenvolvimento não alcança os servidores do Android.
 13. **Sem porcentagens.** A tela diz o que apoia e o que enfraquece cada hipótese.
 14. **Fase 2 suspensa:** aplicativo de computador e pareamento não foram iniciados.
+15. **Identidade definida pela pessoa:** laranja, azul-marinho e branco. O urso foi traçado da imagem enviada e vale para o ícone e para o rosto do Faro. No ícone do Android ele fica menor que no original, para as orelhas não serem cortadas. Texto laranja sobre branco usa um tom mais escuro, para dar leitura.
