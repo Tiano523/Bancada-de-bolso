@@ -7,7 +7,6 @@ import type { Turno, Envio, Ficha } from './conversa';
 import { SEM_PERIGO, tentativaAtual, valor } from './conversa';
 import { feitosAntes, lerResultado, sinais } from './leitura';
 import { calcular, passoQueResolve, preencher, principais } from './motor';
-import { discoSuspeito } from './politica';
 import { extrairFatos, normalizar } from './texto';
 import type { Evento, Fatos, Guia, Passo } from './tipos';
 
@@ -193,4 +192,3 @@ function doGuia(g: Guia, eventos: Evento[], guias: Guia[], r: string | null | un
   }
   return { entendi: 'Os testes seguros deste caminho acabaram sem provar a causa.', hipoteses: hip, passo: passo({ tipo: 'encaminhar', chave: 'limite_seguro', titulo: 'Leve o resumo a um técnico ou mande uma evidência nova', instrucoes: ['Nenhuma peça deve ser comprada só com o que sabemos.', 'Se a tela mudar, escreva o que aparece.'], motivo: 'As evidências não bastam para concluir.' }) };
 }
-export { discoSuspeito };

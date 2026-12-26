@@ -1,6 +1,6 @@
 /** Regras do atendimento: funções puras, usadas pela tela e pelos testes. */
 import { calcular, corrigir, preencher, principais, rotuloValor, type Estado } from './motor';
-import { extrairFatos, normalizar, perigoNoTexto } from './texto';
+import { extrairFatos, perigoNoTexto } from './texto';
 import type { Atendimento, Equipamento, Evento, Fatos, Guia } from './tipos';
 
 export const novoId = () => (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}${Math.random()}`).replace(/[^a-z0-9]/gi, '').slice(0, 14);
@@ -117,4 +117,3 @@ export function gerarResumo(c: Atendimento, g: Guia | null, eq: Equipamento | nu
   return L.join('\n');
 }
 
-export const mesmoTexto = (a: string, b: string) => normalizar(a) === normalizar(b);

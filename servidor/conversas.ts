@@ -44,7 +44,7 @@ async function gravarFicha(s: Sql, id: string, f: Ficha) {
 }
 async function lerMensagens(c: Conexao, id: string): Promise<MensagemSalva[]> {
   const ms = await c.q('SELECT * FROM mensagens WHERE atendimento_id=$1 ORDER BY ordem', [id]);
-  const fotos = await c.q('SELECT a.id, a.mensagem_id, a.dados IS NOT NULL AS disponivel FROM anexos a JOIN mensagens m ON m.id=a.mensagem_id WHERE m.atendimento_id=$1 ORDER BY a.ordem', [id]);
+  const fotos = await c.q('SELECT a.id, a.mensagem_id, (a.dados IS NOT NULL AND (a.reter OR a.expira_em > now())) AS disponivel FROM anexos a JOIN mensagens m ON m.id=a.mensagem_id WHERE m.atendimento_id=$1 ORDER BY a.ordem', [id]);
   // Uma orientação cuja ficha foi suspensa depois aparece marcada quando o caso é reaberto.
   const refs = await c.q(`SELECT r.*, EXISTS(SELECT 1 FROM fichas f WHERE f.id=r.ref AND f.atual AND f.estado='suspenso') OR EXISTS(SELECT 1 FROM fontes o WHERE o.suspensa AND o.id=split_part(r.ref,'#',1)) AS revogada
     FROM referencias_usadas r JOIN mensagens m ON m.id=r.mensagem_id WHERE m.atendimento_id=$1`, [id]);
@@ -113,7 +113,7 @@ async function responder(d: Deps, casoId: string, envio: Envio, e: EnvioServidor
   else if (d.ia && e.modo !== 'guiado') {
     try {
       // Fotos mandadas enquanto a IA estava fora entram agora; a última já vista vai junto para comparar.
-      const guardadas = await c.q("SELECT a.id, a.dados, a.analisada FROM anexos a JOIN mensagens m ON m.id=a.mensagem_id WHERE m.atendimento_id=$1 AND m.id<>$2 AND a.dados IS NOT NULL ORDER BY m.ordem, a.ordem", [casoId, e.id]);
+      const guardadas = await c.q("SELECT a.id, a.dados, a.analisada FROM anexos a JOIN mensagens m ON m.id=a.mensagem_id WHERE m.atendimento_id=$1 AND m.id<>$2 AND a.dados IS NOT NULL AND (a.reter OR a.expira_em > now()) ORDER BY m.ordem, a.ordem", [casoId, e.id]);
       const atrasadas = guardadas.filter((g) => !g.analisada).slice(-3), ultima = fotos.length + atrasadas.length ? guardadas.filter((g) => g.analisada).at(-1) : undefined;
       const lidas = await Promise.all(atrasadas.map((g) => prepararFoto(Buffer.from(g.dados))));
       const novas = [...lidas, ...fotos];
@@ -134,6 +134,8 @@ async function responder(d: Deps, casoId: string, envio: Envio, e: EnvioServidor
   const { ficha } = aplicarTurno({ ...recebida, guiado }, turno, e.id);
   ficha.fichasUsadas = [...new Set([...ficha.fichasUsadas, ...turno.passo.refs])].slice(-40);
   await c.tx(async (s) => {
+    // Se esta resposta demorou demais, outra mensagem já pode ter mudado a ficha. A atrasada não sobrescreve.
+    if ((await s.q('SELECT situacao FROM mensagens WHERE id=$1 FOR UPDATE', [e.id]))[0]?.situacao !== 'processando') throw new ErroCaso('A resposta demorou demais. Tente de novo.', 409);
     await gravarFicha(s, casoId, ficha);
     await s.q("UPDATE mensagens SET turno=$2, modo=$3, aviso=$4, situacao='respondida' WHERE id=$1", [e.id, j(turno), modo, aviso]);
     await s.q('DELETE FROM anexos WHERE mensagem_id=$1', [e.id]);

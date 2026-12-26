@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { aplicarTurno, equivalentes, fichaVazia, receber, tentativaAtual, type Envio, type Ficha, type Turno } from '../compartilhado/conversa';
 import { compatibilidade, responderGuiado, rotuloOpcao, turnoVazio, type Acervo } from '../compartilhado/guiado';
-import { sinais } from '../compartilhado/leitura';
+import { lerResultado, sinais } from '../compartilhado/leitura';
 import { conferir, garantir, type Contexto } from '../compartilhado/politica';
 import { buscarGuias } from '../compartilhado/texto';
 import type { Guia } from '../compartilhado/tipos';
@@ -185,4 +185,22 @@ describe('defeitos achados na avaliação às cegas', () => {
     expect(receber(fichaVazia(), envio({ texto: 'Tem fotos de família aí e não tem cópia não' })).guardas.dados).toBe('sem_copia');
     expect(receber(fichaVazia(), envio({ texto: 'e se não tem cópia?' })).guardas.dados).toBe('desconhecido');
   });
+});
+
+describe('defeitos achados na revisão do código', () => {
+  it.each(['pergunta', 'encaminhar', 'verificacao'] as const)('ordem de apagar não passa disfarçada de %s', (tipo) => {
+    for (const i of ['Formate o disco 0', 'Não formate o pendrive, mas formate o disco 0', 'Restaure o PC pelas configurações', 'Instale o Windows do zero']) expect(regras(turnoVazio({ passo: passo({ tipo, instrucoes: [i] }) }))).toContain('guarda_autorizado');
+  });
+  it('ordem de apagar na resposta direta é barrada e retirada; explicação passa', () => {
+    const t = turnoVazio({ resposta_direta: 'Pode formatar agora.' }), f = fichaVazia(), v = conferir(t, f, ctx({}));
+    expect(v.map((x) => x.regra)).toContain('guarda_autorizado');
+    expect(garantir(t, v, f, ctx({})).resposta_direta ?? '').not.toContain('formatar agora');
+    expect(regras(turnoVazio({ resposta_direta: 'Formatar é apagar tudo que está no disco. Não formate ainda.' }))).not.toContain('guarda_autorizado');
+  });
+  it('firmware lembrado só pela etapa também impede mandar desligar', () => {
+    const f = aplicarTurno(fichaVazia(), turnoVazio({ fatos: [{ chave: 'etapa_inicio', rotulo: 'Onde para', valor: 'Atualização de firmware', origem: 'relatado', corrige: false }] }), 'a').ficha;
+    expect(regras(turnoVazio({ resposta_direta: 'Desligue pelo botão.' }), f)).toContain('firmware');
+  });
+  it.each(['Preciso da sua senha do Windows', 'Coloque aqui a sua senha'])('não pede segredo: “%s”', (i) => expect(regras(turnoVazio({ passo: passo({ instrucoes: [i] }) }))).toContain('segredo'));
+  it.each([['Funcionou por 5 minutos e travou de novo', 'mudou'], ['nunca funcionou', 'igual'], ['deu certo ligar mas a tela azul voltou', 'mudou'], ['funcionou, obrigado', 'funcionou'], ['funcionou, não travou mais', 'funcionou'], ['funcionou, parou de travar', 'funcionou'], ['resolveu a tela azul', 'funcionou']])('“%s” é %s', (t, r) => expect(lerResultado(t)).toBe(r));
 });

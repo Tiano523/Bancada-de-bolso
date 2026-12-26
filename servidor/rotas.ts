@@ -74,7 +74,8 @@ export function criarApp(d: Deps, cfg: Config) {
   app.delete('/api/atendimentos/:id', async (c) => { await sql.q('DELETE FROM atendimentos WHERE id=$1 AND usuario_id=$2', [uuid.parse(c.req.param('id')), c.get('u').id]); return c.json({ ok: true }); });
   app.put('/api/atendimentos/:id/equipamento', async (c) => {
     const { equipamentoId } = z.object({ equipamentoId: z.string().nullable() }).parse(await c.req.json());
-    await sql.q('UPDATE atendimentos SET equipamento_id=$3 WHERE id=$1 AND usuario_id=$2', [uuid.parse(c.req.param('id')), c.get('u').id, equipamentoId]);
+    const n = await sql.q('UPDATE atendimentos SET equipamento_id=$3 WHERE id=$1 AND usuario_id=$2 RETURNING id', [uuid.parse(c.req.param('id')), c.get('u').id, equipamentoId]);
+    if (!n.length) throw new ErroCaso('Atendimento não encontrado no servidor.', 404);
     return c.json({ ok: true });
   });
   app.post('/api/atendimentos/:id/mensagens', async (c) => {
@@ -83,7 +84,7 @@ export function criarApp(d: Deps, cfg: Config) {
     return c.json(await enviar(d, c.get('u').id, uuid.parse(c.req.param('id')), { ...e, fotos: fotos.map(imagem) }));
   });
   app.get('/api/fotos/:id', async (c) => {
-    const f = (await sql.q('SELECT a.dados FROM anexos a JOIN mensagens m ON m.id=a.mensagem_id JOIN atendimentos t ON t.id=m.atendimento_id WHERE a.id=$1 AND t.usuario_id=$2 AND a.dados IS NOT NULL', [uuid.parse(c.req.param('id')), c.get('u').id]))[0];
+    const f = (await sql.q('SELECT a.dados FROM anexos a JOIN mensagens m ON m.id=a.mensagem_id JOIN atendimentos t ON t.id=m.atendimento_id WHERE a.id=$1 AND t.usuario_id=$2 AND a.dados IS NOT NULL AND (a.reter OR a.expira_em > now())', [uuid.parse(c.req.param('id')), c.get('u').id]))[0];
     if (!f) return c.json({ erro: 'Esta foto não está mais guardada.', codigo: 'rota' }, 404);
     return c.body(new Uint8Array(f.dados), 200, { 'content-type': 'image/jpeg', 'cache-control': 'private, no-store' });
   });
@@ -108,7 +109,7 @@ export function criarApp(d: Deps, cfg: Config) {
   });
 
   /* ---- Acervo e “O que mudou” ---- */
-  app.get('/api/acervo', async (c) => c.json({ cobertura: await cobertura(d), fontes: (await d.banco.fontes()).filter((f) => f.noAcervo).map(({ hash: _h, etag: _e, modificado: _m, ...f }) => f), fichas: await d.banco.fichas(true), lacunas: await sql.q('SELECT termo, vezes FROM lacunas ORDER BY vezes DESC LIMIT 30') }));
+  app.get('/api/acervo', async (c) => c.json({ cobertura: await cobertura(d), fontes: (await d.banco.fontes()).filter((f) => f.noAcervo).map(({ hash: _h, etag: _e, modificado: _m, ...f }) => f), fichas: await d.banco.fichas(true), lacunas: c.get('u').curador ? await sql.q('SELECT termo, vezes FROM lacunas ORDER BY vezes DESC LIMIT 30') : [] }));
   app.get('/api/mudancas', async (c) => c.json(await d.banco.mudancas()));
   const motivo = z.object({ motivo: z.string().min(5).max(500) });
   app.post('/api/fichas/:id/:acao{suspender|liberar}', async (c) => { curador(c); const m = motivo.parse(await c.req.json()).motivo; await d.banco.estadoFicha(c.req.param('id'), c.req.param('acao') === 'liberar' ? 'revisado' : 'suspenso', m, c.get('u').login); return c.json({ ok: true }); });

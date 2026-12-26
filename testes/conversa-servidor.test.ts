@@ -116,4 +116,28 @@ describe('IA simulada: o que o servidor garante', () => {
     const outra = await s.cliente('bia');
     expect((await outra.pedir('GET', `/api/fotos/${m[1].fotos[0].id}`)).status).toBe(404);
   });
+  it('foto vencida não é entregue nem antes da limpeza', async () => {
+    const s = await servidor(), ana = await s.cliente('caio'), caso = randomUUID();
+    await ana.falar(caso, { fotos: [await tela('A')] });
+    const id = (await ana.pedir('GET', `/api/atendimentos/${caso}`)).j.mensagens[0].fotos[0].id;
+    expect((await ana.pedir('GET', `/api/fotos/${id}`)).status).toBe(200);
+    await s.banco.c.q("UPDATE anexos SET expira_em = now() - interval '1 minute'");
+    expect((await ana.pedir('GET', `/api/fotos/${id}`)).status).toBe(404);
+  });
+  it('resposta atrasada não sobrescreve o que veio depois', async () => {
+    let solta!: () => void; const espera = new Promise<void>((r) => { solta = r; });
+    const s = await servidor(async () => { await espera; return { urls: [], turno: turnoVazio({ entendi: 'resposta atrasada', passo: passo({ tipo: 'pergunta', chave: 'atrasada' }) }) }; });
+    const ana = await s.cliente('caio'), caso = randomUUID(), lenta = ana.falar(caso, { texto: FRASE });
+    while (!(await s.banco.c.q("SELECT 1 FROM mensagens WHERE situacao='processando'")).length) await new Promise((r) => setTimeout(r, 10));
+    await s.banco.c.q("UPDATE mensagens SET situacao='falhou'"); solta();
+    expect((await lenta).status).toBe(409);
+    expect((await s.banco.c.q("SELECT 1 FROM tentativas WHERE chave='atrasada'")).length).toBe(0);
+  });
+  it('ligar equipamento a caso que o servidor não tem avisa, e só quem cuida do acervo vê as lacunas', async () => {
+    const s = await servidor(), ana = await s.cliente('caio'), bia = await s.cliente('dora');
+    expect((await ana.pedir('PUT', `/api/atendimentos/${randomUUID()}/equipamento`, { equipamentoId: null })).status).toBe(404);
+    await s.banco.lacuna('0XDEAD');
+    expect((await ana.pedir('GET', '/api/acervo')).j.lacunas).toHaveLength(1);
+    expect((await bia.pedir('GET', '/api/acervo')).j.lacunas).toEqual([]);
+  });
 });

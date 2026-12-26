@@ -2,7 +2,7 @@
 import { aplicarTurno, fichaVazia, receber, tentativaAtual, type Envio, type Ficha, type Resultado, type Turno } from '../../../compartilhado/conversa';
 import { responderGuiado, rotuloOpcao, type Acervo } from '../../../compartilhado/guiado';
 import { conferir, garantir, rotuloResposta } from '../../../compartilhado/politica';
-import type { MensagemSalva, Ref } from '../../../servidor/conversas';
+import type { CasoCompleto, MensagemSalva, Ref } from '../../../servidor/conversas';
 import * as arm from './armazenamento';
 import { api, ErroPonte, token } from './ponte';
 
@@ -24,14 +24,24 @@ export async function abrirConversa(id: string): Promise<Conversa | null> { retu
 const guardar = (c: Conversa) => arm.gravar('conversas', c.id, c);
 export const pendencias = (c: Conversa) => c.mensagens.filter((m) => m.estado !== 'ok').length;
 
-/** Baixa a versão do servidor, sem perder o que ainda não subiu. */
-export async function baixar(id: string): Promise<Conversa | null> {
-  const local = await abrirConversa(id);
-  if (local && pendencias(local)) return local;
-  const s = await api.caso(id);
-  const c: Conversa = { id, titulo: s.titulo, ficha: s.ficha, criadoEm: s.criadoEm, atualizadoEm: s.atualizadoEm, mensagens: s.mensagens.map(doServidor) };
+/** Mensagens em envio por esta janela. As outras que ficaram em “enviando” foram interrompidas. */
+const emVoo = new Set<string>();
+/** Une a versão do servidor ao que só existe aqui. O que o servidor não recebeu nunca é apagado. */
+async function juntar(id: string, s: CasoCompleto): Promise<Conversa> {
+  const local = await abrirConversa(id), la = new Set(s.mensagens.map((m) => m.id));
+  const soAqui = local?.mensagens.filter((m) => !la.has(m.id) && m.estado !== 'ok') ?? [];
+  const c: Conversa = { id, titulo: s.titulo || local?.titulo || '', ficha: soAqui.some((m) => m.estado === 'pendente') ? local!.ficha : s.ficha, criadoEm: s.criadoEm, atualizadoEm: s.atualizadoEm, mensagens: [...s.mensagens.map(doServidor), ...soAqui] };
   await guardar(c);
   return c;
+}
+export const baixar = async (id: string): Promise<Conversa> => juntar(id, await api.caso(id));
+/** Abre do aparelho. Se o aplicativo fechou no meio de um envio, a mensagem volta como “tentar de novo”, com o mesmo id. */
+export async function retomar(id: string): Promise<Conversa | null> {
+  const c = await abrirConversa(id);
+  if (!c?.mensagens.some((m) => m.estado === 'enviando' && !emVoo.has(m.id))) return c;
+  const n = { ...c, mensagens: c.mensagens.map((m) => (m.estado === 'enviando' && !emVoo.has(m.id) ? { ...m, estado: 'erro' as const, erro: 'O envio foi interrompido.' } : m)) };
+  await guardar(n);
+  return n;
 }
 
 /** Resposta no próprio aparelho, com o mesmo motor do servidor. */
@@ -60,21 +70,23 @@ export async function falar(c: Conversa, n: NovaMensagem, acervo: Acervo, mostra
   await tentar(com, m, acervo, mostrar);
 }
 export async function tentar(c: Conversa, m: Mensagem, acervo: Acervo, mostrar: (c: Conversa) => void): Promise<void> {
-  const fim = async (x: Conversa) => { await guardar(x); mostrar(x); };
-  if (!token.ler() || !navigator.onLine) return fim(responderAqui(c, m, acervo));
+  // Relê o que está gravado: uma sincronização pode ter mudado a conversa enquanto esta mensagem viajava.
+  const fim = async (f: (atual: Conversa) => Conversa) => { const x = f((await abrirConversa(c.id)) ?? c); await guardar(x); mostrar(x); };
+  const aqui = () => fim((x) => responderAqui({ ...x, mensagens: x.mensagens.filter((y) => y.id !== m.id) }, m, acervo));
+  if (!token.ler() || !navigator.onLine) return aqui();
   const espera = { ...m, estado: 'enviando' as const }; delete (espera as Mensagem).erro;
-  mostrar(troca(c, espera));
+  emVoo.add(m.id);
   try {
+    await fim((x) => troca(x, espera));
     // O que foi respondido aqui sobe primeiro, na ordem, para o servidor ter a conversa inteira.
-    let base = c;
-    if (c.mensagens.some((x) => x.estado === 'pendente')) base = await subir(c);
+    if (c.mensagens.some((x) => x.estado === 'pendente')) await subir(c.id);
     const r = await comEspera(() => api.falar(c.id, { ...m.envio, reter: m.reter ?? false }, m.blobs ?? []));
-    await fim(troca({ ...base, ficha: r.ficha, mensagens: [...base.mensagens.filter((x) => x.id !== m.id), m] }, doServidor(r)));
+    await fim((x) => troca({ ...x, ficha: r.ficha, mensagens: [...x.mensagens.filter((y) => y.id !== m.id), m] }, doServidor(r)));
   } catch (e) {
     const x = e as ErroPonte;
-    if (x.codigo === 'rede' || x.codigo === 'acesso') return fim(responderAqui(c, m, acervo));
-    await fim(troca(c, { ...m, estado: 'erro', erro: x.message }));
-  }
+    if (x.codigo === 'rede' || x.codigo === 'acesso') return await aqui();
+    await fim((y) => troca(y, { ...m, estado: 'erro', erro: x.message }));
+  } finally { emVoo.delete(m.id); dispatchEvent(new Event('faropc-subiu')); }
 }
 async function comEspera<T>(f: () => Promise<T>): Promise<T> {
   for (let i = 0; ; i++) try { return await f(); } catch (e) {
@@ -82,22 +94,28 @@ async function comEspera<T>(f: () => Promise<T>): Promise<T> {
     await new Promise((r) => setTimeout(r, 2000 * (i + 1)));
   }
 }
-const subindo = new Map<string, Promise<Conversa>>();
+const subindo = new Map<string, Promise<void>>();
 /** Envia o que foi feito sem internet. O servidor refaz as respostas do modo guiado com o mesmo motor. */
-export function subir(c: Conversa): Promise<Conversa> {
-  let p = subindo.get(c.id);
-  if (!p) subindo.set(c.id, p = (async () => {
-    for (const m of c.mensagens.filter((x) => x.estado === 'pendente')) await comEspera(() => api.falar(c.id, { ...m.envio, reter: m.reter ?? false, modo: 'guiado' }, m.blobs ?? []));
-    const s = await api.caso(c.id);
-    const n: Conversa = { ...c, titulo: s.titulo, ficha: s.ficha, mensagens: s.mensagens.map(doServidor) };
-    await guardar(n);
-    return n;
-  })().finally(() => subindo.delete(c.id)));
+export function subir(id: string): Promise<void> {
+  let p = subindo.get(id);
+  if (!p) subindo.set(id, p = (async () => {
+    for (const m of (await abrirConversa(id))?.mensagens.filter((x) => x.estado === 'pendente') ?? []) {
+      try { await comEspera(() => api.falar(id, { ...m.envio, reter: m.reter ?? false, modo: 'guiado' }, m.blobs ?? [])); } catch (e) {
+        // Recusa definitiva não pode travar as próximas. Rede e limite esperam a próxima sincronização.
+        if (!(e instanceof ErroPonte) || ![400, 404, 413].includes(e.status)) throw e;
+        const c = (await abrirConversa(id))!;
+        await guardar({ ...c, mensagens: c.mensagens.map((x) => (x.id === m.id ? { ...x, estado: 'erro' as const, erro: `O servidor recusou: ${e.message}` } : x)) });
+      }
+    }
+    await baixar(id);
+  })().finally(() => subindo.delete(id)));
   return p;
 }
-export async function subirTudo(): Promise<Conversa[]> {
-  if (!token.ler()) return [];
-  const feitas: Conversa[] = [];
-  for (const c of await arm.listar<Conversa>('conversas')) if (c.mensagens.some((m) => m.estado === 'pendente') && !c.mensagens.some((m) => m.estado === 'enviando')) feitas.push(await subir(c));
-  return feitas;
+export async function subirTudo(): Promise<boolean> {
+  if (!token.ler()) return false;
+  let subiu = false;
+  for (const c of await arm.listar<Conversa>('conversas')) if (c.mensagens.some((m) => m.estado === 'pendente') && !c.mensagens.some((m) => emVoo.has(m.id))) {
+    try { await subir(c.id); subiu = true; } catch (e) { if ((e as ErroPonte).codigo === 'rede') throw e; }
+  }
+  return subiu;
 }

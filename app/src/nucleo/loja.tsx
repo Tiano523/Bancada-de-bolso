@@ -53,7 +53,7 @@ function useDados() {
       const faltam = locais.filter((l) => !remotos.some((x) => x.id === l.id));
       await Promise.all(faltam.map((x) => api.salvarEquip(x)));
       remotos.forEach((x) => guardar('equipamentos', x.id, x)); setEquip([...remotos, ...faltam]);
-      if ((await subirTudo()).length) dispatchEvent(new Event('faropc-subiu'));
+      if (await subirTudo()) dispatchEvent(new Event('faropc-subiu'));
       mudarAjustes({ sincronizadoEm: new Date().toISOString() });
     } catch (x) {
       setServidor(null); setPonte(null);

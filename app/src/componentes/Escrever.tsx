@@ -49,7 +49,7 @@ export function Escrever({ id, primeira, ocupado, enviar }: { id: string; primei
     setErro(null); setOuvindo(true);
     escuta.current = voz.iniciar({
       parcial: setParcial,
-      final: (t) => { setR((a) => ({ ...a, texto: `${a.texto} ${t}`.trim() })); setParcial(''); setFalado(true); },
+      final: (t) => { setR((a) => ({ ...a, texto: `${a.texto} ${t}`.trim().slice(0, 4000) })); setParcial(''); setFalado(true); },
       fim: (e) => { setOuvindo(false); setParcial(''); if (e) setErro(e); },
     });
   };
@@ -77,13 +77,13 @@ export function Escrever({ id, primeira, ocupado, enviar }: { id: string; primei
           <button type="button" aria-label={`Cobrir ou recortar a foto ${i + 1}`} onClick={() => setEditando(i)}><Miniatura b={b} alt="" /></button>
           <button type="button" className="tirar" aria-label={`Remover a foto ${i + 1}`} onClick={() => setR((a) => ({ ...a, fotos: a.fotos.filter((_, k) => k !== i) }))}><Icone n="fechar" t={16} /></button></li>)}</ul>
         <p>Toque na foto para cobrir senhas, etiquetas e dados pessoais.{ponte ? ' Ao enviar, ela vai para o seu servidor e para a IA Claude.' : ''}</p>
-        <label className="opcao"><input type="checkbox" checked={r.reter} onChange={(e) => setR({ ...r, reter: e.target.checked })} />Guardar no histórico depois da análise</label>
+        <label className="opcao"><input type="checkbox" checked={r.reter} onChange={(e) => setR({ ...r, reter: e.target.checked })} />Guardar no histórico por mais de 24 horas</label>
       </div>}
       {falado && !ouvindo && <p className="nota" role="status">Confira a transcrição antes de enviar.{duvidosos.length > 0 && <> Pode haver letra trocada por número em {duvidosos.join(', ')}.</>}</p>}
       {ouvindo && <p className="nota" role="status">Ouvindo. A fala vai para {voz!.destino} e o áudio não fica guardado no app.</p>}
       {erro && <p className="erro" role="alert">{erro}</p>}
       <div className="campo">
-        <textarea ref={caixa} rows={1} aria-label="Mensagem para o Faro" placeholder={primeira ? 'Conte o que aconteceu' : 'Escreva para o Faro'} value={visivel} readOnly={ouvindo} onChange={(e) => { setR({ ...r, texto: e.target.value }); setErro(null); }} />
+        <textarea ref={caixa} rows={1} maxLength={4000} aria-label="Mensagem para o Faro" placeholder={primeira ? 'Conte o que aconteceu' : 'Escreva para o Faro'} value={visivel} readOnly={ouvindo} onChange={(e) => { setR({ ...r, texto: e.target.value }); setErro(null); }} />
         <div className="ferramentas-msg">
           <button type="button" className="icone" aria-label="Tirar foto" onClick={() => camera.current!.click()}><Icone n="camera" /></button>
           <button type="button" className="icone" aria-label="Escolher da galeria" onClick={() => galeria.current!.click()}><Icone n="galeria" /></button>

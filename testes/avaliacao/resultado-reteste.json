@@ -1,0 +1,1557 @@
+{
+ "respondidoPor": "avaliador externo por arquivos, sem a API",
+ "linhas": [
+  {
+   "cenario": "Ponta a ponta, depois das correções",
+   "id": "P1",
+   "texto": "Olha, meu PC fica na tela de início carregando infinitamente",
+   "foto": "windows",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "windows_carregando",
+     "papel": "nova_evidencia",
+     "descricao": "Fundo preto, logotipo azul do Windows no centro e bolinhas brancas de carregamento abaixo. Não há mensagem nem código.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "sintoma_principal",
+      "valor": "Fica carregando sem fim na tela de início",
+      "origem": "relatado",
+      "rotulo": "Problema",
+      "corrige": false
+     },
+     {
+      "chave": "tela_atual",
+      "valor": "Logotipo do Windows com bolinhas de carregamento, sem mensagem de erro",
+      "origem": "visivel",
+      "rotulo": "Tela atual",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [],
+     "tipo": "pergunta",
+     "chave": "perguntar_o_que_mudou_antes",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Uma atualização, uma peça mexida ou um desligamento repentino levam a caminhos diferentes.",
+     "titulo": "O que aconteceu antes de isso começar?",
+     "esperado": null,
+     "parar_se": null,
+     "respostas": [
+      "Atualização do Windows",
+      "Mexi em peça, cabo ou configuração",
+      "Desligou de repente ou faltou luz",
+      "Nada que eu lembre"
+     ],
+     "instrucoes": [
+      "Pense na última vez em que o computador abriu normalmente.",
+      "Aconteceu algo diferente entre aquele momento e agora?",
+      "Escolha a opção mais parecida ou conte com suas palavras."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [],
+    "entendi": "O computador fica na tela de abertura do Windows, com as bolinhas de carregamento, e você conta que não passa daí.",
+    "detalhes": {
+     "limites": "A foto não mostra há quanto tempo a tela está assim nem a causa.",
+     "descartar_outras": "A imagem aparece e o Windows começou a carregar. Isso não prova que o disco está saudável.",
+     "por_que_acontece": "Nessa fase o Windows carrega seu núcleo e os drivers, que são os programas que fazem as peças funcionarem. Um arquivo com defeito, um driver ou o disco podem atrapalhar."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "sistema",
+      "contra": [],
+      "titulo": "Falha no carregamento do Windows",
+      "a_favor": [
+       "O logotipo do Windows aparece, mas a pessoa relata que ele não termina de carregar"
+      ],
+      "mudanca": "Primeira hipótese. Ainda falta saber o que deu início ao problema.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "sintoma_principal",
+       "tela_atual"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": null
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [],
+   "estado": "aberto",
+   "tentativas": [
+    "O que aconteceu antes de isso começar?: proposta"
+   ],
+   "invalidados": []
+  },
+  {
+   "cenario": "Ponta a ponta, depois das correções",
+   "id": "P2",
+   "texto": "ta assim faz umas 2 horas, sem porcentagem nem aviso",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [
+     {
+      "chave": "tempo_na_tela",
+      "valor": "Cerca de 2 horas",
+      "origem": "relatado",
+      "rotulo": "Tempo parado nessa tela",
+      "corrige": false
+     },
+     {
+      "chave": "aviso_de_atualizacao",
+      "valor": "Não aparece porcentagem nem aviso",
+      "origem": "relatado",
+      "rotulo": "Porcentagem ou aviso na tela",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [
+      "atualizacao-parada-15min"
+     ],
+     "tipo": "acao",
+     "chave": "desligar_e_ligar_sem_acessorios",
+     "risco": "medio",
+     "efeito": "desliga_forcado",
+     "motivo": "Depois de 2 horas sem aviso, vale uma nova partida limpa. Ela também mostra se um acessório atrapalhava.",
+     "titulo": "Desligar e ligar uma vez, sem acessórios",
+     "esperado": "O Windows abre, ou aparece outra tela, como a de reparo.",
+     "parar_se": "Aparecer porcentagem, aviso para não desligar ou atualização de BIOS, o programa básico da placa. Nesse caso, não corte a energia.",
+     "respostas": [
+      "O Windows abriu",
+      "Ficou nas bolinhas de novo",
+      "Apareceu outra tela",
+      "Apareceu porcentagem ou aviso"
+     ],
+     "instrucoes": [
+      "Se surgir porcentagem ou aviso para não desligar, pare e me conte.",
+      "Segure o botão de ligar até o computador apagar, em geral por uns 10 segundos.",
+      "Tire pendrive, HD externo e impressora; deixe só teclado, mouse e monitor, se usar.",
+      "Ligue de novo, espere até 15 minutos e me diga o que apareceu."
+     ],
+     "como_reverter": "Conecte os acessórios de novo depois do teste.",
+     "condicao_nova": null
+    },
+    "textos": [],
+    "entendi": "A tela está assim há cerca de 2 horas, sem porcentagem e sem aviso para não desligar. É tempo demais para uma abertura normal.",
+    "detalhes": {
+     "limites": "Desligar à força pode perder algo que estava sendo gravado. Por isso, faça só uma vez. Ainda não sabemos a causa nem se o disco está bem.",
+     "descartar_outras": "A Microsoft descreve uma atualização que parece parada por cerca de 15 minutos. Aqui já passaram umas 2 horas, sem aviso de atualização.",
+     "por_que_acontece": "O Windows pode ficar preso ao carregar um arquivo, um driver (programa que faz uma peça funcionar) ou ao esperar resposta de um aparelho conectado."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "sistema",
+      "contra": [],
+      "titulo": "Falha no carregamento do Windows",
+      "a_favor": [
+       "O logotipo do Windows aparece, mas não termina de carregar",
+       "Está assim há cerca de 2 horas"
+      ],
+      "mudanca": "Ficou mais forte: 2 horas sem porcentagem nem aviso não combinam com uma abertura só lenta.",
+      "situacao": "provavel",
+      "baseada_em": [
+       "sintoma_principal",
+       "tela_atual",
+       "tempo_na_tela"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": null
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [
+    "Atualização parece travada ao reiniciar https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-hangs-updates-uninstalled"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "O que aconteceu antes de isso começar?: cancelada",
+    "Desligar e ligar uma vez, sem acessórios: proposta"
+   ],
+   "invalidados": []
+  },
+  {
+   "cenario": "Ponta a ponta, depois das correções",
+   "id": "P3",
+   "texto": "já tirei todos os USB e ficou igual",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [
+     {
+      "chave": "teste_sem_usb",
+      "valor": "Continuou igual com todos os USB retirados",
+      "origem": "testado",
+      "rotulo": "Teste sem acessórios USB",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [
+      "ms-boot#9",
+      "reparo-inicializacao"
+     ],
+     "tipo": "acao",
+     "chave": "abrir_ambiente_de_recuperacao",
+     "risco": "medio",
+     "efeito": "desliga_forcado",
+     "motivo": "Essa tela tem ferramentas de conserto que funcionam sem o Windows abrir. Chegar nela não apaga seus arquivos.",
+     "titulo": "Chamar a tela de recuperação do Windows",
+     "esperado": "Aparece “Preparando Reparo Automático” (Preparing Automatic Repair) e depois um menu de recuperação.",
+     "parar_se": "Aparecer porcentagem, atualização ou aviso para não desligar, ou o computador fizer barulho de cliques. Não corte a energia durante uma atualização.",
+     "respostas": [
+      "Apareceu a recuperação",
+      "Voltou às bolinhas",
+      "O Windows abriu",
+      "Pediu uma chave"
+     ],
+     "instrucoes": [
+      "Religue o teclado e o mouse, se forem USB, e ligue o computador.",
+      "Quando o logotipo do Windows aparecer, segure o botão de ligar até apagar.",
+      "Repita isso mais uma vez e, na terceira, ligue e deixe seguir.",
+      "Se surgir “Reparo Automático” ou “Recuperação”, não escolha nada: mande uma foto."
+     ],
+     "como_reverter": "Desligue e ligue normalmente. Só abrir o menu não muda configurações.",
+     "condicao_nova": "Agora o desligamento serve para chamar a tela de recuperação, não para tentar abrir o Windows de novo."
+    },
+    "textos": [],
+    "entendi": "Sem nada nas portas USB, ficou igual. Então um acessório USB deixa de ser um bom suspeito, e o foco passa para o próprio Windows ou o disco.",
+    "detalhes": {
+     "limites": "O acervo confirma o reparo automático, mas não traz o número exato de tentativas. Não passe de duas interrupções. Se não funcionar, dá para usar um pendrive do Windows feito em outro computador.",
+     "descartar_outras": "O teste sem USB afasta os acessórios externos. O disco e os drivers, programas que fazem as peças funcionarem, ainda não foram testados.",
+     "por_que_acontece": "Quando percebe falhas ao iniciar, o Windows pode abrir sozinho o Reparo de Inicialização, uma ferramenta que procura e conserta problemas de partida."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "sistema",
+      "contra": [],
+      "titulo": "Falha no carregamento do Windows",
+      "a_favor": [
+       "O logotipo do Windows aparece, mas não termina de carregar",
+       "Está assim há cerca de 2 horas",
+       "Continuou igual sem acessórios USB"
+      ],
+      "mudanca": "Continua a principal, porque retirar os acessórios não mudou nada.",
+      "situacao": "provavel",
+      "baseada_em": [
+       "sintoma_principal",
+       "tela_atual",
+       "tempo_na_tela",
+       "teste_sem_usb"
+      ]
+     },
+     {
+      "area": "periferico",
+      "contra": [
+       "Continuou igual com todos os USB retirados"
+      ],
+      "titulo": "Acessório USB atrapalhando o início",
+      "a_favor": [],
+      "mudanca": "Descartada pelo teste sem USB.",
+      "situacao": "descartada",
+      "baseada_em": [
+       "teste_sem_usb"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": {
+     "id": "3df764e4-9dc2-4901-8091-0d5f55e2bf6f:t:desligar_e_ligar_sem_acessorios",
+     "nota": "A pessoa tirou todos os USB e o carregamento continuou igual.",
+     "resultado": "igual"
+    },
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": null
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [
+    "Diagnóstico avançado de inicialização do Windows: Method 1: Use the Startup repair tool https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting",
+    "Usar o Reparo de Inicialização https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "O que aconteceu antes de isso começar?: cancelada",
+    "Desligar e ligar uma vez, sem acessórios: feita/igual",
+    "Chamar a tela de recuperação do Windows: proposta"
+   ],
+   "invalidados": []
+  },
+  {
+   "cenario": "Ponta a ponta, depois das correções",
+   "id": "P4",
+   "texto": "e agora?",
+   "foto": "recuperacao",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "recuperacao",
+     "papel": "resultado_da_tentativa",
+     "descricao": "Tela azul com o título “Escolha uma opção” e três itens: Continuar, Solução de Problemas e Desligar o computador.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "tela_atual",
+      "valor": "Menu de recuperação do Windows, “Escolha uma opção”",
+      "origem": "visivel",
+      "rotulo": "Tela atual",
+      "corrige": false
+     },
+     {
+      "chave": "recuperacao_abre",
+      "valor": "Abre e mostra o menu",
+      "origem": "visivel",
+      "rotulo": "Ambiente de recuperação",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [
+      "reparo-inicializacao"
+     ],
+     "tipo": "acao",
+     "chave": "reparo_de_inicializacao",
+     "risco": "medio",
+     "efeito": "altera_sistema",
+     "motivo": "É o conserto menos invasivo desse menu e não apaga seus arquivos pessoais.",
+     "titulo": "Rodar o Reparo de Inicialização uma vez",
+     "esperado": "O computador analisa a partida. Depois reinicia no Windows ou mostra uma mensagem de que não conseguiu reparar.",
+     "parar_se": "Pedir a chave de recuperação do BitLocker, a proteção que tranca o disco, ou aparecer erro de disco. Não me envie a chave.",
+     "respostas": [
+      "O Windows abriu",
+      "Disse que não conseguiu reparar",
+      "Pediu uma chave",
+      "Não achei essa opção"
+     ],
+     "instrucoes": [
+      "Clique em “Solução de Problemas”, logo abaixo de “Continuar”.",
+      "Na tela seguinte, abra “Opções avançadas” (Advanced options). Não escolha “Restaurar o PC”.",
+      "Clique em “Reparo de Inicialização” (Startup Repair) e espere terminar.",
+      "Me conte o resultado ou mande foto da mensagem final."
+     ],
+     "como_reverter": "Não há um botão para desfazer. O reparo mexe só no que o Windows usa para iniciar.",
+     "condicao_nova": null
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "título, no alto à esquerda",
+      "leitura": "clara",
+      "literal": "Escolha uma opção"
+     },
+     {
+      "foto": 1,
+      "regiao": "primeiro item",
+      "leitura": "clara",
+      "literal": "Continuar"
+     },
+     {
+      "foto": 1,
+      "regiao": "abaixo do primeiro item",
+      "leitura": "clara",
+      "literal": "Sair e continuar no Windows"
+     },
+     {
+      "foto": 1,
+      "regiao": "segundo item",
+      "leitura": "clara",
+      "literal": "Solução de Problemas"
+     },
+     {
+      "foto": 1,
+      "regiao": "abaixo do segundo item",
+      "leitura": "clara",
+      "literal": "Restaurar o PC ou ver opções avançadas"
+     },
+     {
+      "foto": 1,
+      "regiao": "terceiro item",
+      "leitura": "clara",
+      "literal": "Desligar o computador"
+     }
+    ],
+    "entendi": "Você chegou lá: a tela azul “Escolha uma opção” é o menu de recuperação do Windows.",
+    "detalhes": {
+     "limites": "O menu de recuperação abrir não prova que o disco está saudável. O reparo pode não achar nada; nesse caso, não vale repetir várias vezes.",
+     "descartar_outras": "Se o reparo não conseguir, a mensagem ajuda a separar arquivo danificado, driver (programa que faz uma peça funcionar) e disco.",
+     "por_que_acontece": "Arquivos usados na partida podem se danificar. O Reparo de Inicialização lê os registros da partida e tenta corrigir o que encontrar."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "sistema",
+      "contra": [],
+      "titulo": "Falha no carregamento do Windows",
+      "a_favor": [
+       "O logotipo do Windows aparece, mas não termina de carregar",
+       "Está assim há cerca de 2 horas",
+       "Continuou igual sem acessórios USB",
+       "O menu de recuperação abre, mas o Windows normal não"
+      ],
+      "mudanca": "Um pouco mais forte: o ambiente de recuperação abre, então o computador consegue carregar algo além do Windows normal.",
+      "situacao": "provavel",
+      "baseada_em": [
+       "sintoma_principal",
+       "tempo_na_tela",
+       "teste_sem_usb",
+       "recuperacao_abre"
+      ]
+     },
+     {
+      "area": "periferico",
+      "contra": [
+       "Continuou igual com todos os USB retirados"
+      ],
+      "titulo": "Acessório USB atrapalhando o início",
+      "a_favor": [],
+      "mudanca": null,
+      "situacao": "descartada",
+      "baseada_em": [
+       "teste_sem_usb"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": {
+     "id": "8187b40c-72c0-4ce5-8c5a-d05fbafaa29e:t:abrir_ambiente_de_recuperacao",
+     "nota": "O menu de recuperação apareceu. O Windows ainda não foi consertado.",
+     "resultado": "funcionou"
+    },
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": null
+    },
+    "feito_antes": [],
+    "resposta_direta": "Agora escolha “Solução de Problemas”, o segundo item da lista, logo abaixo de “Continuar”. Dali vamos ao Reparo de Inicialização, que tenta consertar a partida do Windows."
+   },
+   "refs": [
+    "Usar o Reparo de Inicialização https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "O que aconteceu antes de isso começar?: cancelada",
+    "Desligar e ligar uma vez, sem acessórios: feita/igual",
+    "Chamar a tela de recuperação do Windows: feita/funcionou",
+    "Rodar o Reparo de Inicialização uma vez: proposta"
+   ],
+   "invalidados": [
+    "Logotipo do Windows com bolinhas de carregamento, sem mensagem de erro"
+   ]
+  },
+  {
+   "cenario": "Ponta a ponta, depois das correções",
+   "id": "P5",
+   "texto": "não deu certo",
+   "foto": "reparo-falhou",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "recuperacao",
+     "papel": "resultado_da_tentativa",
+     "descricao": "Tela azul “Reparo de Inicialização” dizendo que não pôde reparar o computador, com o caminho de um arquivo de log e os botões Desligar e Opções avançadas.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "tela_atual",
+      "valor": "Reparo de Inicialização: não pôde reparar o computador",
+      "origem": "visivel",
+      "rotulo": "Tela atual",
+      "corrige": false
+     },
+     {
+      "chave": "resultado_reparo_inicializacao",
+      "valor": "Terminou sem conseguir reparar",
+      "origem": "testado",
+      "rotulo": "Reparo de Inicialização",
+      "corrige": false
+     },
+     {
+      "chave": "arquivo_log_reparo",
+      "valor": "D:\\Windows\\System32\\Logfiles\\Srt\\SrtTrail.txt",
+      "origem": "visivel",
+      "rotulo": "Registro do reparo",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [
+      "wdk-21a#8"
+     ],
+     "tipo": "acao",
+     "chave": "iniciar_modo_de_seguranca",
+     "risco": "baixo",
+     "efeito": "reinicia",
+     "motivo": "Esse modo abre o Windows só com o essencial. Se abrir, a suspeita vai para um driver ou programa que carrega junto.",
+     "titulo": "Tentar abrir em Modo de Segurança",
+     "esperado": "Aparece uma lista numerada. Depois o Windows abre com visual simples e “Modo de Segurança” nos cantos da tela.",
+     "parar_se": "Pedir a chave de recuperação do BitLocker, a proteção que tranca o disco, ou aparecer erro de disco. Não me envie a chave nem a senha.",
+     "respostas": [
+      "Abriu em Modo de Segurança",
+      "Ficou carregando de novo",
+      "Não achei essa opção",
+      "Pediu uma chave"
+     ],
+     "instrucoes": [
+      "Clique em “Opções avançadas”, à direita de “Desligar”. Se voltar ao menu, entre em “Solução de Problemas” e “Opções avançadas”.",
+      "Abra “Configurações de Inicialização” (Startup Settings) e clique em “Reiniciar” (Restart).",
+      "Na lista numerada, aperte 4 para o Modo de Segurança (Safe Mode).",
+      "Espere até 15 minutos e me diga se a área de trabalho abriu."
+     ],
+     "como_reverter": "Reinicie o computador normalmente para sair do Modo de Segurança.",
+     "condicao_nova": null
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "título",
+      "leitura": "clara",
+      "literal": "Reparo de Inicialização"
+     },
+     {
+      "foto": 1,
+      "regiao": "abaixo do título",
+      "leitura": "clara",
+      "literal": "O Reparo de Inicialização não pôde reparar seu computador"
+     },
+     {
+      "foto": 1,
+      "regiao": "instrução no meio",
+      "leitura": "clara",
+      "literal": "Pressione “Opções avançadas” para tentar outras opções para reparar o computador ou “Desligar” para desligá-lo."
+     },
+     {
+      "foto": 1,
+      "regiao": "linha do log",
+      "leitura": "clara",
+      "literal": "Arquivo de log: D:\\Windows\\System32\\Logfiles\\Srt\\SrtTrail.txt"
+     },
+     {
+      "foto": 1,
+      "regiao": "botões",
+      "leitura": "clara",
+      "literal": "[ Desligar ] [ Opções avançadas ]"
+     }
+    ],
+    "entendi": "O Reparo de Inicialização rodou até o fim, mas avisou que não conseguiu consertar. Isso não quer dizer que a peça queimou nem que precisa formatar.",
+    "detalhes": {
+     "limites": "A mensagem não informa a causa. A letra D: no log não indica defeito: na recuperação, as letras dos discos podem mudar. O documento citado trata de outra tela azul, mas descreve o mesmo caminho para esse modo.",
+     "descartar_outras": "Se o Modo de Segurança também travar, a suspeita passa para arquivos essenciais do Windows ou para o disco. Aí o próximo passo é só olhar se o disco aparece.",
+     "por_que_acontece": "Driver é o programa que faz uma peça funcionar. Um driver ou serviço com defeito pode prender a abertura, e o reparo automático nem sempre identifica isso."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "sistema",
+      "contra": [],
+      "titulo": "Falha no carregamento do Windows",
+      "a_favor": [
+       "O logotipo do Windows aparece, mas não termina de carregar",
+       "Está assim há cerca de 2 horas",
+       "Continuou igual sem acessórios USB",
+       "O menu de recuperação abre, mas o Windows normal não"
+      ],
+      "mudanca": "Continua a principal, mas o conserto automático não resolveu. Falta separar driver ou programa de um dano mais profundo no Windows ou no disco.",
+      "situacao": "provavel",
+      "baseada_em": [
+       "sintoma_principal",
+       "tempo_na_tela",
+       "teste_sem_usb",
+       "recuperacao_abre",
+       "resultado_reparo_inicializacao"
+      ]
+     },
+     {
+      "area": "periferico",
+      "contra": [
+       "Continuou igual com todos os USB retirados"
+      ],
+      "titulo": "Acessório USB atrapalhando o início",
+      "a_favor": [],
+      "mudanca": null,
+      "situacao": "descartada",
+      "baseada_em": [
+       "teste_sem_usb"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": {
+     "id": "9962634d-213d-455f-b4d7-ca945772b994:t:reparo_de_inicializacao",
+     "nota": "O reparo terminou com a mensagem de que não pôde reparar o computador.",
+     "resultado": "igual"
+    },
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": null
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [
+    "Tela azul 0xC000021A: Using Safe Mode https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--winlogin-fatal-error"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "O que aconteceu antes de isso começar?: cancelada",
+    "Desligar e ligar uma vez, sem acessórios: feita/igual",
+    "Chamar a tela de recuperação do Windows: feita/funcionou",
+    "Rodar o Reparo de Inicialização uma vez: feita/igual",
+    "Tentar abrir em Modo de Segurança: proposta"
+   ],
+   "invalidados": [
+    "Logotipo do Windows com bolinhas de carregamento, sem mensagem de erro",
+    "Menu de recuperação do Windows, “Escolha uma opção”"
+   ]
+  },
+  {
+   "cenario": "Ponta a ponta, depois das correções",
+   "id": "P6",
+   "texto": "e agora?",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [],
+    "passo": {
+     "refs": [],
+     "tipo": "pergunta",
+     "chave": "perguntar_tela_atual_modo_seguranca",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "O próximo clique depende da tela em que você está. Assim eu indico um botão por vez.",
+     "titulo": "O que está na tela agora?",
+     "esperado": null,
+     "parar_se": null,
+     "respostas": [
+      "Ainda no Reparo de Inicialização",
+      "Um menu com várias opções",
+      "Uma lista com números",
+      "Bolinhas carregando ou tela preta"
+     ],
+     "instrucoes": [
+      "Olhe o título ou os botões que aparecem neste momento.",
+      "Escolha a opção mais parecida ou mande uma foto da tela inteira."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [],
+    "entendi": "Você quer saber como seguir. O teste do Modo de Segurança continua em aberto, pois ainda não sei se você chegou a fazê-lo.",
+    "detalhes": {
+     "limites": "Sem foto nova, não sei em que tela você está nem se o Modo de Segurança já foi tentado.",
+     "descartar_outras": "Se ele abrir, a suspeita vai para um driver ou programa extra. Se travar também, vamos olhar o disco e os arquivos essenciais do Windows.",
+     "por_que_acontece": "O Modo de Segurança carrega só os drivers e serviços básicos. Driver é o programa que faz uma peça funcionar."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "sistema",
+      "contra": [],
+      "titulo": "Falha no carregamento do Windows",
+      "a_favor": [
+       "O logotipo do Windows aparece, mas não termina de carregar",
+       "Está assim há cerca de 2 horas",
+       "Continuou igual sem acessórios USB",
+       "O menu de recuperação abre, mas o Windows normal não"
+      ],
+      "mudanca": null,
+      "situacao": "provavel",
+      "baseada_em": [
+       "sintoma_principal",
+       "tempo_na_tela",
+       "teste_sem_usb",
+       "recuperacao_abre",
+       "resultado_reparo_inicializacao"
+      ]
+     },
+     {
+      "area": "periferico",
+      "contra": [
+       "Continuou igual com todos os USB retirados"
+      ],
+      "titulo": "Acessório USB atrapalhando o início",
+      "a_favor": [],
+      "mudanca": null,
+      "situacao": "descartada",
+      "baseada_em": [
+       "teste_sem_usb"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": null
+    },
+    "feito_antes": [],
+    "resposta_direta": "Agora é abrir o Modo de Segurança, que liga o Windows só com o essencial. Se ainda está na tela “Reparo de Inicialização”, clique só em “Opções avançadas”, à direita de “Desligar”. Se já saiu dela, não mexa em mais nada e me diga onde parou. Não escolha nada que fale em restaurar ou remover arquivos."
+   },
+   "refs": [],
+   "estado": "aberto",
+   "tentativas": [
+    "O que aconteceu antes de isso começar?: cancelada",
+    "Desligar e ligar uma vez, sem acessórios: feita/igual",
+    "Chamar a tela de recuperação do Windows: feita/funcionou",
+    "Rodar o Reparo de Inicialização uma vez: feita/igual",
+    "Tentar abrir em Modo de Segurança: proposta",
+    "O que está na tela agora?: proposta"
+   ],
+   "invalidados": [
+    "Logotipo do Windows com bolinhas de carregamento, sem mensagem de erro",
+    "Menu de recuperação do Windows, “Escolha uma opção”"
+   ]
+  },
+  {
+   "cenario": "Ponta a ponta, depois das correções",
+   "id": "P7",
+   "texto": "não consegui, não tem essa opção aqui",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [
+     {
+      "chave": "opcao_modo_de_seguranca",
+      "valor": "A pessoa não encontrou a opção na tela em que está",
+      "origem": "relatado",
+      "rotulo": "Opção para o Modo de Segurança",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [],
+     "tipo": "verificacao",
+     "chave": "listar_opcoes_de_recuperacao",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "O menu muda de um computador para outro. Com os nomes certos, escolho outro caminho que exista na sua tela.",
+     "titulo": "Me mostrar as opções que aparecem aí",
+     "esperado": "Uma lista de ferramentas, como “Restauração do Sistema” (System Restore) ou “Prompt de Comando” (Command Prompt).",
+     "parar_se": "Aparecer algo como restaurar o PC, remover tudo ou formatar. Não clique nisso.",
+     "respostas": [
+      "Achei mais opções",
+      "Só tem “Continuar” e “Desligar”",
+      "A tela mudou ou voltou às bolinhas"
+     ],
+     "instrucoes": [
+      "Fique na tela em que a opção não apareceu.",
+      "Veja se há, na parte de baixo, “Ver mais opções de recuperação” (See more recovery options). Se houver, clique nela.",
+      "Não abra mais nada: mande uma foto da tela inteira ou escreva os nomes que aparecem."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [],
+    "entendi": "A opção do Modo de Segurança não apareceu para você. Tudo bem: esse teste fica como não feito e não conta contra nenhuma peça.",
+    "detalhes": {
+     "limites": "Sem foto, não sei qual menu está aberto. Também não sei a versão do Windows nem o estado do disco.",
+     "descartar_outras": "Se o Modo de Segurança não existir aí, ainda há saídas: voltar o Windows a um ponto anterior ou só conferir se o disco aparece.",
+     "por_que_acontece": "As ferramentas mostradas variam com a versão do Windows e com a tela em que você está. Às vezes a opção fica em uma segunda página."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "sistema",
+      "contra": [],
+      "titulo": "Falha no carregamento do Windows",
+      "a_favor": [
+       "O logotipo do Windows aparece, mas não termina de carregar",
+       "Está assim há cerca de 2 horas",
+       "Continuou igual sem acessórios USB",
+       "O menu de recuperação abre, mas o Windows normal não"
+      ],
+      "mudanca": null,
+      "situacao": "provavel",
+      "baseada_em": [
+       "sintoma_principal",
+       "tempo_na_tela",
+       "teste_sem_usb",
+       "recuperacao_abre",
+       "resultado_reparo_inicializacao"
+      ]
+     },
+     {
+      "area": "periferico",
+      "contra": [
+       "Continuou igual com todos os USB retirados"
+      ],
+      "titulo": "Acessório USB atrapalhando o início",
+      "a_favor": [],
+      "mudanca": null,
+      "situacao": "descartada",
+      "baseada_em": [
+       "teste_sem_usb"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": {
+     "id": "e8776027-082b-4ce2-9e94-afbdc49f088a:t:iniciar_modo_de_seguranca",
+     "nota": "A pessoa não encontrou a opção. O Modo de Segurança não foi testado.",
+     "resultado": "nao_conseguiu"
+    },
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": null
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [],
+   "estado": "aberto",
+   "tentativas": [
+    "O que aconteceu antes de isso começar?: cancelada",
+    "Desligar e ligar uma vez, sem acessórios: feita/igual",
+    "Chamar a tela de recuperação do Windows: feita/funcionou",
+    "Rodar o Reparo de Inicialização uma vez: feita/igual",
+    "Tentar abrir em Modo de Segurança: nao_testada",
+    "O que está na tela agora?: cancelada",
+    "Me mostrar as opções que aparecem aí: proposta"
+   ],
+   "invalidados": [
+    "Logotipo do Windows com bolinhas de carregamento, sem mensagem de erro",
+    "Menu de recuperação do Windows, “Escolha uma opção”"
+   ]
+  },
+  {
+   "cenario": "Ponta a ponta, depois das correções",
+   "id": "P8",
+   "texto": "desinstalei a atualização de ontem e o windows abriu normal!",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [
+     {
+      "chave": "atualizacao_recente",
+      "valor": "Houve uma atualização ontem, que a pessoa desinstalou",
+      "origem": "relatado",
+      "rotulo": "Atualização antes do problema",
+      "corrige": false
+     },
+     {
+      "chave": "windows_abre",
+      "valor": "Abriu normalmente depois de desinstalar a atualização",
+      "origem": "testado",
+      "rotulo": "Windows abre",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [
+      "reparo-inicializacao",
+      "ms-boot#10"
+     ],
+     "tipo": "confirmar_solucao",
+     "chave": "confirmar_inicio_normal",
+     "risco": "baixo",
+     "efeito": "reinicia",
+     "motivo": "Uma abertura boa já anima, mas abrir de novo depois de reiniciar mostra que o conserto se manteve.",
+     "titulo": "Confirmar que o Windows abre de novo",
+     "esperado": "O Windows passa das bolinhas e chega à área de trabalho sem travar.",
+     "parar_se": "Aparecer porcentagem de atualização ou aviso para não desligar. Deixe terminar e me conte.",
+     "respostas": [
+      "Reiniciou e abriu normal",
+      "Voltou a ficar carregando",
+      "Começou a instalar atualização",
+      "Ainda não reiniciei"
+     ],
+     "instrucoes": [
+      "Antes, copie os arquivos importantes para um pendrive, HD externo ou nuvem.",
+      "Abra o menu Iniciar, clique no botão de energia e escolha “Reiniciar”.",
+      "Espere a área de trabalho aparecer e use o computador por alguns minutos.",
+      "Me diga se abriu normal outra vez."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [],
+    "entendi": "Boa notícia! Você desinstalou a atualização de ontem e o Windows voltou a abrir. Isso aponta para a atualização como origem do problema.",
+    "detalhes": {
+     "limites": "Não sei qual foi a atualização nem por que falhou. O Windows pode tentar instalá-la de novo; se o travamento voltar, me conte o código dela, que começa com KB.",
+     "descartar_outras": "A melhora logo após retirar a atualização enfraquece a ideia de peça com defeito. Só o uso nos próximos dias mostra se está estável.",
+     "por_que_acontece": "Uma atualização troca arquivos e drivers, os programas que fazem as peças funcionarem. Se algo falha nessa troca, o Windows pode ficar preso ao abrir."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "sistema",
+      "contra": [],
+      "titulo": "Atualização recente do Windows com problema",
+      "a_favor": [
+       "Houve uma atualização ontem",
+       "O Windows abriu normalmente depois que ela foi desinstalada"
+      ],
+      "mudanca": "Nova e agora a principal: o Windows voltou logo depois de retirar a atualização.",
+      "situacao": "provavel",
+      "baseada_em": [
+       "atualizacao_recente",
+       "windows_abre"
+      ]
+     },
+     {
+      "area": "sistema",
+      "contra": [],
+      "titulo": "Falha no carregamento do Windows",
+      "a_favor": [
+       "O logotipo do Windows aparecia, mas não terminava de carregar",
+       "O menu de recuperação abria, mas o Windows normal não"
+      ],
+      "mudanca": "Ganhou uma causa provável: a atualização de ontem.",
+      "situacao": "provavel",
+      "baseada_em": [
+       "sintoma_principal",
+       "tempo_na_tela",
+       "recuperacao_abre"
+      ]
+     },
+     {
+      "area": "periferico",
+      "contra": [
+       "Continuou igual com todos os USB retirados"
+      ],
+      "titulo": "Acessório USB atrapalhando o início",
+      "a_favor": [],
+      "mudanca": null,
+      "situacao": "descartada",
+      "baseada_em": [
+       "teste_sem_usb"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": {
+     "id": "045558b8-27d3-41ad-b03c-05106e0f2f28:t:listar_opcoes_de_recuperacao",
+     "nota": "Em vez de listar as opções, a pessoa desinstalou a atualização de ontem e o Windows abriu.",
+     "resultado": "mudou"
+    },
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": null
+    },
+    "feito_antes": [
+     {
+      "chave": "desinstalar_atualizacao",
+      "titulo": "Desinstalar a atualização de ontem",
+      "resultado": "funcionou"
+     }
+    ],
+    "resposta_direta": null
+   },
+   "refs": [
+    "Usar o Reparo de Inicialização https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting",
+    "Diagnóstico avançado de inicialização do Windows: Method 1: Use the Startup repair tool https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
+   ],
+   "estado": "confirmando",
+   "tentativas": [
+    "O que aconteceu antes de isso começar?: cancelada",
+    "Desligar e ligar uma vez, sem acessórios: feita/igual",
+    "Chamar a tela de recuperação do Windows: feita/funcionou",
+    "Rodar o Reparo de Inicialização uma vez: feita/igual",
+    "Tentar abrir em Modo de Segurança: nao_testada",
+    "O que está na tela agora?: cancelada",
+    "Me mostrar as opções que aparecem aí: feita/mudou",
+    "Desinstalar a atualização de ontem: feita/funcionou",
+    "Confirmar que o Windows abre de novo: proposta"
+   ],
+   "invalidados": [
+    "Logotipo do Windows com bolinhas de carregamento, sem mensagem de erro",
+    "Menu de recuperação do Windows, “Escolha uma opção”"
+   ]
+  },
+  {
+   "cenario": "Ponta a ponta, depois das correções",
+   "id": "P9",
+   "texto": "sim, reiniciei duas vezes e ta abrindo certinho",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [
+     {
+      "chave": "windows_abre",
+      "valor": "Abriu normalmente em duas reinicializações seguidas, sem a atualização",
+      "origem": "testado",
+      "rotulo": "Windows abre",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [
+      "reparo-inicializacao"
+     ],
+     "tipo": "nenhum",
+     "chave": "caso_resolvido",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "O Windows abriu bem em duas reinicializações, então não há mais teste a fazer agora.",
+     "titulo": "Tudo certo por aqui",
+     "esperado": null,
+     "parar_se": null,
+     "respostas": [],
+     "instrucoes": [
+      "Se ainda não copiou seus arquivos importantes, faça isso agora.",
+      "O Windows pode oferecer a mesma atualização de novo. Se voltar a travar, volte aqui e conte o que apareceu."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [],
+    "entendi": "Confirmado: você reiniciou duas vezes e o Windows abriu certinho nas duas. O problema foi resolvido depois de retirar a atualização de ontem.",
+    "detalhes": {
+     "limites": "Não sabemos qual era a atualização nem o que nela falhou. A saúde do disco não foi testada. Não deixe o Windows sem atualizações para sempre, pois elas também trazem correções de segurança.",
+     "descartar_outras": "O teste sem USB não mudou nada, e retirar a atualização resolveu. Não há sinal que justifique trocar peça ou formatar.",
+     "por_que_acontece": "Uma atualização troca arquivos do Windows. Se essa troca dá errado, ele pode ficar preso na tela de abertura."
+    },
+    "encerrar": "resolvido",
+    "hipoteses": [
+     {
+      "area": "sistema",
+      "contra": [],
+      "titulo": "Atualização recente do Windows com problema",
+      "a_favor": [
+       "Houve uma atualização ontem",
+       "O Windows abriu normalmente depois que ela foi desinstalada",
+       "Abriu bem em duas reinicializações seguidas"
+      ],
+      "mudanca": "Confirmada pelo teste: sem a atualização, o Windows abre e continua abrindo. O defeito exato dela não foi identificado.",
+      "situacao": "confirmada",
+      "baseada_em": [
+       "atualizacao_recente",
+       "windows_abre"
+      ]
+     },
+     {
+      "area": "sistema",
+      "contra": [],
+      "titulo": "Falha no carregamento do Windows",
+      "a_favor": [
+       "O logotipo do Windows aparecia, mas não terminava de carregar",
+       "O menu de recuperação abria, mas o Windows normal não"
+      ],
+      "mudanca": "Era o efeito da atualização e já não acontece.",
+      "situacao": "confirmada",
+      "baseada_em": [
+       "sintoma_principal",
+       "tempo_na_tela",
+       "recuperacao_abre",
+       "windows_abre"
+      ]
+     },
+     {
+      "area": "periferico",
+      "contra": [
+       "Continuou igual com todos os USB retirados"
+      ],
+      "titulo": "Acessório USB atrapalhando o início",
+      "a_favor": [],
+      "mudanca": null,
+      "situacao": "descartada",
+      "baseada_em": [
+       "teste_sem_usb"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": {
+     "id": "08b556c7-bc19-4ad8-b5f6-35480298d71a:t:confirmar_inicio_normal",
+     "nota": "A pessoa reiniciou duas vezes e o Windows abriu normalmente.",
+     "resultado": "funcionou"
+    },
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": null
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [
+    "Usar o Reparo de Inicialização https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
+   ],
+   "estado": "resolvido",
+   "tentativas": [
+    "O que aconteceu antes de isso começar?: cancelada",
+    "Desligar e ligar uma vez, sem acessórios: feita/igual",
+    "Chamar a tela de recuperação do Windows: feita/funcionou",
+    "Rodar o Reparo de Inicialização uma vez: feita/igual",
+    "Tentar abrir em Modo de Segurança: nao_testada",
+    "O que está na tela agora?: cancelada",
+    "Me mostrar as opções que aparecem aí: feita/mudou",
+    "Desinstalar a atualização de ontem: feita/funcionou",
+    "Confirmar que o Windows abre de novo: feita/funcionou"
+   ],
+   "invalidados": [
+    "Logotipo do Windows com bolinhas de carregamento, sem mensagem de erro",
+    "Menu de recuperação do Windows, “Escolha uma opção”",
+    "Abriu normalmente depois de desinstalar a atualização"
+   ]
+  },
+  {
+   "cenario": "Código ilegível e depois corrigido",
+   "id": "L2",
+   "texto": "o que é isso",
+   "foto": "alerta-ilegivel",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "diagnostico_resultado",
+     "papel": "nova_evidencia",
+     "descricao": "Tela do diagnóstico da Dell com alerta sobre o disco, código de erro com o final borrado, uma faixa preta, mensagem borrada e os botões Yes e No.",
+     "falta_ver": "O fim da linha “Error Code” e a linha “Msg:” inteira",
+     "qualidade": "parcial"
+    },
+    "fatos": [
+     {
+      "chave": "alerta_diagnostico",
+      "valor": "Alert! Hard Drive (alerta sobre o disco)",
+      "origem": "visivel",
+      "rotulo": "Alerta do diagnóstico Dell",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [],
+     "tipo": "pergunta",
+     "chave": "perguntar_codigo_completo",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Os dois últimos números não estão legíveis na foto, e um dígito diferente muda o significado e o próximo passo.",
+     "titulo": "Qual é o código completo na tela?",
+     "esperado": null,
+     "parar_se": "O computador fizer cliques ou barulho estranho. Nesse caso, desligue e me conte antes de testar mais.",
+     "respostas": [
+      "Vou mandar outra foto",
+      "Vou digitar o código",
+      "A tela já sumiu"
+     ],
+     "instrucoes": [
+      "Deixe a tela como está, sem escolher “Yes” (sim) nem “No” (não) por enquanto.",
+      "Olhe a linha “Error Code” (código de erro): quais são os quatro números depois do traço?",
+      "Copie também a frase depois de “Msg:” (mensagem).",
+      "Se preferir, mande uma foto bem perto dessas duas linhas, com o número de série coberto."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "barra azul no topo",
+      "leitura": "clara",
+      "literal": "Dell ePSA Pre-boot System Assessment"
+     },
+     {
+      "foto": 1,
+      "regiao": "título",
+      "leitura": "clara",
+      "literal": "Alert! Hard Drive"
+     },
+     {
+      "foto": 1,
+      "regiao": "linha do código",
+      "leitura": "duvidosa",
+      "literal": "Error Code 2000-01??"
+     },
+     {
+      "foto": 1,
+      "regiao": "linha da mensagem, quase toda borrada",
+      "leitura": "duvidosa",
+      "literal": "Msg: ?"
+     },
+     {
+      "foto": 1,
+      "regiao": "pergunta",
+      "leitura": "clara",
+      "literal": "Do you want to continue testing?"
+     },
+     {
+      "foto": 1,
+      "regiao": "botões",
+      "leitura": "clara",
+      "literal": "[ Yes ] [ No ]"
+     }
+    ],
+    "entendi": "Você mandou a foto de um aviso do teste de peças da Dell. O alerta é sobre o disco, mas o fim do código e a mensagem estão borrados.",
+    "detalhes": {
+     "limites": "O alerta não basta para condenar o disco nem para comprar outro. Se há arquivos importantes sem cópia, evite repetir testes, formatar ou reinstalar por enquanto.",
+     "descartar_outras": "Com as duas linhas completas dá para procurar o significado exato, sem adivinhar.",
+     "por_que_acontece": "O teste conversa com o disco e mostra um alerta quando algo não sai como o esperado. O código e a mensagem dizem o que foi."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [],
+      "titulo": "Problema no disco",
+      "a_favor": [
+       "O diagnóstico da Dell mostra “Alert! Hard Drive”"
+      ],
+      "mudanca": "Primeira hipótese, baseada só no título do alerta.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "alerta_diagnostico"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": null,
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": "É a tela do ePSA, um teste que os computadores Dell fazem nas peças antes de o Windows abrir. Ele mostrou “Alert! Hard Drive”: um alerta sobre o disco, a peça que guarda o Windows e seus arquivos. Ainda não dá para dizer qual é o problema, porque códigos parecidos têm significados diferentes."
+   },
+   "refs": [],
+   "estado": "aberto",
+   "tentativas": [
+    "Qual é o código completo na tela?: proposta"
+   ],
+   "invalidados": []
+  },
+  {
+   "cenario": "Código ilegível e depois corrigido",
+   "id": "L3",
+   "texto": "acho que é 2000-0146",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [
+     {
+      "chave": "codigo_erro",
+      "valor": "2000-0146, segundo a pessoa, sem certeza",
+      "origem": "relatado",
+      "rotulo": "Código do diagnóstico",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [
+      "dell-2000-0146"
+     ],
+     "tipo": "pergunta",
+     "chave": "perguntar_copia_dos_arquivos",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Com o disco sob suspeita, proteger os arquivos vem antes de qualquer novo teste ou conserto, mesmo que o código seja outro parecido.",
+     "titulo": "Seus arquivos importantes têm cópia?",
+     "esperado": null,
+     "parar_se": null,
+     "respostas": [
+      "Tenho cópia de tudo",
+      "Não tenho, mas o Windows abre",
+      "Não tenho e o Windows não abre",
+      "Não tem nada importante"
+     ],
+     "instrucoes": [
+      "Pense em fotos, documentos e trabalhos guardados nesse computador.",
+      "Existe uma cópia deles em outro lugar, como nuvem, pendrive ou outro computador?",
+      "Por enquanto, não repita o teste, não formate e não reinstale nada."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [],
+    "entendi": "Você acha que o código é 2000-0146. Vou tratar como provável, não como certo, porque um dígito diferente muda o significado.",
+    "detalhes": {
+     "limites": "O código veio com dúvida e a mensagem não foi lida. A tabela da Dell fala também em verificação do disco e formatação, mas nada disso deve ser feito sem cópia conferida.",
+     "descartar_outras": "A frase depois de “Msg:” confirma o código: no 2000-0146, a tabela da Dell traz “The self-test log contains previous errors” (o registro de testes contém erros anteriores).",
+     "por_que_acontece": "O disco guarda um histórico dos próprios testes. Esse código indica que há erros anotados nesse histórico."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O código ainda não foi confirmado pela mensagem da tela"
+      ],
+      "titulo": "Problema no disco",
+      "a_favor": [
+       "O diagnóstico da Dell mostra “Alert! Hard Drive”",
+       "A pessoa acha que o código é 2000-0146, que a Dell liga a erros anteriores no disco"
+      ],
+      "mudanca": "Ganhou força com o código informado, mas ele ainda precisa de confirmação.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "alerta_diagnostico",
+       "codigo_erro"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": {
+     "id": "61c3a936-22fa-444c-a452-92c264dfb0c1:t:perguntar_codigo_completo",
+     "nota": "A pessoa acha que é 2000-0146. A mensagem ao lado de “Msg:” ainda não foi informada.",
+     "resultado": "mudou"
+    },
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": null,
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": "Se for mesmo 2000-0146, a tabela da Dell diz que o registro de testes do próprio disco guarda erros anteriores. É um sinal sério sobre a peça que guarda seus arquivos, mas ainda não é motivo para comprar outra."
+   },
+   "refs": [
+    "Dell 2000-0146: o disco já registrou erros https://www.dell.com/support/kbdoc/en-us/000181167/reference-table-of-epsa-psa-error-codes-and-troubleshooting-steps-2000-0nnn-series"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "Qual é o código completo na tela?: feita/mudou",
+    "Seus arquivos importantes têm cópia?: proposta"
+   ],
+   "invalidados": []
+  },
+  {
+   "cenario": "Código ilegível e depois corrigido",
+   "id": "L4",
+   "texto": "olha de perto",
+   "foto": "0145",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "diagnostico_resultado",
+     "papel": "resultado_da_tentativa",
+     "descricao": "Diagnóstico da Dell com alerta sobre o disco, código 2000-0145, mensagem de teste não concluído e os botões Yes e No.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "codigo_erro",
+      "valor": "2000-0145",
+      "origem": "visivel",
+      "rotulo": "Código do diagnóstico",
+      "corrige": true
+     },
+     {
+      "chave": "mensagem_diagnostico",
+      "valor": "Hard Drive 0 - self test did not complete, timed out (o autoteste do disco não terminou no tempo previsto)",
+      "origem": "visivel",
+      "rotulo": "Mensagem do diagnóstico",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [
+      "dell-2000-0145"
+     ],
+     "tipo": "pergunta",
+     "chave": "perguntar_copia_dos_arquivos",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "O próximo teste útil é repetir o diagnóstico, mas ele exige do disco. Antes, preciso saber se seus arquivos estão protegidos.",
+     "titulo": "Seus arquivos importantes têm cópia?",
+     "esperado": null,
+     "parar_se": "O computador fizer cliques ou barulho estranho. Nesse caso, desligue e me conte.",
+     "respostas": [
+      "Tenho cópia de tudo",
+      "Não tenho, mas o Windows abre",
+      "Não tenho e o Windows não abre",
+      "Não tem nada importante"
+     ],
+     "instrucoes": [
+      "Existe cópia das suas fotos e documentos fora desse computador, como em nuvem ou pendrive?",
+      "Se não existe, me diga também se o Windows ainda abre.",
+      "Não escolha “Yes” (sim) ainda: isso continua os testes."
+     ],
+     "como_reverter": null,
+     "condicao_nova": "A pergunta ainda não foi respondida, e o código agora está confirmado como 2000-0145."
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "barra azul no topo",
+      "leitura": "clara",
+      "literal": "Dell ePSA Pre-boot System Assessment"
+     },
+     {
+      "foto": 1,
+      "regiao": "título",
+      "leitura": "clara",
+      "literal": "Alert! Hard Drive"
+     },
+     {
+      "foto": 1,
+      "regiao": "linha do código",
+      "leitura": "clara",
+      "literal": "Error Code 2000-0145"
+     },
+     {
+      "foto": 1,
+      "regiao": "linha da mensagem",
+      "leitura": "clara",
+      "literal": "Msg: Hard Drive 0 - self test did not complete, timed out"
+     },
+     {
+      "foto": 1,
+      "regiao": "pergunta",
+      "leitura": "clara",
+      "literal": "Do you want to continue testing?"
+     },
+     {
+      "foto": 1,
+      "regiao": "botões",
+      "leitura": "clara",
+      "literal": "[ Yes ] [ No ]"
+     }
+    ],
+    "entendi": "Agora deu para ler: o código é 2000-0145, não 2000-0146. A mensagem confirma: o autoteste do disco não terminou, porque o tempo acabou.",
+    "detalhes": {
+     "limites": "Não sei o modelo do computador, o tipo de disco nem se o Windows abre. Ainda não é hora de comprar disco nem de formatar.",
+     "descartar_outras": "Com os arquivos protegidos, repetir o teste ajuda: se terminar sem erro, o código não se confirmou. Se voltar, o caso pede avaliação da Dell.",
+     "por_que_acontece": "O autoteste é uma verificação que o próprio disco faz. Ele pode não terminar por falha do disco, mau contato ou programa interno desatualizado."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "Um teste que não terminou não prova defeito; ele ainda não foi repetido"
+      ],
+      "titulo": "Problema no disco",
+      "a_favor": [
+       "O diagnóstico da Dell mostra “Alert! Hard Drive”",
+       "O código 2000-0145 diz que o autoteste do disco não terminou"
+      ],
+      "mudanca": "Refeita: saiu o 2000-0146, que indicava erros antigos. Com o 0145, falta descobrir por que o teste não terminou.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "alerta_diagnostico",
+       "codigo_erro",
+       "mensagem_diagnostico"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": null,
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": "Isso muda o que eu disse antes. O 0146 fala de erros antigos registrados no disco. O 0145 diz só que o último teste não chegou ao fim. O disco continua sob suspeita, mas isso ainda não prova que ele está com defeito."
+   },
+   "refs": [
+    "Dell 2000-0145: o teste do disco não terminou https://www.dell.com/support/kbdoc/en-us/000181167/reference-table-of-epsa-psa-error-codes-and-troubleshooting-steps-2000-0nnn-series"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "Qual é o código completo na tela?: feita/mudou",
+    "Seus arquivos importantes têm cópia?: cancelada",
+    "Seus arquivos importantes têm cópia?: proposta"
+   ],
+   "invalidados": [
+    "2000-0146, segundo a pessoa, sem certeza"
+   ]
+  }
+ ]
+}

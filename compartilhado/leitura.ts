@@ -61,6 +61,9 @@ export function lerResultado(texto: string): Resultado | null {
   const t = normalizar(texto);
   if (/\b(nao (consegui|consigo|achei|encontrei|sei (fazer|onde|como)|tem (essa|esta|esse) opcao|tenho|deu para)|a minha (tela )?(ta|esta|e) diferente)\b/.test(t)) return 'nao_conseguiu';
   if (/\b(continua|ficou|ta|esta|segue|permanece)( (tudo|a|o))? (igual|mesm[ao]|do mesmo jeito)|\bmesma coisa|\bnao (mudou|resolveu|funcionou|adiantou|voltou|deu certo)|\bnada mudou|\bsem mudanca/.test(t)) return 'igual';
+  if (/\bnunca (funcionou|resolveu|deu certo|voltou)/.test(t)) return 'igual';
+  // “Funcionou por 5 minutos e travou” não é solução.
+  if (/\b(funcionou|resolveu|deu certo|voltou a|abriu|ligou)\b.*(?<!nao |nunca )\b(trav(ou|a|ando)|parou(?! de)|desligou|reiniciou sozinh\w|caiu|falhou|tela azul (voltou|de novo)|voltou (o|a) (erro|problema|tela azul)|so por)\b/.test(t)) return 'mudou';
   if (/\b(funcionou|resolveu|deu certo|voltou a (funcionar|ligar)|agora (abriu|ligou|entrou no windows|funciona))\b/.test(t)) return 'funcionou';
   if (/\b(agora (apareceu|aparece|entrou|mostra|deu|esta|ta)|mudou|apareceu (um|uma|outr))\b/.test(t)) return 'mudou';
   return null;

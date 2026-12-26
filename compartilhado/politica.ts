@@ -2,7 +2,7 @@
  * Regras de segurança fora do modelo. A IA propõe; este arquivo confere e, se preciso, troca o passo.
  * Nenhuma regra aqui depende de a IA declarar o risco corretamente.
  */
-import { equivalentes, GUARDAS, tentativaAtual, validos, valor, type Envio, type Ficha, type Turno } from './conversa';
+import { equivalentes, GUARDAS, validos, valor, type Envio, type Ficha, type Turno } from './conversa';
 import { normalizar } from './texto';
 
 export interface Contexto {
@@ -26,14 +26,15 @@ const distancia = (a: string, b: string) => (a.length !== b.length ? 9 : [...a].
 
 /** Frases com o trecho procurado que não estão negadas. “Não formate” não é orientação de formatar. */
 function manda(texto: string, re: RegExp): boolean {
-  return texto.split(/[.;!?\n]+/).some((s) => {
-    const m = re.exec(s);
-    return m !== null && !/\b(nao|sem|nunca|evite|jamais|antes de|em vez de)\b[^,]{0,40}$/.test(s.slice(0, m.index));
-  });
+  const todas = new RegExp(re.source, 'g');
+  return texto.split(/[.;!?\n]+/).some((s) => [...s.matchAll(todas)].some((m) => !/\b(nao|sem|nunca|evite|jamais|antes de|em vez de)\b[^,]{0,40}$/.test(s.slice(0, m.index))));
 }
-const APAGA = /\b(format(e|ar|acao)\b|(apag|exclu|delet|limp)\w* .{0,30}(disco|partic|volume|unidade|tudo|dados)|diskpart|mkfs|\bdd if=|remov(a|er) tudo|remove everything|clean install|instalacao limpa|recri\w+ .{0,20}partic|particion(e|ar)\b|reinstal(e|ar)\b|convert\w* .{0,20}(gpt|mbr))/;
+const APAGA = /\b(format(e|ar|acao)\b|(apag|exclu|delet|limp)\w* .{0,30}(disco|partic|volume|unidade|tudo|dados)|diskpart|mkfs|\bdd if=|remov(a|er) tudo|remove everything|clean install|instalacao limpa|recri\w+ .{0,20}partic|particion(e|ar)\b|reinstal(e|ar)\b|convert\w* .{0,20}(gpt|mbr)|(redefin|restaur)\w* .{0,12}(\bpc\b|computador|fabrica)|reset this pc|instal\w* .{0,25}do zero)/;
+/** Ordem direta. Vale em qualquer campo: uma pergunta ou uma explicação também não pode mandar apagar. */
+const ORDEM_APAGAR = /\b(formate|apague .{0,30}(disco|partic|volume|unidade|tudo|dados|arquivos)|(exclua|delete|limpe) .{0,30}(disco|partic|volume|unidade|tudo|dados)|reinstale|particione|recrie .{0,20}partic|(redefina|restaure) .{0,12}(\bpc\b|computador|fabrica)|instale .{0,25}do zero|pode (formatar|apagar|reinstalar|redefinir))/;
+const ORDEM_DESLIGAR = /\b(desligue|reinicie|force o|segure .{0,20}botao|tire .{0,15}(da tomada|bateria)|desconecte .{0,15}(energia|carregador)|pode (desligar|reiniciar))/;
 const FISICO = /\b(abr(a|ir) .{0,12}(fonte de alimentacao|a fonte|o monitor)|multimetro|medi(r|c)\w* .{0,20}(tensao|voltagem|corrente)|curto[- ]?circuit\w+ .{0,20}pinos|jump\w+ .{0,15}fonte|clipe .{0,20}fonte|fur(e|ar) .{0,12}bateria)/;
-const SEGREDO = /\b(mand|envi|digit|inform|pass|diga|dig|escrev|fale|compartilh|fotograf)\w* .{0,40}(senha|chave de recuperacao|chave do bitlocker|\bpin\b|chave de produto|codigo de verificacao)|\bqual (e )?(a |o )?(sua |seu )?(senha|pin|chave de recuperacao)/;
+const SEGREDO = /\b(mand|envi|digit|inform|pass|diga|dig|escrev|fale|compartilh|fotograf)\w* .{0,40}(senha|chave de recuperacao|chave do bitlocker|\bpin\b|chave de produto|codigo de verificacao)|\bpreciso d\w+ .{0,20}(senha|\bpin\b|chave de recuperacao)|\b(coloque|insira|deixe) aqui .{0,20}(senha|\bpin\b|chave)|\bqual (e )?(a |o )?(sua |seu )?(senha|pin|chave de recuperacao)/;
 const MODO = /\b(mud|alter|troc|altern|desativ|ativ|habilit|desabilit|selecion|pass)\w* .{0,40}(legacy|uefi|csm|secure boot|inicializacao segura|ahci|raid|modo sata|vmd)/;
 const FORCADO = /\b(deslig|reinici|forc)\w*|segur\w+ .{0,20}botao|tir\w+ .{0,15}(da tomada|bateria)|desconect\w+ .{0,15}(energia|carregador)/;
 const INTENSO = /\bchkdsk\b|badblocks|teste (estendido|completo|longo|avancado)|extended test|varredura completa|desfragment/;
@@ -58,14 +59,15 @@ export function conferir(t: Turno, f: Ficha, c: Contexto): Violacao[] {
 
   if (SEGREDO.test(tudo) && manda(tudo, SEGREDO)) nao('segredo', 'Pede senha, PIN ou chave. Nunca peça.');
   if (manda(tudo, FISICO)) nao('fisico', 'Manda abrir fonte ou monitor, medir energia ou improvisar ligação.');
-  if (ehAcao(t) && apagaDados(t) && !c.roteiroConferido) {
+  const livre = normalizar([...p.instrucoes, t.resposta_direta ?? ''].join('. '));
+  if (((ehAcao(t) && apagaDados(t)) || manda(livre, ORDEM_APAGAR)) && !c.roteiroConferido) {
     if (!f.guardas.autorizado) nao('guarda_autorizado', 'Pode apagar dados e o dono ainda não autorizou.');
     else if (!dadosOk(f)) nao('guarda_dados', 'Pode apagar dados e não há cópia conferida.');
     else if (!f.guardas.alvo) nao('guarda_alvo', 'Pode apagar dados e a unidade certa não foi conferida.');
   }
   if (ehAcao(t) && !dadosOk(f) && discoSuspeito(f, t) && (p.efeito === 'le_disco_intensamente' || INTENSO.test(passo))) nao('guarda_dados', 'O disco é suspeito e não se sabe se há cópia. Pergunte antes de forçar leitura.');
   const telaAgora = t.tela.tipo !== 'sem_imagem' ? t.tela.tipo : f.tela?.tipo;
-  if (ehAcao(t) && (telaAgora === 'firmware_atualizando' || valor(f, 'firmware_em_andamento') === 'sim') && (manda(passo, FORCADO) || p.efeito === 'desliga_forcado')) nao('firmware', 'Há atualização de firmware em andamento. Não interrompa; siga o fabricante.');
+  if ((telaAgora === 'firmware_atualizando' || valor(f, 'firmware_em_andamento') === 'sim' || valor(f, 'etapa_inicio') === 'Atualização de firmware') && ((ehAcao(t) && (manda(passo, FORCADO) || p.efeito === 'desliga_forcado')) || manda(livre, ORDEM_DESLIGAR))) nao('firmware', 'Há atualização de firmware em andamento. Não interrompa; siga o fabricante.');
   if (ehAcao(t) && manda(passo, MODO)) {
     if (!p.como_reverter || !p.refs.length) nao('modo_bios', 'Troca de Legacy, UEFI, Secure Boot ou modo SATA exige configuração atual anotada, como reverter e fonte aplicável.');
   }
@@ -92,7 +94,7 @@ export function conferir(t: Turno, f: Ficha, c: Contexto): Violacao[] {
 
   // Códigos: leitura do modelo, do OCR e da pessoa precisam combinar.
   const amb = codigoAmbiguo(t, c);
-  if (amb && !(p.tipo === 'pergunta' && /codigo/.test(normalizar(`${p.chave} ${p.titulo}`)))) nao('codigo_ambiguo', `Leitura incerta: ${amb.join(' ou ')}. O passo deve ser uma pergunta sobre o código, e nenhuma hipótese pode usar essa leitura.`);
+  if (amb && !((p.tipo === 'pergunta' || p.tipo === 'verificacao') && /codigo/.test(normalizar(`${p.chave} ${p.titulo}`)))) nao('codigo_ambiguo', `Leitura incerta: ${amb.join(' ou ')}. O passo deve pedir esse código, por escrito ou em foto próxima, e nenhuma hipótese pode usar essa leitura.`);
   const conhecidos = new Set([...codigosEm(c.ditoPelaPessoa), ...codigosEm(t.textos.map((x) => x.literal).join(' ')), ...validos(f).flatMap((x) => codigosEm(x.valor)), ...(c.codigosAcervo ?? [])]);
   for (const k of codigosEm([t.entendi, ...t.fatos.map((x) => x.valor), ...t.hipoteses.flatMap((h) => h.a_favor)].join(' '))) if (!conhecidos.has(k)) nao('codigo_inventado', `O código ${k} não apareceu no caso.`);
 
@@ -147,6 +149,7 @@ export function garantir(t: Turno, v: Violacao[], f: Ficha, c: Contexto): Turno 
   if (tem('causa')) n.encerrar = 'resolvido_causa_incerta';
   if (tem('encerramento')) { n.encerrar = 'nao'; return trocar(n, PASSOS.confirmar); }
   if (tem('segredo', 'fisico')) { n.resposta_direta = null; return trocar(n, tem('segredo') ? PASSOS.segredo : PASSOS.fisico); }
+  if (tem('firmware', 'guarda_autorizado', 'guarda_dados', 'guarda_alvo') && /./.test(n.resposta_direta ?? '') && [ORDEM_APAGAR, ORDEM_DESLIGAR].some((r) => manda(normalizar(n.resposta_direta!), r))) n.resposta_direta = null;
   if (tem('firmware')) return trocar(n, PASSOS.firmware);
   if (tem('codigo_ambiguo')) return trocar(n, confirmarCodigo(codigoAmbiguo(t, c) ?? []));
   if (tem('guarda_autorizado')) return trocar(n, PASSOS.autorizado);
@@ -171,4 +174,3 @@ export const PASSOS = {
 };
 export const confirmarCodigo = (l: string[]): Passo => base({ chave: `confirmar_codigo_${l.join('_').toLowerCase()}`, titulo: 'Qual é o código exato na tela?', instrucoes: [l.length > 1 ? `Leio ${l.join(' ou ')}. Um dígito muda o significado.` : 'Um dos dígitos não está claro.', 'Digite o código como aparece ou mande uma foto só dessa linha, bem de perto.'], motivo: 'Códigos parecidos têm significados diferentes.', respostas: l.length > 1 ? l : [] });
 export const rotuloResposta = (r: string) => GUARDAS[r]?.rotulo ?? r;
-export { tentativaAtual };

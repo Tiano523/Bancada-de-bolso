@@ -1,7 +1,6 @@
 import type { EstadoBase } from '../compartilhado/tipos';
 import { executarVerificacao, type Deps } from './atualizador';
 import type { Config } from './config';
-import { limparAnexos } from './conversas';
 import { instanteLocal } from './ia';
 
 const dataEm = (d: Date, fuso: string) => new Intl.DateTimeFormat('en-CA', { timeZone: fuso }).format(d);
@@ -29,7 +28,6 @@ export async function proxima(d: Deps, cfg: Config, agora = new Date()): Promise
 
 export function ligarAgendador(d: Deps, cfg: Config): () => void {
   const tick = async () => {
-    await limparAnexos(d.banco.c);
     const chave = await deveRodar(d, cfg);
     if (!chave) return;
     const e = await executarVerificacao(d, 'agendada', chave);

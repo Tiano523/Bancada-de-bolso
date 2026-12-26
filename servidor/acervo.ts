@@ -88,7 +88,7 @@ export async function buscar(b: Banco, consulta: string, eq: Turno['equipamento'
   }
   const fichas = achados.filter((a) => a.tipo === 'ficha').sort((x, y) => y.n - x.n).slice(0, Math.ceil(limite / 2)), trechos = achados.filter((a) => a.tipo === 'trecho').sort((x, y) => y.n - x.n);
   const r = [...fichas, ...trechos.slice(0, limite - fichas.length)].map(({ n: _n, ...a }) => a);
-  if (!r.length) for (const k of cods.slice(0, 3)) await b.lacuna(k);
+  if (!r.length) for (const k of cods.filter((x) => codigosEm(x).length || /^(KB\d|BIOS|UEFI|DPC|IRQL|PXE)/.test(x)).slice(0, 3)) await b.lacuna(k);
   return r;
 }
 const fichaEmTexto = (f: FichaTecnica) => [`Trecho da fonte: “${f.citacao}”`, `A favor: ${f.a_favor.join(' ')}`, `Contra: ${f.contra.join(' ')}`, `Próximo teste: ${f.proximo_teste}`, ...f.resultados.map((r) => `Se ${r.se}: ${r.entao}`), `Parar se: ${f.parar_se}`, `Alternativa: ${f.alternativa}`, f.nao_aplica_se.length ? `Não vale se: ${f.nao_aplica_se.join('; ')}` : ''].filter(Boolean).join('\n');

@@ -31,7 +31,9 @@ await etapa('Conexão HTTPS e conta', async () => {
   await p.click('form:has([name=login]) .principal'); await p.waitForSelector('text=Conectado como');
   ok('Conexão HTTPS e conta', true, await p.innerText('.pagina > p')); foto('02-conta');
 });
-await etapa('Botão voltar do Android', async () => { sh('input keyevent 4'); await espera(800); sh('input keyevent 4'); await p.waitForSelector('.escrever'); ok('Botão voltar do Android', true, 'voltou à conversa'); });
+await etapa('Botão voltar do Android', async () => { // O primeiro toque pode só fechar o teclado.
+  let n = 0; while (n < 4 && !(await p.locator('.escrever').count())) { sh('input keyevent 4'); n++; await espera(1200); }
+  ok('Botão voltar do Android', await p.locator('.escrever').count(), `voltou à conversa em ${n} toques`); });
 await etapa('Frase que falhava', async () => {
   await p.fill('.escrever textarea', 'Meu PC não inicia, fica com a tela carregando'); await enviar();
   const t = await p.innerText('.faro-diz'); ok('Frase que falhava', !/áudio|som\b/i.test(t) && /tela ele fica|parado/i.test(t), t.replace(/\n+/g, ' ')); await espera(500); foto('03-frase');

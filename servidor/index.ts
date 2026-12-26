@@ -3,6 +3,7 @@ import { serveStatic } from '@hono/node-server/serve-static';
 import { existsSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import { horarioAtual, ligarAgendador } from './agendador';
+import { limparAnexos } from './conversas';
 import { lerConfig } from './config';
 import { montar } from './montar';
 import { criarApp } from './rotas';
@@ -26,4 +27,6 @@ ${ips.map((ip) => `  Mesma rede:   http://${ip}:${cfg.porta}`).join('\n')}
   Atualização:  ${cfg.agendador ? `todo dia às ${horario} (${cfg.fuso})` : 'desligada'}
   Para instalar no celular com voz e uso offline é preciso HTTPS. Veja docs/INSTALAR.md.\n`);
 });
+const limpar = () => void limparAnexos(deps.banco.c).catch((e: Error) => console.error('[anexos]', e.message));
+limpar(); setInterval(limpar, 600_000);
 if (cfg.agendador) ligarAgendador(deps, cfg);

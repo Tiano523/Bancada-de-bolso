@@ -36,7 +36,7 @@ export function normalizarEndereco(s: string): string {
 }
 const base = () => (NATIVO ? endereco.ler() : '');
 
-export class ErroPonte extends Error { constructor(msg: string, public codigo: string) { super(msg); } }
+export class ErroPonte extends Error { constructor(msg: string, public codigo: string, public status = 0) { super(msg); } }
 
 async function pedir<T>(metodo: string, rota: string, corpo?: unknown, limiteMs = 30_000): Promise<T> {
   if (NATIVO && !base()) throw new ErroPonte('Informe o endereço do servidor em Conta.', 'rede');
@@ -50,7 +50,7 @@ async function pedir<T>(metodo: string, rota: string, corpo?: unknown, limiteMs 
   const j = await r.json().catch(() => null) as (T & { erro?: string; codigo?: string }) | null;
   // 502 a 504 vêm do túnel ou do proxy quando o servidor está desligado.
   if (r.status >= 502 && r.status <= 504 && !j?.erro) throw new ErroPonte('O servidor não está respondendo.', 'rede');
-  if (!r.ok || !j) throw new ErroPonte(j?.erro ?? 'O endereço respondeu, mas não parece ser um servidor FaroPC.', j?.codigo ?? 'erro');
+  if (!r.ok || !j) throw new ErroPonte(j?.erro ?? 'O endereço respondeu, mas não parece ser um servidor FaroPC.', j?.codigo ?? 'erro', r.status);
   return j;
 }
 const paraDataUrl = (b: Blob) => new Promise<string>((ok, erro) => { const r = new FileReader(); r.onload = () => ok(r.result as string); r.onerror = () => erro(r.error); r.readAsDataURL(b); });

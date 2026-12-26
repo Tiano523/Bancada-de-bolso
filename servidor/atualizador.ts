@@ -135,6 +135,8 @@ async function lerPagina(d: Deps, f: EstadoFonte, robos: Map<string, string[]>):
   if (r.status === 404 || r.status === 410) return { tipo: 'quebrado', status: r.status };
   if (r.status === 401 || r.status === 403 || r.status === 429) return { tipo: 'manual', motivo: `o site recusou a leitura automática (${r.status})` };
   if (!r.ok) throw new Error(`o site respondeu ${r.status}`);
+  // shortcut: confia no tamanho que o site declara. Contar os bytes na leitura só se entrar fonte fora da lista oficial.
+  if (Number(r.headers.get('content-length')) > 30e6) throw new Error('documento grande demais');
   const nova = (texto: string): Leitura => ({ tipo: 'nova', texto: texto.replace(/\0/g, ''), etag: r.headers.get('etag'), modificado: r.headers.get('last-modified') });
   if (f.leitor === 'indice_github') {
     const l = (await r.json()) as { name: string; type: string; download_url: string | null }[];

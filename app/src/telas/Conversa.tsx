@@ -8,9 +8,9 @@ import { Escrever, Miniatura } from '../componentes/Escrever';
 import { Faro } from '../componentes/Faro';
 import { Icone } from '../componentes/Icone';
 import * as arm from '../nucleo/armazenamento';
-import { abrirConversa, baixar, falar, novaConversa, pendencias, tentar, textoDaPessoa, type Conversa, type Mensagem, type NovaMensagem } from '../nucleo/conversas';
+import { baixar, falar, novaConversa, retomar, tentar, textoDaPessoa, type Conversa, type Mensagem, type NovaMensagem } from '../nucleo/conversas';
 import { conversaAtual, dataBr, ir, useLoja } from '../nucleo/loja';
-import { api } from '../nucleo/ponte';
+import { api, token } from '../nucleo/ponte';
 import { falar as lerEmVoz, podeFalar } from '../nucleo/voz';
 
 const SITUACAO = { suspeita: 'possível', provavel: 'provável', confirmada: 'confirmada', descartada: 'descartada' } as const;
@@ -28,16 +28,14 @@ export function TelaConversa({ id }: { id: string }) {
 
   useEffect(() => {
     let vivo = true;
-    const carregar = async (primeira: boolean) => {
-      let l = await abrirConversa(id);
-      // O aplicativo fechou no meio do envio: a mensagem está salva e pode ser reenviada com o mesmo identificador.
-      if (l && primeira) l = { ...l, mensagens: l.mensagens.map((m) => (m.estado === 'enviando' ? { ...m, estado: 'erro' as const, erro: 'O envio foi interrompido.' } : m)) };
+    void (async () => {
+      const l = await retomar(id);
       if (vivo && l) setC(l);
-      if (conta) { const s = await baixar(id).catch(() => null); if (vivo && s && !(l && pendencias(l))) { setC(s); return; } if (s) return; }
-      if (vivo && !l) { if (conversaAtual.ler() === id && primeira) setC({ ...novaConversa(), id }); else if (primeira) setFalta(true); }
-    };
-    void carregar(true);
-    const f = () => void carregar(false);
+      const s = conta ? await baixar(id).catch(() => null) : null;
+      if (!vivo) return;
+      if (s) setC(s); else if (!l && conversaAtual.ler() === id) setC({ ...novaConversa(), id }); else if (!l) setFalta(true);
+    })();
+    const f = () => void retomar(id).then((l) => { if (vivo && l) setC(l); });
     addEventListener('faropc-subiu', f);
     return () => { vivo = false; removeEventListener('faropc-subiu', f); };
   }, [id, conta]);
@@ -86,7 +84,7 @@ function Troca({ m, c, ultima, ocupado, dizer, deNovo }: { m: Mensagem; c: Conve
   return <article className="troca" id={`m-${m.id}`}>
     <div className="pessoa">
       {(m.blobs?.length || m.fotos.some((f) => f.disponivel)) ? <div className="fotos">{m.blobs?.map((b, i) => <Miniatura key={i} b={b} alt="Foto enviada" />) ?? m.fotos.filter((f) => f.disponivel).map((f) => <FotoSalva key={f.id} id={f.id} />)}</div> : null}
-      {!m.blobs?.length && apagadas > 0 && <span className="semfoto">{apagadas === 1 ? '1 foto analisada e apagada' : `${apagadas} fotos analisadas e apagadas`}</span>}
+      {!m.blobs?.length && apagadas > 0 && <span className="semfoto">{apagadas === 1 ? '1 foto, que não está mais guardada' : `${apagadas} fotos, que não estão mais guardadas`}</span>}
       {m.envio.resultado && <p className="res">{RESULTADOS[m.envio.resultado]}</p>}
       {dito && <p>{dito}</p>}
     </div>
@@ -157,7 +155,7 @@ function FichaDoCaso({ c, fechar }: { c: Conversa; fechar: () => void }) {
     {conta && equipamentos.length > 0 && <label>Computador deste caso<select defaultValue="" onChange={(e) => void api.ligarEquip(c.id, e.target.value || null).then(() => setCopiado('Computador ligado ao caso.'), (x: Error) => setCopiado(x.message))}><option value="">Não informado</option>{equipamentos.map((e) => <option key={e.id} value={e.id}>{e.apelido}</option>)}</select></label>}
     <section><h3>Para levar a um técnico</h3><p>Confira antes de enviar para alguém.</p><button className="secundario cheio" onClick={() => void copiar()}>Compartilhar resumo</button>{copiado && <p role="status">{copiado}</p>}<details><summary>Ver o texto</summary><pre>{texto}</pre></details></section>
     {apagar ? <section><p>Apagar esta conversa e as fotos dela? Não há como desfazer.</p><button className="perigo cheio" onClick={() => void (async () => {
-      try { if (conta) await api.apagarCaso(c.id).catch((e: { codigo?: string; message: string }) => { if (!/não encontrad/i.test(e.message)) throw e; }); await arm.apagar('conversas', c.id); await arm.apagar('rascunhos', c.id); sair(); } catch (e) { setCopiado((e as Error).message); setApagar(false); }
+      try { if (token.ler()) await api.apagarCaso(c.id).catch((e: { codigo?: string; message: string }) => { if (!/não encontrad/i.test(e.message)) throw e; }); await arm.apagar('conversas', c.id); await arm.apagar('rascunhos', c.id); sair(); } catch (e) { setCopiado((e as Error).message); setApagar(false); }
     })()}>Apagar conversa</button><button className="secundario cheio" onClick={() => setApagar(false)}>Manter</button></section> : <button className="link" onClick={() => setApagar(true)}>Apagar esta conversa</button>}
   </Dialogo>;
 }
