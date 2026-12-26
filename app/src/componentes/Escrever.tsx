@@ -63,6 +63,8 @@ export function Escrever({ id, primeira, ocupado, enviar }: { id: string; primei
   const manda = () => {
     if (ocupado) return;
     if (!r.texto.trim() && !r.fotos.length) { setErro('Escreva, fale ou junte uma foto.'); caixa.current!.focus(); return; }
+    // Recolhe o teclado para a resposta caber na tela.
+    caixa.current!.blur();
     escuta.current?.parar(); enviar(r.texto.trim(), r.fotos, r.reter);
     setR({ texto: '', fotos: [], reter: false }); setFalado(false); setErro(null);
   };

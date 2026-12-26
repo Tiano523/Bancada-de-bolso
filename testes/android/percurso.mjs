@@ -14,7 +14,7 @@ const foto = (n) => writeFileSync(`saida-teste/${n}.png`, execFileSync('adb', ['
 const [aparelho] = await _android.devices();
 let p;
 async function abrir() {
-  sh(`monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`);
+  sh(`am start -n ${PKG}/.MainActivity`);
   p = await (await aparelho.webView({ pkg: PKG }, { timeout: 60000 })).page();
   p.setDefaultTimeout(30000);
 }
@@ -39,13 +39,14 @@ await etapa('Frase que falhava', async () => {
 await etapa('Foto da galeria', async () => {
   const png = await p.evaluate(() => { const c = document.createElement('canvas'); c.width = 640; c.height = 400; const x = c.getContext('2d'); x.fillRect(0, 0, 640, 400); x.fillStyle = '#0078d7'; for (const [a, b] of [[270, 120], [322, 120], [270, 172], [322, 172]]) x.fillRect(a, b, 48, 48); return c.toDataURL('image/png').split(',')[1]; });
   await p.setInputFiles('[data-origem=galeria]', { name: 'tela.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
-  await p.waitForSelector('.anexos img'); foto('04-rascunho'); await enviar();
+  await p.waitForSelector('.anexos img'); await espera(800); foto('04-rascunho'); await enviar();
   const t = await p.locator('.troca').last().innerText(); ok('Foto da galeria', /não foi analisada/.test(t), t.replace(/\n+/g, ' ')); foto('05-foto');
 });
 await etapa('Câmera abre', async () => {
+  await espera(1500);
   // A câmera do sistema só abre com toque de verdade, por isso o toque vem do adb.
   const r = await p.evaluate(() => { const b = document.querySelector('[aria-label="Tirar foto"]').getBoundingClientRect(); return { x: (b.x + b.width / 2) * devicePixelRatio, y: (b.y + b.height / 2) * devicePixelRatio, topo: (screen.height - innerHeight) * devicePixelRatio }; });
-  const jan = () => sh('dumpsys activity activities | grep -m1 -E "topResumedActivity|ResumedActivity"').trim();
+  const jan = () => sh('dumpsys activity activities | grep -m1 -E "topResumedActivity|ResumedActivity" 2>/dev/null').trim();
   sh(`input tap ${Math.round(r.x)} ${Math.round(r.y)}`); await espera(4000);
   let j = jan(); if (j.includes(PKG)) { sh(`input tap ${Math.round(r.x)} ${Math.round(r.y + r.topo)}`); await espera(4000); j = jan(); }
   foto('06-camera'); ok('Câmera abre', !j.includes(PKG), j); sh('input keyevent 4'); await espera(1500); if (!jan().includes(PKG)) sh('input keyevent 4'); await espera(1000);
@@ -75,10 +76,14 @@ await etapa('Microfone negado', async () => {
   const t = await p.innerText('.escrever'); await p.fill('.escrever textarea', 'ainda consigo digitar');
   ok('Microfone negado', /não foi autorizado|não está disponível/.test(t), `${m ? 'negado na caixa do Android' : 'sem caixa de permissão'}: ${t.replace(/\n+/g, ' ')}`);
 });
-await etapa('Girar e modo escuro', async () => {
-  sh('cmd uimode night yes'); sh('settings put system accelerometer_rotation 0'); sh('settings put system user_rotation 1'); await espera(2500); foto('10-deitado-escuro');
-  const l = await p.evaluate(() => ({ sobra: document.documentElement.scrollWidth - innerWidth, texto: document.querySelector('.escrever textarea').value }));
-  ok('Girar e modo escuro', l.sobra <= 0 && l.texto === 'ainda consigo digitar', JSON.stringify(l)); sh('settings put system user_rotation 0'); await espera(1500); foto('11-escuro');
+await etapa('Girar', async () => {
+  await p.evaluate(() => document.activeElement.blur()); sh('settings put system accelerometer_rotation 0'); sh('settings put system user_rotation 1'); await espera(3500); foto('10-deitado');
+  const l = await p.evaluate(() => ({ sobra: document.documentElement.scrollWidth - innerWidth, fundo: innerHeight - document.querySelector('.escrever').getBoundingClientRect().bottom, texto: document.querySelector('.escrever textarea').value }));
+  ok('Girar', l.sobra <= 0 && Math.abs(l.fundo) < 2 && l.texto === 'ainda consigo digitar', JSON.stringify(l)); sh('settings put system user_rotation 0'); await espera(1500);
+});
+await etapa('Modo escuro', async () => {
+  sh('cmd uimode night yes'); sh(`am force-stop ${PKG}`); await espera(1500); await abrir(); await p.waitForSelector('.troca'); await espera(1500); foto('11-escuro');
+  const cor = await p.evaluate(() => getComputedStyle(document.body).backgroundColor); ok('Modo escuro', cor === 'rgb(22, 21, 19)', cor);
 });
 writeFileSync('saida-teste/resultados.json', JSON.stringify(resultados, null, 1));
 await aparelho.close();

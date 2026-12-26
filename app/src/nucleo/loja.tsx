@@ -82,6 +82,13 @@ function useDados() {
     return () => { removeEventListener('online', f); document.removeEventListener('visibilitychange', v); };
   }, [sincronizar]);
 
+  // A rede pode estar boa e o servidor desligado: enquanto isso, tenta de novo a cada 30 segundos.
+  useEffect(() => {
+    if (conexao !== 'desligado') return;
+    const t = setInterval(() => { if (document.visibilityState === 'visible') void sincronizar(); }, 30_000);
+    return () => clearInterval(t);
+  }, [conexao, sincronizar]);
+
   return useMemo(() => ({
     pronto, conta, casos, equipamentos, guias, fichas, treinos, progresso, ajustes, servidor, conexao, ponte, voz, aviso, setAviso, sincronizar, mudarAjustes,
     guia: (id: string | null) => guias.find((g) => g.id === id) ?? null,
