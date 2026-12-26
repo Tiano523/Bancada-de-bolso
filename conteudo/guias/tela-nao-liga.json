@@ -1902,7 +1902,7 @@
   ],
   "revisao": {
     "situacao": "aprovado",
-    "revisor": "Dois agentes de revisão (IA), sem revisão humana",
+    "revisor": "Duas revisões automáticas do Faro, sem revisão humana",
     "em": "2026-12-26",
     "observacoes": "Bateria suspeita sempre encerra antes de carregar. Relatos negados corrigidos. Ressalvas: não há opção HDMI 3; alguns caminhos com vários “não sei” terminam sem conclusão; defeito do monitor fica só provável. Nenhum teste foi feito em equipamento real."
   }

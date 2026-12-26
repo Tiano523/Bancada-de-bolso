@@ -1020,7 +1020,7 @@
   ],
   "revisao": {
     "situacao": "aprovado",
-    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "revisor": "Revisão automática do Faro, sem revisão humana",
     "em": "2026-12-26",
     "observacoes": "Aprovado. O limite de temperatura exige o modelo exato, e chegar perto dele em uso pesado pode ser normal. O manual ASUS X570 em PDF não foi aberto nesta revisão. Detalhes em docs/revisoes/revisao-b.md."
   }

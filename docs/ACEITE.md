@@ -7,7 +7,7 @@ Executado em 26/12/2026.
 | Sigla | O que é | Força |
 |---|---|---|
 | **REAL** | Programa de verdade: PostgreSQL 16, Android emulado, Chrome ou site oficial | Vale para o que foi exercitado |
-| **AVALIADOR** | Um agente de IA (Claude, mesma família do modelo do app) recebeu, por arquivo, exatamente o pedido que o servidor mandaria à API, uma mensagem por vez, sem ver as respostas do PDF. O servidor validou e gravou como faria com a API | Mostra que o pedido, as regras e o ciclo funcionam. **Não é a API**: custo, demora e leitura de fotos reais não foram medidos |
+| **AVALIADOR** | Um avaliador automático, da mesma família do modelo do app, recebeu, por arquivo, exatamente o pedido que o servidor mandaria à API, uma mensagem por vez, sem ver as respostas do PDF. O servidor validou e gravou como faria com a API | Mostra que o pedido, as regras e o ciclo funcionam. **Não é a API**: custo, demora e leitura de fotos reais não foram medidos |
 | **TESTE** | Teste automático com dados artificiais ou IA simulada | Prova o código, não a qualidade da IA |
 
 As fotos são **telas desenhadas** (`testes/avaliacao/telas/`), sem dados de cliente. O PDF do Dell não chegou ao projeto, então **a avaliação com as 15 fotos reais está pendente**.

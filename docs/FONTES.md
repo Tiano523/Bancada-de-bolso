@@ -6,7 +6,7 @@ Os dois links do Ubuntu que a primeira versão apontou como quebrados foram reco
 
 ## Fontes citadas nos guias
 
-Gerado a partir de `conteudo/guias/`. A lista vale para a versão de 26/12/2026. As datas são da última consulta feita por um agente. Parte das páginas foi lida por resumo ou cópia em cache; as que não abriram estão nas revisões em `docs/revisoes/`.
+Gerado a partir de `conteudo/guias/`. A lista vale para a versão de 26/12/2026. As datas são da última consulta automática. Parte das páginas foi lida por resumo ou cópia em cache; as que não abriram estão nas revisões em `docs/revisoes/`.
 
 ## O computador está sem som
 
@@ -25,7 +25,7 @@ Situação: aprovado. Aprovado: todos os passos são reversíveis. Os nomes dos 
 
 ## O computador liga, mas o sistema não abre
 
-Situação: pendente. “Manter meus arquivos” foi conferido na página da Microsoft por um segundo agente e exige cópia, chave e autorização respondidas pela pessoa. Falta uma pessoa executar em computador de teste e conferir a escolha de unidades em “Remover tudo”.
+Situação: pendente. “Manter meus arquivos” foi conferido na página da Microsoft em uma segunda revisão automática e exige cópia, chave e autorização respondidas pela pessoa. Falta uma pessoa executar em computador de teste e conferir a escolha de unidades em “Remover tudo”.
 
 - [Advanced troubleshooting for Windows startup issues](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting). Microsoft. Vale para: Windows; material técnico em inglês. Publicação: não informada. Consulta: 2026-12-26.
 - [Computer Cannot Boot into Windows](https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-boot). Dell. Vale para: Computadores Dell; F2 e F12 mudam em outras marcas. Publicação: não informada. Consulta: 2026-12-26.
@@ -69,7 +69,7 @@ Situação: aprovado. Aprovado para os testes externos e o reencaixe de dois con
 
 ## Problema de driver
 
-Situação: aprovado. “Remover o driver de vídeo” foi conferido por um segundo agente. Ressalvas: o Windows pode reinstalar o mesmo driver ao reiniciar; a fonte do Ubuntu cobre só placas NVIDIA. Nenhum teste foi feito em equipamento real.
+Situação: aprovado. “Remover o driver de vídeo” foi conferido em uma segunda revisão automática. Ressalvas: o Windows pode reinstalar o mesmo driver ao reiniciar; a fonte do Ubuntu cobre só placas NVIDIA. Nenhum teste foi feito em equipamento real.
 
 - [Atualizar drivers por meio do Gerenciador de Dispositivos no Windows](https://support.microsoft.com/pt-br/windows/hardware/drivers/update-drivers-through-device-manager-in-windows). Microsoft. Vale para: Windows. Publicação: não informada. Consulta: 2026-12-26.
 - [Solução de problemas de telas em branco no Windows](https://support.microsoft.com/pt-br/windows/hardware/display-graphics/troubleshooting-blank-screens-in-windows). Microsoft. Vale para: Windows. Publicação: não informada. Consulta: 2026-12-26.

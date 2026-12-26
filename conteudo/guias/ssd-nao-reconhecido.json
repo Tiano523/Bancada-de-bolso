@@ -1126,7 +1126,7 @@
   ],
   "revisao": {
     "situacao": "pendente",
-    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "revisor": "Revisão automática do Faro, sem revisão humana",
     "em": "2026-12-26",
     "observacoes": "Fontes principais conferidas. Falta uma pessoa testar o passo que inicializa o disco e o de colocar disco “Online” em um computador real, e achar fonte oficial sobre disco clonado que fica Offline. Compatibilidade M.2 depende do manual do modelo exato. Detalhes em docs/revisoes/revisao-b.md."
   }

@@ -1229,8 +1229,8 @@
   ],
   "revisao": {
     "situacao": "pendente",
-    "revisor": "Dois agentes de revisão (IA), sem revisão humana",
+    "revisor": "Duas revisões automáticas do Faro, sem revisão humana",
     "em": "2026-12-26",
-    "observacoes": "“Manter meus arquivos” foi conferido na página da Microsoft por um segundo agente e exige cópia, chave e autorização respondidas pela pessoa. Falta uma pessoa executar em computador de teste e conferir a escolha de unidades em “Remover tudo”."
+    "observacoes": "“Manter meus arquivos” foi conferido na página da Microsoft em uma segunda revisão automática e exige cópia, chave e autorização respondidas pela pessoa. Falta uma pessoa executar em computador de teste e conferir a escolha de unidades em “Remover tudo”."
   }
 }

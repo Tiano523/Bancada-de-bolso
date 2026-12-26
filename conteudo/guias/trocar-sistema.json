@@ -1490,7 +1490,7 @@
   ],
   "revisao": {
     "situacao": "pendente",
-    "revisor": "Dois agentes de revisão (IA), sem revisão humana",
+    "revisor": "Duas revisões automáticas do Faro, sem revisão humana",
     "em": "2026-12-26",
     "observacoes": "Doze exigências antes de apagar, e as de segurança só valem se a pessoa respondeu ao passo. Pendências: reconfirmar o destino quando o texto do disco é corrigido (motor) e uma pessoa testar a instalação, com e sem BitLocker. Não cobre clonagem."
   }

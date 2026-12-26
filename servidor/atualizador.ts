@@ -222,19 +222,19 @@ async function avaliarMudanca(d: Deps, ex: Execucao, guiaId: string, f: EstadoFo
   }
   const c = await d.ia.curar(g, f.titulo, dif);
   if (!c.afeta_guia && !c.duvida_seguranca) {
-    await propor(d, ex, guiaId, f, { tipo: 'mudanca', resumo: c.resumo, dif, trecho, alteracoes: [], chave, situacao: 'rejeitada', pareceres: [parecer('Agente de curadoria', 'ia', 'bloqueada', 'A mudança não afeta o guia.')] });
+    await propor(d, ex, guiaId, f, { tipo: 'mudanca', resumo: c.resumo, dif, trecho, alteracoes: [], chave, situacao: 'rejeitada', pareceres: [parecer('Curadoria automática do Faro', 'ia', 'bloqueada', 'A mudança não afeta o guia.')] });
     return;
   }
   const rev = await d.ia.revisar(g, f.titulo, texto.slice(0, 60_000), c);
   const duvida = c.duvida_seguranca || rev.duvida_seguranca;
   const p = await propor(d, ex, guiaId, f, { tipo: duvida ? 'duvida_seguranca' : 'mudanca', resumo: c.resumo, dif, trecho, alteracoes: c.alteracoes, chave,
-    pareceres: [parecer('Agente de revisão técnica', 'ia', rev.decisao, `${rev.justificativa} Alternativa considerada: ${rev.explicacao_alternativa} Riscos: ${rev.riscos}`)] });
-  if (duvida) { await d.banco.situacao(g.id, 'suspenso', `Suspenso em ${ex.inicio.slice(0, 10)}: ${c.resumo}`, 'Agente de revisão técnica'); return; }
+    pareceres: [parecer('Revisão automática do Faro', 'ia', rev.decisao, `${rev.justificativa} Alternativa considerada: ${rev.explicacao_alternativa} Riscos: ${rev.riscos}`)] });
+  if (duvida) { await d.banco.situacao(g.id, 'suspenso', `Suspenso em ${ex.inicio.slice(0, 10)}: ${c.resumo}`, 'Revisão automática do Faro'); return; }
   const teste = testar(g, p.alteracoes);
   p.pareceres.push(teste.erros.length ? parecer('Teste dos caminhos', 'automatico', 'bloqueada', teste.erros.join('; ')) : parecer('Teste dos caminhos', 'automatico', 'aprovada', 'O guia alterado passou em todos os percursos.'));
   if (rev.decisao === 'bloqueada' || teste.erros.length) p.situacao = 'bloqueada';
   await d.banco.gravarProposta(p);
-  if (rev.decisao === 'aprovada' && !teste.erros.length && !p.exigeHumano && p.alteracoes.length) await publicar(d.banco, p, 'Agente de revisão técnica');
+  if (rev.decisao === 'aprovada' && !teste.erros.length && !p.exigeHumano && p.alteracoes.length) await publicar(d.banco, p, 'Revisão automática do Faro');
 }
 
 const parecer = (revisor: string, tipo: Parecer['tipo'], decisao: Parecer['decisao'], justificativa: string): Parecer => ({ revisor, tipo, decisao, justificativa, em: agora() });

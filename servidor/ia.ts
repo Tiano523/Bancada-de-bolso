@@ -38,7 +38,7 @@ const USD_POR_BUSCA = 0.01;
 
 type Uso = { input_tokens: number; output_tokens: number; cache_creation_input_tokens?: number | null; cache_read_input_tokens?: number | null; server_tool_use?: { web_search_requests: number } | null };
 
-export class IaClaude implements Ia {
+export class IaFaro implements Ia {
   private cliente = new Anthropic({ timeout: 120_000, maxRetries: 1 });
   constructor(private cfg: Config, private banco: Banco) {}
 

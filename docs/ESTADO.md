@@ -15,7 +15,7 @@ Situação em 26/12/2026. As provas, com entrada e saída de cada teste, estão 
 
 ## Testado com simulação
 
-- **Conversa com foto, tentativa, falha, nova orientação, confirmação e encerramento.** Quem respondeu foi um agente de IA que recebeu os mesmos pedidos por arquivo, sem passar pela API.
+- **Conversa com foto, tentativa, falha, nova orientação, confirmação e encerramento.** Quem respondeu foi um avaliador automático que recebeu os mesmos pedidos por arquivo, sem passar pela API.
 - **Caso Dell, A a G**, com telas desenhadas. Duas rodadas ficaram com ressalva (D2 e G3).
 - Mudança em documento, queda, bloqueio, reversão e suspensão, com fontes artificiais.
 - IA fora do ar, IA que insiste em passo proibido e OCR que discorda da IA.

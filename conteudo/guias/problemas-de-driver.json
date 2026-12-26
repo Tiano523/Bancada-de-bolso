@@ -1259,8 +1259,8 @@
   ],
   "revisao": {
     "situacao": "aprovado",
-    "revisor": "Dois agentes de revisão (IA), sem revisão humana",
+    "revisor": "Duas revisões automáticas do Faro, sem revisão humana",
     "em": "2026-12-26",
-    "observacoes": "“Remover o driver de vídeo” foi conferido por um segundo agente. Ressalvas: o Windows pode reinstalar o mesmo driver ao reiniciar; a fonte do Ubuntu cobre só placas NVIDIA. Nenhum teste foi feito em equipamento real."
+    "observacoes": "“Remover o driver de vídeo” foi conferido em uma segunda revisão automática. Ressalvas: o Windows pode reinstalar o mesmo driver ao reiniciar; a fonte do Ubuntu cobre só placas NVIDIA. Nenhum teste foi feito em equipamento real."
   }
 }

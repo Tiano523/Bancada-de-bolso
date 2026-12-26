@@ -1,6 +1,6 @@
 # Revisão técnica A
 
-Feita em 2026-12-26 por um agente de IA que não escreveu os guias. Não houve revisão humana nem teste em equipamento real. As páginas foram lidas por uma ferramenta que devolve um resumo e, em geral, usa cópia armazenada, não a página ao vivo.
+Feita em 2026-12-26 por revisão automática do projeto, separada de quem escreveu os guias. Não houve revisão humana nem teste em equipamento real. As páginas foram lidas por uma ferramenta que devolve um resumo e, em geral, usa cópia armazenada, não a página ao vivo.
 
 | Guia | Decisão |
 |---|---|

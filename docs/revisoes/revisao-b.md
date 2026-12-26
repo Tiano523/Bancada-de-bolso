@@ -1,6 +1,6 @@
 # Revisão técnica e de segurança: lote B
 
-Revisor: Agente de revisão técnica (IA), sem revisão humana. Data: 26/12/2026.
+Revisor: Revisão automática do Faro, sem revisão humana. Data: 26/12/2026.
 O revisor não escreveu os guias. Nenhum passo foi executado em computador real: a revisão usou leitura, abertura de fontes e simulação do motor.
 
 | Guia | Decisão |

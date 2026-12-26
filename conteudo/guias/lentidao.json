@@ -1074,7 +1074,7 @@
   ],
   "revisao": {
     "situacao": "aprovado",
-    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "revisor": "Revisão automática do Faro, sem revisão humana",
     "em": "2026-12-26",
     "observacoes": "Fontes principais abertas e conferidas; ms-virus não foi aberta por limite de consultas e sustenta só a verificação de vírus, de baixo risco, também descrita em ms-desempenho. Ver HDD ou SSD no Gerenciador e desmarcar instalações anteriores do Windows são orientações sem fonte citada que as sustente. Compra de SSD ou memória segue só como opção a avaliar."
   }

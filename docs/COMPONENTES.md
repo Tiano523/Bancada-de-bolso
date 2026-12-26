@@ -18,7 +18,7 @@ O pedido fala em especialistas. No app eles são funções com entrada e saída 
 
 ## Quem revisou esta versão
 
-Todos os revisores são IA da mesma família e podem errar juntos. **Nenhum técnico humano revisou o conteúdo.**
+Toda a revisão foi automática, com a mesma tecnologia nas várias etapas, que pode repetir o mesmo erro. **Nenhum técnico humano revisou o conteúdo.**
 
 | O quê | Quem | Resultado |
 |---|---|---|

@@ -54,7 +54,7 @@
     "conferencia": "webfetch",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): significa autoteste não terminado, como a ficha diz; faltava cuidado com BitLocker e energia na atualização de BIOS."
     }
   },
@@ -109,7 +109,7 @@
     "conferencia": "webfetch",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): significa erros anteriores no registro do disco, como a ficha diz; faltava cuidado com BitLocker e energia na atualização de BIOS."
     }
   },
@@ -171,7 +171,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: a troca de modo do controlador é causa listada; faltava parar sem a chave do BitLocker."
     }
   },
@@ -227,7 +227,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: o estado Healthy só aparece em list vol, que a ficha não mandava rodar."
     }
   },
@@ -278,7 +278,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: as fases de início batem e o restante é conhecimento comum correto; faltava parar sem a chave do BitLocker."
     }
   },
@@ -334,7 +334,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: os três passos batem; muitos teclados não têm luz de Num Lock, o que daria falso sinal."
     }
   },
@@ -388,7 +388,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: caminho, registro SrtTrail e cuidado com dados e BitLocker conferem."
     }
   },
@@ -443,7 +443,7 @@
     "conferencia": "webfetch",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): a exigência da chave confere e a parada antes de formatar ou limpar o TPM basta."
     }
   },
@@ -496,7 +496,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: sintomas e causa conferem; o artigo inclui restaurar o aparelho, risco que a ficha não avisava."
     }
   },
@@ -549,7 +549,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: eventos 1801 e 1795 e riscos conferem; reforçada a parada na atualização de BIOS."
     }
   },
@@ -604,7 +604,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: atalho, exclusões e teste do Gerenciador de Tarefas conferem."
     }
   },
@@ -653,7 +653,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: os 15 minutos e o reinício conferem; a parada proíbe cortar a energia."
     }
   },
@@ -711,7 +711,7 @@
     "conferencia": "webfetch",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): KB, erro, versões afetadas, reparo automático e Reinstalar agora conferem."
     }
   },
@@ -774,7 +774,7 @@
     "conferencia": "webfetch",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): versões e KBs conferem; faltava o caminho manual da recuperação rápida e o aviso de BitLocker."
     }
   },
@@ -829,7 +829,7 @@
     "conferencia": "webfetch",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): erro só de exibição e versões afetadas conferem."
     }
   },
@@ -884,7 +884,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: KBs, versão, sinal amarelo e contorno conferem."
     }
   },
@@ -936,7 +936,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: a orientação de Reiniciar e o papel da Inicialização Rápida conferem."
     }
   },
@@ -990,7 +990,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: versão 9.2.0.105 e causa conferem; faltava exigir cópia antes de trocar driver de armazenamento."
     }
   },
@@ -1049,7 +1049,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: calor, overclock e memória conferem; faltava desligar da tomada antes de mexer nos pentes."
     }
   },
@@ -1101,7 +1101,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: o teste de memória confere; faltava desligar da tomada antes de mexer nos pentes."
     }
   },
@@ -1152,7 +1152,7 @@
     "reconhecido_por": "comunidade",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: a troca de pentes e o limite da conclusão conferem; já manda desligar da tomada."
     }
   },
@@ -1201,7 +1201,7 @@
     "reconhecido_por": "comunidade",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: a diferença entre CE, UE e erro fatal confere; o uso de journalctl é conhecimento comum."
     }
   },
@@ -1259,7 +1259,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: driver, calor, energia e overclock conferem; como cita a fonte de energia, faltava proibir abri-la."
     }
   },
@@ -1308,7 +1308,7 @@
     "conferencia": "webfetch",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): a recomendação confere; o escopo Intel era comparado com a marca do computador e escondia a ficha de quem tem Dell, HP ou Lenovo."
     }
   },
@@ -1363,7 +1363,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: 0xC000009C e 0xC000009D conferem; manda copiar antes do chkdsk."
     }
   },
@@ -1416,7 +1416,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: causas e consulta ao Visualizador de Eventos conferem; manda copiar antes de reparar."
     }
   },
@@ -1468,7 +1468,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: a causa confere; testar acessórios é conhecimento comum e de baixo risco."
     }
   },
@@ -1525,7 +1525,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: driver, antivírus, disco e memória conferem; faltava desligar da tomada antes de mexer nos pentes."
     }
   },
@@ -1581,7 +1581,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: os cenários conferem; faltava avisar que o código é decimal e proibir abrir a fonte de energia."
     }
   },
@@ -1631,7 +1631,7 @@
     "reconhecido_por": "comunidade",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: o limite crit confere; o escopo Intel era comparado com a marca do computador."
     }
   },
@@ -1683,7 +1683,7 @@
     "reconhecido_por": "comunidade",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: vale para modelos antigos e alguns novos, mas a ficha podia fazer ignorar calor real quando não há Tdie; o escopo AMD era comparado com a marca do computador."
     }
   },
@@ -1733,7 +1733,7 @@
     "conferencia": "webfetch",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): comando e arquivo HTML conferem; a fonte manda abrir como administrador."
     }
   },
@@ -1781,7 +1781,7 @@
     "conferencia": "webfetch",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): a ordem de parar o uso confere; o campo contra levava o iniciante a julgar sozinho se a bateria está plana."
     }
   },
@@ -1834,7 +1834,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: o parâmetro renew confere; 169.254 como falta de DHCP é conhecimento comum correto."
     }
   },
@@ -1891,7 +1891,7 @@
     "reconhecido_por": "fabricante",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: o serviço WlanSvc parado e a checagem do adaptador conferem."
     }
   },
@@ -1941,7 +1941,7 @@
     "reconhecido_por": "comunidade",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: o comando confere e é só leitura; a forma antiga smart-log é conhecimento comum correto."
     }
   },
@@ -1990,7 +1990,7 @@
     "reconhecido_por": "comunidade",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: a ordem de copiar logo confere e a parada é adequada."
     }
   },
@@ -2038,7 +2038,7 @@
     "conferencia": "webfetch",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): não reparar, não montar e destino sobrescrito conferem."
     }
   },
@@ -2090,7 +2090,7 @@
     "reconhecido_por": "comunidade",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: a espera e a troca de terminal conferem."
     }
   },
@@ -2143,7 +2143,7 @@
     "conferencia": "webfetch",
     "revisao": {
       "estado": "revisado",
-      "revisor": "revisor independente (IA)",
+      "revisor": "revisão automática do Faro, separada do autor",
       "motivo": "Citação conferida no texto baixado da fonte: a perda de dados confere; faltava o aviso de que algumas versões do Windows não religam o BitLocker."
     }
   }

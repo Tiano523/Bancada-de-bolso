@@ -1,7 +1,7 @@
 # Revisão técnica e de segurança C: itens escritos depois da primeira revisão
 
 - Data: 2026-12-26
-- Revisor: segundo agente de revisão (IA), que não escreveu os itens. Sem revisão humana.
+- Revisor: segunda revisão automática do Faro, separada de quem escreveu os itens. Sem revisão humana.
 - Método: leitura dos itens, três fontes abertas (Dell, energia em notebook; Microsoft, restaurar o PC; Microsoft, drivers) e simulação de percursos com respostas sorteadas, correções e fatos injetados. As demais fontes não foram reabertas. Nada foi executado em equipamento real.
 
 ## Decisão por guia

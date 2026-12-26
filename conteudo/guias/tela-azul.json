@@ -1179,7 +1179,7 @@
   ],
   "revisao": {
     "situacao": "aprovado",
-    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "revisor": "Revisão automática do Faro, sem revisão humana",
     "em": "2026-12-26",
     "observacoes": "Fontes abertas e conferidas. “Confirmada” virou “provável” para driver e peça, porque uma hora sem erro não prova correção de falha rara. DISM e SFC ficam juntos porque a Microsoft os apresenta como um só procedimento, nesta ordem. Nenhum teste foi feito em equipamento real."
   }

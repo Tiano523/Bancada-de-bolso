@@ -1108,7 +1108,7 @@
   ],
   "revisao": {
     "situacao": "aprovado",
-    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "revisor": "Revisão automática do Faro, sem revisão humana",
     "em": "2026-12-26",
     "observacoes": "Aprovado para os testes externos e o reencaixe de dois conectores. Não prova defeito de fonte, bateria ou placa. A compatibilidade do carregador depende da lista do fabricante para o modelo exato. Detalhes em docs/revisoes/revisao-b.md."
   }

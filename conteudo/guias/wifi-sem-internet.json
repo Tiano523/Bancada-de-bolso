@@ -1209,7 +1209,7 @@
   ],
   "revisao": {
     "situacao": "aprovado",
-    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "revisor": "Revisão automática do Faro, sem revisão humana",
     "em": "2026-12-26",
     "observacoes": "Comandos do Windows conferidos em páginas da Microsoft. O efeito do netsh winsock reset foi corrigido com a referência do comando. As fontes dell-wifi e rfkill-kernel não foram abertas nesta revisão, e a explicação de “soft” e “hard blocked” não está na página aberta. Nenhum teste foi feito em equipamento real."
   }

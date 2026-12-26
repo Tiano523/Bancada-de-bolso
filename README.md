@@ -59,4 +59,4 @@ Para testar em um PostgreSQL de verdade, crie um banco **só para isso** (os tes
 
 ## Documentos
 
-[Estado](docs/ESTADO.md) · [Critérios de aceite](docs/ACEITE.md) · [Instalar](docs/INSTALAR.md) · [Decisões](docs/DECISOES.md) · [Componentes e revisões](docs/AGENTES.md) · [Fontes](docs/FONTES.md) · [Escrever guias](docs/COMO-ESCREVER-GUIAS.md) · [Ferramentas](docs/FERRAMENTAS.md)
+[Estado](docs/ESTADO.md) · [Critérios de aceite](docs/ACEITE.md) · [Instalar](docs/INSTALAR.md) · [Decisões](docs/DECISOES.md) · [Componentes e revisões](docs/COMPONENTES.md) · [Fontes](docs/FONTES.md) · [Escrever guias](docs/COMO-ESCREVER-GUIAS.md)

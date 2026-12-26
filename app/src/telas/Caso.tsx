@@ -133,7 +133,7 @@ function Atender({ c, g }: { c: Atendimento; g: Guia }) {
   return (
     <div className="pagina atender">
       <button className="equip" onClick={() => setJanela('equipamento')}>{eq ? <>Atendendo: <b>{eq.apelido}</b></> : 'Qual computador é este? Toque para escolher'}<Icone n="lapis" t={16} /></button>
-      {g.revisao.situacao === 'pendente' && <p className="dica">Este guia passou por revisão de IA, mas ainda não foi testado por uma pessoa. Redobre a atenção nos passos de risco.</p>}
+      {g.revisao.situacao === 'pendente' && <p className="dica">Este guia passou por revisão automática, mas ainda não foi testado por uma pessoa. Redobre a atenção nos passos de risco.</p>}
       {suspenso ? <div className="alerta"><h2>Guia suspenso por segurança</h2><p>{g.revisao.observacoes}</p><p>Os passos ficam ocultos até a revisão. O que você registrou continua salvo.</p></div> : <>
         <Sabemos c={c} g={g} est={est} abrir={() => setJanela('historico')} />
         {g.hipoteses.length > 0 && p.tipo !== 'desfecho' && <Hipoteses est={est} />}

@@ -1070,7 +1070,7 @@
   ],
   "revisao": {
     "situacao": "aprovado",
-    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "revisor": "Revisão automática do Faro, sem revisão humana",
     "em": "2026-12-26",
     "observacoes": "Aprovado: todos os passos são reversíveis. Os nomes dos dois serviços em português vêm da tradução do autor; a fonte lida os traz em inglês. Detalhes em docs/revisoes/revisao-b.md."
   }

@@ -1157,7 +1157,7 @@
   ],
   "revisao": {
     "situacao": "aprovado",
-    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "revisor": "Revisão automática do Faro, sem revisão humana",
     "em": "2026-12-26",
     "observacoes": "Aprovado. Falha irregular pode voltar mesmo depois da conferência. A fonte de alimentação e o teste de memória pente a pente ficam para a assistência. Detalhes em docs/revisoes/revisao-b.md."
   }
