@@ -1,0 +1,6 @@
+node_modules
+dist
+dist-demo
+dados
+.env
+*.log

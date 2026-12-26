@@ -1,0 +1,1133 @@
+{
+  "id": "ssd-nao-reconhecido",
+  "versao": 1,
+  "atualizadoEm": "2026-12-26",
+  "tipo": "falha",
+  "enquanto": "resolvido!=sim",
+  "titulo": "O SSD não aparece",
+  "resumo": "Separa SSD que o Windows vê, mas ainda não está pronto, de SSD que nem a BIOS encontra. Nenhum passo apaga dados sem confirmação.",
+  "sintomas": [
+    "o ssd não aparece",
+    "ssd novo não aparece no windows",
+    "o windows não reconhece o ssd",
+    "instalei um ssd e não aparece no meu computador",
+    "m.2 não reconhece",
+    "nvme não aparece na bios",
+    "ssd sumiu",
+    "disco não inicializado",
+    "disco não alocado",
+    "o pc não acha o disco",
+    "ssd não aparece para instalar o windows",
+    "coloquei o ssd e o hd sumiu"
+  ],
+  "componentes": [
+    "SSD",
+    "SSD M.2",
+    "NVMe",
+    "cabo SATA",
+    "placa-mãe",
+    "BIOS"
+  ],
+  "codigos": [
+    "Não inicializado",
+    "Not initialized",
+    "Não alocado",
+    "Unallocated",
+    "RAW"
+  ],
+  "risco": "alto",
+  "precisaModelo": "O modelo exato da placa-mãe ou do notebook é indispensável: algumas entradas M.2 aceitam só NVMe, outras também SATA, e usar uma delas pode desligar uma porta SATA. Isso muda até entre placas parecidas.",
+  "preRequisitos": [
+    "Saber se o SSD é novo e vazio ou se já guardou arquivos.",
+    "Ter cópia dos arquivos importantes dos outros discos antes de abrir o computador.",
+    "Se o disco do Windows usa BitLocker, ter a chave de recuperação guardada fora do computador antes de abrir."
+  ],
+  "ferramentas": [
+    "Chave Phillips pequena",
+    "Opcional: outro cabo SATA",
+    "Opcional: outro computador para testar o SSD"
+  ],
+  "criteriosDeParada": [
+    "Disco com arquivos importantes: não inicialize, não formate, não crie volume e não rode programa de reparo nele.",
+    "Barulho de clique ou raspagem vindo de um HD: desligue e não ligue de novo.",
+    "Se o Windows oferecer “Inicializar” ou “Formatar” e você tiver qualquer dúvida, clique em Cancelar.",
+    "Não mude o modo SATA (AHCI, RAID ou VMD) na BIOS de um computador com Windows instalado: ele pode parar de iniciar."
+  ],
+  "verificacaoFinal": [
+    "O SSD continua aparecendo depois de reiniciar duas vezes.",
+    "Um arquivo de teste copiado para ele abre normalmente.",
+    "Os outros discos continuam aparecendo."
+  ],
+  "fatos": {
+    "conteudo": {
+      "rotulo": "O que há no SSD",
+      "valores": {
+        "novo": "Novo, nunca usado",
+        "dados": "Tem arquivos",
+        "incerto": "Não há certeza"
+      }
+    },
+    "tipo_ssd": {
+      "rotulo": "Tipo do SSD",
+      "valores": {
+        "sata": "SATA de 2,5 polegadas, com cabos",
+        "m2_nvme": "M.2 NVMe",
+        "m2_sata": "M.2 SATA",
+        "m2": "M.2, sem saber qual"
+      }
+    },
+    "gerdisco": {
+      "rotulo": "No Gerenciamento de Disco",
+      "valores": {
+        "nao_aparece": "Não aparece",
+        "nao_inicializado": "Não inicializado",
+        "nao_alocado": "Não alocado",
+        "offline": "Offline",
+        "sem_letra": "Íntegro, mas sem letra",
+        "raw": "RAW ou pede para formatar",
+        "visivel": "Aparece com letra",
+        "sem_windows": "O Windows não abre"
+      }
+    },
+    "volume": {
+      "rotulo": "Disco colocado online ou com letra",
+      "valores": {
+        "voltou": "Apareceu",
+        "sem_mudanca": "Não mudou"
+      }
+    },
+    "bios": {
+      "rotulo": "Na BIOS",
+      "valores": {
+        "aparece": "O SSD aparece",
+        "nao_aparece": "O SSD não aparece"
+      }
+    },
+    "modelo_placa": {
+      "rotulo": "Modelo da placa-mãe ou do notebook",
+      "valores": {}
+    },
+    "entrada": {
+      "rotulo": "O manual sobre a entrada usada",
+      "valores": {
+        "certa": "Aceita este SSD",
+        "incompativel": "Não aceita este tipo",
+        "compartilhada": "Divide a ligação com outra porta em uso"
+      }
+    },
+    "mover": {
+      "rotulo": "SSD na entrada indicada pelo manual",
+      "valores": {
+        "voltou": "Apareceu",
+        "sem_mudanca": "Não mudou"
+      }
+    },
+    "encaixe": {
+      "rotulo": "SSD reencaixado",
+      "valores": {
+        "voltou": "Apareceu",
+        "sem_mudanca": "Não mudou"
+      }
+    },
+    "inicializacao": {
+      "rotulo": "Preparação do SSD novo",
+      "valores": {
+        "feita": "Concluída",
+        "erro": "Deu erro"
+      }
+    },
+    "correcao": {
+      "rotulo": "O que foi corrigido",
+      "valores": {
+        "volume": "Disco online ou letra atribuída",
+        "entrada": "Entrada correta",
+        "encaixe": "Encaixe do SSD",
+        "inicializado": "Preparação do SSD novo",
+        "nada": "Nada: o disco já aparecia"
+      }
+    },
+    "resolvido": {
+      "rotulo": "Falha",
+      "valores": {
+        "sim": "Parou de acontecer"
+      }
+    },
+    "verificacao_final": {
+      "rotulo": "Verificação final",
+      "valores": {
+        "ok": "Funcionando",
+        "falhou": "Falhou de novo"
+      }
+    }
+  },
+  "extratores": [
+    {
+      "padrao": "(tem|tinha|com|perder|recuperar|preciso d[oa]s)( todos| todas| os| as| meus| minhas| muit[oa]s)* (arquivos|fotos|documentos|dados|trabalhos)(?<!nao tem (arquivos|dados|fotos|documentos))",
+      "fatos": {
+        "conteudo": "dados"
+      }
+    },
+    {
+      "padrao": "nvme",
+      "fatos": {
+        "tipo_ssd": "m2_nvme"
+      }
+    },
+    {
+      "padrao": "m\\.?2 sata",
+      "fatos": {
+        "tipo_ssd": "m2_sata"
+      }
+    },
+    {
+      "padrao": "(ssd sata|sata 2[.,]5|2[.,]5 polegadas|cabo sata)",
+      "fatos": {
+        "tipo_ssd": "sata"
+      }
+    },
+    {
+      "padrao": "nao inicializado",
+      "fatos": {
+        "gerdisco": "nao_inicializado"
+      }
+    },
+    {
+      "padrao": "nao alocado",
+      "fatos": {
+        "gerdisco": "nao_alocado"
+      }
+    },
+    {
+      "padrao": "(\\braw\\b|pede (para|pra) formatar|precisa formatar o disco)",
+      "fatos": {
+        "gerdisco": "raw"
+      }
+    },
+    {
+      "padrao": "nao aparece no gerenciamento de disco|gerenciamento de disco.{0,20}nao (aparece|mostra)",
+      "fatos": {
+        "gerdisco": "nao_aparece"
+      }
+    },
+    {
+      "padrao": "(?<!nao |nem |nunca )(aparece|reconhece|mostra)( normal)? (na|pela) (bios|uefi)|(?<!nao aparece n)a bios (reconhece|mostra|ve)",
+      "fatos": {
+        "bios": "aparece"
+      }
+    },
+    {
+      "padrao": "(nao|nem|nunca) (aparece|reconhece|mostra)( nem)? (na|pela) (bios|uefi)|nem na bios|(bios|uefi) nao (ve|reconhece|mostra|acha)",
+      "fatos": {
+        "bios": "nao_aparece"
+      }
+    },
+    {
+      "padrao": "(?<!nao |nunca |nem |nao ainda |sem )(tirei e coloquei|reencaixei|recoloquei)( de novo| o| novamente)*( ssd| cabo)?(?!.{0,40}(voltou|funcionou|apareceu))",
+      "fatos": {
+        "encaixe": "sem_mudanca"
+      }
+    }
+  ],
+  "hipoteses": [
+    {
+      "id": "preparo",
+      "titulo": "SSD conectado, mas ainda sem preparo no Windows",
+      "peso": 4,
+      "aFavor": [
+        {
+          "se": "gerdisco=nao_inicializado,nao_alocado",
+          "texto": "O Windows enxerga o disco, mas ele não tem espaço pronto para uso."
+        },
+        {
+          "se": "gerdisco=offline,sem_letra",
+          "texto": "O disco está visível, falta só ativar ou dar uma letra."
+        },
+        {
+          "se": "conteudo=novo",
+          "texto": "SSD novo costuma vir sem preparo."
+        }
+      ],
+      "contra": [
+        {
+          "se": "bios=nao_aparece",
+          "texto": "Nem a BIOS encontra o SSD."
+        },
+        {
+          "se": "gerdisco=nao_aparece",
+          "texto": "O disco não aparece no Gerenciamento de Disco."
+        }
+      ],
+      "descartada": "bios=nao_aparece & gerdisco!=nao_inicializado",
+      "provavel": "gerdisco=nao_inicializado,nao_alocado & conteudo=novo | gerdisco=offline,sem_letra",
+      "confirmada": "correcao=volume,inicializado"
+    },
+    {
+      "id": "ligacao",
+      "titulo": "SSD mal encaixado ou em entrada que não o aceita",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "bios=nao_aparece",
+          "texto": "A BIOS não encontra o SSD."
+        },
+        {
+          "se": "entrada=incompativel",
+          "texto": "O manual diz que essa entrada não aceita este tipo de SSD."
+        },
+        {
+          "se": "entrada=compartilhada",
+          "texto": "O manual diz que a entrada divide a ligação com outra porta em uso."
+        }
+      ],
+      "contra": [
+        {
+          "se": "bios=aparece",
+          "texto": "A BIOS encontra o SSD, então a ligação funciona."
+        },
+        {
+          "se": "encaixe=sem_mudanca",
+          "texto": "Reencaixar não mudou nada."
+        }
+      ],
+      "descartada": "bios=aparece | encaixe=sem_mudanca & entrada=certa",
+      "provavel": "entrada=incompativel,compartilhada",
+      "confirmada": "correcao=entrada,encaixe"
+    },
+    {
+      "id": "ssd",
+      "titulo": "SSD com defeito",
+      "peso": 1,
+      "aFavor": [
+        {
+          "se": "p.outro_pc=nao_aparece",
+          "texto": "O SSD também não aparece em outro computador."
+        },
+        {
+          "se": "gerdisco=raw",
+          "texto": "O disco aparece, mas o conteúdo não é lido."
+        }
+      ],
+      "contra": [
+        {
+          "se": "p.outro_pc=aparece",
+          "texto": "O SSD funciona em outro computador."
+        },
+        {
+          "se": "correcao?",
+          "texto": "O SSD voltou a aparecer com um ajuste simples."
+        }
+      ],
+      "descartada": "p.outro_pc=aparece",
+      "provavel": "p.outro_pc=nao_aparece"
+    },
+    {
+      "id": "porta",
+      "titulo": "Entrada, cabo ou BIOS da placa-mãe",
+      "peso": 1,
+      "aFavor": [
+        {
+          "se": "p.outro_pc=aparece",
+          "texto": "O SSD funciona em outro computador, mas não neste."
+        }
+      ],
+      "contra": [
+        {
+          "se": "p.outro_pc=nao_aparece",
+          "texto": "O SSD falha também em outro computador."
+        }
+      ],
+      "descartada": "p.outro_pc=nao_aparece | bios=aparece",
+      "provavel": "p.outro_pc=aparece"
+    }
+  ],
+  "passos": [
+    {
+      "id": "conteudo",
+      "tipo": "pergunta",
+      "titulo": "Este SSD já guardou arquivos?",
+      "instrucao": "Pense no SSD que não aparece. Ele é novo e nunca foi usado, ou já teve arquivos ou Windows?",
+      "porque": "Preparar um disco apaga o que há nele. Esta resposta decide o que é permitido daqui para a frente.",
+      "entender": {
+        "conceito": "Um disco que “sumiu” ainda pode ter tudo gravado. O perigo é gravar por cima.",
+        "descarta": "Só um SSD novo libera o passo de preparo.",
+        "erroComum": "Aceitar o aviso “Inicializar disco” em um SSD que tinha fotos."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "novo",
+          "rotulo": "É novo, nunca foi usado",
+          "fatos": {
+            "conteudo": "novo"
+          }
+        },
+        {
+          "id": "dados",
+          "rotulo": "Já teve arquivos ou Windows",
+          "fatos": {
+            "conteudo": "dados"
+          }
+        },
+        {
+          "id": "incerto",
+          "rotulo": "Não tenho certeza",
+          "fatos": {
+            "conteudo": "incerto"
+          }
+        }
+      ],
+      "naoSei": "Se veio usado, de outro computador ou sem embalagem lacrada, escolha “Não tenho certeza”. Vamos protegê-lo.",
+      "fontes": [
+        "ms-inicializar",
+        "seagate-perda"
+      ]
+    },
+    {
+      "id": "tipo_ssd",
+      "tipo": "pergunta",
+      "titulo": "Como é o SSD",
+      "instrucao": "Olhe a caixa, a nota ou a etiqueta do SSD. Qual é o tipo dele?",
+      "observar": "O M.2 parece um pente fino. O de 2,5 polegadas é uma caixinha com dois cabos.",
+      "porque": "Dois SSDs M.2 podem ter o mesmo formato e falar línguas diferentes: SATA e NVMe.",
+      "entender": {
+        "conceito": "M.2 é o formato. SATA e NVMe são o tipo de comunicação.",
+        "descarta": "O recorte ajuda: SSD M.2 SATA costuma ter dois recortes e o NVMe, um. A etiqueta confirma.",
+        "erroComum": "Supor que todo M.2 é NVMe."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sata",
+          "rotulo": "2,5 polegadas, com cabos",
+          "fatos": {
+            "tipo_ssd": "sata"
+          }
+        },
+        {
+          "id": "m2_nvme",
+          "rotulo": "M.2 NVMe",
+          "fatos": {
+            "tipo_ssd": "m2_nvme"
+          }
+        },
+        {
+          "id": "m2_sata",
+          "rotulo": "M.2 SATA",
+          "fatos": {
+            "tipo_ssd": "m2_sata"
+          }
+        },
+        {
+          "id": "m2",
+          "rotulo": "M.2, não sei qual",
+          "fatos": {
+            "tipo_ssd": "m2"
+          }
+        }
+      ],
+      "naoSei": "Procure o modelo da etiqueta no site do fabricante. Se for M.2 e a dúvida continuar, escolha “M.2, não sei qual”.",
+      "foto": "Fotografe a etiqueta ou a caixa do SSD, escondendo o número de série.",
+      "fontes": [
+        "kingston-tipos"
+      ]
+    },
+    {
+      "id": "gerdisco",
+      "tipo": "pergunta",
+      "titulo": "Procurar no Gerenciamento de Disco",
+      "instrucao": "Aperte Windows + R, digite o comando abaixo e tecle Enter. Se surgir um aviso para inicializar um disco, clique em Cancelar. Ache o SSD pelo tamanho: o que está escrito nele?",
+      "observar": "Um SSD de 1 TB aparece com cerca de 931 GB. Compare também com os discos que você já conhece.",
+      "porque": "O Explorador só mostra discos prontos. Esta tela mostra também os que ainda não estão.",
+      "entender": {
+        "conceito": "Aparecer aqui prova que o SSD está ligado e conversando com o Windows.",
+        "descarta": "Se ele aparece, cabo e encaixe deixam de ser suspeitos.",
+        "erroComum": "Mexer nas partições “Sistema EFI” e “Recuperação”, que pertencem ao Windows."
+      },
+      "risco": "baixo",
+      "alerta": "Só olhe. “Inicializar”, “Formatar” e “Excluir volume” apagam dados.",
+      "comando": {
+        "sistema": "Windows 10 e 11",
+        "texto": "diskmgmt.msc",
+        "finalidade": "Abrir o Gerenciamento de Disco.",
+        "privilegio": "Administrador",
+        "efeito": "Só abre a tela. Nada muda até você clicar em uma ação.",
+        "esperado": "Uma lista com todos os discos e barras mostrando o espaço.",
+        "desfazer": "Feche a janela."
+      },
+      "respostas": [
+        {
+          "id": "nao_aparece",
+          "rotulo": "O SSD não está na lista",
+          "fatos": {
+            "gerdisco": "nao_aparece"
+          }
+        },
+        {
+          "id": "nao_inicializado",
+          "rotulo": "“Não inicializado”",
+          "fatos": {
+            "gerdisco": "nao_inicializado"
+          }
+        },
+        {
+          "id": "nao_alocado",
+          "rotulo": "“Não alocado”, com barra preta",
+          "fatos": {
+            "gerdisco": "nao_alocado"
+          }
+        },
+        {
+          "id": "offline",
+          "rotulo": "“Offline”",
+          "fatos": {
+            "gerdisco": "offline"
+          }
+        },
+        {
+          "id": "sem_letra",
+          "rotulo": "“Íntegro”, mas sem letra",
+          "fatos": {
+            "gerdisco": "sem_letra"
+          }
+        },
+        {
+          "id": "raw",
+          "rotulo": "“RAW” ou pede para formatar",
+          "fatos": {
+            "gerdisco": "raw"
+          }
+        },
+        {
+          "id": "visivel",
+          "rotulo": "Aparece com letra e abre",
+          "fatos": {
+            "gerdisco": "visivel",
+            "resolvido": "sim",
+            "correcao": "nada"
+          }
+        },
+        {
+          "id": "sem_windows",
+          "rotulo": "O Windows não abre neste PC",
+          "fatos": {
+            "gerdisco": "sem_windows"
+          }
+        }
+      ],
+      "naoSei": "Fotografe a janela inteira. Não clique com o botão direito em nada por enquanto.",
+      "foto": "Fotografe a janela inteira do Gerenciamento de Disco, com os tamanhos visíveis.",
+      "fontes": [
+        "ms-disco",
+        "ms-inicializar"
+      ]
+    },
+    {
+      "id": "volume",
+      "tipo": "acao",
+      "titulo": "Ativar o disco ou dar uma letra a ele",
+      "instrucao": "Se está “Offline”, clique com o botão direito no nome do disco e escolha “Online”. Se está “Íntegro” e sem letra, clique com o botão direito no volume, escolha “Alterar a Letra da Unidade e os Caminhos” e “Adicionar”.",
+      "observar": "O disco apareceu no Explorador de Arquivos?",
+      "porque": "As duas ações não formatam o disco e podem ser desfeitas.",
+      "entender": {
+        "conceito": "A letra é só um apelido para o Windows mostrar o disco.",
+        "descarta": "Se aparecer com os arquivos, o SSD não tinha defeito.",
+        "erroComum": "Dar letra à partição “Sistema EFI” ou trocar a letra do disco do Windows."
+      },
+      "risco": "baixo",
+      "quando": "gerdisco=offline,sem_letra",
+      "alerta": "Não mexa em “Sistema EFI”, “Recuperação” nem na letra C. Se o Windows pedir para formatar, cancele. “Online” libera gravação: se os arquivos são únicos, ou o disco fazia barulho ou sumia, não ative e procure recuperação. Se o disco for cópia (clone) de outro, também não ative.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Apareceu e abre",
+          "fatos": {
+            "volume": "voltou",
+            "resolvido": "sim",
+            "correcao": "volume"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Não mudou",
+          "fatos": {
+            "volume": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "O nome do menu pode variar um pouco. Se a opção estiver cinza, o volume não está pronto para receber letra. Não tente formatar.",
+      "foto": "Fotografe a linha do disco antes de clicar.",
+      "fontes": [
+        "ms-letra",
+        "ms-disco",
+        "ms-online"
+      ]
+    },
+    {
+      "id": "bios",
+      "tipo": "pergunta",
+      "titulo": "Procurar na BIOS",
+      "instrucao": "Reinicie e aperte várias vezes a tecla da BIOS assim que ligar, em geral Del ou F2. Procure uma lista de discos, como “Storage”. O SSD aparece?",
+      "observar": "Procure pelo nome do modelo ou pelo tamanho. Em placas antigas, o NVMe pode ficar em outro menu.",
+      "porque": "A BIOS vem antes do Windows. Se nem ela vê o SSD, o problema é de ligação, compatibilidade ou da peça.",
+      "entender": {
+        "conceito": "A BIOS é o primeiro programa a rodar e faz a chamada das peças.",
+        "descarta": "SSD visível na BIOS torna improvável encaixe ruim ou entrada errada. Se ele some e volta, o contato continua suspeito.",
+        "erroComum": "Mudar opções de SATA, RAID ou CSM só para testar."
+      },
+      "risco": "baixo",
+      "quando": "gerdisco=nao_aparece,sem_windows | p.gerdisco=nao_sei",
+      "alerta": "Só olhe. Saia sem salvar. Mudar o modo SATA pode impedir o Windows de iniciar.",
+      "respostas": [
+        {
+          "id": "aparece",
+          "rotulo": "Sim, aparece",
+          "fatos": {
+            "bios": "aparece"
+          }
+        },
+        {
+          "id": "nao_aparece",
+          "rotulo": "Não aparece",
+          "fatos": {
+            "bios": "nao_aparece"
+          }
+        }
+      ],
+      "naoSei": "Procure o modelo do computador e “entrar na BIOS” no site do fabricante. Fotografe a tela e saia sem salvar.",
+      "foto": "Fotografe a tela da BIOS com a lista de discos.",
+      "fontes": [
+        "asus-disco",
+        "kingston-suporte"
+      ]
+    },
+    {
+      "id": "modelo_placa",
+      "tipo": "pergunta",
+      "titulo": "Modelo da placa-mãe ou do notebook",
+      "instrucao": "Anote o modelo exato, com letras e números. No computador de mesa, ele fica impresso na placa e aparece na BIOS. No notebook, fica na etiqueta de baixo.",
+      "porque": "Só o manual desse modelo diz qual tipo de SSD cada entrada aceita.",
+      "entender": {
+        "conceito": "Placas com nomes quase iguais podem ter entradas diferentes.",
+        "descarta": "Com o modelo, dá para verificar em vez de adivinhar.",
+        "erroComum": "Usar o manual de um modelo “parecido”."
+      },
+      "risco": "baixo",
+      "quando": "gerdisco=nao_aparece,sem_windows & bios!=aparece | p.gerdisco=nao_sei & bios!=aparece",
+      "campoLivre": {
+        "fato": "modelo_placa",
+        "rotulo": "Modelo da placa-mãe ou do notebook",
+        "exemplo": "PRIME B450M-A II"
+      },
+      "respostas": [],
+      "naoSei": "No Windows, abra “Informações do Sistema” e leia “Produto da placa base” ou “Modelo do sistema”.",
+      "foto": "Fotografe a etiqueta ou o nome impresso na placa, escondendo números de série.",
+      "fontes": [
+        "asus-disco",
+        "kingston-tipos"
+      ]
+    },
+    {
+      "id": "entrada",
+      "tipo": "pergunta",
+      "titulo": "O que diz o manual de {modelo_placa}",
+      "instrucao": "Baixe o manual de “{modelo_placa}” no site do fabricante e procure “M.2” e “SATA”. A entrada onde o SSD está aceita o tipo dele? Veja também se ela divide a ligação com outra porta em uso.",
+      "observar": "Procure notas como “M.2_1 compartilha com SATA_1” ou “somente PCIe”.",
+      "porque": "Em algumas placas, usar uma entrada M.2 desliga uma porta SATA. O disco some sem estar com defeito.",
+      "entender": {
+        "conceito": "A placa tem um número limitado de caminhos para dados. Algumas portas dividem o mesmo.",
+        "descarta": "Entrada compatível e livre deixa o encaixe e o SSD como suspeitos.",
+        "erroComum": "Achar que encaixou, então é compatível."
+      },
+      "risco": "baixo",
+      "quando": "gerdisco=nao_aparece,sem_windows & bios!=aparece & modelo_placa? | p.gerdisco=nao_sei & bios!=aparece & modelo_placa?",
+      "respostas": [
+        {
+          "id": "certa",
+          "rotulo": "Aceita e não divide",
+          "fatos": {
+            "entrada": "certa"
+          }
+        },
+        {
+          "id": "incompativel",
+          "rotulo": "Não aceita este tipo",
+          "fatos": {
+            "entrada": "incompativel"
+          }
+        },
+        {
+          "id": "compartilhada",
+          "rotulo": "Divide com outra porta em uso",
+          "fatos": {
+            "entrada": "compartilhada"
+          }
+        }
+      ],
+      "naoSei": "Fotografe a página do manual sobre armazenamento. As notas pequenas embaixo da tabela são as mais importantes.",
+      "foto": "Fotografe a tabela de armazenamento do manual, com as notas.",
+      "fontes": [
+        "asus-disco",
+        "msi-compartilha",
+        "kingston-tipos"
+      ]
+    },
+    {
+      "id": "mover",
+      "tipo": "acao",
+      "titulo": "Usar a entrada que o manual indica",
+      "instrucao": "Desligue e tire o cabo da tomada. Toque no metal do gabinete e passe só este SSD, ou o cabo dele, para a entrada livre que o manual indica. Feche, ligue e olhe a BIOS.",
+      "observar": "O SSD apareceu? Os outros discos continuam lá?",
+      "porque": "O manual mostrou um conflito. Mudar de entrada testa isso sem trocar peça.",
+      "entender": {
+        "conceito": "O SSD pode estar perfeito e só estar na porta errada.",
+        "descarta": "Se continuar sumido na entrada certa, a suspeita passa para o SSD ou a placa.",
+        "erroComum": "Trocar vários discos de lugar de uma vez e perder a referência."
+      },
+      "risco": "medio",
+      "quando": "entrada=incompativel,compartilhada",
+      "alerta": "Só com o cabo fora da tomada. No notebook, desligue por completo e tire o carregador. Confira a garantia antes de abrir. Se a bateria for interna, siga o manual do modelo para desligá-la ou leve à assistência.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Apareceu e abre no Windows",
+          "fatos": {
+            "mover": "voltou",
+            "resolvido": "sim",
+            "correcao": "entrada"
+          }
+        },
+        {
+          "id": "preparar",
+          "rotulo": "Apareceu, mas “Não inicializado”",
+          "fatos": {
+            "bios": "aparece",
+            "gerdisco": "nao_inicializado"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Não mudou",
+          "fatos": {
+            "mover": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se não houver entrada livre compatível, pare. Esse SSD pode não servir nesta placa.",
+      "semFerramenta": "Sem chave adequada, não force o parafuso. Deixe como pendência.",
+      "foto": "Fotografe as entradas antes de mexer, com o cabo fora da tomada.",
+      "fontes": [
+        "asus-disco",
+        "msi-compartilha",
+        "dell-ssd"
+      ]
+    },
+    {
+      "id": "encaixe",
+      "tipo": "acao",
+      "titulo": "Reencaixar o SSD",
+      "instrucao": "Desligue, tire o cabo da tomada e toque no metal do gabinete. No M.2, solte o parafuso, puxe o SSD, encaixe de novo até o fim e prenda. No de 2,5 polegadas, reencaixe os dois cabos nas duas pontas.",
+      "observar": "Ligue e olhe a BIOS. O SSD apareceu?",
+      "porque": "Encaixe incompleto é comum em instalação recente e não custa nada corrigir.",
+      "entender": {
+        "conceito": "Um contato que não toca é igual a uma peça ausente.",
+        "descarta": "Sem mudança, compare o SSD em outro computador.",
+        "erroComum": "Forçar o M.2 na posição errada ou apertar demais o parafuso."
+      },
+      "risco": "medio",
+      "quando": "gerdisco=nao_aparece,sem_windows & bios!=aparece & entrada!=incompativel,compartilhada | p.gerdisco=nao_sei & bios!=aparece & entrada!=incompativel,compartilhada",
+      "alerta": "Só com o cabo fora da tomada. No notebook, desligue por completo e tire o carregador. Em disco com arquivos importantes, faça isto uma vez só. Se a bateria for interna, siga o manual do modelo para desligá-la ou leve à assistência.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Apareceu e abre no Windows",
+          "fatos": {
+            "encaixe": "voltou",
+            "resolvido": "sim",
+            "correcao": "encaixe"
+          }
+        },
+        {
+          "id": "preparar",
+          "rotulo": "Apareceu, mas “Não inicializado”",
+          "fatos": {
+            "bios": "aparece",
+            "gerdisco": "nao_inicializado"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Não mudou",
+          "fatos": {
+            "encaixe": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "O M.2 entra inclinado e desce até o parafuso. Se os contatos dourados aparecem muito, não entrou todo.",
+      "semFerramenta": "Se não puder abrir, pule. O reencaixe fica como pendência para a assistência.",
+      "foto": "Fotografe o SSD encaixado, de cima e de lado, com o cabo fora da tomada.",
+      "fontes": [
+        "asus-disco",
+        "dell-ssd",
+        "intel-ssd"
+      ]
+    },
+    {
+      "id": "identificar_disco",
+      "tipo": "pergunta",
+      "titulo": "Este é mesmo o SSD novo?",
+      "instrucao": "No Gerenciamento de Disco, clique com o botão direito no nome do disco, abra “Propriedades” e leia o modelo. Compare o modelo e o tamanho com a caixa do SSD. É o SSD novo, sem nenhum volume com nome ou letra?",
+      "porque": "O próximo passo apaga o disco escolhido. Escolher o errado é o único jeito de perder tudo aqui.",
+      "entender": {
+        "conceito": "“Disco 0” e “Disco 1” podem trocar de lugar. O modelo e o tamanho não mudam.",
+        "descarta": "Modelo, tamanho e ausência de volumes confirmam o alvo.",
+        "erroComum": "Confiar só no número do disco."
+      },
+      "risco": "baixo",
+      "quando": "gerdisco=nao_inicializado,nao_alocado & conteudo!=dados,incerto",
+      "respostas": [
+        {
+          "id": "certo",
+          "rotulo": "Sim: modelo e tamanho batem e está vazio",
+          "fatos": {}
+        },
+        {
+          "id": "duvida",
+          "rotulo": "Não bate ou tenho dúvida",
+          "fatos": {}
+        }
+      ],
+      "naoSei": "Desligue, desconecte os outros discos que não são do Windows e olhe de novo. O que sobrar é mais fácil de reconhecer.",
+      "foto": "Fotografe a janela “Propriedades” ao lado da lista de discos.",
+      "fontes": [
+        "ms-inicializar",
+        "ms-disco"
+      ]
+    },
+    {
+      "id": "inicializar",
+      "tipo": "acao",
+      "titulo": "Preparar o SSD novo",
+      "instrucao": "Clique com o botão direito no disco conferido e escolha “Inicializar Disco”, com GPT. Se já está só “Não alocado”, pule essa parte. Depois clique com o botão direito no espaço não alocado, escolha “Novo Volume Simples” e avance.",
+      "observar": "O SSD apareceu no Explorador com uma letra?",
+      "porque": "Um SSD novo é como um caderno sem pautas. Este passo cria a estrutura para guardar arquivos.",
+      "entender": {
+        "conceito": "Inicializar cria o índice do disco. O volume é o espaço que recebe letra e arquivos.",
+        "descarta": "Se der erro em um SSD novo, a suspeita vai para o encaixe ou o SSD.",
+        "erroComum": "Repetir o processo no disco vizinho porque o nome parecia igual."
+      },
+      "risco": "alto",
+      "quando": "gerdisco=nao_inicializado,nao_alocado & conteudo!=dados,incerto",
+      "irreversivel": true,
+      "exige": [
+        {
+          "se": "conteudo=novo",
+          "falta": "Ainda não foi confirmado que o SSD é novo e nunca guardou arquivos.",
+          "passo": "conteudo"
+        },
+        {
+          "se": "p.identificar_disco=certo",
+          "falta": "O disco ainda não foi identificado com certeza pelo modelo e pelo tamanho.",
+          "passo": "identificar_disco"
+        }
+      ],
+      "alerta": "Isto apaga o disco escolhido. Confira o modelo mais uma vez antes de clicar em OK.",
+      "impacto": "Tudo que estiver no disco escolhido fica inacessível. Em um SSD novo e vazio, nada se perde.",
+      "recuperacao": "Não há botão de desfazer. Se escolher o disco errado, pare na hora, não grave mais nada, desligue e procure recuperação de dados.",
+      "respostas": [
+        {
+          "id": "feito",
+          "rotulo": "Sim, apareceu",
+          "fatos": {
+            "inicializacao": "feita",
+            "resolvido": "sim",
+            "correcao": "inicializado"
+          }
+        },
+        {
+          "id": "erro",
+          "rotulo": "Deu erro",
+          "fatos": {
+            "inicializacao": "erro"
+          }
+        }
+      ],
+      "naoSei": "Cancele antes de concluir. Cancelar não apaga nada. Volte e confira o modelo do disco.",
+      "foto": "Fotografe a tela de confirmação antes de clicar em OK.",
+      "fontes": [
+        "ms-inicializar",
+        "kingston-suporte"
+      ]
+    },
+    {
+      "id": "outro_pc",
+      "tipo": "teste",
+      "titulo": "Testar o SSD em outro computador",
+      "instrucao": "Com os dois computadores fora da tomada, ligue o SSD em outro que aceite o mesmo tipo. Ligue e veja se ele aparece na BIOS. Se tiver arquivos importantes, só copie, sem reparar nem formatar.",
+      "observar": "Ele aparece com o modelo e o tamanho certos?",
+      "porque": "Este é o teste que separa defeito do SSD de defeito na entrada ou na placa.",
+      "entender": {
+        "conceito": "Levar a peça suspeita para um lugar que funciona isola a causa.",
+        "descarta": "Se funcionar lá, a suspeita sai do SSD e vai para este computador.",
+        "erroComum": "Aceitar “Inicializar” no outro computador em um disco com arquivos."
+      },
+      "risco": "medio",
+      "alerta": "Só com os dois computadores fora da tomada. Se o Windows pedir para inicializar ou formatar, cancele.",
+      "respostas": [
+        {
+          "id": "aparece",
+          "rotulo": "Aparece no outro",
+          "fatos": {}
+        },
+        {
+          "id": "nao_aparece",
+          "rotulo": "Também não aparece",
+          "fatos": {}
+        },
+        {
+          "id": "nao_ha",
+          "rotulo": "Não tenho como testar",
+          "fatos": {}
+        }
+      ],
+      "naoSei": "Uma assistência faz este teste em poucos minutos.",
+      "semFerramenta": "Sem outro computador, não compre outro SSD ainda. Peça este teste a uma assistência.",
+      "fontes": [
+        "intel-ssd",
+        "ms-disco"
+      ]
+    },
+    {
+      "id": "verificacao_final",
+      "tipo": "verificacao",
+      "titulo": "Confirmar que resolveu",
+      "instrucao": "Copie um arquivo qualquer para o SSD e reinicie duas vezes. O SSD, os outros discos e o arquivo continuam lá? Se o disco já tinha dados, só abra um arquivo existente.",
+      "porque": "Uma falha intermitente pode voltar logo depois. Só encerre depois de conferir.",
+      "entender": {
+        "conceito": "Um contato ruim pode funcionar uma vez e sumir no próximo reinício.",
+        "descarta": "Funcionar em mais de uma tentativa reduz a chance de ter sido coincidência.",
+        "erroComum": "Encerrar no primeiro sinal de melhora."
+      },
+      "risco": "baixo",
+      "quando": "resolvido=sim",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Sim, continuou bom",
+          "fatos": {
+            "verificacao_final": "ok"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Não, falhou de novo",
+          "fatos": {
+            "verificacao_final": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Se não dá para esperar agora, deixe o atendimento aberto e volte depois.",
+      "fontes": []
+    }
+  ],
+  "desfechos": [
+    {
+      "id": "preservar",
+      "quando": "gerdisco=raw | gerdisco=nao_inicializado,nao_alocado & conteudo=dados,incerto | p.identificar_disco=duvida",
+      "situacao": "encaminhar",
+      "titulo": "Pare: proteja o que está no disco",
+      "texto": "O disco aparece, mas pode ter arquivos que o Windows não consegue ler, ou não foi identificado com certeza. Não inicialize, não formate e não rode reparo.",
+      "paraDono": "Seus arquivos ainda podem estar no disco. O mais seguro é não gravar nada nele e procurar recuperação de dados.",
+      "pendencias": [
+        "Desligar e guardar o SSD sem usar.",
+        "Se os arquivos valem muito, procurar uma empresa de recuperação de dados antes de qualquer tentativa.",
+        "Se houver cópia em outro lugar, conferir se ela abre.",
+        "Se a dúvida é só qual disco é, conferir modelo e tamanho e corrigir a resposta."
+      ]
+    },
+    {
+      "id": "ja_visivel",
+      "quando": "verificacao_final=ok & correcao=nada",
+      "situacao": "resolvido_incerto",
+      "titulo": "O SSD está visível e funcionando",
+      "texto": "O disco aparece com letra, abre e continua lá depois de reiniciar. Não há falha de reconhecimento agora.",
+      "paraDono": "O SSD está sendo reconhecido. Se ele sumir de novo, anote quando aconteceu.",
+      "pendencias": [
+        "Manter cópia dos arquivos importantes: disco que some às vezes pode estar falhando."
+      ]
+    },
+    {
+      "id": "preparo_corrigido",
+      "quando": "verificacao_final=ok & correcao=volume,inicializado",
+      "situacao": "confirmada",
+      "causa": "preparo",
+      "titulo": "Resolvido: faltava preparar o disco no Windows",
+      "texto": "O SSD estava ligado corretamente. Faltava só isto: {correcao}.",
+      "paraDono": "O SSD estava bom. Faltava configurá-lo no Windows, e agora ele aparece normalmente."
+    },
+    {
+      "id": "ligacao_corrigida",
+      "quando": "verificacao_final=ok & correcao=entrada,encaixe",
+      "situacao": "confirmada",
+      "causa": "ligacao",
+      "titulo": "Resolvido: o SSD não estava bem ligado",
+      "texto": "O SSD apareceu ao corrigir só isto: {correcao}.",
+      "paraDono": "O SSD não estava fazendo contato ou estava em uma entrada que não servia. Depois do ajuste, ele apareceu.",
+      "pendencias": [
+        "Conferir se todos os outros discos continuam aparecendo."
+      ]
+    },
+    {
+      "id": "intermitente",
+      "quando": "verificacao_final=falhou",
+      "situacao": "encaminhar",
+      "titulo": "O SSD some e volta",
+      "texto": "Ele apareceu depois de: {correcao}, mas falhou na conferência. Disco que some às vezes não é lugar seguro para arquivos.",
+      "paraDono": "O SSD aparece e some. Não guarde nada importante só nele até um teste completo.",
+      "pendencias": [
+        "Copiar os arquivos importantes enquanto ele aparece.",
+        "Testar em outro computador antes de acionar a garantia."
+      ]
+    },
+    {
+      "id": "windows_nao_ve",
+      "quando": "bios=aparece & gerdisco=nao_aparece",
+      "situacao": "continuar",
+      "titulo": "A BIOS vê o SSD, o Windows não",
+      "texto": "A ligação funciona. A suspeita passa para o driver de armazenamento ou o modo RAID ou VMD. Não mude esse modo por conta própria. Continue no guia de drivers.",
+      "paraDono": "O SSD está ligado corretamente, mas o Windows ainda não conversa com ele. Falta ajustar o driver.",
+      "seguirPara": "problemas-de-driver"
+    },
+    {
+      "id": "nao_inicia",
+      "quando": "bios=aparece & gerdisco=sem_windows",
+      "situacao": "continuar",
+      "titulo": "O SSD é visto, mas o Windows não abre",
+      "texto": "A BIOS encontra o SSD. O problema agora é a inicialização do sistema. Continue no guia de falha de boot e não formate nada.",
+      "paraDono": "O disco é reconhecido. Falta descobrir por que o Windows não inicia.",
+      "seguirPara": "falha-de-boot"
+    },
+    {
+      "id": "ssd_suspeito",
+      "quando": "p.outro_pc=nao_aparece",
+      "situacao": "provavel",
+      "causa": "ssd",
+      "titulo": "Provável defeito no SSD",
+      "texto": "O SSD não apareceu em dois computadores. Confira se o segundo aceita o mesmo tipo de SSD. Se aceita, a suspeita sobre a peça é forte.",
+      "paraDono": "O SSD falhou em dois computadores. Se é novo, acione a garantia. Se tinha arquivos, procure recuperação de dados antes.",
+      "pendencias": [
+        "Com arquivos importantes: não enviar para troca antes de decidir sobre a recuperação.",
+        "Sem arquivos: acionar a garantia com a nota."
+      ]
+    },
+    {
+      "id": "falta_isolar",
+      "quando": "p.outro_pc? | inicializacao=erro",
+      "situacao": "encaminhar",
+      "titulo": "Ainda não há prova contra o SSD",
+      "texto": "Se ele apareceu em outro computador, a suspeita é a entrada, o cabo ou a BIOS deste. Se não foi testado ou deu erro ao preparar, falta esse teste antes de comprar outro.",
+      "paraDono": "Os testes seguros terminaram. A assistência deve testar o SSD e a entrada separadamente antes de trocar qualquer um.",
+      "pendencias": [
+        "Testar o SSD em outro computador, se ainda não foi feito.",
+        "SSD SATA: testar outro cabo e outra porta.",
+        "Conferir se há BIOS mais nova que cite suporte a SSD, e deixar a atualização para alguém experiente.",
+        "Disco com arquivos importantes: só leitura e cópia, sem reparo."
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "id": "ms-inicializar",
+      "titulo": "Initialize New Disks",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/initialize-new-disks",
+      "aplicaA": "Gerenciamento de Disco do Windows e do Windows Server",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-disco",
+      "titulo": "Troubleshoot Disk Management",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/troubleshoot-disk-management",
+      "aplicaA": "Gerenciamento de Disco do Windows e do Windows Server",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-letra",
+      "titulo": "Alterar a letra da unidade",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/pt-br/windows-server/storage/disk-management/change-a-drive-letter",
+      "aplicaA": "Gerenciamento de Disco do Windows e do Windows Server",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "asus-disco",
+      "titulo": "[Motherboard] Troubleshooting - Cannot find the hard disk drive or SSD(M.2) after motherboard powers on",
+      "responsavel": "ASUS",
+      "url": "https://www.asus.com/support/faq/1044083/",
+      "aplicaA": "Placas-mãe ASUS; quais entradas dividem ligação depende do modelo",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "msi-compartilha",
+      "titulo": "FAQ 2822 da MSI: HD em SATA1 ou SATA2 não detectado com SSD M.2 SATA instalado",
+      "responsavel": "MSI",
+      "url": "https://www.msi.com/faq/motherboard-2822",
+      "aplicaA": "Só placas MSI X299 citadas na página; serve de exemplo de portas compartilhadas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "kingston-tipos",
+      "titulo": "2 Types of M.2 SSDs: SATA and NVMe",
+      "responsavel": "Kingston",
+      "url": "https://www.kingston.com/en/blog/pc-performance/two-types-m2-vs-ssd",
+      "aplicaA": "SSDs M.2 em geral",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "kingston-suporte",
+      "titulo": "A400 Solid-State Drive - Support",
+      "responsavel": "Kingston",
+      "url": "https://www.kingston.com/en/support/technical/products/sa400",
+      "aplicaA": "SSD Kingston A400; a conferência na BIOS e no Windows vale para outros SSDs",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "intel-ssd",
+      "titulo": "Intel® Solid State Drive (Intel® SSD) Is Not Detected in BIOS",
+      "responsavel": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000060033/technologies/memory-and-storage.html",
+      "aplicaA": "SSDs Intel; o teste em outro computador vale para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-ssd",
+      "titulo": "Fix Hard Drive and SSD Issues",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/data-storage-backup-and-recovery/hard-drive-ssd-issues",
+      "aplicaA": "Computadores Dell; o alerta sobre modo SATA vale para outros com Windows instalado",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "seagate-perda",
+      "titulo": "When Data Loss Occurs",
+      "responsavel": "Seagate",
+      "url": "https://www.seagate.com/files/www-content/services-software/en-us/docs/data-loss-faq-tp-638-1-1206us.pdf",
+      "aplicaA": "Discos com perda de dados, de qualquer marca",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-online",
+      "titulo": "Manage disks",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/manage-disks",
+      "aplicaA": "Gerenciamento de Disco do Windows e do Windows Server",
+      "consultadoEm": "2026-12-26"
+    }
+  ],
+  "revisao": {
+    "situacao": "pendente",
+    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "em": "2026-12-26",
+    "observacoes": "Fontes principais conferidas. Falta uma pessoa testar o passo que inicializa o disco e o de colocar disco “Online” em um computador real, e achar fonte oficial sobre disco clonado que fica Offline. Compatibilidade M.2 depende do manual do modelo exato. Detalhes em docs/revisoes/revisao-b.md."
+  }
+}

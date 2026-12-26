@@ -1,0 +1,172 @@
+{
+  "id": "entrada-errada",
+  "titulo": "O monitor acende, avisa e dorme",
+  "nivel": "facil",
+  "assunto": "Vídeo",
+  "guiaId": "tela-nao-liga",
+  "equipamento": "Computador de mesa com Windows 11 e um monitor de 24 polegadas.",
+  "relato": "Liguei o computador hoje e o monitor só escreve “Sem sinal” e apaga. Ontem meu sobrinho jogou aqui. As luzes do gabinete acendem. O que eu faço?",
+  "inicio": "primeira",
+  "etapas": [
+    {
+      "id": "primeira",
+      "situacao": "O gabinete está com as luzes acesas e a ventoinha gira. O monitor mostra “Sem sinal” por alguns segundos e escurece.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Formatar o computador, já que o sobrinho mexeu nele",
+          "consequencia": "Você separa um pendrive e percebe que nem consegue ver o instalador na tela.",
+          "avaliacao": "desperdicio",
+          "comentario": "Formatar não resolve falta de imagem e coloca os arquivos em risco. O sistema nem entrou na lista de suspeitos ainda."
+        },
+        {
+          "id": "b",
+          "rotulo": "Perguntar se o monitor é antigo",
+          "consequencia": "A pessoa diz que tem uns quatro anos. Você continua sem saber o que testar.",
+          "avaliacao": "util",
+          "comentario": "A idade ajuda pouco. Uma boa pergunta muda o próximo passo conforme a resposta. Essa não muda."
+        },
+        {
+          "id": "c",
+          "rotulo": "Perguntar qual entrada aparece no menu do monitor",
+          "consequencia": "A pessoa aperta o botão de menu e lê: “HDMI 2”.",
+          "avaliacao": "otima",
+          "comentario": "“Sem sinal” quer dizer que o monitor está ligado, olhando para uma entrada por onde nada chega. Saber qual entrada ele está olhando é grátis e decide o próximo passo.",
+          "vaiPara": "cabo"
+        },
+        {
+          "id": "d",
+          "rotulo": "Pedir para bater de leve na lateral do monitor",
+          "consequencia": "A tela balança e quase cai da mesa. O aviso continua o mesmo.",
+          "avaliacao": "perigosa",
+          "comentario": "Bater não testa nada e pode trincar a tela. Se há suspeita de mau contato, o teste certo é reencaixar o cabo."
+        }
+      ]
+    },
+    {
+      "id": "cabo",
+      "situacao": "O monitor está em HDMI 2. Falta a outra metade da informação.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Ler atrás do monitor onde o cabo entra",
+          "consequencia": "Com a lanterna do celular, a pessoa lê “HDMI 1” ao lado do conector.",
+          "avaliacao": "otima",
+          "comentario": "Uma informação sozinha não prova nada. Juntas, elas mostram o desencontro: o monitor olha para uma porta e o sinal chega em outra.",
+          "vaiPara": "agir"
+        },
+        {
+          "id": "b",
+          "rotulo": "Trocar o cabo de vídeo por outro",
+          "consequencia": "O cabo novo entra no mesmo lugar do antigo. Continua “Sem sinal”.",
+          "avaliacao": "util",
+          "comentario": "Trocar o cabo é um teste legítimo, mas aqui veio cedo. Você já tinha uma pista no menu e deixou de conferir o par dela."
+        },
+        {
+          "id": "c",
+          "rotulo": "Levar o monitor para a assistência dar uma olhada",
+          "consequencia": "A assistência cobra a visita e devolve o monitor dizendo que ele funciona.",
+          "avaliacao": "desperdicio",
+          "comentario": "Nenhum teste apontou defeito no monitor. Ele acende e escreve mensagens. Levar agora é pagar para alguém fazer a conferência de um minuto."
+        }
+      ]
+    },
+    {
+      "id": "agir",
+      "situacao": "Menu do monitor: HDMI 2. Cabo encaixado: HDMI 1.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Desligar tudo da tomada, esperar um minuto e religar",
+          "consequencia": "Tudo liga de novo e o monitor continua em HDMI 2, sem sinal.",
+          "avaliacao": "util",
+          "comentario": "Religar resolve travamentos, mas a escolha da entrada fica guardada no monitor. Quando você já vê uma diferença clara, corrija a diferença."
+        },
+        {
+          "id": "b",
+          "rotulo": "Trocar o cabo de lugar e também mudar a entrada no menu, ao mesmo tempo",
+          "consequencia": "Agora o cabo está em HDMI 2 e o menu em HDMI 1. O aviso continua.",
+          "avaliacao": "desperdicio",
+          "comentario": "Mudar duas coisas de uma vez manteve o desencontro ao contrário. Mude uma por vez e observe."
+        },
+        {
+          "id": "c",
+          "rotulo": "Selecionar HDMI 1 no menu",
+          "consequencia": "Depois de alguns segundos, aparece a tela de entrada do Windows.",
+          "avaliacao": "otima",
+          "comentario": "Você mudou uma coisa só, sem mexer em cabo, e a imagem voltou. Por isso dá para afirmar a causa.",
+          "vaiPara": "confirmar"
+        }
+      ]
+    },
+    {
+      "id": "confirmar",
+      "situacao": "A imagem voltou. A pessoa pergunta se já pode desligar o telefone.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Encerrar e pedir para ligar se voltar",
+          "consequencia": "A pessoa desliga feliz, sem entender o que houve. Na próxima visita do sobrinho, liga de novo.",
+          "avaliacao": "util",
+          "comentario": "Funcionou, mas o atendimento ficou pela metade: sem conferência e sem ensinar o caminho do menu.",
+          "vaiPara": "fim"
+        },
+        {
+          "id": "b",
+          "rotulo": "Reiniciar e ensinar onde troca a entrada",
+          "consequencia": "A imagem volta depois do reinício. A pessoa anota qual botão abre a lista de entradas.",
+          "avaliacao": "otima",
+          "comentario": "A conferência confirma que o monitor guardou a escolha. A explicação permite que a pessoa resolva sozinha na próxima vez.",
+          "vaiPara": "fim"
+        },
+        {
+          "id": "c",
+          "rotulo": "Aproveitar a visita e atualizar todos os drivers",
+          "consequencia": "Você passa mais quarenta minutos em algo que não tinha relação com a queixa.",
+          "avaliacao": "desperdicio",
+          "comentario": "Mexer no que funciona cria novas dúvidas. Se a tela falhar amanhã, ninguém saberá se foi a atualização."
+        }
+      ]
+    }
+  ],
+  "causa": "O monitor estava configurado para HDMI 2, provavelmente depois do uso de outro aparelho, e o cabo do computador estava em HDMI 1. Selecionar HDMI 1 trouxe a imagem de volta.",
+  "licao": "“Sem sinal” é mensagem de um monitor ligado. Compare a entrada do menu com a entrada do cabo antes de trocar qualquer coisa.",
+  "revisao": {
+    "pergunta": "Uma TV mostra “Sem sinal” com um videogame ligado. O menu está em HDMI 3 e o cabo está em HDMI 3. O que essa conferência permite dizer?",
+    "opcoes": [
+      {
+        "texto": "A TV está com defeito.",
+        "correta": false,
+        "correcao": "A TV acende e mostra mensagem. Falta testar o cabo e o videogame antes de suspeitar dela."
+      },
+      {
+        "texto": "O problema certamente é o cabo.",
+        "correta": false,
+        "correcao": "O cabo é um bom suspeito, mas o videogame desligado ou travado daria o mesmo aviso."
+      },
+      {
+        "texto": "A entrada errada está descartada, e o próximo teste é no cabo ou no videogame.",
+        "correta": true,
+        "correcao": "Menu e cabo combinam, então essa causa sai da lista. Sobram as outras partes do caminho, que devem ser testadas uma por vez."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "id": "dell-exibicao",
+      "titulo": "Correção de problemas de exibição em monitores Dell",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/pt-br/000132110/corre%C3%A7%C3%A3o-de-problemas-de-exibi%C3%A7%C3%A3o-em-monitores-dell",
+      "aplicaA": "Monitores Dell; nomes de menu mudam em outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-nao-liga",
+      "titulo": "Como consertar o monitor Dell quando ele não liga",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/pt-br/000132245/como-consertar-o-monitor-dell-quando-ele-n%C3%A3o-liga",
+      "aplicaA": "Monitores Dell; o raciocínio vale para outras marcas, mas cores de luz e botões mudam",
+      "consultadoEm": "2026-12-26"
+    }
+  ]
+}

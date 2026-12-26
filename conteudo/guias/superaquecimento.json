@@ -1,0 +1,1027 @@
+{
+  "id": "superaquecimento",
+  "versao": 1,
+  "atualizadoEm": "2026-12-26",
+  "tipo": "falha",
+  "enquanto": "resolvido!=sim",
+  "titulo": "O computador esquenta demais",
+  "resumo": "Descobre se o calor vem do lugar onde o computador fica, de um programa pesado, de poeira ou de uma ventoinha parada, antes de pensar em pasta térmica ou peça.",
+  "sintomas": [
+    "o pc está muito quente",
+    "notebook esquentando muito",
+    "notebook queimando a perna",
+    "ventoinha fazendo muito barulho",
+    "cooler parece um avião",
+    "desliga quando esquenta",
+    "fica lento quando esquenta",
+    "esquenta só em jogo",
+    "a ventoinha parou de girar",
+    "temperatura alta no processador",
+    "placa de vídeo muito quente",
+    "computador cheio de poeira"
+  ],
+  "componentes": [
+    "ventoinha",
+    "cooler",
+    "processador",
+    "placa de vídeo",
+    "saídas de ar",
+    "pasta térmica"
+  ],
+  "codigos": [
+    "CPU Over Temperature",
+    "CPU Fan Error"
+  ],
+  "risco": "medio",
+  "precisaModelo": "O limite de temperatura muda conforme o modelo do processador e da placa de vídeo. Sem o modelo exato não dá para dizer se um número é alto.",
+  "preRequisitos": [
+    "A temperatura é lida por você no próprio computador. O celular não mede isso.",
+    "Salvar o que estiver aberto antes de desligar."
+  ],
+  "ferramentas": [
+    "Pano seco e macio",
+    "Opcional: ar comprimido em lata"
+  ],
+  "criteriosDeParada": [
+    "Bateria estufada, cheiro de queimado ou aparelho quente demais para encostar: desligue, tire da tomada se for seguro e não abra.",
+    "Ventoinha do processador parada: não use programas pesados até corrigir.",
+    "Nunca abra a fonte para limpar. Limpe só a grade, por fora.",
+    "Não retire o cooler do processador sem ter pasta térmica nova e o manual em mãos."
+  ],
+  "verificacaoFinal": [
+    "Meia hora do uso que esquentava, sem desligar nem ficar lento.",
+    "O barulho da ventoinha diminui quando o uso pesado termina."
+  ],
+  "fatos": {
+    "perigo": {
+      "rotulo": "Sinal de perigo",
+      "valores": {
+        "sim": "Há sinal de perigo",
+        "nao": "Nenhum sinal"
+      }
+    },
+    "tipo": {
+      "rotulo": "Tipo de computador",
+      "valores": {
+        "desktop": "Computador de mesa",
+        "notebook": "Notebook"
+      }
+    },
+    "momento": {
+      "rotulo": "Quando esquenta",
+      "valores": {
+        "parado": "Mesmo sem fazer nada",
+        "pesado": "Em jogo ou programa pesado",
+        "desliga": "Esquenta e desliga sozinho"
+      }
+    },
+    "local": {
+      "rotulo": "Lugar firme e com espaço para o ar",
+      "valores": {
+        "melhorou": "Melhorou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "processo": {
+      "rotulo": "Uso do processador em repouso",
+      "valores": {
+        "alto": "Um programa usa muito",
+        "normal": "Nada fora do comum"
+      }
+    },
+    "fechar": {
+      "rotulo": "Programa pesado fechado",
+      "valores": {
+        "melhorou": "Melhorou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "ventoinha": {
+      "rotulo": "Ventoinha com o computador quente",
+      "valores": {
+        "gira": "Gira normalmente",
+        "barulho": "Gira raspando ou fazendo barulho",
+        "parada": "Parada"
+      }
+    },
+    "poeira": {
+      "rotulo": "Limpeza das saídas de ar por fora",
+      "valores": {
+        "melhorou": "Melhorou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "modelo_cpu": {
+      "rotulo": "Modelo do processador ou da placa de vídeo",
+      "valores": {}
+    },
+    "temperatura": {
+      "rotulo": "Temperatura comparada ao limite do modelo",
+      "valores": {
+        "alta": "No limite ou muito perto",
+        "normal": "Bem abaixo do limite"
+      }
+    },
+    "interno": {
+      "rotulo": "Limpeza interna e encaixe da ventoinha",
+      "valores": {
+        "melhorou": "Melhorou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "correcao": {
+      "rotulo": "O que foi corrigido",
+      "valores": {
+        "local": "Lugar e espaço para o ar",
+        "processo": "Programa que pesava",
+        "poeira": "Poeira nas saídas de ar",
+        "interno": "Limpeza interna e cabo da ventoinha",
+        "reiniciar": "Reinício do computador"
+      }
+    },
+    "resolvido": {
+      "rotulo": "Falha",
+      "valores": {
+        "sim": "Parou de acontecer"
+      }
+    },
+    "verificacao_final": {
+      "rotulo": "Verificação final",
+      "valores": {
+        "ok": "Funcionando",
+        "falhou": "Falhou de novo"
+      }
+    }
+  },
+  "extratores": [
+    {
+      "padrao": "bateria (esta |ta )?(estufada|inchada)|(?<!\\b(sem|nao|nunca|nem|nenhum) ([a-z]+ )?)(cheiro de queimado|cheirando a queimado|saindo fumaca|saiu fumaca)",
+      "fatos": {
+        "perigo": "sim"
+      }
+    },
+    {
+      "padrao": "(notebook|laptop|\\bnote\\b)",
+      "fatos": {
+        "tipo": "notebook"
+      }
+    },
+    {
+      "padrao": "(gabinete|computador de mesa|pc de mesa|desktop)",
+      "fatos": {
+        "tipo": "desktop"
+      }
+    },
+    {
+      "padrao": "(?<!nao |nunca )(esquenta|quente|esquentando|esquentar).{0,40}(?<!nao |nunca )(desliga|apaga)",
+      "fatos": {
+        "momento": "desliga"
+      }
+    },
+    {
+      "padrao": "(?<!nao )(?<!nao e )\\b(so|somente|apenas|quando|durante|enquanto) .{0,20}(jogo|jogando|jogar|editando|renderizando)",
+      "fatos": {
+        "momento": "pesado"
+      }
+    },
+    {
+      "padrao": "(mesmo parado|sem fazer nada|sem nada aberto|em repouso)",
+      "fatos": {
+        "momento": "parado"
+      }
+    },
+    {
+      "padrao": "(ventoinha|cooler|fan)\\b(?!.{0,15}\\b(nao|nunca|nem) (parou|esta parad|fica parad|ta parad)).{0,15}(parou|nao gira|nao esta girando|nao roda|parada|parado)",
+      "fatos": {
+        "ventoinha": "parada"
+      }
+    },
+    {
+      "padrao": "(ventoinha|cooler|fan).{0,20}(raspando|rangendo|arranhando|estalando)",
+      "fatos": {
+        "ventoinha": "barulho"
+      }
+    },
+    {
+      "padrao": "(?<!nao |nunca |nem |nao ainda |sem )(limpei|tirei|soprei)( toda| a| o| as)* (poeira|po|saidas? de ar|grades?)(?!.{0,40}(voltou|funcionou|resolveu|ligou|melhorou))",
+      "fatos": {
+        "poeira": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "(?<!nao |nunca |nem |nao ainda |sem )(comprei|uso|coloquei|usei) .{0,20}(base|suporte) .{0,20}(notebook|cooler|ventil)(?!.{0,40}(voltou|funcionou|resolveu|ligou|melhorou))",
+      "fatos": {
+        "local": "sem_mudanca"
+      }
+    }
+  ],
+  "hipoteses": [
+    {
+      "id": "ar",
+      "titulo": "Ar bloqueado pelo lugar ou pela poeira",
+      "peso": 4,
+      "aFavor": [
+        {
+          "se": "momento=pesado",
+          "texto": "O calor aparece quando mais ar é necessário."
+        },
+        {
+          "se": "correcao=local,poeira",
+          "texto": "Melhorou ao liberar a passagem de ar."
+        }
+      ],
+      "contra": [
+        {
+          "se": "local=sem_mudanca",
+          "texto": "Lugar firme e com espaço não mudou nada."
+        },
+        {
+          "se": "poeira=sem_mudanca",
+          "texto": "Limpar as saídas de ar não mudou nada."
+        }
+      ],
+      "descartada": "local=sem_mudanca & poeira=sem_mudanca & interno=sem_mudanca | temperatura=normal",
+      "confirmada": "correcao=local,poeira"
+    },
+    {
+      "id": "processo",
+      "titulo": "Programa pesado trabalhando sem parar",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "momento=parado",
+          "texto": "Esquenta sem você fazer nada."
+        },
+        {
+          "se": "processo=alto",
+          "texto": "Um programa ocupa muito o processador em repouso."
+        }
+      ],
+      "contra": [
+        {
+          "se": "processo=normal",
+          "texto": "Nenhum programa se destaca."
+        },
+        {
+          "se": "fechar=sem_mudanca",
+          "texto": "Fechar o programa não reduziu o calor."
+        }
+      ],
+      "descartada": "processo=normal | fechar=sem_mudanca",
+      "provavel": "processo=alto",
+      "confirmada": "correcao=processo"
+    },
+    {
+      "id": "ventoinha",
+      "titulo": "Ventoinha parada, presa ou gasta",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "ventoinha=parada",
+          "texto": "A ventoinha não gira com o computador quente."
+        },
+        {
+          "se": "ventoinha=barulho",
+          "texto": "Ela raspa ou faz barulho anormal."
+        }
+      ],
+      "contra": [
+        {
+          "se": "ventoinha=gira",
+          "texto": "A ventoinha gira normalmente."
+        }
+      ],
+      "descartada": "temperatura=normal",
+      "provavel": "ventoinha=parada"
+    },
+    {
+      "id": "contato",
+      "titulo": "Cooler mal fixado ou pasta térmica ruim",
+      "peso": 1,
+      "aFavor": [
+        {
+          "se": "temperatura=alta & ventoinha=gira",
+          "texto": "A temperatura chega ao limite mesmo com a ventoinha girando."
+        },
+        {
+          "se": "p.historico=cooler",
+          "texto": "O cooler foi retirado ou trocado há pouco."
+        }
+      ],
+      "contra": [
+        {
+          "se": "temperatura=normal",
+          "texto": "A temperatura está bem abaixo do limite."
+        }
+      ],
+      "descartada": "temperatura=normal",
+      "provavel": "temperatura=alta & ventoinha=gira & poeira=sem_mudanca & processo!=alto & momento=parado,desliga"
+    }
+  ],
+  "passos": [
+    {
+      "id": "perigo",
+      "tipo": "pergunta",
+      "titulo": "Quente demais ou com sinal de perigo?",
+      "instrucao": "Há cheiro de queimado, fumaça ou bateria estufada? O aparelho continua quente demais para encostar mesmo depois de desligado?",
+      "observar": "No notebook, veja se o teclado ou o touchpad subiu.",
+      "porque": "Nesses casos o certo é parar, não testar.",
+      "entender": {
+        "conceito": "Calor durante o uso é esperado. Calor com cheiro, inchaço ou deformação é risco.",
+        "descarta": "Sem esses sinais, os testes seguintes são seguros.",
+        "erroComum": "Colocar o aparelho na geladeira ou no congelador. A umidade estraga a placa."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "nao",
+          "rotulo": "Não, só esquenta",
+          "fatos": {
+            "perigo": "nao"
+          }
+        },
+        {
+          "id": "sim",
+          "rotulo": "Sim",
+          "fatos": {
+            "perigo": "sim"
+          }
+        }
+      ],
+      "naoSei": "Não siga na dúvida: deixe desligado. Se olhar de novo com calma e não achar nada, corrija esta resposta para continuar.",
+      "fontes": [
+        "dell-calor"
+      ]
+    },
+    {
+      "id": "tipo",
+      "tipo": "pergunta",
+      "titulo": "Computador de mesa ou notebook?",
+      "instrucao": "Qual é o tipo do computador que esquenta?",
+      "porque": "As saídas de ar e o que dá para limpar com segurança mudam de um para o outro.",
+      "entender": {
+        "conceito": "O ar frio entra por um lado e o quente sai por outro. Saber onde ficam essas aberturas é meio caminho.",
+        "descarta": "O tipo define quais testes valem.",
+        "erroComum": "Abrir um notebook como se fosse gabinete."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim",
+      "respostas": [
+        {
+          "id": "desktop",
+          "rotulo": "Computador de mesa",
+          "fatos": {
+            "tipo": "desktop"
+          }
+        },
+        {
+          "id": "notebook",
+          "rotulo": "Notebook",
+          "fatos": {
+            "tipo": "notebook"
+          }
+        }
+      ],
+      "naoSei": "Se a tela e o teclado fecham juntos, é notebook.",
+      "fontes": [
+        "asus-calor"
+      ]
+    },
+    {
+      "id": "momento",
+      "tipo": "pergunta",
+      "titulo": "Quando ele esquenta",
+      "instrucao": "Em que situação o calor aparece?",
+      "porque": "Calor sem fazer nada aponta para um programa escondido ou ventoinha. Calor só em jogo aponta mais para passagem de ar.",
+      "entender": {
+        "conceito": "Quanto mais trabalho, mais calor. Por isso o momento em que esquenta é uma pista.",
+        "descarta": "Esquentar só em uso pesado, sem lentidão nem desligamento, pode ser normal.",
+        "erroComum": "Achar que ventoinha rápida em jogo é defeito."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim",
+      "respostas": [
+        {
+          "id": "parado",
+          "rotulo": "Mesmo sem fazer nada",
+          "fatos": {
+            "momento": "parado"
+          }
+        },
+        {
+          "id": "pesado",
+          "rotulo": "Em jogo ou programa pesado",
+          "fatos": {
+            "momento": "pesado"
+          }
+        },
+        {
+          "id": "desliga",
+          "rotulo": "Esquenta e desliga sozinho",
+          "fatos": {
+            "momento": "desliga"
+          }
+        }
+      ],
+      "naoSei": "Use o computador por dez minutos só com a área de trabalho aberta e perceba se esquenta.",
+      "fontes": [
+        "dell-calor",
+        "intel-calor"
+      ]
+    },
+    {
+      "id": "local",
+      "tipo": "acao",
+      "titulo": "Dar espaço para o ar",
+      "instrucao": "Coloque o computador em uma superfície dura e plana, longe de cama, sofá, tapete e móvel fechado. Deixe as aberturas de ar livres. Use por vinte minutos do jeito que ele esquentava.",
+      "observar": "O calor ou o barulho diminuiu?",
+      "porque": "Tecido e parede tapam a passagem de ar. Mudar de lugar é grátis e reversível.",
+      "entender": {
+        "conceito": "O computador não produz frio. Ele só troca ar quente por ar do ambiente.",
+        "descarta": "Se nada mudar, o lugar não é a única causa.",
+        "erroComum": "Usar o notebook em cima do cobertor."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim",
+      "respostas": [
+        {
+          "id": "melhorou",
+          "rotulo": "Melhorou bastante",
+          "fatos": {
+            "local": "melhorou",
+            "resolvido": "sim",
+            "correcao": "local"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua igual",
+          "fatos": {
+            "local": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Aproxime a mão das aberturas: deve sair ar morno por uma delas.",
+      "foto": "Fotografe onde o computador fica, mostrando o espaço em volta.",
+      "fontes": [
+        "dell-ventoinha",
+        "asus-calor"
+      ]
+    },
+    {
+      "id": "processo",
+      "tipo": "pergunta",
+      "titulo": "Ver se um programa está pesando",
+      "instrucao": "Feche seus programas e aperte Ctrl + Shift + Esc para abrir o Gerenciador de Tarefas. Em “Processos”, clique em “CPU” para ordenar e espere dois minutos. Algum programa continua com uso alto?",
+      "observar": "O primeiro da lista fica no topo com número alto ou cai para perto de zero?",
+      "porque": "Um programa trabalhando sem parar esquenta até um computador limpo.",
+      "entender": {
+        "conceito": "CPU é o processador. Uso alto em repouso significa que alguém está trabalhando escondido.",
+        "descarta": "Uso baixo em repouso descarta programa como causa do calor parado.",
+        "erroComum": "Finalizar processos do sistema ou o antivírus sem saber o que são."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim",
+      "respostas": [
+        {
+          "id": "alto",
+          "rotulo": "Sim, um programa fica alto",
+          "fatos": {
+            "processo": "alto"
+          }
+        },
+        {
+          "id": "normal",
+          "rotulo": "Não, tudo fica baixo",
+          "fatos": {
+            "processo": "normal"
+          }
+        }
+      ],
+      "naoSei": "Se a lista aparecer resumida, clique em “Mais detalhes”. Fotografe se tiver dúvida.",
+      "foto": "Fotografe a lista de processos ordenada por CPU.",
+      "fontes": [
+        "dell-calor",
+        "asus-calor"
+      ]
+    },
+    {
+      "id": "fechar",
+      "tipo": "acao",
+      "titulo": "Fechar o programa que pesa",
+      "instrucao": "Feche esse programa pelo próprio menu dele. Se for do Windows ou desconhecido, não finalize: reinicie o computador. Espere dez minutos.",
+      "observar": "O uso da CPU caiu e o computador esfriou?",
+      "porque": "Se o calor sumir junto com o programa, a causa está isolada.",
+      "entender": {
+        "conceito": "Atualizações e antivírus também pesam por um tempo e param sozinhos.",
+        "descarta": "CPU baixa e calor igual descartam o programa.",
+        "erroComum": "Desativar o antivírus para esfriar o computador."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim & processo=alto",
+      "alerta": "Salve seus arquivos antes de fechar ou reiniciar. Não desative o antivírus.",
+      "respostas": [
+        {
+          "id": "melhorou",
+          "rotulo": "Fechei o programa e esfriou",
+          "fatos": {
+            "fechar": "melhorou",
+            "resolvido": "sim",
+            "correcao": "processo"
+          }
+        },
+        {
+          "id": "reiniciou",
+          "rotulo": "Só esfriou depois de reiniciar",
+          "fatos": {
+            "fechar": "melhorou",
+            "resolvido": "sim",
+            "correcao": "reiniciar"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Não mudou",
+          "fatos": {
+            "fechar": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Procure o nome do programa no site de quem o criou antes de remover.",
+      "fontes": [
+        "dell-calor"
+      ]
+    },
+    {
+      "id": "ventoinha",
+      "tipo": "pergunta",
+      "titulo": "A ventoinha está girando?",
+      "instrucao": "Com o computador ligado e quente, olhe pela grade e escute. A ventoinha está girando?",
+      "observar": "Sinta com a mão se sai ar pela abertura. Não coloque nada pela grade.",
+      "porque": "Sem ventoinha, o calor não sai e o computador reduz a velocidade ou desliga para se proteger.",
+      "entender": {
+        "conceito": "Em vários modelos a ventoinha só gira quando precisa. Parada com o computador frio não é defeito. Girar também não prova que ela sopra o bastante.",
+        "descarta": "Girando e soprando ar, ela deixa de ser a principal suspeita.",
+        "erroComum": "Enfiar caneta ou clipe para “dar um empurrão”."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim",
+      "alerta": "Não encoste na ventoinha em movimento e não abra o computador ligado.",
+      "respostas": [
+        {
+          "id": "gira",
+          "rotulo": "Gira e sai ar",
+          "fatos": {
+            "ventoinha": "gira"
+          }
+        },
+        {
+          "id": "barulho",
+          "rotulo": "Gira, mas raspa ou estala",
+          "fatos": {
+            "ventoinha": "barulho"
+          }
+        },
+        {
+          "id": "parada",
+          "rotulo": "Está parada",
+          "fatos": {
+            "ventoinha": "parada"
+          }
+        }
+      ],
+      "naoSei": "Alguns modelos param a ventoinha em uso leve. Repita depois de dez minutos de uso normal.",
+      "foto": "Fotografe a grade da ventoinha com boa luz.",
+      "fontes": [
+        "intel-ventoinha",
+        "asus-calor"
+      ]
+    },
+    {
+      "id": "poeira",
+      "tipo": "acao",
+      "titulo": "Limpar as saídas de ar por fora",
+      "instrucao": "Desligue, tire da tomada e espere esfriar. Limpe as grades com pano seco e jatos curtos de ar em lata, mantendo a lata em pé e a certa distância. Ligue e use por vinte minutos.",
+      "observar": "Saiu poeira? O calor diminuiu?",
+      "porque": "Poeira na grade segura o ar quente. Limpar por fora não exige abrir nada.",
+      "entender": {
+        "conceito": "A poeira funciona como um cobertor.",
+        "descarta": "Se limpar não mudar nada, a poeira pode estar mais fundo ou a causa é outra.",
+        "erroComum": "Usar aspirador, compressor ou soprar com a boca. Isso pode danificar a ventoinha ou molhar a placa."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim",
+      "alerta": "Só com o aparelho desligado e fora da tomada. Não use aspirador nem compressor de ar. Se a ventoinha estava parada, teste só com uso leve.",
+      "respostas": [
+        {
+          "id": "melhorou",
+          "rotulo": "Melhorou bastante",
+          "fatos": {
+            "poeira": "melhorou",
+            "resolvido": "sim",
+            "correcao": "poeira"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua igual",
+          "fatos": {
+            "poeira": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Aponte uma lanterna para a grade. Uma camada cinza é poeira.",
+      "semFerramenta": "Sem ar em lata, use pano seco e pincel macio só por fora. Não sopre com a boca.",
+      "foto": "Fotografe a grade antes e depois da limpeza.",
+      "fontes": [
+        "dell-ventoinha",
+        "asus-calor",
+        "dell-notebook-ar"
+      ]
+    },
+    {
+      "id": "modelo_cpu",
+      "tipo": "pergunta",
+      "titulo": "Qual é o modelo da peça que esquenta?",
+      "instrucao": "Abra o Gerenciador de Tarefas e entre em “Desempenho”. Clique em “CPU” e anote o nome que aparece no canto. Se a queixa é da placa de vídeo, anote o nome em “GPU”.",
+      "porque": "Cada modelo tem seu próprio limite. Sem o nome, um número de temperatura não diz nada.",
+      "entender": {
+        "conceito": "O limite de temperatura é definido pelo fabricante para cada processador.",
+        "descarta": "Com o modelo, dá para comparar com a ficha oficial em vez de adivinhar.",
+        "erroComum": "Usar o limite do computador de um amigo."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim & tipo!=notebook | perigo!=sim & ventoinha!=parada",
+      "campoLivre": {
+        "fato": "modelo_cpu",
+        "rotulo": "Nome do processador ou da placa de vídeo",
+        "exemplo": "Intel Core i5-12400"
+      },
+      "respostas": [],
+      "naoSei": "Fotografe a tela de “Desempenho”. O nome fica no canto superior direito.",
+      "foto": "Fotografe a aba “Desempenho” com o nome do processador visível.",
+      "fontes": [
+        "intel-limite"
+      ]
+    },
+    {
+      "id": "temperatura",
+      "tipo": "pergunta",
+      "titulo": "Comparar a temperatura com o limite de {modelo_cpu}",
+      "instrucao": "Procure “{modelo_cpu}” no site do fabricante e anote a temperatura máxima. Leia a temperatura no computador, pelo programa do fabricante ou no monitor de hardware da BIOS. Ela está perto do limite?",
+      "observar": "Na BIOS o computador está quase parado. Um valor já alto ali chama atenção; um valor baixo não descarta calor em jogo.",
+      "porque": "Assim você sabe se há superaquecimento de verdade ou só sensação de calor.",
+      "entender": {
+        "conceito": "Encostar no limite em uso pesado não é, sozinho, sinal de defeito. Perto do limite, o processador reduz a velocidade sozinho. Se não bastar, ele desliga para não queimar.",
+        "descarta": "Valor bem abaixo do limite durante a falha descarta calor como causa.",
+        "erroComum": "Se assustar com um pico de poucos segundos."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim & modelo_cpu?",
+      "alerta": "Na BIOS, só leia. Saia sem salvar mudanças.",
+      "respostas": [
+        {
+          "id": "alta",
+          "rotulo": "No limite ou muito perto",
+          "fatos": {
+            "temperatura": "alta"
+          }
+        },
+        {
+          "id": "normal",
+          "rotulo": "Bem abaixo, mesmo durante a falha",
+          "fatos": {
+            "temperatura": "normal"
+          }
+        }
+      ],
+      "naoSei": "Na página do produto, procure “Tjunction”, “Tjmax” ou “temperatura operacional máxima”. Fotografe a tela se não souber ler.",
+      "foto": "Fotografe a tela que mostra a temperatura, com o nome da peça visível.",
+      "fontes": [
+        "intel-limite",
+        "amd-calor",
+        "asus-bios"
+      ]
+    },
+    {
+      "id": "interno",
+      "tipo": "acao",
+      "titulo": "Limpar por dentro e conferir o cabo da ventoinha",
+      "instrucao": "Desligue, tire o cabo da tomada e espere esfriar. Abra a lateral e tire a poeira com jatos curtos de ar em lata, sem deixar as pás girarem rápido. Confira se o cabo da ventoinha está firme na placa-mãe e feche.",
+      "observar": "Ligue e use por vinte minutos. A ventoinha gira e o calor diminuiu?",
+      "porque": "Poeira no cooler e cabo solto são causas que se resolvem sem trocar peça.",
+      "entender": {
+        "conceito": "O cooler leva o calor do processador para o ar. Poeira entre as lâminas atrapalha essa troca.",
+        "descarta": "Limpo, com ventoinha girando e ainda no limite, a suspeita passa para o contato do cooler.",
+        "erroComum": "Girar a ventoinha com o ar em alta velocidade ou retirar o cooler sem pasta nova."
+      },
+      "risco": "medio",
+      "quando": "perigo!=sim & tipo=desktop & temperatura!=normal",
+      "alerta": "Só com o cabo fora da tomada. Não abra a fonte e não retire o cooler. Na garantia, confira antes se abrir é permitido.",
+      "respostas": [
+        {
+          "id": "melhorou",
+          "rotulo": "Melhorou bastante",
+          "fatos": {
+            "interno": "melhorou",
+            "resolvido": "sim",
+            "correcao": "interno"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua igual",
+          "fatos": {
+            "interno": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Um dedo encostado de leve nas pás evita que girem. O conector costuma ter o nome “CPU_FAN” ao lado. Se não achar, não puxe nada.",
+      "semFerramenta": "Se não puder abrir ou não tiver ar em lata, pule. Fica anotado como pendência.",
+      "foto": "Fotografe o interior de frente, com o cabo fora da tomada, mostrando o cooler.",
+      "fontes": [
+        "intel-calor",
+        "intel-ventoinha",
+        "dell-limpeza"
+      ]
+    },
+    {
+      "id": "historico",
+      "tipo": "pergunta",
+      "titulo": "Alguém mexeu no cooler?",
+      "instrucao": "O cooler, a pasta térmica ou outra peça foi mexida antes de começar a esquentar?",
+      "porque": "Isso indica se a assistência deve começar pela montagem ou pelo desgaste.",
+      "entender": {
+        "conceito": "A pasta térmica preenche o espaço entre o processador e o cooler. Ela perde efeito com o tempo ou se for mal aplicada.",
+        "descarta": "Nunca mexido e com muitos anos de uso: desgaste fica mais provável.",
+        "erroComum": "Comprar pasta térmica como primeira tentativa."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim & tipo!=notebook | perigo!=sim & ventoinha!=parada",
+      "respostas": [
+        {
+          "id": "cooler",
+          "rotulo": "Sim, mexeram no cooler ou na pasta",
+          "fatos": {}
+        },
+        {
+          "id": "peca",
+          "rotulo": "Sim, mas foi outra peça",
+          "fatos": {}
+        },
+        {
+          "id": "nada",
+          "rotulo": "Não, ou não sei de nada",
+          "fatos": {}
+        }
+      ],
+      "naoSei": "Pergunte a quem usa o computador ou procure uma nota de serviço.",
+      "fontes": [
+        "intel-calor"
+      ]
+    },
+    {
+      "id": "verificacao_final",
+      "tipo": "verificacao",
+      "titulo": "Confirmar que resolveu",
+      "instrucao": "Repita por meia hora o uso que fazia esquentar. O computador ficou estável, sem desligar nem ficar lento?",
+      "porque": "Uma falha intermitente pode voltar logo depois. Só encerre depois de conferir.",
+      "entender": {
+        "conceito": "O calor demora a acumular. Por isso a conferência precisa durar mais do que alguns minutos.",
+        "descarta": "Funcionar em mais de uma tentativa reduz a chance de ter sido coincidência.",
+        "erroComum": "Encerrar no primeiro sinal de melhora."
+      },
+      "risco": "baixo",
+      "quando": "resolvido=sim",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Sim, continuou bom",
+          "fatos": {
+            "verificacao_final": "ok"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Não, falhou de novo",
+          "fatos": {
+            "verificacao_final": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Se não dá para esperar agora, deixe o atendimento aberto e volte depois.",
+      "fontes": []
+    }
+  ],
+  "desfechos": [
+    {
+      "id": "perigo",
+      "quando": "perigo=sim | p.perigo=nao_sei",
+      "situacao": "encaminhar",
+      "titulo": "Pare e não use",
+      "texto": "Há, ou pode haver, risco. Desligue e tire da tomada, se for seguro. Não abra, não aperte a bateria e não carregue de novo.",
+      "paraDono": "O computador mostrou um sinal de risco. Ele precisa ficar desligado até uma assistência avaliar.",
+      "pendencias": [
+        "Deixar longe de tecidos e papel.",
+        "Bateria estufada vai para ponto de coleta, nunca para o lixo comum."
+      ]
+    },
+    {
+      "id": "ar_corrigido",
+      "quando": "verificacao_final=ok & correcao=local,poeira",
+      "situacao": "confirmada",
+      "causa": "ar",
+      "titulo": "Resolvido: o ar não circulava",
+      "texto": "O calor diminuiu ao corrigir só isto: {correcao}.",
+      "paraDono": "O computador estava abafado. Liberei a passagem de ar e ele voltou a trabalhar bem.",
+      "pendencias": [
+        "Manter em superfície firme.",
+        "Limpar as grades quando a poeira aparecer de novo."
+      ]
+    },
+    {
+      "id": "processo_corrigido",
+      "quando": "verificacao_final=ok & correcao=processo",
+      "situacao": "confirmada",
+      "causa": "processo",
+      "titulo": "Resolvido: um programa pesava demais",
+      "texto": "O calor sumiu quando o programa parou.",
+      "paraDono": "Um programa fazia o computador trabalhar sem parar. Depois de fechá-lo, a temperatura caiu.",
+      "pendencias": [
+        "Atualizar ou remover o programa se ele voltar a pesar.",
+        "Se o nome for desconhecido, fazer uma verificação completa com o antivírus."
+      ]
+    },
+    {
+      "id": "reinicio_ajudou",
+      "quando": "verificacao_final=ok & correcao=reiniciar",
+      "situacao": "resolvido_incerto",
+      "titulo": "Resolvido ao reiniciar, com causa incerta",
+      "texto": "O calor sumiu depois de reiniciar. Reiniciar para vários programas de uma vez, então não prova qual deles pesava.",
+      "paraDono": "O computador esfriou depois de reiniciar. Se voltar a esquentar parado, vamos ver qual programa está pesando.",
+      "pendencias": [
+        "Se voltar, abrir o Gerenciador de Tarefas antes de reiniciar e anotar o primeiro da lista de CPU."
+      ]
+    },
+    {
+      "id": "interno_corrigido",
+      "quando": "verificacao_final=ok",
+      "situacao": "resolvido_incerto",
+      "titulo": "Resolvido com limpeza interna",
+      "texto": "Melhorou depois de: {correcao}. Poeira e cabo foram conferidos juntos, então não dá para dizer qual dos dois causava o calor.",
+      "paraDono": "Limpei por dentro e conferi a ventoinha. O computador voltou a esquentar só o esperado.",
+      "pendencias": [
+        "Observar por alguns dias se a ventoinha continua girando."
+      ]
+    },
+    {
+      "id": "intermitente",
+      "quando": "verificacao_final=falhou",
+      "situacao": "encaminhar",
+      "titulo": "O calor voltou",
+      "texto": "Melhorou depois de: {correcao}, mas falhou de novo. A causa principal ainda não foi corrigida.",
+      "paraDono": "A melhora não durou. O computador precisa de uma avaliação do sistema de ventilação.",
+      "pendencias": [
+        "Evitar jogos e programas pesados até lá.",
+        "Pedir para conferir ventoinha, fixação do cooler e pasta térmica."
+      ]
+    },
+    {
+      "id": "sem_superaquecimento",
+      "quando": "temperatura=normal",
+      "situacao": "continuar",
+      "titulo": "A temperatura não explica a falha",
+      "texto": "O valor lido está bem abaixo do limite do modelo. Se ele também reinicia ou desliga sozinho, continue no guia de reinicializações.",
+      "paraDono": "O computador está dentro da temperatura esperada. Se ele falha, o motivo é outro.",
+      "seguirPara": "reinicializacoes",
+      "pendencias": [
+        "Se a leitura foi feita só na BIOS, repetir durante o uso pesado."
+      ]
+    },
+    {
+      "id": "ventoinha_parada",
+      "quando": "ventoinha=parada & tipo=notebook & poeira=sem_mudanca | ventoinha=parada & tipo=notebook & p.poeira? | ventoinha=parada & p.historico?",
+      "situacao": "provavel",
+      "causa": "ventoinha",
+      "titulo": "Provável ventoinha parada",
+      "texto": "A ventoinha não girou com o computador quente. Pode ser a ventoinha, o cabo dela ou o controle na placa. O teste que separa é ligar uma ventoinha boa e compatível.",
+      "paraDono": "A peça que refresca o computador não está girando. É melhor não usar até o conserto, para não causar outro dano.",
+      "pendencias": [
+        "Não usar programas pesados.",
+        "Informar o modelo exato do computador ao pedir orçamento."
+      ]
+    },
+    {
+      "id": "contato_termico",
+      "quando": "temperatura=alta & p.historico?",
+      "situacao": "encaminhar",
+      "titulo": "Falta revisar o cooler e a pasta térmica",
+      "texto": "A temperatura chega ao limite e as causas simples foram testadas. O próximo passo é conferir a fixação do cooler e refazer a pasta, com o manual do modelo. Se ele só encosta no limite em uso pesado, sem lentidão nem desligamento, confirme antes com o fabricante se isso é normal para o modelo.",
+      "paraDono": "A temperatura chega ao limite e a limpeza simples não bastou. A assistência deve revisar o contato do cooler com o processador.",
+      "pendencias": [
+        "Evitar uso pesado até a revisão.",
+        "Pedir a leitura de temperatura antes e depois do serviço."
+      ]
+    },
+    {
+      "id": "sem_leitura",
+      "quando": "p.historico?",
+      "situacao": "encaminhar",
+      "titulo": "Falta medir a temperatura",
+      "texto": "Os testes simples não resolveram e não há leitura confiável. Sem ela não dá para afirmar que existe superaquecimento.",
+      "paraDono": "Fiz o que era seguro fazer em casa. Falta medir a temperatura com o programa certo para o seu modelo.",
+      "pendencias": [
+        "Descobrir o modelo do processador e o limite dele.",
+        "Pedir à assistência a leitura durante o uso pesado."
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "id": "dell-calor",
+      "titulo": "How to Stop Computer and Laptop Overheating and Shut Down Issues",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000130867/how-to-troubleshoot-a-overheating-shutdown-or-thermal-issue-on-a-dell-pc",
+      "aplicaA": "Computadores Dell com Windows 10 ou 11; o Gerenciador de Tarefas vale para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-ventoinha",
+      "titulo": "How to Prevent Overheating: Tips for Cooling Your PC or Laptop",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/battery-and-power/fan",
+      "aplicaA": "Computadores Dell; cuidados de limpeza valem para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-notebook-ar",
+      "titulo": "How to Troubleshoot Power Issues on a Dell Laptop",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000124389/how-to-troubleshoot-power-issues-on-a-dell-laptop",
+      "aplicaA": "Notebooks Dell; usado aqui só pelos cuidados ao limpar as saídas de ar",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "asus-calor",
+      "titulo": "[Windows 11/10] Troubleshooting - Overheating and Fan issues",
+      "responsavel": "ASUS",
+      "url": "https://www.asus.com/us/support/faq/1015064/",
+      "aplicaA": "Notebooks e computadores ASUS com Windows 10 ou 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "intel-calor",
+      "titulo": "Overheating Symptoms and Troubleshooting for Intel® Boxed Processors",
+      "responsavel": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000005791/processors/intel-core-processors.html",
+      "aplicaA": "Computadores de mesa montados com processador Intel vendido em caixa",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "intel-ventoinha",
+      "titulo": "Troubleshooting Fan Issues with Intel® Boxed Processors",
+      "responsavel": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000029307/processors.html",
+      "aplicaA": "Ventoinhas de processadores Intel vendidos em caixa",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "intel-limite",
+      "titulo": "Information about Temperature for Intel® Processors",
+      "responsavel": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000005597/processors.html",
+      "aplicaA": "Processadores Intel; o limite exato está na ficha de cada modelo",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "amd-calor",
+      "titulo": "Troubleshooting CPU Performance and Temperature Issues",
+      "responsavel": "AMD",
+      "url": "https://www.amd.com/en/resources/support-articles/faqs/PIBRMATS3.html",
+      "aplicaA": "Processadores AMD; o limite exato está na ficha de cada modelo",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "asus-bios",
+      "titulo": "PRIME/PRO/TUF GAMING X570 Series BIOS Manual",
+      "responsavel": "ASUS",
+      "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/PRIME_X570-P/E15829_PRIME_PRO_TUF_GAMING_X570_Series_BIOS_EM_WEB.pdf",
+      "aplicaA": "Placas-mãe ASUS X570; outras marcas mostram a temperatura em outro menu",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-limpeza",
+      "titulo": "How to Clean a Laptop Fan Safely: Step-by-Step Guide",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/en-us/blog/how-to-clean-a-laptop-fan-safely-step-by-step-guide",
+      "aplicaA": "Notebooks; aqui só pelos cuidados com ar em lata e ventoinha, que valem também para o gabinete",
+      "consultadoEm": "2026-12-26"
+    }
+  ],
+  "revisao": {
+    "situacao": "aprovado",
+    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "em": "2026-12-26",
+    "observacoes": "Aprovado. O limite de temperatura exige o modelo exato, e chegar perto dele em uso pesado pode ser normal. O manual ASUS X570 em PDF não foi aberto nesta revisão. Detalhes em docs/revisoes/revisao-b.md."
+  }
+}

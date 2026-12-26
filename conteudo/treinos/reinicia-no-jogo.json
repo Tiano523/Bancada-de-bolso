@@ -1,0 +1,231 @@
+{
+  "id": "reinicia-no-jogo",
+  "titulo": "Cai sempre na melhor parte",
+  "nivel": "ambiguo",
+  "assunto": "Energia",
+  "guiaId": "reinicializacoes",
+  "equipamento": "Computador de mesa com placa de vídeo dedicada e Windows 11, em um quarto com vários aparelhos.",
+  "relato": "O PC reinicia do nada quando estou jogando. Para estudar e ver vídeo ele aguenta o dia todo. Não aparece tela azul. Um amigo falou que é a fonte e já me mandou o link de uma.",
+  "inicio": "historia",
+  "etapas": [
+    {
+      "id": "historia",
+      "situacao": "O computador está ligado e estável na Área de Trabalho. A pessoa está com o link da fonte aberto no celular.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Comprar a fonte do link, já que o amigo entende",
+          "consequencia": "A fonte nova chega em uma semana. Você ainda não sabe se ela tem a potência certa nem se era esse o defeito.",
+          "avaliacao": "desperdicio",
+          "comentario": "A fonte é uma suspeita razoável em queda sob carga. Mas calor e driver causam o mesmo sintoma, e há testes grátis para fazer antes."
+        },
+        {
+          "id": "b",
+          "rotulo": "Perguntar quais jogos fazem o PC cair",
+          "consequencia": "São três jogos bem diferentes. Isso enfraquece a ideia de um jogo com defeito.",
+          "avaliacao": "util",
+          "comentario": "A resposta tira um suspeito da lista. Falta saber quando começou e o que mudou naquela época, que é o que mais orienta."
+        },
+        {
+          "id": "c",
+          "rotulo": "Abrir a fonte para ver se há algo estufado",
+          "consequencia": "Você já ia pegar a chave quando lê o aviso na etiqueta da fonte. Ela fica fechada.",
+          "avaliacao": "perigosa",
+          "comentario": "Fonte guarda carga perigosa mesmo fora da tomada. Nunca se abre, em nenhum atendimento."
+        },
+        {
+          "id": "d",
+          "rotulo": "Perguntar quando começou e o que mudou",
+          "consequencia": "Começou há duas semanas, em mais de um jogo. Ela instalou um driver de vídeo dias antes e também reorganizou o quarto. As quedas vêm entre 20 e 40 minutos de jogo.",
+          "avaliacao": "otima",
+          "comentario": "Agora você tem três hipóteses e um relógio. O maior intervalo até a queda é de 40 minutos. Todo teste precisa durar mais do que isso para valer.",
+          "vaiPara": "registro"
+        }
+      ]
+    },
+    {
+      "id": "registro",
+      "situacao": "Três suspeitos: temperatura, energia e driver. Você tem um computador que cai em até 40 minutos de jogo.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Ler no Windows o registro da última queda",
+          "consequencia": "No horário da queda só há o evento 41, com código 0. Nenhum erro de driver de vídeo e nenhuma tela azul registrada.",
+          "avaliacao": "otima",
+          "comentario": "O evento 41 diz apenas que o Windows parou sem ser desligado direito. Ele é consequência, não causa. O que ajuda aqui é o que falta: não há registro de falha de driver. Isso enfraquece a hipótese, mas não a elimina.",
+          "vaiPara": "calor"
+        },
+        {
+          "id": "b",
+          "rotulo": "Limpar o registro do Windows com um programa baixado",
+          "consequencia": "O programa apaga entradas sem explicar quais. As quedas continuam, e agora há mais uma mudança na história.",
+          "avaliacao": "desperdicio",
+          "comentario": "Programas desse tipo mudam muita coisa sem dizer o quê. Em falha intermitente, cada mudança sem controle apaga pistas."
+        },
+        {
+          "id": "c",
+          "rotulo": "Voltar o driver de vídeo para a versão anterior",
+          "consequencia": "Você reverte e joga por uma hora. O PC cai aos 30 minutos.",
+          "avaliacao": "util",
+          "comentario": "A data do driver justificava o teste, e ele durou o bastante para valer. Como caiu de novo, o driver novo perde força. Só custou mais tempo do que ler o registro.",
+          "vaiPara": "calor"
+        }
+      ]
+    },
+    {
+      "id": "calor",
+      "situacao": "O driver perdeu força. Restam temperatura e energia, que caem do mesmo jeito: de repente e sem aviso.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Trocar a pasta térmica por precaução",
+          "consequencia": "Você desmonta o cooler, limpa e remonta. O PC cai aos 35 minutos.",
+          "avaliacao": "desperdicio",
+          "comentario": "Era uma mudança trabalhosa sem nenhuma medida que apontasse calor. Meça primeiro, desmonte depois."
+        },
+        {
+          "id": "b",
+          "rotulo": "Medir a temperatura durante o jogo",
+          "consequencia": "Aos 25 minutos, o processador e a placa de vídeo estão bem abaixo do limite que os fabricantes informam. O PC cai logo depois, com as temperaturas ainda estáveis.",
+          "avaliacao": "otima",
+          "comentario": "A medida foi feita na hora certa: durante o uso que derruba, até a queda. Temperatura estável e longe do limite enfraquece muito o calor. O limite vem da página do fabricante, porque muda de modelo para modelo.",
+          "vaiPara": "tomada"
+        },
+        {
+          "id": "c",
+          "rotulo": "Encostar a mão perto da saída de ar depois da queda",
+          "consequencia": "O ar está morno, como se espera depois de um jogo.",
+          "avaliacao": "util",
+          "comentario": "É uma pista rápida, e aponta contra o calor. Mas a mão não substitui a medida, já que a peça pode estar quente sem o ar parecer.",
+          "vaiPara": "tomada"
+        },
+        {
+          "id": "d",
+          "rotulo": "Desligar na BIOS a proteção de temperatura",
+          "consequencia": "Você procura a opção e desiste ao entender para que ela serve.",
+          "avaliacao": "perigosa",
+          "comentario": "Essa proteção existe para o computador desligar antes de se danificar. Tirar a proteção não testa a hipótese, só arrisca a peça."
+        }
+      ]
+    },
+    {
+      "id": "tomada",
+      "situacao": "Temperatura normal e driver sem registro de erro. Olhando atrás da mesa, você vê que, depois da arrumação, o PC divide uma régua antiga com o ventilador, a TV e um carregador.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Ligar uma segunda régua na primeira para dividir melhor os aparelhos",
+          "consequencia": "A pessoa já ia encaixar. Você pede para parar.",
+          "avaliacao": "perigosa",
+          "comentario": "Régua em cima de régua aumenta o risco de aquecimento e fogo. E ainda mantém o PC no mesmo caminho suspeito."
+        },
+        {
+          "id": "b",
+          "rotulo": "Trocar a fonte por uma emprestada, compatível",
+          "consequencia": "O amigo só pode emprestar no fim de semana. A pergunta continua sem resposta hoje.",
+          "avaliacao": "util",
+          "comentario": "Comparar com uma fonte sabidamente boa é um teste sério, feito com ajuda de quem tem prática. Mas existe um teste de um minuto que vem antes."
+        },
+        {
+          "id": "c",
+          "rotulo": "Ligar o PC direto na parede e jogar por mais de 40 minutos",
+          "consequencia": "Ela joga por duas horas sem cair. No dia seguinte, joga mais três.",
+          "avaliacao": "otima",
+          "comentario": "Você mudou uma coisa só e esperou mais do que o maior intervalo entre as quedas. O jogo exige mais energia do que o estudo, e isso explica por que a falha só aparecia nele.",
+          "vaiPara": "fechar"
+        }
+      ]
+    },
+    {
+      "id": "fechar",
+      "situacao": "O PC está estável há dois dias, ligado direto na parede. A pessoa pergunta: “Então foi a régua? E a fonte, compro?”",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Dizer que está resolvido e apagar as anotações",
+          "consequencia": "Está mesmo estável. Se cair daqui a um mês, vocês começam do zero.",
+          "avaliacao": "util",
+          "comentario": "Falha intermitente pede acompanhamento. As anotações custaram dias de teste e valem muito se ela voltar.",
+          "vaiPara": "fim"
+        },
+        {
+          "id": "b",
+          "rotulo": "Aposentar a régua e anotar novas quedas",
+          "consequencia": "Ela descarta a régua, fecha a página da loja e combina de avisar se cair de novo.",
+          "avaliacao": "otima",
+          "comentario": "A conclusão respeita a evidência: o problema parou ao tirar a régua do caminho. Se voltar na tomada da parede, a fonte sobe na lista, e aí vale testar outra.",
+          "vaiPara": "fim"
+        },
+        {
+          "id": "c",
+          "rotulo": "Comprar a fonte também, só para garantir",
+          "consequencia": "A peça chega e fica na caixa. O PC continua estável sem ela.",
+          "avaliacao": "desperdicio",
+          "comentario": "Nenhum teste apontou para a fonte. “Só para garantir” é o jeito mais comum de gastar o dinheiro de outra pessoa.",
+          "vaiPara": "fim"
+        }
+      ]
+    }
+  ],
+  "causa": "A causa mais provável é a régua antiga, dividida com outros aparelhos depois da arrumação do quarto. Direto na tomada, o PC ficou estável por muito mais tempo do que o maior intervalo entre as quedas. Como a falha é intermitente, vale acompanhar.",
+  "licao": "Queda sob carga tem vários suspeitos com o mesmo sintoma. Mude uma coisa por vez, meça durante a falha e só confie em um teste mais longo do que o maior intervalo entre as quedas.",
+  "revisao": {
+    "pergunta": "Um computador trava mais ou menos uma vez por semana. Você atualiza um driver e ele passa um dia inteiro sem travar. O que dá para concluir?",
+    "opcoes": [
+      {
+        "texto": "Que o driver era a causa.",
+        "correta": false,
+        "correcao": "Ele também passava dias sem travar antes. Um dia bom não é diferente do que já acontecia."
+      },
+      {
+        "texto": "Ainda nada: é preciso observar por bem mais de uma semana.",
+        "correta": true,
+        "correcao": "O teste precisa durar mais do que o maior intervalo entre as falhas. Antes disso, melhora e coincidência parecem iguais."
+      },
+      {
+        "texto": "Que a memória está com defeito.",
+        "correta": false,
+        "correcao": "Nenhum teste da memória foi feito. Não travar por um dia não aponta para ela."
+      },
+      {
+        "texto": "Que é melhor atualizar todos os outros drivers também.",
+        "correta": false,
+        "correcao": "Se parar de travar depois disso, você não saberá o que resolveu. Mude uma coisa por vez."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "id": "ms-evento41",
+      "titulo": "Event ID 41 The system has rebooted without cleanly shutting down first",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-eventos",
+      "titulo": "Troubleshoot unexpected reboots using system event logs",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs",
+      "aplicaA": "Escrita para Windows Server; os mesmos eventos existem no Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-quedas",
+      "titulo": "Computer Restarts or Shuts Down Intermittently, Locks Up, Stops Responding or an Error Occurs",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000132224/system-locks-up-freezes-or-an-error-occurs",
+      "aplicaA": "Computadores Dell; a ordem dos testes vale para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "intel-limite",
+      "titulo": "Information about Temperature for Intel® Processors",
+      "responsavel": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000005597/processors.html",
+      "aplicaA": "Processadores Intel",
+      "consultadoEm": "2026-12-26"
+    }
+  ]
+}

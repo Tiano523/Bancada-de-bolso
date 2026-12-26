@@ -1,0 +1,1497 @@
+{
+  "id": "trocar-sistema",
+  "versao": 1,
+  "atualizadoEm": "2026-12-26",
+  "titulo": "Trocar o sistema sem perder os arquivos",
+  "tipo": "tarefa",
+  "resumo": "Prepara, copia, confere e só então instala. O passo que apaga dados fica bloqueado até tudo estar confirmado.",
+  "sintomas": [
+    "quero trocar o sistema do pc sem perder meus arquivos",
+    "trocar de sistema",
+    "trocar o windows",
+    "formatar o pc",
+    "instalar linux",
+    "instalar ubuntu",
+    "instalar windows 11",
+    "atualizar para o windows 11",
+    "reinstalar o windows",
+    "dois sistemas no mesmo pc",
+    "dual boot",
+    "migrar para outro ssd"
+  ],
+  "componentes": [
+    "sistema operacional",
+    "disco",
+    "pendrive",
+    "backup",
+    "BitLocker"
+  ],
+  "codigos": [],
+  "risco": "alto",
+  "precisaModelo": "O modelo do computador ou da placa-mãe é indispensável para conferir requisitos do Windows 11, achar a tecla de inicialização e baixar drivers de rede.",
+  "preRequisitos": [
+    "Computador ligando e com acesso aos arquivos.",
+    "Um lugar para a cópia: HD externo, outro computador ou nuvem com espaço.",
+    "Notebook na tomada durante a instalação."
+  ],
+  "ferramentas": [
+    "Unidade externa ou nuvem para a cópia",
+    "Pendrive de 8 GB ou mais, que será apagado",
+    "Internet para baixar a mídia oficial"
+  ],
+  "criteriosDeParada": [
+    "O disco faz estalos, some ou dá erro ao copiar: pare a troca e preserve os dados.",
+    "Você não tem certeza de qual é o disco de destino.",
+    "A cópia não abre em outro aparelho.",
+    "A chave de recuperação do BitLocker é pedida e ninguém a tem."
+  ],
+  "verificacaoFinal": [
+    "O computador inicia sozinho no sistema novo.",
+    "Os arquivos copiados abrem.",
+    "Rede, áudio e vídeo funcionam.",
+    "Drivers e atualizações foram instalados."
+  ],
+  "fatos": {
+    "so_atual": {
+      "rotulo": "Sistema atual",
+      "valores": {
+        "win10": "Windows 10",
+        "win11": "Windows 11",
+        "win_antigo": "Windows 7 ou 8",
+        "linux": "Linux",
+        "outro": "Outro"
+      }
+    },
+    "so_desejado": {
+      "rotulo": "Sistema desejado",
+      "valores": {
+        "win11": "Windows 11",
+        "linux": "Linux",
+        "win10": "Windows 10",
+        "outro": "Outro"
+      }
+    },
+    "intencao": {
+      "rotulo": "O que você quer fazer",
+      "valores": {
+        "atualizar": "Atualizar mantendo tudo",
+        "reinstalar": "Instalar do zero",
+        "migrar": "Instalar do zero em outro disco",
+        "dual": "Manter dois sistemas"
+      }
+    },
+    "disco_saude": {
+      "rotulo": "Sinais de falha no disco",
+      "valores": {
+        "ok": "Nenhum",
+        "suspeito": "Erros, estalos ou sumiços"
+      }
+    },
+    "compat": {
+      "rotulo": "Compatível com o sistema novo",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "programas": {
+      "rotulo": "Programas e licenças anotados",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "onde_arquivos": {
+      "rotulo": "Arquivos localizados",
+      "valores": {
+        "sim": "Sim"
+      }
+    },
+    "backup_feito": {
+      "rotulo": "Cópia feita",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "backup_verificado": {
+      "rotulo": "Cópia conferida em outro aparelho",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "cripto": {
+      "rotulo": "Criptografia do disco",
+      "valores": {
+        "com_chave": "Ligada, com a chave guardada",
+        "sem_chave": "Ligada, sem a chave",
+        "desligada": "Desligada"
+      }
+    },
+    "cripto_ok": {
+      "rotulo": "Criptografia resolvida",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "qtd_discos": {
+      "rotulo": "Discos no computador",
+      "valores": {
+        "um": "Um",
+        "dois": "Dois ou mais"
+      }
+    },
+    "disco_alvo": {
+      "rotulo": "Disco de destino (modelo e tamanho)",
+      "valores": {}
+    },
+    "disco_identificado": {
+      "rotulo": "Disco de destino confirmado",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "midia_pronta": {
+      "rotulo": "Mídia oficial pronta",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "volta_atras": {
+      "rotulo": "Plano para voltar atrás",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "teste_live": {
+      "rotulo": "Teste do Linux pelo pendrive",
+      "valores": {
+        "ok": "Funcionou",
+        "problema": "Algo não funcionou"
+      }
+    },
+    "instalado": {
+      "rotulo": "Instalação",
+      "valores": {
+        "sim": "Terminou",
+        "erro": "Deu erro"
+      }
+    },
+    "inicia": {
+      "rotulo": "Inicia sozinho",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "arquivos_ok": {
+      "rotulo": "Arquivos acessíveis",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "rede_audio_video": {
+      "rotulo": "Rede, áudio e vídeo",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "drivers_ok": {
+      "rotulo": "Drivers e atualizações",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "verificacao_final": {
+      "rotulo": "Conferência final",
+      "valores": {
+        "ok": "Tudo certo",
+        "falhou": "Há pendência"
+      }
+    },
+    "discos_modelo": {
+      "rotulo": "Como diferenciar os discos",
+      "valores": {
+        "diferente": "Modelos diferentes",
+        "desconectado": "O outro foi desconectado",
+        "igual": "Modelos iguais ou em dúvida"
+      }
+    }
+  },
+  "extratores": [
+    {
+      "padrao": "((tenho|uso|esta com|atual(mente)?|estou no|do) (o )?(windows|win) ?10)",
+      "fatos": {
+        "so_atual": "win10"
+      }
+    },
+    {
+      "padrao": "((tenho|uso|esta com|atual(mente)?|estou no|do) (o )?(windows|win) ?11)",
+      "fatos": {
+        "so_atual": "win11"
+      }
+    },
+    {
+      "padrao": "((tenho|uso|esta com|estou no|do) (o )?(windows|win) ?(7|8))",
+      "fatos": {
+        "so_atual": "win_antigo"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nunca|nem|sem|nenhum) ([a-z]+ )?)(para|pro|pra|instalar|colocar|quero) (o )?(windows|win) ?11",
+      "fatos": {
+        "so_desejado": "win11"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nunca|nem|sem|nenhum) ([a-z]+ )?)(para|pro|pra|instalar|colocar|quero) (o )?(linux|ubuntu|mint|fedora|debian)",
+      "fatos": {
+        "so_desejado": "linux"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nunca|nem|sem|nenhum) ([a-z]+ )?)(dual ?boot|dois sistemas)",
+      "fatos": {
+        "intencao": "dual"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nunca|nem|sem|nenhum) ([a-z]+ )?)\\bformatar|do zero|instalacao limpa",
+      "fatos": {
+        "intencao": "reinstalar"
+      }
+    },
+    {
+      "padrao": "(dois|2) (ssds?|hds?|discos)|(ssd|hd) e (um |outro )?(ssd|hd)",
+      "fatos": {
+        "qtd_discos": "dois"
+      }
+    },
+    {
+      "padrao": "(?<!sem |nenhum )(estal|clique|barulho).{0,20}(hd|disco)|\\b(hd|disco|ssd)\\b(?!.{0,25}\\b(nao|nunca|nem|sem)\\b).{0,25}(estal|falhando|com erro|sumindo|some\\b)",
+      "fatos": {
+        "disco_saude": "suspeito"
+      }
+    }
+  ],
+  "hipoteses": [],
+  "passos": [
+    {
+      "id": "so_atual",
+      "tipo": "pergunta",
+      "fase": "Entender",
+      "titulo": "Sistema atual",
+      "instrucao": "Qual sistema está no computador hoje? No Windows, aperte Windows + R, digite winver e aperte Enter.",
+      "porque": "O sistema atual define os caminhos possíveis e o que dá para manter.",
+      "entender": {
+        "conceito": "Atualizar aproveita o sistema existente. Trocar de família, como de Windows para Linux, sempre é uma instalação nova.",
+        "descarta": "Sabendo o sistema, eliminamos caminhos que não servem.",
+        "erroComum": "Confiar na memória do dono em vez de conferir na tela."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "win10",
+          "rotulo": "Windows 10",
+          "fatos": {
+            "so_atual": "win10"
+          }
+        },
+        {
+          "id": "win11",
+          "rotulo": "Windows 11",
+          "fatos": {
+            "so_atual": "win11"
+          }
+        },
+        {
+          "id": "antigo",
+          "rotulo": "Windows 7 ou 8",
+          "fatos": {
+            "so_atual": "win_antigo"
+          }
+        },
+        {
+          "id": "linux",
+          "rotulo": "Linux",
+          "fatos": {
+            "so_atual": "linux"
+          }
+        },
+        {
+          "id": "outro",
+          "rotulo": "Outro",
+          "fatos": {
+            "so_atual": "outro"
+          }
+        }
+      ],
+      "naoSei": "Mande uma foto da área de trabalho, sem documentos abertos.",
+      "foto": "Fotografe a janela que abre com o comando winver.",
+      "fontes": []
+    },
+    {
+      "id": "so_desejado",
+      "tipo": "pergunta",
+      "fase": "Entender",
+      "titulo": "Sistema desejado",
+      "instrucao": "Para qual sistema você quer ir?",
+      "porque": "Requisitos, programas e licença dependem do destino.",
+      "entender": {
+        "conceito": "O Windows 10 perdeu o suporte comum em 14/10/2025. A Microsoft oferece atualizações estendidas de segurança até 12/10/2027 para uso pessoal, na versão 22H2 e na maioria dos mercados. Linux pode ser alternativa para quem não atende ao Windows 11.",
+        "descarta": "O destino elimina programas que não existem nele.",
+        "erroComum": "Escolher o sistema antes de listar os programas indispensáveis."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "win11",
+          "rotulo": "Windows 11",
+          "fatos": {
+            "so_desejado": "win11"
+          }
+        },
+        {
+          "id": "linux",
+          "rotulo": "Linux",
+          "fatos": {
+            "so_desejado": "linux"
+          }
+        },
+        {
+          "id": "win10",
+          "rotulo": "Windows 10",
+          "fatos": {
+            "so_desejado": "win10"
+          }
+        },
+        {
+          "id": "outro",
+          "rotulo": "Outro",
+          "fatos": {
+            "so_desejado": "outro"
+          }
+        }
+      ],
+      "naoSei": "Pense no que não pode faltar: um programa, um jogo, uma impressora. Isso decide mais do que a aparência.",
+      "fontes": [
+        "ms-fim-suporte"
+      ]
+    },
+    {
+      "id": "intencao",
+      "tipo": "pergunta",
+      "fase": "Entender",
+      "titulo": "O que você quer que aconteça",
+      "instrucao": "Qual opção descreve melhor o resultado que você quer?",
+      "porque": "“Trocar o sistema” pode ser quatro serviços diferentes, com riscos diferentes.",
+      "entender": {
+        "conceito": "Atualizar costuma manter arquivos e programas. Instalar do zero apaga o disco escolhido. Do Windows 7 ou 8 para o 11, ou do 11 para o 10, este guia só segue pela instalação do zero. Passar para outro disco, aqui, é instalar do zero nele e copiar os arquivos, não clonar. Dois sistemas exigem dividir ou ter outro disco.",
+        "descarta": "Se atualizar resolve, talvez nem seja preciso apagar nada.",
+        "erroComum": "Formatar quando uma atualização bastava."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "atualizar",
+          "rotulo": "Atualizar e manter tudo",
+          "fatos": {
+            "intencao": "atualizar"
+          }
+        },
+        {
+          "id": "reinstalar",
+          "rotulo": "Começar do zero",
+          "fatos": {
+            "intencao": "reinstalar"
+          }
+        },
+        {
+          "id": "migrar",
+          "rotulo": "Instalar do zero em outro disco",
+          "fatos": {
+            "intencao": "migrar"
+          }
+        },
+        {
+          "id": "dual",
+          "rotulo": "Ter dois sistemas",
+          "fatos": {
+            "intencao": "dual"
+          }
+        }
+      ],
+      "naoSei": "Se o computador funciona bem e você só quer a versão nova do Windows, atualizar é o caminho mais seguro.",
+      "fontes": [
+        "ms-reinstalar"
+      ]
+    },
+    {
+      "id": "saude_disco",
+      "tipo": "pergunta",
+      "fase": "Preparar",
+      "titulo": "O disco dá sinais de falha?",
+      "instrucao": "O disco faz estalos, some de vez em quando ou dá erro ao abrir arquivos?",
+      "porque": "Um disco falhando pode parar no meio da cópia. Nesse caso, salvar os dados vem antes de tudo.",
+      "entender": {
+        "conceito": "Cada tentativa força um disco com defeito. Por isso não se faz teste pesado antes de copiar.",
+        "descarta": "Sem sinais, seguimos com a cópia comum.",
+        "erroComum": "Rodar verificação de disco antes de salvar os arquivos."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Não, parece normal",
+          "fatos": {
+            "disco_saude": "ok"
+          }
+        },
+        {
+          "id": "suspeito",
+          "rotulo": "Sim, tem sinais",
+          "fatos": {
+            "disco_saude": "suspeito"
+          }
+        }
+      ],
+      "naoSei": "Procure sinais claros: estalo que se repete, arquivo que não abre ou disco que some. Se notar algum, responda que tem sinais.",
+      "fontes": []
+    },
+    {
+      "id": "programas_licencas",
+      "tipo": "acao",
+      "fase": "Preparar",
+      "titulo": "Listar programas e licenças",
+      "instrucao": "Anote os programas indispensáveis, onde baixá-los e quais precisam de licença. No Windows, confira se a licença está ligada à conta Microsoft.",
+      "observar": "A lista está pronta?",
+      "porque": "Arquivos se copiam, mas programas precisam ser instalados de novo.",
+      "entender": {
+        "conceito": "A Microsoft recomenda vincular a licença à conta antes de reinstalar e escolher a mesma edição, Home ou Pro. No Linux, veja se cada programa tem versão própria ou alternativa.",
+        "descarta": "Evita descobrir depois que um programa essencial não existe no sistema novo.",
+        "erroComum": "Copiar a pasta do programa achando que ele vai funcionar."
+      },
+      "risco": "baixo",
+      "alerta": "Não digite senhas nem chaves aqui. Guarde em lugar seguro.",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Lista pronta",
+          "fatos": {
+            "programas": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Falta um programa essencial",
+          "fatos": {
+            "programas": "nao"
+          }
+        }
+      ],
+      "naoSei": "Abra o menu Iniciar e pergunte ao dono o que ele usa toda semana.",
+      "fontes": [
+        "ms-reinstalar"
+      ]
+    },
+    {
+      "id": "compatibilidade",
+      "tipo": "teste",
+      "fase": "Preparar",
+      "titulo": "Conferir a compatibilidade",
+      "instrucao": "Windows 11: confira os requisitos no computador com o app Verificação de Integridade do PC, da Microsoft. Linux: veja os requisitos no site oficial da distribuição.",
+      "observar": "O computador atende aos requisitos?",
+      "porque": "Descobrir que não serve depois de apagar o disco é o pior momento.",
+      "entender": {
+        "conceito": "O Windows 11 pede processador compatível de 64 bits, 4 GB de memória, 64 GB de disco, UEFI com Inicialização Segura e TPM 2.0. Para atualizar sem apagar, o Windows 10 precisa ser a versão 2004 ou mais nova. O guia do Ubuntu Desktop pede ao menos 25 GB de disco.",
+        "descarta": "Atender aos requisitos elimina a maior causa de instalação recusada.",
+        "erroComum": "Usar truques para burlar os requisitos e ficar sem suporte."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Sim, atende",
+          "fatos": {
+            "compat": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Não atende",
+          "fatos": {
+            "compat": "nao"
+          }
+        }
+      ],
+      "naoSei": "Anote o modelo do processador e a memória em Configurações, Sistema, Sobre. Depois compare com a página oficial. O app não confere a placa de vídeo nem a tela.",
+      "foto": "Fotografe a tela Configurações, Sistema, Sobre. Esconda a ID do dispositivo e a ID do produto.",
+      "fontes": [
+        "ms-requisitos",
+        "ubuntu-instalar"
+      ]
+    },
+    {
+      "id": "localizar_arquivos",
+      "tipo": "acao",
+      "fase": "Preparar",
+      "titulo": "Localizar tudo o que importa",
+      "instrucao": "Confira Área de Trabalho, Documentos, Imagens, Vídeos e Downloads. Veja também outros discos, e-mails salvos no computador, favoritos do navegador e pastas de programas.",
+      "observar": "Você sabe onde está cada coisa e quanto espaço ocupa?",
+      "porque": "O que não estiver na lista não entra na cópia.",
+      "entender": {
+        "conceito": "Alguns programas guardam dados fora de Documentos. Pergunte por fotos do celular, notas fiscais, projetos e jogos salvos.",
+        "descarta": "Uma lista completa elimina a perda mais comum, a do arquivo esquecido.",
+        "erroComum": "Supor que a nuvem já tem tudo sem abrir e conferir."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Sim, tudo localizado",
+          "fatos": {
+            "onde_arquivos": "sim"
+          }
+        }
+      ],
+      "naoSei": "Pergunte ao dono: “Se este computador sumisse hoje, o que você sentiria falta?”",
+      "fontes": [
+        "ms-backup"
+      ]
+    },
+    {
+      "id": "fazer_backup",
+      "tipo": "acao",
+      "fase": "Copiar",
+      "titulo": "Copiar os arquivos",
+      "instrucao": "Copie os arquivos para um lugar fora deste computador: HD externo ou nuvem. Outra partição do mesmo disco não conta.",
+      "observar": "A cópia terminou sem erro?",
+      "porque": "A partir daqui, a cópia é a única garantia se algo der errado.",
+      "entender": {
+        "conceito": "Sincronizar não é o mesmo que ter cópia: se você apagar no computador, pode apagar na nuvem. O ideal são duas cópias em lugares diferentes.",
+        "descarta": "Com cópia externa, um erro na instalação deixa de ser perda definitiva.",
+        "erroComum": "Copiar para o disco D, que é o mesmo disco físico."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Cópia terminada",
+          "fatos": {
+            "backup_feito": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Ainda não consegui",
+          "fatos": {
+            "backup_feito": "nao"
+          }
+        }
+      ],
+      "naoSei": "Compare o tamanho da pasta original com o da cópia: clique com o botão direito e abra Propriedades.",
+      "semFerramenta": "Sem HD externo, use a nuvem ou outro computador da casa. Sem cópia, a etapa que apaga o disco fica bloqueada.",
+      "fontes": [
+        "ms-backup",
+        "ms-reinstalar"
+      ]
+    },
+    {
+      "id": "verificar_backup",
+      "tipo": "verificacao",
+      "fase": "Conferir a cópia",
+      "titulo": "Abrir a cópia em outro aparelho",
+      "instrucao": "Ligue o HD em outro aparelho ou acesse a nuvem por outro. Abra ao menos uma foto, um vídeo e um documento de pastas diferentes.",
+      "observar": "Os arquivos abriram de verdade?",
+      "porque": "Uma cópia que nunca foi aberta é só uma esperança.",
+      "entender": {
+        "conceito": "Na nuvem, o arquivo pode aparecer na lista sem ter terminado de enviar. Abrir em outro aparelho prova que ele existe fora deste computador.",
+        "descarta": "Elimina cópia corrompida, incompleta ou só com atalhos.",
+        "erroComum": "Conferir no mesmo computador, que pode abrir o original."
+      },
+      "quando": "backup_feito=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Abriram todos",
+          "fatos": {
+            "backup_verificado": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Algum não abriu",
+          "fatos": {
+            "backup_verificado": "nao"
+          }
+        }
+      ],
+      "naoSei": "Use o próprio celular para abrir a nuvem. Para HD externo, use outro computador.",
+      "semFerramenta": "Use o celular com a nuvem ou peça o computador de um amigo, da faculdade ou da assistência. Esperar é seguro: sem conferir, a etapa que apaga continua bloqueada.",
+      "fontes": [
+        "ms-backup"
+      ]
+    },
+    {
+      "id": "criptografia",
+      "tipo": "pergunta",
+      "fase": "Preparar",
+      "titulo": "O disco tem criptografia?",
+      "instrucao": "No Windows, procure “Gerenciar BitLocker” ou “Criptografia do dispositivo” no menu Iniciar. Se estiver ligada, confirme que o dono tem a chave de recuperação guardada fora deste computador.",
+      "porque": "Mudanças na inicialização podem fazer o Windows pedir a chave. Sem ela, os arquivos do disco ficam inacessíveis.",
+      "entender": {
+        "conceito": "Para manter Windows e Linux no mesmo disco, ter a chave não basta: a Canonical orienta desligar o BitLocker antes, e nem toda versão do Windows deixa ligar de novo. A chave do BitLocker tem 48 números. Pode estar na conta Microsoft, em aka.ms/myrecoverykey, impressa ou em um pendrive. A Microsoft não consegue recriar uma chave perdida.",
+        "descarta": "Com a chave ou sem criptografia, esse bloqueio deixa de ser risco.",
+        "erroComum": "Descobrir que havia BitLocker só depois de mexer na inicialização."
+      },
+      "risco": "medio",
+      "alerta": "Nunca digite nem fotografe a chave neste aplicativo.",
+      "respostas": [
+        {
+          "id": "com_chave",
+          "rotulo": "Ligada, e a chave está guardada",
+          "fatos": {
+            "cripto": "com_chave",
+            "cripto_ok": "sim"
+          }
+        },
+        {
+          "id": "desligada",
+          "rotulo": "Está desligada",
+          "fatos": {
+            "cripto": "desligada",
+            "cripto_ok": "sim"
+          }
+        },
+        {
+          "id": "sem_chave",
+          "rotulo": "Ligada, mas ninguém tem a chave",
+          "fatos": {
+            "cripto": "sem_chave",
+            "cripto_ok": "nao"
+          }
+        }
+      ],
+      "naoSei": "Enquanto não souber, trate como ligada. A etapa que apaga o disco fica bloqueada até confirmar.",
+      "fontes": [
+        "ms-bitlocker",
+        "ubuntu-instalar",
+        "ubuntu-bitlocker",
+        "ubuntu-desligar-bitlocker"
+      ]
+    },
+    {
+      "id": "plano_volta",
+      "tipo": "pergunta",
+      "fase": "Preparar",
+      "titulo": "Como voltar atrás",
+      "instrucao": "Se a instalação falhar, como você volta a ter um computador usável? Exemplos: mídia do sistema atual pronta, imagem completa do disco ou o disco antigo guardado.",
+      "porque": "Os arquivos já estão copiados, mas o computador também precisa voltar a funcionar.",
+      "entender": {
+        "conceito": "Atualização do Windows tem a opção Voltar, em Recuperação, por 10 dias. Ela preserva os arquivos, mas remove o que foi instalado depois da atualização. Instalação do zero não tem: só reinstalando ou restaurando uma imagem.",
+        "descarta": "Com plano de volta, um erro custa tempo, não o computador.",
+        "erroComum": "Começar na véspera de uma prova ou entrega."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Tenho um plano",
+          "fatos": {
+            "volta_atras": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Ainda não tenho",
+          "fatos": {
+            "volta_atras": "nao"
+          }
+        }
+      ],
+      "naoSei": "O plano mais simples é criar também um pendrive com a mídia oficial do sistema atual.",
+      "fontes": [
+        "ms-backup",
+        "ms-recuperacao"
+      ]
+    },
+    {
+      "id": "midia_oficial",
+      "tipo": "acao",
+      "fase": "Preparar",
+      "titulo": "Preparar a mídia oficial",
+      "instrucao": "Baixe só do site oficial: Microsoft para Windows, ou site da distribuição para Linux. Crie o pendrive de instalação e escreva nele o nome do sistema.",
+      "observar": "O pendrive foi criado sem erro?",
+      "porque": "Imagem alterada é uma forma comum de instalar vírus junto com o sistema.",
+      "entender": {
+        "conceito": "O pendrive precisa de 8 GB ou mais e será apagado. No Linux, conferir o SHA256 mostra se o arquivo chegou inteiro.",
+        "descarta": "Mídia oficial elimina arquivo corrompido ou adulterado como causa de erro.",
+        "erroComum": "Baixar Windows “ativado” de sites desconhecidos."
+      },
+      "risco": "medio",
+      "alerta": "Tudo no pendrive será apagado. Antes de gravar, confira que ele não é o HD da cópia.",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Mídia pronta",
+          "fatos": {
+            "midia_pronta": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Deu erro",
+          "fatos": {
+            "midia_pronta": "nao"
+          }
+        }
+      ],
+      "naoSei": "Abra o pendrive no computador: deve haver arquivos de instalação dentro.",
+      "semFerramenta": "Sem pendrive, a atualização do Windows pode ser feita direto pelo Windows Update, se o PC for compatível.",
+      "fontes": [
+        "ms-midia",
+        "ubuntu-pendrive"
+      ]
+    },
+    {
+      "id": "testar_live",
+      "tipo": "teste",
+      "fase": "Preparar",
+      "titulo": "Testar o Linux sem instalar",
+      "instrucao": "Inicie pelo pendrive e escolha experimentar, sem instalar. Teste Wi-Fi, som, vídeo e touchpad.",
+      "observar": "Tudo funcionou?",
+      "porque": "Mostra problemas de driver antes de apagar qualquer coisa.",
+      "entender": {
+        "conceito": "No modo de experimentação, o Linux roda do pendrive e não altera o disco, a menos que você mande instalar.",
+        "descarta": "Se tudo funciona, drivers básicos deixam de ser risco.",
+        "erroComum": "Clicar em instalar no lugar de experimentar."
+      },
+      "quando": "so_desejado=linux & midia_pronta=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Funcionou",
+          "fatos": {
+            "teste_live": "ok"
+          }
+        },
+        {
+          "id": "problema",
+          "rotulo": "Algo não funcionou",
+          "fatos": {
+            "teste_live": "problema"
+          }
+        }
+      ],
+      "naoSei": "Se o Windows usa BitLocker, tenha a chave antes de mudar a ordem de inicialização. Teste ao menos o Wi-Fi e o som. São os que mais dão problema.",
+      "fontes": [
+        "ubuntu-testar"
+      ]
+    },
+    {
+      "id": "quantos_discos",
+      "tipo": "pergunta",
+      "fase": "Identificar o disco",
+      "titulo": "Quantos discos existem?",
+      "instrucao": "No Windows, aperte Windows + X e abra Gerenciamento de Disco. Quantos discos aparecem na parte de baixo, sem contar o pendrive?",
+      "porque": "Com mais de um disco, escolher o errado apaga dados que nem faziam parte da troca.",
+      "entender": {
+        "conceito": "Disco e partição são diferentes: C e D podem estar no mesmo disco. A numeração, como Disco 0 e Disco 1, pode mudar entre o Windows e o instalador.",
+        "descarta": "Com um disco só, não há como confundir discos internos.",
+        "erroComum": "Decidir o destino pela ordem em que os discos aparecem."
+      },
+      "risco": "baixo",
+      "alerta": "Só olhe. Não exclua nem formate nada nessa tela.",
+      "respostas": [
+        {
+          "id": "um",
+          "rotulo": "Só um",
+          "fatos": {
+            "qtd_discos": "um"
+          }
+        },
+        {
+          "id": "dois",
+          "rotulo": "Dois ou mais",
+          "fatos": {
+            "qtd_discos": "dois"
+          }
+        }
+      ],
+      "naoSei": "Mande uma foto da parte de baixo do Gerenciamento de Disco.",
+      "foto": "Fotografe o Gerenciamento de Disco inteiro, mostrando tamanhos e nomes.",
+      "fontes": [
+        "ubuntu-instalar"
+      ],
+      "quando": "intencao!=atualizar | so_desejado=linux,outro | so_atual=linux,outro,win_antigo | so_atual=win11 & so_desejado=win10"
+    },
+    {
+      "id": "disco_alvo",
+      "tipo": "pergunta",
+      "fase": "Identificar o disco",
+      "titulo": "Modelo e tamanho do disco de destino",
+      "instrucao": "Escreva o modelo e o tamanho do disco que vai receber o sistema. No Gerenciador de Dispositivos, veja “Unidades de disco”.",
+      "porque": "Modelo e tamanho não mudam no instalador. O número do disco pode mudar.",
+      "entender": {
+        "conceito": "Se os dois discos têm o mesmo tamanho, só o modelo diferencia. Se até o modelo é igual, desligue da tomada e desconecte o disco que não será usado, ou peça ajuda.",
+        "descarta": "Uma identificação por modelo elimina a escolha pela posição na lista.",
+        "erroComum": "Anotar só “o SSD de 480”, quando há dois."
+      },
+      "risco": "baixo",
+      "campoLivre": {
+        "fato": "disco_alvo",
+        "rotulo": "Modelo e tamanho",
+        "exemplo": "Kingston A400, 480 GB"
+      },
+      "respostas": [],
+      "naoSei": "No Linux, abra o programa “Discos”. Sem essa informação, a etapa que apaga continua bloqueada.",
+      "foto": "Fotografe a lista “Unidades de disco” do Gerenciador de Dispositivos.",
+      "fontes": [
+        "ubuntu-instalar"
+      ],
+      "quando": "intencao!=atualizar | so_desejado=linux,outro | so_atual=linux,outro,win_antigo | so_atual=win11 & so_desejado=win10"
+    },
+    {
+      "id": "diferenciar_discos",
+      "tipo": "pergunta",
+      "fase": "Identificar o disco",
+      "titulo": "Dá para diferenciar os discos?",
+      "instrucao": "Compare os discos na lista. O modelo escrito é diferente? Tamanho igual ou parecido não basta para diferenciar.",
+      "porque": "No instalador, dois discos parecidos podem trocar de posição e só um deles pode ser apagado.",
+      "entender": {
+        "conceito": "Alguns instaladores mostram só número e tamanho. A forma mais segura de não errar é deixar ligado apenas o disco de destino.",
+        "descarta": "Com modelos diferentes ou um só disco ligado, a escolha pela posição deixa de existir.",
+        "erroComum": "Confiar que o Disco 0 é sempre o mesmo."
+      },
+      "quando": "qtd_discos=dois & disco_alvo?",
+      "risco": "baixo",
+      "alerta": "Para desconectar um disco interno, desligue e tire o cabo da tomada. Se não tiver segurança para abrir, peça ajuda.",
+      "respostas": [
+        {
+          "id": "diferente",
+          "rotulo": "Sim, os modelos são diferentes",
+          "fatos": {
+            "discos_modelo": "diferente"
+          }
+        },
+        {
+          "id": "desconectado",
+          "rotulo": "Já desconectei o outro disco",
+          "fatos": {
+            "discos_modelo": "desconectado"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "São iguais ou não sei separar",
+          "fatos": {
+            "discos_modelo": "igual"
+          }
+        }
+      ],
+      "naoSei": "Sem diferenciar os discos, a etapa que apaga continua bloqueada.",
+      "foto": "Fotografe a lista de discos com os modelos aparecendo.",
+      "fontes": [
+        "ubuntu-instalar",
+        "ms-reinstalar"
+      ]
+    },
+    {
+      "id": "identificar_disco",
+      "tipo": "verificacao",
+      "fase": "Identificar o disco",
+      "titulo": "Confirmar o disco de destino",
+      "instrucao": "O destino é “{disco_alvo}”. Confira modelo e tamanho de novo no computador. Tudo o que importa nesse disco já está na cópia?",
+      "porque": "É a última conferência antes de escolher o disco no instalador.",
+      "entender": {
+        "conceito": "Desconectar o HD da cópia antes de instalar elimina o risco de apagar a cópia por engano.",
+        "descarta": "Com a confirmação, o risco de apagar o disco errado cai muito, mas olhe de novo no instalador.",
+        "erroComum": "Deixar o HD da cópia ligado durante a instalação."
+      },
+      "quando": "disco_alvo?",
+      "risco": "medio",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Sim, tenho certeza",
+          "fatos": {
+            "disco_identificado": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Ainda tenho dúvida",
+          "fatos": {
+            "disco_identificado": "nao"
+          }
+        }
+      ],
+      "naoSei": "Na dúvida, não avance. Um disco apagado por engano pode não ter volta.",
+      "fontes": [
+        "ubuntu-instalar",
+        "ms-reinstalar"
+      ]
+    },
+    {
+      "id": "atualizar_windows",
+      "tipo": "acao",
+      "fase": "Instalar",
+      "titulo": "Atualizar mantendo os arquivos",
+      "instrucao": "Com o Windows aberto, use o Windows Update ou abra o setup.exe da mídia oficial. Na tela “O que manter”, confirme a opção que mantém arquivos e aplicativos.",
+      "observar": "A atualização terminou?",
+      "porque": "É o caminho que menos mexe nos seus dados.",
+      "entender": {
+        "conceito": "O instalador oferece três opções: manter arquivos e aplicativos, manter só arquivos ou não manter nada. Leia antes de avançar.",
+        "descarta": "Mantendo tudo, não é preciso apagar partições.",
+        "erroComum": "Iniciar pelo pendrive, que leva à instalação do zero."
+      },
+      "quando": "intencao=atualizar & so_desejado=win11 & so_atual!=win_antigo,linux,outro | intencao=atualizar & so_desejado=win10 & so_atual!=win_antigo,linux,outro,win11",
+      "risco": "medio",
+      "alerta": "Mantenha na tomada. Não desligue durante a instalação.",
+      "exige": [
+        {
+          "se": "backup_verificado=sim & p.verificar_backup=sim",
+          "falta": "A cópia ainda não foi aberta e conferida em outro aparelho.",
+          "passo": "verificar_backup"
+        },
+        {
+          "se": "cripto_ok=sim & p.criptografia=com_chave,desligada",
+          "falta": "A chave de recuperação ou a situação da criptografia não foi confirmada.",
+          "passo": "criptografia"
+        }
+      ],
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Terminou",
+          "fatos": {
+            "instalado": "sim"
+          }
+        },
+        {
+          "id": "erro",
+          "rotulo": "Deu erro",
+          "fatos": {
+            "instalado": "erro"
+          }
+        }
+      ],
+      "naoSei": "Se a tela ficar parada por mais de uma hora, fotografe a mensagem antes de mexer.",
+      "foto": "Fotografe a mensagem de erro inteira, com o código.",
+      "fontes": [
+        "ms-reinstalar"
+      ]
+    },
+    {
+      "id": "instalar_apagando",
+      "tipo": "acao",
+      "fase": "Instalar",
+      "titulo": "Instalar em {disco_alvo}",
+      "instrucao": "Desconecte o HD da cópia e inicie pelo pendrive. No instalador, escolha somente “{disco_alvo}”, conferindo modelo e tamanho. Se o modelo não aparecer e houver mais de um disco, cancele.",
+      "observar": "A instalação terminou e pediu para reiniciar?",
+      "porque": "Tudo que era reversível já foi feito. Agora o disco escolhido será alterado.",
+      "entender": {
+        "conceito": "“Apagar disco e instalar” usa o disco inteiro. “Instalar ao lado” mantém o sistema atual, mas ainda altera as partições e exige BitLocker desligado nesse disco. As duas exigem cópia conferida.",
+        "descarta": "Se o instalador não mostrar o modelo esperado, pare. O disco certo não está visível.",
+        "erroComum": "Apertar avançar no disco que já veio marcado."
+      },
+      "quando": "intencao!=atualizar | so_desejado=linux,outro | so_atual=linux,outro,win_antigo | so_atual=win11 & so_desejado=win10",
+      "risco": "alto",
+      "irreversivel": true,
+      "exige": [
+        {
+          "se": "backup_feito=sim & p.fazer_backup=sim",
+          "falta": "A cópia dos arquivos ainda não foi feita.",
+          "passo": "fazer_backup"
+        },
+        {
+          "se": "backup_verificado=sim & p.verificar_backup=sim",
+          "falta": "A cópia ainda não foi aberta e conferida em outro aparelho.",
+          "passo": "verificar_backup"
+        },
+        {
+          "se": "cripto_ok=sim & p.criptografia=com_chave,desligada",
+          "falta": "A chave de recuperação ou a situação da criptografia não foi confirmada.",
+          "passo": "criptografia"
+        },
+        {
+          "se": "disco_identificado=sim & p.identificar_disco=sim",
+          "falta": "O disco de destino ainda não foi identificado com certeza.",
+          "passo": "identificar_disco"
+        },
+        {
+          "se": "midia_pronta=sim & p.midia_oficial=sim",
+          "falta": "A mídia oficial de instalação ainda não está pronta.",
+          "passo": "midia_oficial"
+        },
+        {
+          "se": "volta_atras=sim & p.plano_volta=sim",
+          "falta": "Falta definir como voltar atrás se algo der errado.",
+          "passo": "plano_volta"
+        },
+        {
+          "se": "intencao!=dual | cripto=desligada | qtd_discos=dois",
+          "falta": "Para ter dois sistemas no mesmo disco, o BitLocker precisa estar desligado antes. Com ele ligado, o instalador do Linux não consegue instalar ao lado sem perda de dados. Com a cópia pronta, desligue em Configurações, Privacidade e segurança, Criptografia do dispositivo. Espere terminar, reinicie e corrija a resposta para “Está desligada”.",
+          "passo": "criptografia"
+        },
+        {
+          "se": "disco_saude=ok & p.saude_disco=ok",
+          "falta": "Falta confirmar que o disco não dá sinais de falha.",
+          "passo": "saude_disco"
+        },
+        {
+          "se": "compat=sim & p.compatibilidade=sim",
+          "falta": "Falta confirmar que o computador atende ao sistema novo.",
+          "passo": "compatibilidade"
+        },
+        {
+          "se": "qtd_discos=um | discos_modelo=diferente,desconectado & p.diferenciar_discos=diferente,desconectado",
+          "falta": "Há mais de um disco e eles ainda não foram diferenciados. Se os modelos são iguais, desconecte o que não será usado ou peça ajuda.",
+          "passo": "diferenciar_discos"
+        },
+        {
+          "se": "p.quantos_discos=um,dois",
+          "falta": "Falta contar quantos discos existem.",
+          "passo": "quantos_discos"
+        },
+        {
+          "se": "intencao!=migrar | qtd_discos=dois | discos_modelo=desconectado",
+          "falta": "Para passar para outro disco, o disco novo precisa aparecer no computador. Agora só há um.",
+          "passo": "quantos_discos"
+        }
+      ],
+      "impacto": "Os dados do disco escolhido podem ser apagados. Depois disso, só a cópia traz os arquivos de volta.",
+      "recuperacao": "Se algo falhar, use a mídia do sistema anterior ou a imagem do disco, e copie os arquivos de volta. Se escolher o disco errado, desligue e procure recuperação de dados, sem gravar mais nada.",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Terminou",
+          "fatos": {
+            "instalado": "sim"
+          }
+        },
+        {
+          "id": "erro",
+          "rotulo": "Deu erro",
+          "fatos": {
+            "instalado": "erro"
+          }
+        }
+      ],
+      "naoSei": "Se a dúvida é qual disco escolher, cancele o instalador. Cancelar antes de confirmar não apaga nada.",
+      "foto": "Fotografe a tela de escolha do disco antes de confirmar.",
+      "fontes": [
+        "ms-reinstalar",
+        "ubuntu-instalar",
+        "ubuntu-bitlocker"
+      ]
+    },
+    {
+      "id": "conferir_inicio",
+      "tipo": "verificacao",
+      "fase": "Conferir",
+      "titulo": "O computador inicia sozinho?",
+      "instrucao": "Tire o pendrive e reinicie. O sistema novo abriu?",
+      "porque": "Mostra que a inicialização foi gravada no disco certo.",
+      "entender": {
+        "conceito": "Com o pendrive ligado, você pode estar iniciando por ele sem perceber.",
+        "descarta": "Iniciar sem pendrive elimina falha de inicialização.",
+        "erroComum": "Guardar o pendrive só depois de entregar o computador."
+      },
+      "quando": "instalado=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Sim",
+          "fatos": {
+            "inicia": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Não",
+          "fatos": {
+            "inicia": "nao"
+          }
+        }
+      ],
+      "naoSei": "Se voltar ao instalador, o pendrive ainda está ligado ou vem primeiro na ordem de inicialização.",
+      "fontes": [
+        "ubuntu-instalar"
+      ]
+    },
+    {
+      "id": "conferir_arquivos",
+      "tipo": "verificacao",
+      "fase": "Conferir",
+      "titulo": "Os arquivos estão aqui?",
+      "instrucao": "Se instalou do zero, copie os arquivos de volta, sem apagar a cópia. Se só atualizou, veja se eles continuam no lugar. Abra alguns de cada pasta.",
+      "porque": "Este era o objetivo do serviço.",
+      "entender": {
+        "conceito": "Mantenha a cópia por algumas semanas. O que faltou costuma aparecer depois.",
+        "descarta": "Arquivos abrindo confirmam que a restauração deu certo.",
+        "erroComum": "Mover em vez de copiar, ficando sem cópia nenhuma."
+      },
+      "quando": "inicia=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Sim",
+          "fatos": {
+            "arquivos_ok": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Não",
+          "fatos": {
+            "arquivos_ok": "nao"
+          }
+        }
+      ],
+      "naoSei": "Peça ao dono para abrir os três arquivos mais importantes.",
+      "fontes": [
+        "ms-backup"
+      ]
+    },
+    {
+      "id": "conferir_basico",
+      "tipo": "verificacao",
+      "fase": "Conferir",
+      "titulo": "Rede, áudio e vídeo",
+      "instrucao": "Abra um vídeo na internet. A rede conectou, o som saiu e a imagem está na resolução certa?",
+      "porque": "Um vídeo testa os três de uma vez.",
+      "entender": {
+        "conceito": "Imagem esticada ou limitada costuma ser falta de driver de vídeo.",
+        "descarta": "Tudo funcionando descarta os drivers mais críticos como pendência.",
+        "erroComum": "Conferir só se a internet abre."
+      },
+      "quando": "inicia=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Tudo funciona",
+          "fatos": {
+            "rede_audio_video": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Algo falhou",
+          "fatos": {
+            "rede_audio_video": "nao"
+          }
+        }
+      ],
+      "naoSei": "Teste um por vez: abra um site, toque uma música e veja a resolução nas configurações de tela.",
+      "fontes": []
+    },
+    {
+      "id": "conferir_drivers",
+      "tipo": "verificacao",
+      "fase": "Conferir",
+      "titulo": "Drivers e atualizações",
+      "instrucao": "Rode as atualizações do sistema até não sobrar nenhuma. No Windows, veja se há algum item com aviso amarelo no Gerenciador de Dispositivos.",
+      "porque": "Sistema novo sem atualização começa com falhas já conhecidas.",
+      "entender": {
+        "conceito": "Baixe drivers só do Windows Update ou do fabricante do computador ou da peça.",
+        "descarta": "Sem avisos amarelos, não há peça sem driver.",
+        "erroComum": "Instalar programas que prometem atualizar todos os drivers."
+      },
+      "quando": "inicia=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Tudo atualizado",
+          "fatos": {
+            "drivers_ok": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Há pendências",
+          "fatos": {
+            "drivers_ok": "nao"
+          }
+        }
+      ],
+      "naoSei": "No Linux, abra o programa de atualizações da distribuição.",
+      "foto": "Fotografe o Gerenciador de Dispositivos com os avisos aparecendo.",
+      "fontes": [
+        "ms-reinstalar"
+      ]
+    },
+    {
+      "id": "fechamento",
+      "tipo": "verificacao",
+      "fase": "Conferir",
+      "titulo": "Entregar o computador",
+      "instrucao": "O dono abriu os próprios arquivos e programas e confirmou que está tudo certo?",
+      "porque": "Quem usa o computador percebe faltas que o técnico não vê.",
+      "entender": {
+        "conceito": "A entrega faz parte do serviço. Explique o que mudou e onde está a cópia.",
+        "descarta": "A confirmação do dono encerra o objetivo combinado.",
+        "erroComum": "Apagar a cópia no mesmo dia."
+      },
+      "quando": "inicia? & arquivos_ok? & rede_audio_video? & drivers_ok?",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Sim, tudo certo",
+          "fatos": {
+            "verificacao_final": "ok"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Falta alguma coisa",
+          "fatos": {
+            "verificacao_final": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Deixe o atendimento aberto até o dono testar.",
+      "fontes": []
+    }
+  ],
+  "desfechos": [
+    {
+      "id": "preservar_dados",
+      "quando": "disco_saude=suspeito & backup_verificado!=sim",
+      "situacao": "encaminhar",
+      "titulo": "Pare a troca e salve os dados primeiro",
+      "texto": "O disco dá sinais de falha e não há cópia conferida. Não instale, não formate e não rode reparos nele. Se os arquivos são importantes, desligue e avalie recuperação especializada.",
+      "paraDono": "O disco pode estar falhando. Antes de trocar o sistema, precisamos salvar seus arquivos. Usar o computador agora pode piorar.",
+      "pendencias": [
+        "Decidir com o dono se os dados valem uma recuperação especializada.",
+        "Copiar primeiro o mais importante, se o disco ainda responder.",
+        "Instalar o sistema novo em outro disco."
+      ]
+    },
+    {
+      "id": "disco_avaliar",
+      "quando": "disco_saude=suspeito & backup_verificado=sim",
+      "situacao": "encaminhar",
+      "titulo": "A cópia está segura, mas não instale nesse disco",
+      "texto": "O disco dá sinais de falha. Um sistema novo nele pode parar a qualquer momento. Avalie o disco com o teste do fabricante ou troque por outro antes de instalar.",
+      "paraDono": "Seus arquivos já estão copiados. O disco parece estar falhando, então o sistema novo deve ir para um disco confiável.",
+      "pendencias": [
+        "Manter a cópia guardada.",
+        "Testar o disco com a ferramenta do fabricante.",
+        "Recomeçar este guia com o disco de destino saudável."
+      ]
+    },
+    {
+      "id": "intencao_indefinida",
+      "quando": "p.intencao=nao_sei & !intencao?",
+      "situacao": "encaminhar",
+      "titulo": "Decida o resultado antes de mexer",
+      "texto": "Sem saber se é para manter tudo ou começar do zero, este guia não segue para a instalação. Se só quer a versão nova do Windows e o computador vai bem, atualizar é o caminho que preserva arquivos e aplicativos. Corrija a resposta quando decidir.",
+      "paraDono": "Ainda não mexi no sistema. Primeiro precisamos decidir juntos o que você quer manter.",
+      "pendencias": [
+        "Perguntar ao dono o que não pode sumir: arquivos, programas ou os dois.",
+        "Fazer a cópia dos arquivos enquanto decide. Ela serve em qualquer caminho."
+      ]
+    },
+    {
+      "id": "programa_essencial",
+      "quando": "programas=nao & intencao!=atualizar",
+      "situacao": "encaminhar",
+      "titulo": "Resolva o programa essencial antes",
+      "texto": "Falta um programa que não pode faltar. Instalar do zero agora deixaria o computador sem ele. Nada foi apagado. Corrija a resposta quando houver uma solução.",
+      "paraDono": "Um programa que você precisa ainda não tem solução no sistema novo. Por isso não apaguei nada.",
+      "pendencias": [
+        "Procurar no site do programa a versão para o sistema novo e a forma de reativar a licença.",
+        "Se não houver solução, manter o sistema atual ou usar outro disco."
+      ]
+    },
+    {
+      "id": "nao_compativel",
+      "quando": "compat=nao",
+      "situacao": "encaminhar",
+      "titulo": "O sistema escolhido não atende este computador",
+      "texto": "Não siga para a instalação. As opções são pedir ajuda para ativar um recurso desligado, como TPM na BIOS, escolher outro sistema ou manter o atual com atualizações.",
+      "paraDono": "Este computador não atende aos requisitos do sistema escolhido. Há alternativas seguras sem comprar outro agora.",
+      "pendencias": [
+        "Antes de mudar TPM ou Inicialização Segura na BIOS, confirmar a chave de recuperação do BitLocker e a cópia dos arquivos.",
+        "Conferir se TPM 2.0 e Inicialização Segura existem, mas estão desligados.",
+        "Avaliar Linux ou as atualizações estendidas do Windows 10, se elegível."
+      ]
+    },
+    {
+      "id": "live_problema",
+      "quando": "teste_live=problema",
+      "situacao": "encaminhar",
+      "titulo": "Resolva o driver antes de instalar",
+      "texto": "Algo não funcionou no teste pelo pendrive. Nada foi apagado. Pesquise a peça e a versão do Linux antes de continuar.",
+      "paraDono": "Testei sem instalar e uma parte não funcionou. Seus arquivos continuam como estavam.",
+      "pendencias": [
+        "Identificar a peça que falhou.",
+        "Testar outra versão ou distribuição."
+      ]
+    },
+    {
+      "id": "instalacao_pausada",
+      "quando": "p.instalar_apagando=nao_sei & !instalado? | p.atualizar_windows=nao_sei & !instalado?",
+      "situacao": "encaminhar",
+      "titulo": "Instalação em pausa",
+      "texto": "Se você ainda não confirmou o disco, cancele: nada foi apagado. Se a instalação já começou, não desligue; fotografe a tela e espere. Quando souber o resultado, corrija a resposta no histórico.",
+      "paraDono": "A instalação está em pausa. Sua cópia dos arquivos já foi conferida.",
+      "pendencias": [
+        "Fotografar a tela atual.",
+        "Corrigir a resposta da etapa de instalação para continuar."
+      ]
+    },
+    {
+      "id": "erro_instalacao",
+      "quando": "instalado=erro | inicia=nao",
+      "situacao": "continuar",
+      "titulo": "A instalação não terminou bem",
+      "texto": "Não repita a instalação às cegas. Anote o código de erro. Se o computador não inicia, continue no guia de falha de boot. Seus arquivos estão na cópia.",
+      "paraDono": "A instalação teve um erro. Seus arquivos estão a salvo na cópia que conferimos.",
+      "seguirPara": "falha-de-boot"
+    },
+    {
+      "id": "concluida",
+      "quando": "verificacao_final=ok & arquivos_ok=sim & rede_audio_video=sim & drivers_ok=sim",
+      "situacao": "concluida",
+      "titulo": "Sistema trocado e conferido",
+      "texto": "O computador inicia, os arquivos abrem e os itens básicos funcionam.",
+      "paraDono": "Seu computador está com o sistema novo e seus arquivos foram conferidos. Guarde a cópia por algumas semanas.",
+      "pendencias": [
+        "Guardar a cópia por ao menos 30 dias."
+      ]
+    },
+    {
+      "id": "concluida_pendente",
+      "quando": "verificacao_final?",
+      "situacao": "encaminhar",
+      "titulo": "Sistema instalado, com pendências",
+      "texto": "A instalação terminou, mas ainda há item falhando na conferência. Não apague a cópia.",
+      "paraDono": "O sistema novo está instalado, mas ainda falta acertar alguns itens.",
+      "pendencias": [
+        "Rever os itens da fase Conferir marcados com “Não”.",
+        "Manter a cópia até tudo ficar certo."
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "id": "ms-reinstalar",
+      "titulo": "Reinstalar o Windows com a mídia de instalação",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/deployment/install-upgrade/reinstall-windows-with-the-installation-media",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-midia",
+      "titulo": "Baixar o Windows 11",
+      "responsavel": "Microsoft",
+      "url": "https://www.microsoft.com/pt-br/software-download/windows11",
+      "aplicaA": "Windows 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-requisitos",
+      "titulo": "Requisitos de sistema e especificações do Windows 11",
+      "responsavel": "Microsoft",
+      "url": "https://www.microsoft.com/pt-br/windows/windows-11-specifications",
+      "aplicaA": "Windows 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-fim-suporte",
+      "titulo": "Fim do suporte para o Windows 10, Windows 8.1 e Windows 7",
+      "responsavel": "Microsoft",
+      "url": "https://www.microsoft.com/pt-br/windows/end-of-support",
+      "aplicaA": "Windows 7, 8.1 e 10",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-bitlocker",
+      "titulo": "Encontre a sua chave de recuperação BitLocker",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-pt/windows/encontre-a-sua-chave-de-recupera%C3%A7%C3%A3o-bitlocker-6b71ad27-0b89-ea08-f143-056f5ab347d6",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-backup",
+      "titulo": "Backup, restauração e recuperação no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/backup-restore-and-recovery-in-windows",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ubuntu-instalar",
+      "titulo": "Install Ubuntu Desktop",
+      "responsavel": "Canonical",
+      "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/install-ubuntu-desktop/",
+      "aplicaA": "Ubuntu Desktop, versão atual",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ubuntu-testar",
+      "titulo": "Try Ubuntu Desktop",
+      "responsavel": "Canonical",
+      "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/try-ubuntu-desktop/",
+      "aplicaA": "Ubuntu Desktop, versão atual",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ubuntu-pendrive",
+      "titulo": "Create a bootable USB stick",
+      "responsavel": "Canonical",
+      "url": "https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/",
+      "aplicaA": "Ubuntu Desktop, versão atual",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ubuntu-bitlocker",
+      "titulo": "BitLocker during Ubuntu installation",
+      "responsavel": "Canonical",
+      "url": "https://ubuntu.com/desktop/docs/en/latest/reference/bitlocker-during-ubuntu-installation/",
+      "aplicaA": "Ubuntu Desktop em computador com Windows e BitLocker",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-recuperacao",
+      "titulo": "Recovery options in Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ubuntu-desligar-bitlocker",
+      "titulo": "Turn off BitLocker in Windows",
+      "responsavel": "Canonical",
+      "url": "https://ubuntu.com/desktop/docs/en/latest/how-to/turn-off-bitlocker-in-windows/",
+      "aplicaA": "Windows 11 e versões anteriores, antes de instalar o Ubuntu",
+      "consultadoEm": "2026-12-26"
+    }
+  ],
+  "revisao": {
+    "situacao": "pendente",
+    "revisor": "Dois agentes de revisão (IA), sem revisão humana",
+    "em": "2026-12-26",
+    "observacoes": "Doze exigências antes de apagar, e as de segurança só valem se a pessoa respondeu ao passo. Pendências: reconfirmar o destino quando o texto do disco é corrigido (motor) e uma pessoa testar a instalação, com e sem BitLocker. Não cobre clonagem."
+  }
+}

@@ -1,0 +1,1266 @@
+{
+  "id": "problemas-de-driver",
+  "versao": 1,
+  "atualizadoEm": "2026-12-26",
+  "titulo": "Problema de driver",
+  "tipo": "falha",
+  "resumo": "Descobre se falta driver, se o driver está errado ou se a peça falhou, e corrige pelo caminho oficial, com volta garantida.",
+  "sintomas": [
+    "sem driver",
+    "driver desatualizado",
+    "dispositivo desconhecido",
+    "triângulo amarelo no gerenciador de dispositivos",
+    "parou de funcionar depois da atualização",
+    "formatei e ficou sem som",
+    "formatei e ficou sem wifi",
+    "a tela apaga quando o windows carrega",
+    "tela preta depois de atualizar o driver de vídeo",
+    "placa de vídeo não reconhecida",
+    "resolução da tela ficou errada",
+    "instalei o driver errado"
+  ],
+  "componentes": [
+    "driver",
+    "placa de vídeo",
+    "placa de rede",
+    "som",
+    "USB",
+    "Gerenciador de Dispositivos"
+  ],
+  "codigos": [
+    "Código 1",
+    "Código 10",
+    "Código 22",
+    "Código 28",
+    "Código 31",
+    "Código 39",
+    "Código 43",
+    "Código 45",
+    "Código 52",
+    "Dispositivo desconhecido"
+  ],
+  "risco": "medio",
+  "precisaModelo": "Driver depende do modelo exato e da versão do Windows. Em notebook, use o modelo do notebook. Em PC montado, use o da placa-mãe ou o da placa de vídeo.",
+  "preRequisitos": [
+    "Ter acesso de administrador, com o dono presente.",
+    "Saber a versão do Windows ou do Linux."
+  ],
+  "ferramentas": [
+    "Opcional: pendrive e outro computador, se o PC estiver sem internet"
+  ],
+  "criteriosDeParada": [
+    "Não use “atualizadores de driver” nem pacotes de sites desconhecidos.",
+    "Se o Windows pedir uma chave do BitLocker que ninguém tem, pare e encontre a chave antes.",
+    "Cheiro de queimado ou peça muito quente não é problema de driver: desligue."
+  ],
+  "verificacaoFinal": [
+    "O dispositivo funciona depois de reiniciar.",
+    "O Gerenciador de Dispositivos não mostra aviso nele.",
+    "Nenhum outro dispositivo parou de funcionar."
+  ],
+  "enquanto": "resolvido!=sim",
+  "fatos": {
+    "sintoma": {
+      "rotulo": "O que acontece",
+      "valores": {
+        "nao_funciona": "Um dispositivo não funciona ou não é reconhecido",
+        "apos_atualizacao": "Parou depois de atualizar o Windows ou o driver",
+        "tela_apaga": "A tela apaga quando o Windows carrega"
+      }
+    },
+    "sistema": {
+      "rotulo": "Sistema",
+      "valores": {
+        "windows": "Windows",
+        "linux": "Linux"
+      }
+    },
+    "modo_seguro": {
+      "rotulo": "Imagem no modo de segurança",
+      "valores": {
+        "com_imagem": "A imagem aparece",
+        "continua_preta": "Continua sem imagem",
+        "nao_entrou": "Não foi possível entrar"
+      }
+    },
+    "dispositivo": {
+      "rotulo": "Dispositivo com problema",
+      "valores": {
+        "video": "Vídeo",
+        "rede": "Rede ou Wi-Fi",
+        "audio": "Som",
+        "desconhecido": "Dispositivo desconhecido",
+        "outro": "Outro",
+        "nao_aparece": "Não aparece na lista"
+      }
+    },
+    "codigo": {
+      "rotulo": "Código do dispositivo",
+      "valores": {
+        "c28": "Código 28: sem driver",
+        "c22": "Código 22: desativado",
+        "c43": "Código 43: o dispositivo informou falha",
+        "c10": "Código 10: não consegue iniciar",
+        "c45": "Código 45: não está conectado",
+        "outro": "Outro código",
+        "nenhum": "Sem código, diz que funciona"
+      }
+    },
+    "ativar": {
+      "rotulo": "Ativar o dispositivo",
+      "valores": {
+        "voltou": "Voltou a funcionar",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "ponto": {
+      "rotulo": "Ponto de restauração",
+      "valores": {
+        "criado": "Criado",
+        "nao_deu": "Não foi possível criar"
+      }
+    },
+    "reverter": {
+      "rotulo": "Reverter o driver",
+      "valores": {
+        "voltou": "Voltou a funcionar",
+        "sem_mudanca": "Revertido, sem mudança",
+        "indisponivel": "Botão apagado"
+      }
+    },
+    "update": {
+      "rotulo": "Drivers do Windows Update",
+      "valores": {
+        "voltou": "Voltou a funcionar",
+        "sem_mudanca": "Instalado, sem mudança",
+        "nada": "Nenhum driver oferecido"
+      }
+    },
+    "fabricante": {
+      "rotulo": "Driver do fabricante",
+      "valores": {
+        "voltou": "Voltou a funcionar",
+        "sem_mudanca": "Sem mudança",
+        "nao_deu": "Não achei ou não consegui instalar"
+      }
+    },
+    "restauracao": {
+      "rotulo": "Restauração do Sistema",
+      "valores": {
+        "voltou": "Voltou a funcionar",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "linux_lista": {
+      "rotulo": "Drivers encontrados no Ubuntu",
+      "valores": {
+        "ha": "Há driver na lista",
+        "nada": "Lista vazia",
+        "outro_linux": "Comando não existe"
+      }
+    },
+    "linux_driver": {
+      "rotulo": "Driver adicional no Linux",
+      "valores": {
+        "voltou": "Voltou a funcionar",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "correcao": {
+      "rotulo": "O que resolveu",
+      "valores": {
+        "ativar": "Ativar o dispositivo",
+        "reverter": "Reverter o driver",
+        "update": "Driver do Windows Update",
+        "fabricante": "Driver do fabricante",
+        "restauracao": "Restauração do Sistema",
+        "linux": "Driver adicional do Ubuntu",
+        "desinstalar": "Remoção do driver de vídeo"
+      }
+    },
+    "resolvido": {
+      "rotulo": "Problema",
+      "valores": {
+        "sim": "Parou"
+      }
+    },
+    "verificacao_final": {
+      "rotulo": "Verificação final",
+      "valores": {
+        "ok": "Funcionando",
+        "falhou": "Falhou de novo"
+      }
+    },
+    "desinstalar": {
+      "rotulo": "Driver de vídeo removido",
+      "valores": {
+        "voltou": "Imagem voltou",
+        "sem_mudanca": "Sem mudança"
+      }
+    }
+  },
+  "extratores": [
+    {
+      "padrao": "(formatei|instalei o windows|reinstalei).{0,40}(sem|nao) |sem driver|dispositivo desconhecido|(nao (reconhece|detecta))",
+      "fatos": {
+        "sintoma": "nao_funciona"
+      }
+    },
+    {
+      "padrao": "(depois|apos|desde).{0,20}(atualiz|update|driver novo)|atualizei.{0,30}(parou|nao (funciona|pega)|sumiu)",
+      "fatos": {
+        "sintoma": "apos_atualizacao"
+      }
+    },
+    {
+      "padrao": "(tela|imagem|monitor|video).{0,30}(apaga|some|preta|preto|sem imagem|desliga).{0,40}(windows|carrega|logo|area de trabalho|entra)|(logo|windows).{0,40}(tela (fica |ficou )?(preta|apagada)|tela (apaga|some)|fica (tudo )?preto|sem imagem)",
+      "fatos": {
+        "sintoma": "tela_apaga",
+        "dispositivo": "video"
+      }
+    },
+    {
+      "padrao": "sem (som|audio)|(som|audio).{0,15}(nao (funciona|sai|pega)|parou|sumiu)",
+      "fatos": {
+        "dispositivo": "audio"
+      }
+    },
+    {
+      "padrao": "sem (wi-?fi|rede|internet)|(wi-?fi|placa de rede).{0,15}(nao (funciona|aparece|pega)|parou|sumiu)",
+      "fatos": {
+        "dispositivo": "rede"
+      }
+    },
+    {
+      "padrao": "placa de video.{0,20}(nao|parou|sumiu)|resolucao.{0,15}(errada|baixa|ruim|esticada)",
+      "fatos": {
+        "dispositivo": "video"
+      }
+    },
+    {
+      "padrao": "dispositivo desconhecido",
+      "fatos": {
+        "dispositivo": "desconhecido"
+      }
+    },
+    {
+      "padrao": "codigo 28\\b",
+      "fatos": {
+        "codigo": "c28"
+      }
+    },
+    {
+      "padrao": "codigo 22\\b",
+      "fatos": {
+        "codigo": "c22"
+      }
+    },
+    {
+      "padrao": "codigo 43\\b",
+      "fatos": {
+        "codigo": "c43"
+      }
+    },
+    {
+      "padrao": "codigo 10\\b",
+      "fatos": {
+        "codigo": "c10"
+      }
+    },
+    {
+      "padrao": "codigo 45\\b",
+      "fatos": {
+        "codigo": "c45"
+      }
+    },
+    {
+      "padrao": "(?<!nao )(reverti|voltei) (o |a |para o |para a )?(driver|versao)(?!(?:(?!\\bnao\\b).){0,40}(voltou|resolveu|funcionou|melhorou|parou))",
+      "fatos": {
+        "reverter": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "(?<!nao )(baixei|instalei).{0,25}(site (do|da) (fabricante|dell|hp|lenovo|asus|acer|nvidia|amd|intel))(?!(?:(?!\\bnao\\b).){0,40}(voltou|resolveu|funcionou|melhorou|parou))",
+      "fatos": {
+        "fabricante": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "\\bwindows\\b",
+      "fatos": {
+        "sistema": "windows"
+      }
+    },
+    {
+      "padrao": "\\b(linux|ubuntu|debian|fedora|mint)\\b",
+      "fatos": {
+        "sistema": "linux"
+      }
+    }
+  ],
+  "hipoteses": [
+    {
+      "id": "ausente",
+      "titulo": "Driver ausente ou errado",
+      "peso": 4,
+      "aFavor": [
+        {
+          "se": "codigo=c28",
+          "texto": "O Windows diz que não há driver instalado."
+        },
+        {
+          "se": "dispositivo=desconhecido",
+          "texto": "O Windows vê a peça, mas não sabe o que é."
+        },
+        {
+          "se": "linux_lista=ha",
+          "texto": "O Ubuntu encontrou um driver para instalar."
+        }
+      ],
+      "contra": [
+        {
+          "se": "fabricante=sem_mudanca",
+          "texto": "O driver oficial não mudou nada."
+        },
+        {
+          "se": "codigo=c22",
+          "texto": "O dispositivo está só desativado."
+        }
+      ],
+      "descartada": "fabricante=sem_mudanca & update=sem_mudanca,nada",
+      "provavel": "codigo=c28 | dispositivo=desconhecido",
+      "confirmada": "correcao=update,fabricante,linux & verificacao_final!=falhou"
+    },
+    {
+      "id": "atualizacao",
+      "titulo": "Driver em uso com defeito ou incompatível",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "sintoma=apos_atualizacao",
+          "texto": "A falha começou depois de uma atualização."
+        },
+        {
+          "se": "modo_seguro=com_imagem",
+          "texto": "Com o vídeo básico do modo de segurança, a imagem aparece."
+        }
+      ],
+      "contra": [
+        {
+          "se": "reverter=sem_mudanca",
+          "texto": "Voltar o driver não mudou nada."
+        },
+        {
+          "se": "modo_seguro=continua_preta",
+          "texto": "A imagem falta mesmo com o vídeo básico."
+        }
+      ],
+      "descartada": "reverter=sem_mudanca | modo_seguro=continua_preta",
+      "provavel": "modo_seguro=com_imagem",
+      "confirmada": "correcao=reverter,desinstalar & verificacao_final!=falhou"
+    },
+    {
+      "id": "desativado",
+      "titulo": "Dispositivo desativado ou desconectado",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "codigo=c22",
+          "texto": "O código 22 quer dizer desativado."
+        },
+        {
+          "se": "codigo=c45",
+          "texto": "O código 45 quer dizer que o aparelho não está conectado."
+        }
+      ],
+      "contra": [
+        {
+          "se": "codigo=c28,c43,c10",
+          "texto": "O código aponta para outra situação."
+        },
+        {
+          "se": "ativar=sem_mudanca",
+          "texto": "Ativar não resolveu."
+        }
+      ],
+      "descartada": "codigo=c28,c43,c10,outro,nenhum | ativar=sem_mudanca | sintoma=tela_apaga",
+      "provavel": "codigo=c22,c45",
+      "confirmada": "correcao=ativar & verificacao_final!=falhou"
+    },
+    {
+      "id": "peca",
+      "titulo": "Defeito ou mau contato na própria peça",
+      "peso": 1,
+      "aFavor": [
+        {
+          "se": "codigo=c43,c10",
+          "texto": "O dispositivo informou falha ou não conseguiu iniciar."
+        },
+        {
+          "se": "dispositivo=nao_aparece",
+          "texto": "A peça nem aparece na lista."
+        },
+        {
+          "se": "fabricante=sem_mudanca",
+          "texto": "O driver oficial não resolveu."
+        },
+        {
+          "se": "modo_seguro=continua_preta",
+          "texto": "Falta imagem mesmo com o vídeo básico."
+        }
+      ],
+      "contra": [
+        {
+          "se": "modo_seguro=com_imagem",
+          "texto": "A peça mostra imagem com o driver básico."
+        }
+      ],
+      "descartada": "correcao? & verificacao_final=ok",
+      "provavel": "codigo=c43 & fabricante=sem_mudanca"
+    }
+  ],
+  "passos": [
+    {
+      "id": "o_que_acontece",
+      "tipo": "pergunta",
+      "titulo": "O que está acontecendo",
+      "instrucao": "Qual frase descreve melhor o problema?",
+      "porque": "Driver que falta, driver que piorou e tela que apaga pedem caminhos diferentes.",
+      "entender": {
+        "conceito": "Driver é o tradutor entre o sistema e uma peça. Sem ele, a peça pode estar boa e mesmo assim não funcionar.",
+        "descarta": "Se funcionava ontem, driver ausente fica menos provável.",
+        "erroComum": "Chamar todo defeito de “driver desatualizado”."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "nao_funciona",
+          "rotulo": "Algo não funciona ou não é reconhecido",
+          "fatos": {
+            "sintoma": "nao_funciona"
+          }
+        },
+        {
+          "id": "atualizou",
+          "rotulo": "Parou depois de uma atualização",
+          "fatos": {
+            "sintoma": "apos_atualizacao"
+          }
+        },
+        {
+          "id": "tela",
+          "rotulo": "A tela apaga quando o Windows carrega",
+          "fatos": {
+            "sintoma": "tela_apaga",
+            "dispositivo": "video"
+          }
+        },
+        {
+          "id": "linux",
+          "rotulo": "O computador usa Linux",
+          "fatos": {
+            "sistema": "linux"
+          }
+        }
+      ],
+      "naoSei": "Pense no que parou: som, Wi-Fi, imagem ou outro aparelho. O próximo passo ajuda a achar o nome.",
+      "fontes": [
+        "ms-driver"
+      ]
+    },
+    {
+      "id": "modo_seguro",
+      "tipo": "teste",
+      "titulo": "Entrar no modo de segurança",
+      "instrucao": "Quando o logo aparecer, segure o botão até desligar. Repita até surgir o menu azul. Escolha Solucionar problemas, Opções avançadas, Configurações de inicialização, Reiniciar e aperte 5.",
+      "observar": "A imagem aparece e fica?",
+      "porque": "Esse modo carrega o mínimo de drivers. Se a imagem ficar, a suspeita cai sobre o driver de vídeo.",
+      "entender": {
+        "conceito": "A tela fica com letras grandes e fundo preto. Isso é normal ali.",
+        "descarta": "Imagem estável mostra que tela e cabo levam a imagem básica. A placa de vídeo ainda pode falhar só com o driver completo.",
+        "erroComum": "Desligar à força durante uma atualização em andamento."
+      },
+      "quando": "sintoma=tela_apaga & sistema!=linux",
+      "risco": "medio",
+      "alerta": "O Windows pode pedir a chave do BitLocker, que só o dono deve digitar. Se a tela disser que está atualizando, espere.",
+      "respostas": [
+        {
+          "id": "imagem",
+          "rotulo": "Sim, a imagem aparece",
+          "fatos": {
+            "modo_seguro": "com_imagem"
+          }
+        },
+        {
+          "id": "preta",
+          "rotulo": "Entrou, mas continua sem imagem",
+          "fatos": {
+            "modo_seguro": "continua_preta"
+          }
+        },
+        {
+          "id": "nao_entrou",
+          "rotulo": "O menu não apareceu ou deu erro",
+          "fatos": {
+            "modo_seguro": "nao_entrou"
+          }
+        }
+      ],
+      "naoSei": "O menu costuma surgir na terceira tentativa. Se o Windows abrir em outra tela, segure Shift e clique em Reiniciar.",
+      "foto": "Fotografe o menu de recuperação ou a tela em que parou.",
+      "fontes": [
+        "ms-tela-branca",
+        "ms-winre",
+        "ms-modo-seguro"
+      ]
+    },
+    {
+      "id": "achar_dispositivo",
+      "tipo": "teste",
+      "titulo": "Achar o dispositivo na lista",
+      "instrucao": "Clique com o botão direito em Iniciar e abra o Gerenciador de Dispositivos. Procure um triângulo amarelo ou “Outros dispositivos”.",
+      "observar": "Qual item tem aviso, ou qual é o que não funciona?",
+      "porque": "Aqui o Windows mostra quais peças ele enxerga e quais têm problema.",
+      "entender": {
+        "conceito": "A lista é dividida por tipo. O triângulo amarelo marca só o item com problema.",
+        "descarta": "Peça que não aparece pode estar solta, desligada na BIOS ou com defeito. Antes, procure em “Outros dispositivos”.",
+        "erroComum": "Mexer em itens sem aviso “para garantir”."
+      },
+      "quando": "sistema!=linux & sintoma!=tela_apaga",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "video",
+          "rotulo": "Vídeo (Adaptadores de vídeo)",
+          "fatos": {
+            "dispositivo": "video"
+          }
+        },
+        {
+          "id": "rede",
+          "rotulo": "Rede ou Wi-Fi",
+          "fatos": {
+            "dispositivo": "rede"
+          }
+        },
+        {
+          "id": "audio",
+          "rotulo": "Som",
+          "fatos": {
+            "dispositivo": "audio"
+          }
+        },
+        {
+          "id": "desconhecido",
+          "rotulo": "“Dispositivo desconhecido”",
+          "fatos": {
+            "dispositivo": "desconhecido"
+          }
+        },
+        {
+          "id": "outro",
+          "rotulo": "Outro item",
+          "fatos": {
+            "dispositivo": "outro"
+          }
+        },
+        {
+          "id": "nao_aparece",
+          "rotulo": "O que procuro não está na lista",
+          "fatos": {
+            "dispositivo": "nao_aparece"
+          }
+        }
+      ],
+      "naoSei": "Fotografe a lista inteira. Se um item estiver aberto com uma seta, os aparelhos ficam logo abaixo dele.",
+      "foto": "Fotografe o Gerenciador de Dispositivos com os itens de aviso abertos.",
+      "fontes": [
+        "ms-driver",
+        "ms-driver-codigos"
+      ]
+    },
+    {
+      "id": "codigo_dispositivo",
+      "tipo": "teste",
+      "titulo": "Ler o código do dispositivo",
+      "instrucao": "Dê dois cliques no item. Na guia Geral, leia o quadro “Status do dispositivo” e procure “Código” com um número.",
+      "observar": "Copie o número exatamente.",
+      "porque": "O número diz se falta driver, se está desativado ou se a peça informou falha.",
+      "entender": {
+        "conceito": "Código 28: sem driver. 22: desativado. 45: desconectado. 43 e 10: a peça não respondeu bem.",
+        "descarta": "“Funcionando corretamente” não prova tudo, mas afasta driver ausente.",
+        "erroComum": "Ler “código 43” e já comprar outra placa."
+      },
+      "quando": "sistema!=linux & sintoma!=tela_apaga & dispositivo!=nao_aparece",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "c28",
+          "rotulo": "Código 28",
+          "fatos": {
+            "codigo": "c28"
+          }
+        },
+        {
+          "id": "c22",
+          "rotulo": "Código 22",
+          "fatos": {
+            "codigo": "c22"
+          }
+        },
+        {
+          "id": "c43",
+          "rotulo": "Código 43",
+          "fatos": {
+            "codigo": "c43"
+          }
+        },
+        {
+          "id": "c10",
+          "rotulo": "Código 10",
+          "fatos": {
+            "codigo": "c10"
+          }
+        },
+        {
+          "id": "c45",
+          "rotulo": "Código 45",
+          "fatos": {
+            "codigo": "c45"
+          }
+        },
+        {
+          "id": "outro",
+          "rotulo": "Outro código",
+          "fatos": {
+            "codigo": "outro"
+          }
+        },
+        {
+          "id": "nenhum",
+          "rotulo": "Diz que está funcionando",
+          "fatos": {
+            "codigo": "nenhum"
+          }
+        }
+      ],
+      "naoSei": "O quadro é pequeno: role o texto para baixo dentro dele.",
+      "foto": "Fotografe a guia Geral com o quadro de status legível.",
+      "fontes": [
+        "ms-driver-codigos"
+      ]
+    },
+    {
+      "id": "ativar",
+      "tipo": "acao",
+      "titulo": "Ativar o dispositivo",
+      "instrucao": "No Gerenciador de Dispositivos, clique com o botão direito no item e escolha “Habilitar dispositivo”.",
+      "observar": "O aviso sumiu e ele funciona?",
+      "porque": "O código 22 quer dizer que alguém ou algum programa desligou o dispositivo.",
+      "entender": {
+        "conceito": "Desativar não estraga nem desinstala. É como um interruptor.",
+        "descarta": "Se voltar, não há driver para trocar.",
+        "erroComum": "Reinstalar o driver de algo que só estava desligado."
+      },
+      "quando": "sistema!=linux & sintoma!=tela_apaga & codigo=c22",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Sim, voltou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "ativar",
+            "ativar": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não mudou",
+          "fatos": {
+            "ativar": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se aparecer “Desabilitar”, ele já está ativo. Responda que não mudou.",
+      "fontes": [
+        "ms-driver-codigos"
+      ]
+    },
+    {
+      "id": "criar_ponto",
+      "tipo": "acao",
+      "titulo": "Criar um ponto de restauração",
+      "instrucao": "Pesquise “Criar um ponto de restauração” e abra. Clique em Criar, escreva “antes do driver” e confirme.",
+      "observar": "Apareceu a mensagem de que foi criado?",
+      "porque": "Se o driver novo piorar algo, dá para voltar o Windows a este momento.",
+      "entender": {
+        "conceito": "O ponto guarda arquivos do sistema, programas e configurações. Não é cópia dos documentos.",
+        "descarta": "Com ele pronto, os testes seguintes ficam mais seguros.",
+        "erroComum": "Criar o ponto depois da mudança."
+      },
+      "quando": "sistema!=linux & sintoma!=tela_apaga & codigo!=c45 & dispositivo!=nao_aparece",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "criado",
+          "rotulo": "Sim, foi criado",
+          "fatos": {
+            "ponto": "criado"
+          }
+        },
+        {
+          "id": "nao_deu",
+          "rotulo": "Não consegui criar",
+          "fatos": {
+            "ponto": "nao_deu"
+          }
+        }
+      ],
+      "naoSei": "Se “Criar” estiver apagado, clique em Configurar e ative a proteção do disco C:.",
+      "fontes": [
+        "ms-ponto"
+      ]
+    },
+    {
+      "id": "reverter",
+      "tipo": "acao",
+      "titulo": "Reverter o driver",
+      "instrucao": "No Gerenciador de Dispositivos, abra Propriedades do dispositivo e a guia Driver. Clique em “Reverter Driver”, confirme e reinicie normalmente.",
+      "observar": "Voltou a funcionar? Se era a tela, a imagem ficou depois do logo?",
+      "porque": "Se a falha nasceu com o driver novo, voltar ao anterior é o teste mais direto.",
+      "entender": {
+        "conceito": "O Windows guarda a versão anterior depois de uma atualização. Reverter troca só aquele driver.",
+        "descarta": "Se não mudar, a atualização desse driver não era a causa sozinha.",
+        "erroComum": "Baixar outro driver antes de testar o que já funcionava."
+      },
+      "quando": "sistema!=linux & sintoma=apos_atualizacao & dispositivo!=nao_aparece | sistema!=linux & modo_seguro=com_imagem",
+      "risco": "medio",
+      "alerta": "Anote a versão atual antes. Precisa de conta de administrador.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Sim, voltou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "reverter",
+            "reverter": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Reverti e não mudou",
+          "fatos": {
+            "reverter": "sem_mudanca"
+          }
+        },
+        {
+          "id": "apagado",
+          "rotulo": "O botão está apagado",
+          "fatos": {
+            "reverter": "indisponivel"
+          }
+        }
+      ],
+      "naoSei": "Para a tela, o item fica em “Adaptadores de vídeo”. Botão apagado quer dizer que não há versão anterior guardada.",
+      "foto": "Fotografe a guia Driver antes de clicar.",
+      "fontes": [
+        "ms-driver",
+        "ms-tela-branca"
+      ]
+    },
+    {
+      "id": "desinstalar_video",
+      "tipo": "acao",
+      "titulo": "Remover o driver de vídeo",
+      "instrucao": "Ainda no modo de segurança, abra o Gerenciador de Dispositivos e “Adaptadores de vídeo”. Clique com o botão direito na placa e escolha “Desinstalar dispositivo”. Marque a opção de remover o driver e reinicie normalmente.",
+      "observar": "A imagem ficou depois do logo, mesmo com letras grandes?",
+      "porque": "Sem versão anterior para voltar, remover o driver suspeito deixa o Windows usar outro no lugar.",
+      "entender": {
+        "conceito": "O Windows tem um driver de vídeo básico. Ele mostra imagem em baixa resolução até o driver certo ser instalado.",
+        "descarta": "Se a imagem ficar, o driver removido é o principal suspeito. Se apagar de novo depois, o Windows pode ter reinstalado o mesmo driver.",
+        "erroComum": "Achar que a placa piorou porque tudo ficou grande."
+      },
+      "quando": "sistema!=linux & modo_seguro=com_imagem & reverter=indisponivel",
+      "risco": "medio",
+      "alerta": "Anote antes o nome da placa e a versão do driver. Remova só o adaptador de vídeo, nenhum outro item.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Sim, a imagem ficou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "desinstalar",
+            "desinstalar": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não, continua apagando",
+          "fatos": {
+            "desinstalar": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se houver duas placas na lista, anote as duas e remova só a que foi atualizada. Na dúvida, não remova e siga.",
+      "fontes": [
+        "dell-tela-azul",
+        "ms-driver"
+      ]
+    },
+    {
+      "id": "windows_update",
+      "tipo": "acao",
+      "titulo": "Procurar driver no Windows Update",
+      "instrucao": "Em Configurações, Windows Update, Opções avançadas, abra “Atualizações opcionais”. Marque só o driver do dispositivo com problema, instale e reinicie.",
+      "observar": "O dispositivo funcionou?",
+      "porque": "É o caminho mais simples que a Microsoft recomenda para a maioria dos drivers.",
+      "entender": {
+        "conceito": "Drivers opcionais não entram sozinhos: é preciso marcar.",
+        "descarta": "Se nada aparecer, o próximo lugar é o site do fabricante.",
+        "erroComum": "Marcar todos da lista e não saber qual mudou o quê."
+      },
+      "quando": "sistema!=linux & sintoma!=tela_apaga & codigo!=c45 & dispositivo!=nao_aparece",
+      "risco": "medio",
+      "alerta": "Notebook na tomada. Não instale atualização de BIOS junto com o driver.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Sim, funcionou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "update",
+            "update": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Instalei e não mudou",
+          "fatos": {
+            "update": "sem_mudanca"
+          }
+        },
+        {
+          "id": "nada",
+          "rotulo": "Não havia driver para ele",
+          "fatos": {
+            "update": "nada"
+          }
+        }
+      ],
+      "naoSei": "No Windows 10, procure “Exibir atualizações opcionais”. Sem internet, responda que não havia driver.",
+      "foto": "Fotografe a lista de atualizações opcionais.",
+      "fontes": [
+        "ms-driver-opcional",
+        "ms-driver"
+      ]
+    },
+    {
+      "id": "site_fabricante",
+      "tipo": "acao",
+      "titulo": "Instalar o driver do fabricante",
+      "instrucao": "No site oficial, procure o modelo exato e a versão do Windows. Baixe só o driver do dispositivo com problema, instale e reinicie.",
+      "observar": "O dispositivo funcionou?",
+      "porque": "O fabricante publica o driver testado para aquele modelo.",
+      "entender": {
+        "conceito": "Notebook ou PC de marca: site da marca. PC montado: site da placa-mãe ou da placa de vídeo.",
+        "descarta": "Driver certo instalado e a mesma falha aumentam a suspeita sobre a peça.",
+        "erroComum": "Usar “atualizador de drivers” ou um site com nome parecido com o oficial."
+      },
+      "quando": "sistema!=linux & codigo!=c45 & dispositivo!=nao_aparece & modo_seguro!=continua_preta,nao_entrou",
+      "risco": "medio",
+      "alerta": "Confira o endereço do site. Não instale programas extras nem atualize a BIOS agora. Se só há imagem no modo de segurança, o instalador pode não abrir ali: não insista.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Sim, funcionou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "fabricante",
+            "fabricante": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Instalei e não mudou",
+          "fatos": {
+            "fabricante": "sem_mudanca"
+          }
+        },
+        {
+          "id": "nao_deu",
+          "rotulo": "Não achei ou não consegui instalar",
+          "fatos": {
+            "fabricante": "nao_deu"
+          }
+        }
+      ],
+      "naoSei": "O modelo fica na etiqueta de baixo do notebook ou em Configurações, Sistema, Sobre. Se o instalador recusar o modo de segurança, responda que não conseguiu instalar.",
+      "foto": "Fotografe a etiqueta do modelo, escondendo o número de série.",
+      "fontes": [
+        "ms-driver",
+        "ms-driver-opcional",
+        "ms-driver-codigos"
+      ]
+    },
+    {
+      "id": "restaurar_sistema",
+      "tipo": "acao",
+      "titulo": "Voltar a uma data em que funcionava",
+      "instrucao": "Aperte Windows + R, digite rstrui.exe e aperte Enter. Escolha um ponto de quando o dispositivo funcionava e confirme.",
+      "observar": "Depois de reiniciar, voltou a funcionar?",
+      "porque": "Desfaz de uma vez mudanças de drivers e programas quando não se sabe qual causou a falha.",
+      "entender": {
+        "conceito": "Os arquivos pessoais ficam. Programas instalados depois da data saem.",
+        "descarta": "Se a falha continuar em uma data boa, driver fica menos provável.",
+        "erroComum": "Escolher o ponto criado hoje, que já tem o problema."
+      },
+      "quando": "sistema!=linux & codigo!=c45 & dispositivo!=nao_aparece & modo_seguro!=continua_preta,nao_entrou",
+      "risco": "medio",
+      "alerta": "Use “Procurar programas afetados” antes. Não desligue durante o processo.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Sim, voltou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "restauracao",
+            "restauracao": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não mudou ou não há ponto antigo",
+          "fatos": {
+            "restauracao": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se o dispositivo nunca funcionou neste Windows, responda que não há ponto antigo.",
+      "foto": "Fotografe a lista de pontos.",
+      "fontes": [
+        "ms-restauracao"
+      ]
+    },
+    {
+      "id": "linux_listar",
+      "tipo": "teste",
+      "titulo": "Linux: ver se há driver adicional",
+      "instrucao": "Abra o Terminal e execute o comando abaixo. Digite a senha você mesmo, só no Terminal.",
+      "observar": "Aparece algum nome de driver na lista?",
+      "porque": "No Linux, a maioria dos drivers já vem com o sistema. A lista mostra só os que faltam instalar à parte.",
+      "entender": {
+        "conceito": "O driver no Linux costuma ser um módulo do kernel, que é o núcleo do sistema.",
+        "descarta": "Lista vazia quer dizer que o Ubuntu não tem driver extra para oferecer.",
+        "erroComum": "Baixar instalador de Windows ou script de um site qualquer."
+      },
+      "quando": "sistema=linux",
+      "risco": "baixo",
+      "comando": {
+        "sistema": "Ubuntu e derivados",
+        "texto": "sudo ubuntu-drivers list",
+        "finalidade": "Mostrar os drivers adicionais que o Ubuntu oferece para este computador.",
+        "privilegio": "Administrador: o sudo pede a senha do usuário.",
+        "efeito": "Só mostra a lista. Não instala nada.",
+        "esperado": "Uma linha por driver, por exemplo com “nvidia-driver”, ou nenhuma linha.",
+        "desfazer": "Não é preciso: o comando só lê."
+      },
+      "respostas": [
+        {
+          "id": "ha",
+          "rotulo": "Sim, há driver na lista",
+          "fatos": {
+            "linux_lista": "ha"
+          }
+        },
+        {
+          "id": "nada",
+          "rotulo": "A lista veio vazia",
+          "fatos": {
+            "linux_lista": "nada"
+          }
+        },
+        {
+          "id": "outro",
+          "rotulo": "O comando não existe",
+          "fatos": {
+            "linux_lista": "outro_linux"
+          }
+        }
+      ],
+      "naoSei": "Enquanto você digita a senha, nada aparece na tela. É normal.",
+      "foto": "Fotografe o Terminal com o resultado, sem senha visível.",
+      "fontes": [
+        "ubuntu-nvidia"
+      ]
+    },
+    {
+      "id": "linux_instalar",
+      "tipo": "acao",
+      "titulo": "Linux: usar “Drivers adicionais”",
+      "instrucao": "Atualize o sistema e reinicie. Abra “Drivers adicionais” e escolha a opção “proprietário, testado”, se houver. Clique em Aplicar e reinicie de novo.",
+      "observar": "O dispositivo funcionou?",
+      "porque": "O Ubuntu informa que os drivers NVIDIA desta tela são assinados e funcionam com o Secure Boot ligado. Para outras peças, a lista pode trazer opções diferentes.",
+      "entender": {
+        "conceito": "“Proprietário” é o driver feito pelo fabricante. “Testado” é o que o Ubuntu conferiu.",
+        "descarta": "Se não mudar, falta saber se o módulo carregou ou se a peça tem suporte.",
+        "erroComum": "Escolher versões marcadas como “server” em um PC comum."
+      },
+      "quando": "sistema=linux & linux_lista=ha",
+      "risco": "medio",
+      "alerta": "Anote a opção que estava marcada antes: ela é o caminho de volta. Mantenha o computador na tomada. Se nenhuma opção disser “testado”, não escolha ao acaso.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Sim, funcionou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "linux",
+            "linux_driver": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não mudou",
+          "fatos": {
+            "linux_driver": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Para voltar, abra “Drivers adicionais” e marque a opção anterior.",
+      "foto": "Fotografe a janela “Drivers adicionais” antes de mudar.",
+      "fontes": [
+        "ubuntu-nvidia"
+      ]
+    },
+    {
+      "id": "verificacao_final",
+      "tipo": "verificacao",
+      "titulo": "Confirmar que resolveu",
+      "instrucao": "Reinicie, use o dispositivo por dez minutos e confira se o resto continua funcionando. Está tudo certo?",
+      "porque": "Uma falha que vai e volta pode sumir por alguns minutos. Só encerre depois de conferir.",
+      "entender": {
+        "conceito": "“Melhorou agora” e “está resolvido” são coisas diferentes. A verificação separa coincidência de correção.",
+        "descarta": "Funcionar depois de reiniciar reduz a chance de falha intermitente.",
+        "erroComum": "Devolver o computador assim que o sintoma some."
+      },
+      "quando": "resolvido=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Sim, tudo certo",
+          "fatos": {
+            "verificacao_final": "ok"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Não, falhou de novo",
+          "fatos": {
+            "verificacao_final": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Se não dá para esperar agora, deixe o atendimento aberto e volte depois.",
+      "fontes": []
+    }
+  ],
+  "desfechos": [
+    {
+      "id": "driver_corrigido",
+      "quando": "verificacao_final=ok & correcao=reverter,desinstalar",
+      "situacao": "confirmada",
+      "titulo": "Resolvido: o driver em uso causava a falha",
+      "texto": "A falha parou depois de: {correcao}. Só o driver foi alterado.",
+      "paraDono": "A versão do programa que controla a peça não funcionava bem. Ela foi trocada ou removida, e nenhuma peça foi trocada.",
+      "causa": "atualizacao",
+      "pendencias": [
+        "O Windows pode instalar o driver novo outra vez. Se a falha voltar, conferir a versão.",
+        "Se o driver foi removido, instalar o oficial do modelo e conferir de novo."
+      ]
+    },
+    {
+      "id": "driver_instalado",
+      "quando": "verificacao_final=ok & correcao=update,fabricante,linux",
+      "situacao": "confirmada",
+      "titulo": "Resolvido: o driver certo corrigiu a falha",
+      "texto": "O dispositivo voltou com: {correcao}.",
+      "paraDono": "O programa que faz o computador conversar com a peça faltava ou estava errado. Instalei a versão oficial.",
+      "causa": "ausente",
+      "pendencias": [
+        "Guardar o nome e a versão do driver instalado."
+      ]
+    },
+    {
+      "id": "dispositivo_ativado",
+      "quando": "verificacao_final=ok & correcao=ativar",
+      "situacao": "confirmada",
+      "titulo": "Resolvido: o dispositivo estava desativado",
+      "texto": "Bastou ativar o dispositivo. O driver não foi trocado.",
+      "paraDono": "A peça estava desligada nas configurações do Windows. Liguei de novo.",
+      "causa": "desativado"
+    },
+    {
+      "id": "resolvido_incerto",
+      "quando": "verificacao_final=ok",
+      "situacao": "resolvido_incerto",
+      "titulo": "Resolvido, com causa incerta",
+      "texto": "Voltou a funcionar depois de: {correcao}. Várias mudanças foram desfeitas juntas, então não dá para apontar só uma.",
+      "paraDono": "Voltei o Windows para uma data em que tudo funcionava. Os documentos não mudaram, mas programas recentes podem precisar ser instalados de novo.",
+      "pendencias": [
+        "Reinstalar um programa por vez e observar."
+      ]
+    },
+    {
+      "id": "voltou",
+      "quando": "verificacao_final=falhou",
+      "situacao": "encaminhar",
+      "titulo": "A falha voltou",
+      "texto": "Melhorou com: {correcao}, mas falhou de novo ou afetou outra coisa. A peça e o encaixe passam a ser suspeitos.",
+      "paraDono": "O dispositivo funciona e para. Falta testar a peça em outro computador antes de decidir por conserto.",
+      "causa": "peca",
+      "pendencias": [
+        "Anotar o código que aparece no Gerenciador quando falha.",
+        "Testar a peça em outro computador."
+      ]
+    },
+    {
+      "id": "nao_entra",
+      "quando": "modo_seguro=nao_entrou & resolvido!=sim",
+      "situacao": "continuar",
+      "titulo": "O menu de recuperação não abriu",
+      "texto": "Sem o modo de segurança, o caminho é recuperar a inicialização. Continue no guia de falha de boot.",
+      "paraDono": "O Windows não está chegando ao modo de reparo. O próximo passo é recuperar a inicialização, sem apagar arquivos.",
+      "seguirPara": "falha-de-boot"
+    },
+    {
+      "id": "peca_suspeita",
+      "quando": "modo_seguro=continua_preta & resolvido!=sim | dispositivo=nao_aparece & resolvido!=sim | codigo=c45 & resolvido!=sim | codigo=c43,c10 & p.restaurar_sistema? & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "A suspeita passa para a peça ou a conexão",
+      "texto": "O sistema não encontra a peça, ou ela falha mesmo com o driver básico ou oficial. Isso ainda não prova defeito: pode ser cabo, encaixe ou configuração da BIOS.",
+      "paraDono": "Os testes de programa não resolveram. Falta conferir a conexão e testar a peça em outro computador antes de comprar outra.",
+      "causa": "peca",
+      "pendencias": [
+        "Conferir cabo, encaixe e se a peça está ligada na BIOS.",
+        "Testar a peça em outro computador, ou outra igual neste.",
+        "Consultar o fabricante e a garantia."
+      ]
+    },
+    {
+      "id": "linux_encaminhar",
+      "quando": "sistema=linux & linux_lista=nada,outro_linux & resolvido!=sim | sistema=linux & p.linux_instalar? & resolvido!=sim | sistema=linux & p.linux_listar=nao_sei & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "Driver no Linux ainda sem solução",
+      "texto": "O Ubuntu não ofereceu driver, ou o oferecido não bastou. Falta conferir o módulo carregado e o suporte do modelo na distribuição.",
+      "paraDono": "Este dispositivo ainda não funciona no Linux. Ele pode funcionar em outro sistema, então isso não quer dizer que esteja quebrado.",
+      "pendencias": [
+        "Anotar o modelo do dispositivo com lspci ou lsusb.",
+        "Consultar o suporte oficial da distribuição.",
+        "Testar com um pendrive da versão mais nova, sem instalar."
+      ]
+    },
+    {
+      "id": "esgotado",
+      "quando": "p.restaurar_sistema? & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "Causa ainda não isolada",
+      "texto": "Os caminhos oficiais de driver não resolveram ou não puderam ser concluídos, e a causa não ficou provada. Compare a peça em outro computador ou em um pendrive do Ubuntu, sem instalar.",
+      "paraDono": "Já testei os caminhos seguros de driver. Falta comparar a peça em outro computador antes de gastar.",
+      "pendencias": [
+        "Se o driver do fabricante não pôde ser instalado, pedir ajuda para isso antes de suspeitar da peça.",
+        "Testar a peça em outro computador.",
+        "Levar o modelo exato, o código e a lista de testes para a assistência."
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "id": "ms-driver",
+      "titulo": "Atualizar drivers por meio do Gerenciador de Dispositivos no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/hardware/drivers/update-drivers-through-device-manager-in-windows",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-tela-branca",
+      "titulo": "Solução de problemas de telas em branco no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/hardware/display-graphics/troubleshooting-blank-screens-in-windows",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-winre",
+      "titulo": "Ambiente de recuperação do Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/windows-recovery-environment",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-modo-seguro",
+      "titulo": "Configurações de inicialização do Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/startup-boot/windows-startup-settings",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-driver-codigos",
+      "titulo": "Códigos de erro no Gerenciador de Dispositivos no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/hardware/drivers/error-codes-in-device-manager-in-windows",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-ponto",
+      "titulo": "Proteção do Sistema",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/system-protection",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-driver-opcional",
+      "titulo": "Obter automaticamente drivers de hardware recomendados e atualizados",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/hardware/drivers/automatically-get-recommended-and-updated-hardware-drivers",
+      "aplicaA": "Windows 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-restauracao",
+      "titulo": "Restauração do Sistema",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/system-restore",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ubuntu-nvidia",
+      "titulo": "Install NVIDIA drivers",
+      "responsavel": "Canonical",
+      "url": "https://ubuntu.com/desktop/docs/en/latest/how-to/graphics/install-nvidia-drivers/",
+      "aplicaA": "Ubuntu Desktop, placas de vídeo NVIDIA",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-tela-azul",
+      "titulo": "How to Troubleshoot Blue Screen, Black Screen, or Stop Code Errors on a Dell Computer (Advanced Steps)",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000123379/how-to-troubleshoot-blue-screen-or-stop-error-code-on-a-dell-computer",
+      "aplicaA": "Computadores Dell com Windows; as ferramentas do Windows valem para outras marcas",
+      "consultadoEm": "2026-12-26"
+    }
+  ],
+  "revisao": {
+    "situacao": "aprovado",
+    "revisor": "Dois agentes de revisão (IA), sem revisão humana",
+    "em": "2026-12-26",
+    "observacoes": "“Remover o driver de vídeo” foi conferido por um segundo agente. Ressalvas: o Windows pode reinstalar o mesmo driver ao reiniciar; a fonte do Ubuntu cobre só placas NVIDIA. Nenhum teste foi feito em equipamento real."
+  }
+}

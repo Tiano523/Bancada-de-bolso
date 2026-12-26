@@ -1,0 +1,1186 @@
+{
+  "id": "tela-azul",
+  "versao": 1,
+  "atualizadoEm": "2026-12-26",
+  "titulo": "Tela azul com código de parada",
+  "tipo": "falha",
+  "resumo": "Usa o código, a mudança mais recente e o modo de segurança para separar driver, memória, disco e arquivos do Windows.",
+  "sintomas": [
+    "tela azul",
+    "deu tela azul",
+    "tela azul da morte",
+    "o pc reinicia com tela azul",
+    "seu dispositivo teve um problema e precisa ser reiniciado",
+    "código de interrupção",
+    "código de parada",
+    "tela com carinha triste",
+    "tela preta com código de parada",
+    "pc reiniciando sozinho com erro",
+    "tela azul quando abro o jogo",
+    "tela azul depois de atualizar"
+  ],
+  "componentes": [
+    "Windows",
+    "driver",
+    "memória RAM",
+    "disco",
+    "placa de vídeo"
+  ],
+  "codigos": [
+    "0xc000021a",
+    "MEMORY_MANAGEMENT",
+    "0x0000001A",
+    "CRITICAL_PROCESS_DIED",
+    "0x000000EF",
+    "INACCESSIBLE_BOOT_DEVICE",
+    "0x0000007B",
+    "DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+    "0x000000D1",
+    "IRQL_NOT_LESS_OR_EQUAL",
+    "PAGE_FAULT_IN_NONPAGED_AREA",
+    "SYSTEM_SERVICE_EXCEPTION",
+    "VIDEO_TDR_FAILURE",
+    "WHEA_UNCORRECTABLE_ERROR",
+    "DPC_WATCHDOG_VIOLATION",
+    "KMODE_EXCEPTION_NOT_HANDLED",
+    "NTFS_FILE_SYSTEM",
+    "UNMOUNTABLE_BOOT_VOLUME",
+    "KERNEL_SECURITY_CHECK_FAILURE"
+  ],
+  "risco": "medio",
+  "precisaModelo": "Para baixar o driver certo, use o modelo exato do computador, da placa-mãe ou da placa de vídeo.",
+  "preRequisitos": [
+    "Conseguir ver a tela azul ou lembrar quando ela aparece."
+  ],
+  "ferramentas": [
+    "Celular para fotografar o código",
+    "Opcional: HD externo ou pendrive para copiar os arquivos"
+  ],
+  "criteriosDeParada": [
+    "Cheiro de queimado, fumaça ou aparelho quente demais: desligue e não continue.",
+    "Se o Windows pedir uma chave de recuperação que ninguém tem, pare antes de qualquer reinstalação.",
+    "Se o código falar de disco, copie os arquivos antes de testar mais."
+  ],
+  "verificacaoFinal": [
+    "O computador passa por uma reinicialização sem tela azul.",
+    "A situação que causava a falha foi repetida sem erro.",
+    "Nenhum código novo aparece no uso normal."
+  ],
+  "enquanto": "resolvido!=sim",
+  "fatos": {
+    "inicia": {
+      "rotulo": "O Windows abre",
+      "valores": {
+        "sim": "Abre, e a tela azul vem depois",
+        "as_vezes": "Às vezes abre",
+        "nao": "Não chega a abrir"
+      }
+    },
+    "codigo_parada": {
+      "rotulo": "Código de parada",
+      "valores": {}
+    },
+    "codigo_conferido": {
+      "rotulo": "Código conferido na foto",
+      "valores": {
+        "sim": "Conferido letra por letra",
+        "duvida": "Ainda há dúvida"
+      }
+    },
+    "grupo": {
+      "rotulo": "Assunto do código",
+      "valores": {
+        "driver": "Driver",
+        "video": "Vídeo",
+        "memoria": "Memória",
+        "disco": "Disco ou inicialização",
+        "sistema": "Processo ou arquivo do Windows",
+        "outro": "Outro ou desconhecido"
+      }
+    },
+    "mudanca": {
+      "rotulo": "O que mudou antes da falha",
+      "valores": {
+        "peca": "Peça ou aparelho novo",
+        "driver": "Driver instalado ou atualizado",
+        "atualizacao": "Atualização do Windows",
+        "programa": "Programa novo",
+        "nada": "Nada que se saiba"
+      }
+    },
+    "peca": {
+      "rotulo": "Retirar o que foi adicionado",
+      "valores": {
+        "parou": "A tela azul parou",
+        "sem_mudanca": "Continua dando tela azul"
+      }
+    },
+    "modo_seguro": {
+      "rotulo": "Modo de segurança",
+      "valores": {
+        "estavel": "Abre e fica estável",
+        "tambem_falha": "Também dá tela azul",
+        "nao_entrou": "Não foi possível entrar"
+      }
+    },
+    "driver": {
+      "rotulo": "Reverter ou atualizar o driver",
+      "valores": {
+        "parou": "A tela azul parou",
+        "sem_mudanca": "Continua dando tela azul"
+      }
+    },
+    "atualizacao": {
+      "rotulo": "Remover a atualização recente",
+      "valores": {
+        "parou": "A tela azul parou",
+        "sem_mudanca": "Continua dando tela azul"
+      }
+    },
+    "sfc": {
+      "rotulo": "Reparar arquivos do Windows",
+      "valores": {
+        "parou": "A tela azul parou",
+        "sem_mudanca": "Continua dando tela azul"
+      }
+    },
+    "memoria": {
+      "rotulo": "Teste de memória",
+      "valores": {
+        "limpo": "Sem erros",
+        "erros": "Encontrou erros"
+      }
+    },
+    "restauracao": {
+      "rotulo": "Voltar a um ponto de restauração",
+      "valores": {
+        "parou": "A tela azul parou",
+        "sem_mudanca": "Continua dando tela azul"
+      }
+    },
+    "correcao": {
+      "rotulo": "O que resolveu",
+      "valores": {
+        "peca": "Retirar a peça ou o aparelho novo",
+        "driver": "Reverter ou atualizar o driver",
+        "atualizacao": "Remover a atualização recente",
+        "sfc": "Reparar arquivos do Windows",
+        "restauracao": "Voltar a um ponto de restauração"
+      }
+    },
+    "resolvido": {
+      "rotulo": "Problema",
+      "valores": {
+        "sim": "Parou"
+      }
+    },
+    "verificacao_final": {
+      "rotulo": "Verificação final",
+      "valores": {
+        "ok": "Funcionando",
+        "falhou": "Falhou de novo"
+      }
+    }
+  },
+  "extratores": [
+    {
+      "padrao": "(0x)?c000021a",
+      "fatos": {
+        "codigo_parada": "0xc000021a",
+        "grupo": "sistema"
+      }
+    },
+    {
+      "padrao": "critical[ _]process[ _]died|0x0*ef\\b",
+      "fatos": {
+        "codigo_parada": "CRITICAL_PROCESS_DIED",
+        "grupo": "sistema"
+      }
+    },
+    {
+      "padrao": "memory[ _]management|0x0*1a\\b",
+      "fatos": {
+        "codigo_parada": "MEMORY_MANAGEMENT",
+        "grupo": "memoria"
+      }
+    },
+    {
+      "padrao": "inaccessible[ _]boot[ _]device|0x0*7b\\b",
+      "fatos": {
+        "codigo_parada": "INACCESSIBLE_BOOT_DEVICE",
+        "grupo": "disco"
+      }
+    },
+    {
+      "padrao": "unmountable[ _]boot[ _]volume|0x0*ed\\b",
+      "fatos": {
+        "codigo_parada": "UNMOUNTABLE_BOOT_VOLUME",
+        "grupo": "disco"
+      }
+    },
+    {
+      "padrao": "ntfs[ _]file[ _]system|0x0*24\\b",
+      "fatos": {
+        "codigo_parada": "NTFS_FILE_SYSTEM",
+        "grupo": "disco"
+      }
+    },
+    {
+      "padrao": "irql[ _]not[ _]less|0x0*a\\b",
+      "fatos": {
+        "codigo_parada": "IRQL_NOT_LESS_OR_EQUAL",
+        "grupo": "driver"
+      }
+    },
+    {
+      "padrao": "driver[ _]irql|0x0*d1\\b",
+      "fatos": {
+        "codigo_parada": "DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+        "grupo": "driver"
+      }
+    },
+    {
+      "padrao": "video[ _]tdr|0x0*116\\b",
+      "fatos": {
+        "codigo_parada": "VIDEO_TDR_FAILURE",
+        "grupo": "video"
+      }
+    },
+    {
+      "padrao": "dpc[ _]watchdog|0x0*133\\b",
+      "fatos": {
+        "codigo_parada": "DPC_WATCHDOG_VIOLATION",
+        "grupo": "driver"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(jogo|programa|aplicativo|app) )\\b(nao|nem) (inicia|liga mais|entra no windows|abre o windows|passa da|chega no windows)|nao consigo (entrar no windows|abrir o windows)",
+      "fatos": {
+        "inicia": "nao"
+      }
+    },
+    {
+      "padrao": "(quando|enquanto|ao|depois que) (eu )?(abro|jogo|jogar|abrir|uso|usar|jogando|esta(va|ou)? usando)\\b(?! o (windows|pc|computador))|no meio do (jogo|uso|trabalho)",
+      "fatos": {
+        "inicia": "sim"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nunca) )(coloquei|instalei|troquei|adicionei|comprei).{0,20}\\b(memoria|ram|placa|ssd|hd|pente|webcam|impressora)\\b",
+      "fatos": {
+        "mudanca": "peca"
+      }
+    },
+    {
+      "padrao": "(depois|apos|desde).{0,15}(atualiz|update)|windows (se )?atualizou|atualizei o windows",
+      "fatos": {
+        "mudanca": "atualizacao"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nunca) )(instalei|atualizei|baixei|instalar|atualizar|atualizacao).{0,15}driver|driver novo",
+      "fatos": {
+        "mudanca": "driver"
+      }
+    },
+    {
+      "padrao": "(?<!nao )(rodei|fiz|passei).{0,20}(teste|diagnostico) (de|da) memoria.{0,25}(nao (deu|achou|encontrou)|sem erro|limpo|nada)",
+      "fatos": {
+        "memoria": "limpo"
+      }
+    },
+    {
+      "padrao": "(?<!nao )(rodei|fiz|passei|usei).{0,12}(sfc|scannow)(?!(?:(?!\\bnao\\b).){0,40}(voltou|resolveu|funcionou|melhorou|parou))",
+      "fatos": {
+        "sfc": "sem_mudanca"
+      }
+    }
+  ],
+  "hipoteses": [
+    {
+      "id": "driver",
+      "titulo": "Driver com defeito ou incompatível",
+      "peso": 4,
+      "aFavor": [
+        {
+          "se": "grupo=driver,video",
+          "texto": "O código costuma aparecer com driver."
+        },
+        {
+          "se": "mudanca=driver",
+          "texto": "A falha começou depois de mexer em um driver."
+        },
+        {
+          "se": "modo_seguro=estavel",
+          "texto": "No modo de segurança, com poucos drivers, a falha some."
+        }
+      ],
+      "contra": [
+        {
+          "se": "modo_seguro=tambem_falha",
+          "texto": "A falha aparece mesmo com o mínimo de drivers."
+        },
+        {
+          "se": "driver=sem_mudanca",
+          "texto": "Mexer no driver suspeito não mudou nada."
+        }
+      ],
+      "provavel": "modo_seguro=estavel & grupo=driver,video | modo_seguro=estavel & mudanca=driver | correcao=driver"
+    },
+    {
+      "id": "memoria",
+      "titulo": "Memória com defeito ou mau contato",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "grupo=memoria",
+          "texto": "O código fala de gerenciamento de memória."
+        },
+        {
+          "se": "memoria=erros",
+          "texto": "O teste do Windows encontrou erros."
+        },
+        {
+          "se": "modo_seguro=tambem_falha",
+          "texto": "A falha aparece até no modo de segurança."
+        }
+      ],
+      "contra": [
+        {
+          "se": "memoria=limpo",
+          "texto": "O teste não encontrou erros, o que reduz a suspeita."
+        }
+      ],
+      "provavel": "memoria=erros"
+    },
+    {
+      "id": "peca_nova",
+      "titulo": "Peça ou aparelho adicionado há pouco",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "mudanca=peca",
+          "texto": "Algo foi adicionado antes da falha."
+        }
+      ],
+      "contra": [
+        {
+          "se": "peca=sem_mudanca",
+          "texto": "Retirar o item não mudou nada."
+        },
+        {
+          "se": "mudanca=nada",
+          "texto": "Nada foi adicionado."
+        }
+      ],
+      "descartada": "peca=sem_mudanca | mudanca=nada,driver,atualizacao,programa",
+      "provavel": "correcao=peca"
+    },
+    {
+      "id": "sistema",
+      "titulo": "Atualização ou arquivos do Windows danificados",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "grupo=sistema",
+          "texto": "O código indica que um processo essencial parou."
+        },
+        {
+          "se": "mudanca=atualizacao",
+          "texto": "A falha começou depois de uma atualização."
+        }
+      ],
+      "contra": [
+        {
+          "se": "sfc=sem_mudanca",
+          "texto": "Reparar os arquivos não mudou nada."
+        },
+        {
+          "se": "atualizacao=sem_mudanca",
+          "texto": "Remover a atualização não mudou nada."
+        }
+      ],
+      "provavel": "grupo=sistema & modo_seguro=estavel | correcao=sfc,atualizacao"
+    },
+    {
+      "id": "disco",
+      "titulo": "Disco falhando ou configuração de disco alterada",
+      "peso": 1,
+      "aFavor": [
+        {
+          "se": "grupo=disco",
+          "texto": "O código fala do disco de inicialização ou dos arquivos dele."
+        }
+      ],
+      "contra": [
+        {
+          "se": "grupo=driver,video,memoria",
+          "texto": "O código aponta para outra área."
+        }
+      ]
+    }
+  ],
+  "passos": [
+    {
+      "id": "quando_acontece",
+      "tipo": "pergunta",
+      "titulo": "O Windows ainda abre?",
+      "instrucao": "O computador chega à área de trabalho antes da tela azul?",
+      "porque": "Isso define onde os testes serão feitos: dentro do Windows ou no menu de recuperação.",
+      "entender": {
+        "conceito": "Tela azul é o Windows parando de propósito para evitar um dano maior.",
+        "descarta": "Se o Windows abre, disco e inicialização básica funcionam pelo menos em parte.",
+        "erroComum": "Formatar na primeira tela azul."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Sim, a falha vem depois",
+          "fatos": {
+            "inicia": "sim"
+          }
+        },
+        {
+          "id": "as_vezes",
+          "rotulo": "Às vezes abre, às vezes não",
+          "fatos": {
+            "inicia": "as_vezes"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Não, falha antes de abrir",
+          "fatos": {
+            "inicia": "nao"
+          }
+        }
+      ],
+      "naoSei": "Ligue e espere três minutos. Diga até onde ele chega.",
+      "fontes": [
+        "ms-parada"
+      ]
+    },
+    {
+      "id": "codigo",
+      "tipo": "pergunta",
+      "titulo": "Anotar o código de parada",
+      "instrucao": "Procure perto do fim da tela a linha “Código de parada” ou “Stop code”. Fotografe e digite exatamente como está.",
+      "observar": "Pode ser um nome com traços baixos, um número com 0x ou os dois.",
+      "porque": "O código não diz qual peça queimou, mas mostra por onde começar.",
+      "entender": {
+        "conceito": "O código é uma pista sobre onde o Windows percebeu o erro, nem sempre sobre a origem.",
+        "descarta": "Com o código certo, a pesquisa cai em páginas oficiais.",
+        "erroComum": "Pesquisar “tela azul” sem o código e seguir qualquer receita."
+      },
+      "quando": "!codigo_parada?",
+      "risco": "baixo",
+      "campoLivre": {
+        "fato": "codigo_parada",
+        "rotulo": "Código que aparece na tela",
+        "exemplo": "MEMORY_MANAGEMENT"
+      },
+      "respostas": [],
+      "naoSei": "Se a tela some rápido, filme com o celular desde o começo e pause no código. Dá para seguir sem ele.",
+      "foto": "Fotografe a tela inteira, de frente e sem reflexo, com o código legível.",
+      "fontes": [
+        "ms-parada",
+        "ms-codigos"
+      ]
+    },
+    {
+      "id": "conferir_codigo",
+      "tipo": "pergunta",
+      "titulo": "Conferir o código antes de pesquisar",
+      "instrucao": "Compare “{codigo_parada}” com a foto, um caractere por vez. Olhe com atenção 0 e O, 1 e I, 8 e B, 5 e S.",
+      "observar": "Depois de “0x” só existem números e as letras de A a F.",
+      "porque": "Um caractere trocado leva à página de outro defeito.",
+      "entender": {
+        "conceito": "Códigos com 0x usam só 0 a 9 e A a F. Se você leu a letra O, é o número zero.",
+        "descarta": "Conferido, o código pode ser pesquisado com segurança.",
+        "erroComum": "Confiar na leitura automática de uma foto tremida."
+      },
+      "quando": "codigo_parada?",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "confere",
+          "rotulo": "Conferi, está igual",
+          "fatos": {
+            "codigo_conferido": "sim"
+          }
+        },
+        {
+          "id": "duvida",
+          "rotulo": "Ainda tenho dúvida",
+          "fatos": {
+            "codigo_conferido": "duvida"
+          }
+        }
+      ],
+      "naoSei": "Amplie a foto. Se o nome por extenso aparecer, ele é mais confiável do que o número.",
+      "foto": "Fotografe só a linha do código, bem de perto.",
+      "fontes": [
+        "ms-codigos"
+      ]
+    },
+    {
+      "id": "assunto_codigo",
+      "tipo": "pergunta",
+      "titulo": "Do que o código fala",
+      "instrucao": "Olhe as palavras do código “{codigo_parada}”. Com qual assunto ele se parece?",
+      "observar": "DRIVER e IRQL: driver. VIDEO: vídeo. MEMORY: memória. BOOT, NTFS e VOLUME: disco. PROCESS e 0xc000021a: Windows.",
+      "porque": "O assunto define qual teste vem primeiro.",
+      "entender": {
+        "conceito": "Os nomes estão em inglês, mas as palavras se repetem e dá para reconhecer.",
+        "descarta": "O assunto muda a ordem dos testes. Sozinho, não descarta nada.",
+        "erroComum": "Ler MEMORY_MANAGEMENT e comprar memória: um driver com defeito também pode causar esse código."
+      },
+      "quando": "codigo_parada?",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "driver",
+          "rotulo": "Driver",
+          "fatos": {
+            "grupo": "driver"
+          }
+        },
+        {
+          "id": "video",
+          "rotulo": "Vídeo",
+          "fatos": {
+            "grupo": "video"
+          }
+        },
+        {
+          "id": "memoria",
+          "rotulo": "Memória",
+          "fatos": {
+            "grupo": "memoria"
+          }
+        },
+        {
+          "id": "disco",
+          "rotulo": "Disco ou inicialização",
+          "fatos": {
+            "grupo": "disco"
+          }
+        },
+        {
+          "id": "sistema",
+          "rotulo": "Processo do Windows",
+          "fatos": {
+            "grupo": "sistema"
+          }
+        },
+        {
+          "id": "outro",
+          "rotulo": "Nenhum desses, ou o código está em dúvida",
+          "fatos": {
+            "grupo": "outro"
+          }
+        }
+      ],
+      "naoSei": "Escolha “Nenhum desses”. Os testes seguintes servem para qualquer código.",
+      "fontes": [
+        "ms-codigos",
+        "ms-parada-avancado"
+      ]
+    },
+    {
+      "id": "mudanca",
+      "tipo": "pergunta",
+      "titulo": "O que mudou antes da falha",
+      "instrucao": "Nos dias antes da primeira tela azul, algo foi instalado, atualizado ou conectado?",
+      "porque": "A mudança mais recente é a suspeita mais barata de testar, porque dá para desfazer.",
+      "entender": {
+        "conceito": "Quando algo funcionava e parou, pergunte primeiro o que mudou.",
+        "descarta": "Sem mudança, defeito de peça ou atualização automática ganham força.",
+        "erroComum": "Aceitar “não fiz nada” sem perguntar por atualização, jogo novo ou pendrive."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "peca",
+          "rotulo": "Peça, cabo USB ou aparelho novo",
+          "fatos": {
+            "mudanca": "peca"
+          }
+        },
+        {
+          "id": "driver",
+          "rotulo": "Driver",
+          "fatos": {
+            "mudanca": "driver"
+          }
+        },
+        {
+          "id": "atualizacao",
+          "rotulo": "Atualização do Windows",
+          "fatos": {
+            "mudanca": "atualizacao"
+          }
+        },
+        {
+          "id": "programa",
+          "rotulo": "Programa, jogo ou antivírus",
+          "fatos": {
+            "mudanca": "programa"
+          }
+        },
+        {
+          "id": "nada",
+          "rotulo": "Nada que se saiba",
+          "fatos": {
+            "mudanca": "nada"
+          }
+        }
+      ],
+      "naoSei": "Se o Windows abre, veja em Configurações, Windows Update, Histórico de atualizações.",
+      "fontes": [
+        "ms-parada",
+        "ms-ef"
+      ]
+    },
+    {
+      "id": "retirar_novo",
+      "tipo": "acao",
+      "titulo": "Retirar o que foi adicionado",
+      "instrucao": "Desligue o computador e retire o aparelho novo. Se for peça interna, tire o cabo da tomada e coloque de volta a antiga. Ligue e use.",
+      "observar": "A tela azul apareceu de novo?",
+      "porque": "Voltar ao estado anterior testa a peça nova sem gastar nada.",
+      "entender": {
+        "conceito": "Retire um item por vez, para saber qual era.",
+        "descarta": "Se a falha continuar, o item novo perde força como suspeito.",
+        "erroComum": "Trocar a peça nova por outra igual antes de testar sem ela."
+      },
+      "quando": "mudanca=peca",
+      "risco": "medio",
+      "alerta": "Para abrir o gabinete: PC desligado, cabo fora da tomada e botão de ligar apertado por alguns segundos. Não abra a fonte.",
+      "respostas": [
+        {
+          "id": "parou",
+          "rotulo": "Não, a tela azul parou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "peca",
+            "peca": "parou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Sim, continua",
+          "fatos": {
+            "peca": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Comece pelo que está na USB. Se for peça de notebook e você nunca abriu um, pule e anote.",
+      "foto": "Fotografe o encaixe e os cabos antes de soltar qualquer coisa.",
+      "fontes": [
+        "ms-parada",
+        "ms-ef"
+      ]
+    },
+    {
+      "id": "modo_seguro",
+      "tipo": "teste",
+      "titulo": "Testar no modo de segurança",
+      "instrucao": "No menu de recuperação, escolha Solucionar problemas, Opções avançadas, Configurações de inicialização e Reiniciar. Depois aperte 4 e use por dez minutos.",
+      "observar": "A tela azul aparece também ali?",
+      "porque": "O modo de segurança liga só o mínimo. Se a falha some, a suspeita vai para driver ou programa.",
+      "entender": {
+        "conceito": "É o mesmo Windows com quase nada carregado. Ele fica feio e com a tela grande: é normal.",
+        "descarta": "Falhar também ali aumenta a suspeita sobre peça ou arquivos do Windows. Ficar estável dez minutos não prova: a falha pode ser rara.",
+        "erroComum": "Achar que o modo de segurança conserta algo. Ele só separa as causas."
+      },
+      "quando": "grupo!=disco",
+      "risco": "baixo",
+      "alerta": "O Windows pode pedir a chave do BitLocker. Confirme com o dono que ela existe. Não a envie aqui.",
+      "respostas": [
+        {
+          "id": "estavel",
+          "rotulo": "Abriu e ficou estável",
+          "fatos": {
+            "modo_seguro": "estavel"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Também deu tela azul",
+          "fatos": {
+            "modo_seguro": "tambem_falha"
+          }
+        },
+        {
+          "id": "nao_entrou",
+          "rotulo": "Não consegui entrar",
+          "fatos": {
+            "modo_seguro": "nao_entrou"
+          }
+        }
+      ],
+      "naoSei": "Se o Windows abre, segure Shift e clique em Reiniciar. Se não abre, desligue pelo botão quando o logo surgir; na terceira vez, o menu aparece.",
+      "foto": "Fotografe o menu azul de recuperação se ficar em dúvida.",
+      "fontes": [
+        "ms-modo-seguro",
+        "ms-winre",
+        "ms-parada"
+      ]
+    },
+    {
+      "id": "driver_suspeito",
+      "tipo": "acao",
+      "titulo": "Reverter ou atualizar o driver suspeito",
+      "instrucao": "No Gerenciador de Dispositivos, abra o dispositivo que mudou ou que tem aviso. Em Propriedades, guia Driver, use “Reverter Driver”. Sem essa opção, use “Atualizar driver”.",
+      "observar": "Reinicie. A tela azul parou?",
+      "porque": "Reverter desfaz só a última troca daquele driver.",
+      "entender": {
+        "conceito": "Driver é o programa que ensina o Windows a conversar com uma peça.",
+        "descarta": "Se nada mudar, teste o próximo suspeito, um por vez.",
+        "erroComum": "Baixar um “atualizador de drivers” que mexe em todos de uma vez."
+      },
+      "quando": "modo_seguro=estavel | inicia!=nao & mudanca=driver | inicia!=nao & grupo=driver,video",
+      "risco": "medio",
+      "alerta": "Anote o nome e a versão atuais antes de mudar. No modo de segurança, use só “Reverter Driver”: a atualização pode falhar ali.",
+      "respostas": [
+        {
+          "id": "parou",
+          "rotulo": "Sim, parou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "driver",
+            "driver": "parou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não, continua",
+          "fatos": {
+            "driver": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se nenhum item tem aviso, comece por “Adaptadores de vídeo” ou “Adaptadores de rede”, conforme o código.",
+      "foto": "Fotografe a guia Driver antes de mudar.",
+      "fontes": [
+        "ms-parada",
+        "ms-driver",
+        "dell-tela-azul"
+      ]
+    },
+    {
+      "id": "remover_atualizacao",
+      "tipo": "acao",
+      "titulo": "Remover a atualização recente",
+      "instrucao": "No menu de recuperação, escolha Solucionar problemas, Opções avançadas e “Desinstalar atualizações”. Remova a de qualidade mais recente.",
+      "observar": "O Windows abriu sem tela azul?",
+      "porque": "Se a falha nasceu com a atualização, voltar atrás reforça essa suspeita. Os arquivos e aplicativos ficam.",
+      "entender": {
+        "conceito": "Atualização de qualidade é a mensal, pequena. A de recursos é a versão grande.",
+        "descarta": "Se não mudar, a atualização não era a causa sozinha.",
+        "erroComum": "Deixar o PC sem atualização para sempre depois de resolver."
+      },
+      "quando": "mudanca=atualizacao",
+      "risco": "medio",
+      "alerta": "Tenha a chave do BitLocker por perto. Não desligue durante o processo.",
+      "respostas": [
+        {
+          "id": "parou",
+          "rotulo": "Sim, parou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "atualizacao",
+            "atualizacao": "parou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não, continua ou não deu para remover",
+          "fatos": {
+            "atualizacao": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Algumas atualizações não podem ser removidas. Nesse caso, responda que continua.",
+      "fontes": [
+        "ms-opcoes",
+        "dell-tela-azul"
+      ]
+    },
+    {
+      "id": "reparar_arquivos",
+      "tipo": "acao",
+      "titulo": "Reparar os arquivos do Windows",
+      "instrucao": "Abra o Prompt de Comando como administrador. Execute as duas linhas abaixo, uma por vez, esperando cada uma chegar ao fim. Reinicie.",
+      "observar": "O que a última mensagem diz? A tela azul parou?",
+      "porque": "O Windows compara os próprios arquivos com cópias boas e troca os danificados.",
+      "entender": {
+        "conceito": "A primeira linha conserta o estoque de cópias. A segunda usa esse estoque.",
+        "descarta": "“Nenhuma violação de integridade” torna arquivo danificado menos provável.",
+        "erroComum": "Fechar a janela porque parece parada em uma porcentagem."
+      },
+      "quando": "inicia!=nao & grupo=sistema,outro | inicia!=nao & !grupo? | modo_seguro=estavel & grupo=sistema,outro",
+      "risco": "baixo",
+      "alerta": "Notebook na tomada. A primeira linha precisa de internet e pode demorar.",
+      "comando": {
+        "sistema": "Windows 10 e 11, Prompt de Comando",
+        "texto": "DISM.exe /Online /Cleanup-image /Restorehealth\nsfc /scannow",
+        "finalidade": "Conferir e reparar arquivos do próprio Windows.",
+        "privilegio": "Administrador: pesquise “cmd”, clique com o botão direito e escolha “Executar como administrador”.",
+        "efeito": "Substitui arquivos danificados do Windows. Não mexe em documentos nem fotos.",
+        "esperado": "Mensagem dizendo que não há violações ou que os arquivos corrompidos foram reparados.",
+        "desfazer": "Não há desfazer direto. Um ponto de restauração criado antes permite voltar."
+      },
+      "respostas": [
+        {
+          "id": "parou",
+          "rotulo": "Reparou e parou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "sfc",
+            "sfc": "parou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Nada encontrado ou continua",
+          "fatos": {
+            "sfc": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Fotografe a mensagem final e compare com as opções. Se disser que não pôde corrigir alguns arquivos, responda que continua.",
+      "foto": "Fotografe a janela com a mensagem final.",
+      "fontes": [
+        "ms-sfc",
+        "ms-21a"
+      ]
+    },
+    {
+      "id": "testar_memoria",
+      "tipo": "teste",
+      "titulo": "Testar a memória",
+      "instrucao": "Salve tudo. Pesquise “Diagnóstico de Memória do Windows”, abra e escolha reiniciar agora. Espere o teste terminar.",
+      "observar": "O resultado fala em erros de hardware?",
+      "porque": "O teste procura falhas na memória sem abrir o computador.",
+      "entender": {
+        "conceito": "Ele escreve e lê dados na memória várias vezes e compara.",
+        "descarta": "Resultado limpo reduz a suspeita, mas não garante: falhas raras escapam.",
+        "erroComum": "Comprar memória só porque o código tem MEMORY no nome."
+      },
+      "quando": "inicia!=nao | modo_seguro=estavel",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "limpo",
+          "rotulo": "Terminou sem erros",
+          "fatos": {
+            "memoria": "limpo"
+          }
+        },
+        {
+          "id": "erros",
+          "rotulo": "Encontrou erros",
+          "fatos": {
+            "memoria": "erros"
+          }
+        }
+      ],
+      "naoSei": "Se o resultado não aparecer, abra o Visualizador de Eventos, Logs do Windows, Sistema, e procure MemoryDiagnostics-Results.",
+      "foto": "Fotografe a tela do teste ou do resultado.",
+      "fontes": [
+        "ms-1a",
+        "dell-tela-azul"
+      ]
+    },
+    {
+      "id": "restaurar_ponto",
+      "tipo": "acao",
+      "titulo": "Voltar a um ponto de restauração",
+      "instrucao": "No menu de recuperação, abra Solucionar problemas, Opções avançadas e Restauração do Sistema. Escolha uma data anterior à primeira tela azul.",
+      "observar": "O Windows abriu e ficou estável?",
+      "porque": "Desfaz mudanças de drivers, programas e configurações de uma vez, sem mexer nos arquivos pessoais.",
+      "entender": {
+        "conceito": "É uma foto do Windows em uma data boa. Não é cópia dos seus documentos.",
+        "descarta": "Se continuar igual, a suspeita vai para peça ou dano mais fundo no Windows.",
+        "erroComum": "Confundir com “Restaurar o PC”, que reinstala o Windows."
+      },
+      "risco": "medio",
+      "alerta": "Programas e drivers instalados depois da data saem. Use “Procurar programas afetados” e anote. Tenha a chave do BitLocker.",
+      "respostas": [
+        {
+          "id": "parou",
+          "rotulo": "Sim, ficou estável",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "restauracao",
+            "restauracao": "parou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não resolveu ou não há ponto",
+          "fatos": {
+            "restauracao": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se não aparecer nenhuma data, a proteção estava desligada. Responda que não há ponto.",
+      "foto": "Fotografe a lista de datas disponíveis.",
+      "fontes": [
+        "ms-restauracao",
+        "ms-parada"
+      ]
+    },
+    {
+      "id": "verificacao_final",
+      "tipo": "verificacao",
+      "titulo": "Confirmar que resolveu",
+      "instrucao": "Reinicie e repita o que causava a tela azul. Use o computador por pelo menos uma hora. Continuou sem falhar?",
+      "porque": "Uma falha que vai e volta pode sumir por alguns minutos. Só encerre depois de conferir.",
+      "entender": {
+        "conceito": "“Melhorou agora” e “está resolvido” são coisas diferentes. A verificação separa coincidência de correção.",
+        "descarta": "Funcionar depois de reiniciar reduz a chance de falha intermitente.",
+        "erroComum": "Devolver o computador assim que o sintoma some."
+      },
+      "quando": "resolvido=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Sim, sem tela azul",
+          "fatos": {
+            "verificacao_final": "ok"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Não, deu tela azul de novo",
+          "fatos": {
+            "verificacao_final": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Se não dá para esperar agora, deixe o atendimento aberto e volte depois.",
+      "fontes": []
+    }
+  ],
+  "desfechos": [
+    {
+      "id": "driver_ok",
+      "quando": "verificacao_final=ok & correcao=driver",
+      "situacao": "provavel",
+      "titulo": "Resolvido: provável problema de driver",
+      "texto": "A tela azul parou depois de mexer em um único driver. Como essa falha pode ser rara, uma hora sem erro ainda não é prova definitiva.",
+      "paraDono": "Um programa que controla uma peça do computador parecia estar com problema. Ajustei a versão dele e a falha parou. Nenhuma peça foi trocada.",
+      "causa": "driver",
+      "pendencias": [
+        "Antes de atualizar esse driver de novo, conferir a versão no site do fabricante.",
+        "Observar por uma semana e guardar o código anotado."
+      ]
+    },
+    {
+      "id": "peca_ok",
+      "quando": "verificacao_final=ok & correcao=peca",
+      "situacao": "provavel",
+      "titulo": "Resolvido: o item novo é o provável causador",
+      "texto": "Sem o item adicionado, a tela azul parou. Falta observar por mais tempo e saber se ele tem defeito, se é incompatível ou se estava mal encaixado.",
+      "paraDono": "A falha parece vir do que foi adicionado há pouco. Sem ele, o computador ficou estável nos testes.",
+      "causa": "peca_nova",
+      "pendencias": [
+        "Conferir a compatibilidade e o driver no site do fabricante.",
+        "Testar o item em outro computador antes de trocar ou devolver."
+      ]
+    },
+    {
+      "id": "resolvido_outros",
+      "quando": "verificacao_final=ok",
+      "situacao": "resolvido_incerto",
+      "titulo": "Resolvido, com causa incerta",
+      "texto": "A tela azul parou depois de: {correcao}. Guarde o código anotado para comparar se a falha voltar.",
+      "paraDono": "O computador ficou estável nos testes. A causa exata não ficou provada, então avise se a tela azul voltar.",
+      "pendencias": [
+        "Guardar o código e a data da falha.",
+        "Observar por uma semana."
+      ]
+    },
+    {
+      "id": "voltou",
+      "quando": "verificacao_final=falhou",
+      "situacao": "encaminhar",
+      "titulo": "A tela azul voltou",
+      "texto": "Parou com: {correcao}, mas voltou. Compare o código novo com o anotado: códigos diferentes a cada vez sugerem memória ou outra peça.",
+      "paraDono": "A falha ainda aparece. Convém manter uma cópia dos arquivos e não usar o computador para algo urgente.",
+      "pendencias": [
+        "Fotografar o novo código.",
+        "Copiar os arquivos importantes.",
+        "Rodar o diagnóstico de hardware do fabricante."
+      ]
+    },
+    {
+      "id": "disco_boot",
+      "quando": "grupo=disco & inicia=nao & resolvido!=sim",
+      "situacao": "continuar",
+      "titulo": "O Windows não alcança o disco",
+      "texto": "O código aponta para o disco de inicialização e o Windows não abre. Continue no guia de falha de boot e escolha a opção do INACCESSIBLE_BOOT_DEVICE.",
+      "paraDono": "O computador liga, mas não consegue ler o Windows. Os arquivos podem estar intactos, então nada será apagado agora.",
+      "causa": "disco",
+      "seguirPara": "falha-de-boot"
+    },
+    {
+      "id": "disco_dados",
+      "quando": "grupo=disco & inicia=sim,as_vezes & resolvido!=sim | grupo=disco & p.quando_acontece? & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "O código aponta para o disco: salve os arquivos",
+      "texto": "O Windows ainda abre, então aproveite para copiar o que importa. Depois faça o diagnóstico de disco do fabricante. O código sozinho não prova defeito.",
+      "paraDono": "O aviso fala do disco, onde ficam os arquivos. A prioridade é copiar tudo que é importante hoje.",
+      "causa": "disco",
+      "pendencias": [
+        "Copiar os arquivos e abrir alguns na cópia.",
+        "Rodar o diagnóstico de disco do fabricante.",
+        "Desfazer mudanças recentes na BIOS ou nos discos."
+      ]
+    },
+    {
+      "id": "memoria_suspeita",
+      "quando": "memoria=erros & resolvido!=sim",
+      "situacao": "provavel",
+      "titulo": "Provável problema na memória",
+      "texto": "O teste encontrou erros. Antes de comprar, teste um pente por vez, em encaixes diferentes, para saber se a falha segue o pente ou o encaixe.",
+      "paraDono": "O teste encontrou erros na memória. Falta descobrir qual pente ou encaixe falha antes de trocar algo.",
+      "causa": "memoria",
+      "pendencias": [
+        "Copiar os arquivos importantes.",
+        "Com o PC fora da tomada, testar um pente por vez.",
+        "Desligar na BIOS qualquer perfil de velocidade da memória e repetir o teste."
+      ]
+    },
+    {
+      "id": "esgotado",
+      "quando": "p.restaurar_ponto? & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "Causa ainda não isolada",
+      "texto": "Os testes seguros não acharam a causa. Faltam o diagnóstico do fabricante e a leitura dos arquivos de despejo por um técnico.",
+      "paraDono": "Já testei as causas mais comuns. O próximo passo exige um exame mais técnico, com os seus arquivos copiados antes.",
+      "pendencias": [
+        "Copiar os arquivos importantes antes de qualquer reinstalação.",
+        "Rodar o diagnóstico de hardware do fabricante.",
+        "Levar a foto do código e a lista do que já foi testado."
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "id": "ms-parada",
+      "titulo": "Solução de problemas de reinicializações inesperadas do Windows e erros de código de parada",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/performance-optimization/troubleshooting-windows-unexpected-restarts-and-stop-code-errors",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-codigos",
+      "titulo": "Bug Check Code Reference",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-code-reference2",
+      "aplicaA": "Windows; tabela técnica em inglês",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-parada-avancado",
+      "titulo": "Stop code error or bug check troubleshooting",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-code-error-troubleshooting",
+      "aplicaA": "Windows; material técnico em inglês",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-ef",
+      "titulo": "Bug Check 0xEF CRITICAL_PROCESS_DIED",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xef--critical-process-died",
+      "aplicaA": "Windows, código CRITICAL_PROCESS_DIED",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-modo-seguro",
+      "titulo": "Configurações de inicialização do Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/startup-boot/windows-startup-settings",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-winre",
+      "titulo": "Ambiente de recuperação do Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/windows-recovery-environment",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-driver",
+      "titulo": "Atualizar drivers por meio do Gerenciador de Dispositivos no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/hardware/drivers/update-drivers-through-device-manager-in-windows",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-tela-azul",
+      "titulo": "How to Troubleshoot Blue Screen, Black Screen, or Stop Code Errors on a Dell Computer (Advanced Steps)",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000123379/how-to-troubleshoot-blue-screen-or-stop-error-code-on-a-dell-computer",
+      "aplicaA": "Computadores Dell com Windows; as ferramentas do Windows valem para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-opcoes",
+      "titulo": "Opções de recuperação no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/recovery-options-in-windows",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-sfc",
+      "titulo": "Use a ferramenta Verificador de Arquivos do Sistema para reparar arquivos de sistema ausentes ou corrompidos",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-21a",
+      "titulo": "Bug Check 0xC000021A: WINLOGON_FATAL_ERROR",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--winlogin-fatal-error",
+      "aplicaA": "Windows, código 0xC000021A",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-1a",
+      "titulo": "Bug Check 0x1A: MEMORY_MANAGEMENT",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1a--memory-management",
+      "aplicaA": "Windows, código MEMORY_MANAGEMENT",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-restauracao",
+      "titulo": "Restauração do Sistema",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/system-restore",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    }
+  ],
+  "revisao": {
+    "situacao": "aprovado",
+    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "em": "2026-12-26",
+    "observacoes": "Fontes abertas e conferidas. “Confirmada” virou “provável” para driver e peça, porque uma hora sem erro não prova correção de falha rara. DISM e SFC ficam juntos porque a Microsoft os apresenta como um só procedimento, nesta ordem. Nenhum teste foi feito em equipamento real."
+  }
+}

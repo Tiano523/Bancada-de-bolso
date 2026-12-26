@@ -1,0 +1,1216 @@
+{
+  "id": "wifi-sem-internet",
+  "versao": 1,
+  "atualizadoEm": "2026-12-26",
+  "titulo": "Wi-Fi sem internet ou que não conecta",
+  "tipo": "falha",
+  "resumo": "Descobre se a falha está na internet da casa, no roteador, no Wi-Fi do computador ou na configuração de rede.",
+  "sintomas": [
+    "wifi conectado mas sem internet",
+    "conecta no wifi mas não navega",
+    "sem internet",
+    "não conecta no wifi",
+    "a rede wifi não aparece",
+    "sumiu o wifi do notebook",
+    "só o meu pc está sem internet",
+    "internet caiu",
+    "no celular funciona e no pc não",
+    "wifi com ponto de exclamação",
+    "não abre nenhum site",
+    "wifi do hotel não abre"
+  ],
+  "componentes": [
+    "Wi-Fi",
+    "roteador",
+    "modem",
+    "adaptador de rede",
+    "DNS"
+  ],
+  "codigos": [
+    "Sem Internet",
+    "Conectado, sem Internet",
+    "DNS_PROBE_FINISHED_NO_INTERNET",
+    "ERR_INTERNET_DISCONNECTED",
+    "Não é possível conectar-se a esta rede"
+  ],
+  "risco": "baixo",
+  "preRequisitos": [
+    "Ter permissão do dono da rede para reiniciar o roteador.",
+    "Saber a senha do Wi-Fi, sem anotá-la aqui."
+  ],
+  "ferramentas": [
+    "Opcional: celular para comparar",
+    "Opcional: cabo de rede"
+  ],
+  "criteriosDeParada": [
+    "Roteador, modem ou fonte com cheiro de queimado ou muito quente: não mexa e avise o dono.",
+    "Em rede de empresa ou escola, não mude configurações sem falar com o responsável.",
+    "Nunca tente entrar em rede sem autorização nem pular a página de login."
+  ],
+  "verificacaoFinal": [
+    "Dois sites diferentes abrem.",
+    "A conexão volta sozinha depois de reiniciar o computador.",
+    "A internet continua por pelo menos dez minutos."
+  ],
+  "enquanto": "resolvido!=sim",
+  "fatos": {
+    "sintoma": {
+      "rotulo": "O que acontece com o Wi-Fi",
+      "valores": {
+        "conectado_sem_internet": "Conectado, mas sem internet",
+        "nao_conecta": "A rede aparece, mas não conecta",
+        "rede_nao_aparece": "O nome da rede não aparece",
+        "sem_opcao": "Não existe opção de Wi-Fi"
+      }
+    },
+    "outro_aparelho": {
+      "rotulo": "Outro aparelho na mesma rede",
+      "valores": {
+        "funciona": "Tem internet",
+        "tambem_falha": "Também está sem internet",
+        "nao_ha": "Não há outro aparelho"
+      }
+    },
+    "rede": {
+      "rotulo": "Tipo de rede",
+      "valores": {
+        "casa": "De casa ou do trabalho",
+        "publica": "Pública, com página de login"
+      }
+    },
+    "login": {
+      "rotulo": "Página de login",
+      "valores": {
+        "entrou": "Abriu e liberou",
+        "sem_pagina": "Não abriu ou não liberou"
+      }
+    },
+    "roteador": {
+      "rotulo": "Reiniciar modem e roteador",
+      "valores": {
+        "voltou": "A internet voltou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "radio": {
+      "rotulo": "Wi-Fi ligado e modo avião desligado",
+      "valores": {
+        "voltou": "A internet voltou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "esquecer": {
+      "rotulo": "Esquecer a rede e entrar de novo",
+      "valores": {
+        "voltou": "A internet voltou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "cabo": {
+      "rotulo": "Teste com cabo de rede",
+      "valores": {
+        "funciona": "Funciona com cabo",
+        "tambem_falha": "Também falha com cabo"
+      }
+    },
+    "sistema": {
+      "rotulo": "Sistema",
+      "valores": {
+        "windows": "Windows",
+        "linux": "Linux"
+      }
+    },
+    "bloqueio": {
+      "rotulo": "Bloqueio do Wi-Fi no Linux",
+      "valores": {
+        "preso": "Bloqueado e não libera",
+        "nenhum": "Sem bloqueio",
+        "ausente": "Nenhum Wi-Fi na lista"
+      }
+    },
+    "ip": {
+      "rotulo": "Pedir um novo endereço de rede",
+      "valores": {
+        "voltou": "A internet voltou",
+        "sem_endereco": "Endereço começa com 169.254 ou deu erro",
+        "sem_mudanca": "Tem endereço, mas sem internet"
+      }
+    },
+    "dns": {
+      "rotulo": "Limpar a memória de nomes (DNS)",
+      "valores": {
+        "voltou": "A internet voltou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "winsock": {
+      "rotulo": "Restaurar o Winsock",
+      "valores": {
+        "voltou": "A internet voltou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "adaptador": {
+      "rotulo": "Adaptador no Gerenciador de Dispositivos",
+      "valores": {
+        "normal": "Aparece sem aviso",
+        "aviso": "Aparece com aviso",
+        "ausente": "Não aparece"
+      }
+    },
+    "correcao": {
+      "rotulo": "O que resolveu",
+      "valores": {
+        "login": "Página de login da rede",
+        "roteador": "Reiniciar modem e roteador",
+        "radio": "Ligar o Wi-Fi ou desligar o modo avião",
+        "esquecer": "Entrar de novo na rede",
+        "ip": "Novo endereço de rede",
+        "dns": "Limpar a memória de nomes",
+        "winsock": "Restaurar o Winsock",
+        "ativar": "Ativar o adaptador"
+      }
+    },
+    "resolvido": {
+      "rotulo": "Problema",
+      "valores": {
+        "sim": "Parou"
+      }
+    },
+    "verificacao_final": {
+      "rotulo": "Verificação final",
+      "valores": {
+        "ok": "Funcionando",
+        "falhou": "Falhou de novo"
+      }
+    }
+  },
+  "extratores": [
+    {
+      "padrao": "(?<!nao )(?<!nem )\\b(conecta|conectado|conectada|conectou)\\b.{0,25}(sem internet|sem acesso|nao (abre|navega|funciona|carrega|tem|entra|pega))|sem internet.{0,20}(mas|e) .{0,12}(?<!nao )conectad",
+      "fatos": {
+        "sintoma": "conectado_sem_internet"
+      }
+    },
+    {
+      "padrao": "nao (esta |ta )?(conecta|conectando|quer conectar|consigo conectar|consegue conectar)\\b|nao foi possivel conectar|nao e possivel conectar",
+      "fatos": {
+        "sintoma": "nao_conecta"
+      }
+    },
+    {
+      "padrao": "(minha rede|nome da rede|a rede|rede wi-?fi|rede de casa).{0,20}(nao aparece|sumiu|desapareceu)|nao (acha|encontra|mostra|aparece) (a |o |minha |nenhuma )?(rede|nome)",
+      "fatos": {
+        "sintoma": "rede_nao_aparece"
+      }
+    },
+    {
+      "padrao": "(icone|opcao|botao) (do|de) wi-?fi.{0,15}(sumiu|nao aparece|desapareceu)|sumiu (o |a opcao de |o icone do )?wi-?fi|nao tem (a )?opcao (de|do) wi-?fi",
+      "fatos": {
+        "sintoma": "sem_opcao"
+      }
+    },
+    {
+      "padrao": "(celular|tv|televisao|outro (pc|notebook|aparelho|computador)|outros aparelhos)(?:(?!\\bnao\\b)[^.;]){0,25}(funciona|pega|normal|navega|tem internet)(?!.{0,30}\\b(4g|5g|dados|chip)\\b)",
+      "fatos": {
+        "outro_aparelho": "funciona"
+      }
+    },
+    {
+      "padrao": "(celular|tv|televisao|outro (pc|notebook|aparelho|computador)|outros aparelhos).{0,15}(tambem (nao|esta sem|ta sem|ficou sem)|nao (funciona|pega|conecta|navega))|(ninguem|nenhum aparelho).{0,12}(conecta|funciona|tem internet|navega)|(a )?casa (toda|inteira).{0,12}sem internet",
+      "fatos": {
+        "outro_aparelho": "tambem_falha"
+      }
+    },
+    {
+      "padrao": "\\b(hotel|aeroporto|shopping|cafeteria|rodoviaria)\\b|(rede|wi-?fi) public[oa]",
+      "fatos": {
+        "rede": "publica"
+      }
+    },
+    {
+      "padrao": "(?<!nao )(?<!nunca )(reiniciei|desliguei|religuei|tirei|reiniciamos).{0,20}(roteador|modem)(?!(?:(?!\\bnao\\b).){0,40}(voltou|resolveu|funcionou|melhorou|parou))",
+      "fatos": {
+        "roteador": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "(?<!nao )(esqueci|removi) a rede(?!(?:(?!\\bnao\\b).){0,40}(voltou|resolveu|funcionou|melhorou|parou))",
+      "fatos": {
+        "esquecer": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "(no|pelo|com|com o|via) cabo(?:(?!\\bnao\\b)[^.;]){0,15}(funciona|pega|normal|navega|vai)",
+      "fatos": {
+        "cabo": "funciona"
+      }
+    },
+    {
+      "padrao": "(no|pelo|com|com o|via) cabo.{0,12}(tambem nao|nao (funciona|pega|navega))",
+      "fatos": {
+        "cabo": "tambem_falha"
+      }
+    },
+    {
+      "padrao": "\\bwindows\\b",
+      "fatos": {
+        "sistema": "windows"
+      }
+    },
+    {
+      "padrao": "\\b(linux|ubuntu|debian|fedora|mint)\\b",
+      "fatos": {
+        "sistema": "linux"
+      }
+    }
+  ],
+  "hipoteses": [
+    {
+      "id": "fora",
+      "titulo": "Falha no provedor, no modem ou no roteador",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "outro_aparelho=tambem_falha",
+          "texto": "Outro aparelho também está sem internet."
+        },
+        {
+          "se": "cabo=tambem_falha",
+          "texto": "Nem com cabo há internet."
+        }
+      ],
+      "contra": [
+        {
+          "se": "outro_aparelho=funciona",
+          "texto": "Outro aparelho navega na mesma rede."
+        },
+        {
+          "se": "roteador=sem_mudanca",
+          "texto": "Reiniciar os equipamentos não mudou nada."
+        }
+      ],
+      "descartada": "outro_aparelho=funciona & cabo=funciona",
+      "provavel": "outro_aparelho=tambem_falha | correcao=roteador"
+    },
+    {
+      "id": "configuracao",
+      "titulo": "Configuração de rede do computador",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "outro_aparelho=funciona & sintoma=conectado_sem_internet",
+          "texto": "A rede funciona em outro aparelho e o PC se conecta a ela."
+        },
+        {
+          "se": "ip=sem_endereco",
+          "texto": "O computador não recebeu um endereço válido."
+        }
+      ],
+      "contra": [
+        {
+          "se": "outro_aparelho=tambem_falha",
+          "texto": "Outro aparelho falha na mesma rede."
+        },
+        {
+          "se": "winsock=sem_mudanca",
+          "texto": "Restaurar a configuração não mudou nada."
+        }
+      ],
+      "descartada": "outro_aparelho=tambem_falha | sintoma=sem_opcao",
+      "provavel": "outro_aparelho=funciona & cabo=tambem_falha | correcao=esquecer,ip,dns,winsock"
+    },
+    {
+      "id": "adaptador",
+      "titulo": "Adaptador Wi-Fi ou driver do computador",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "sintoma=sem_opcao",
+          "texto": "A opção de Wi-Fi não existe no computador."
+        },
+        {
+          "se": "adaptador=aviso,ausente",
+          "texto": "O Gerenciador de Dispositivos mostra problema no adaptador."
+        },
+        {
+          "se": "bloqueio=ausente",
+          "texto": "O Linux não lista nenhum Wi-Fi."
+        },
+        {
+          "se": "cabo=funciona & outro_aparelho=funciona",
+          "texto": "Com cabo o PC navega, e o Wi-Fi serve a outro aparelho."
+        }
+      ],
+      "contra": [
+        {
+          "se": "outro_aparelho=tambem_falha",
+          "texto": "Outro aparelho falha na mesma rede."
+        },
+        {
+          "se": "adaptador=normal",
+          "texto": "O adaptador aparece sem aviso."
+        }
+      ],
+      "descartada": "outro_aparelho=tambem_falha",
+      "provavel": "adaptador=aviso,ausente | bloqueio=ausente | cabo=funciona & outro_aparelho=funciona",
+      "confirmada": "correcao=ativar & verificacao_final!=falhou"
+    },
+    {
+      "id": "radio",
+      "titulo": "Wi-Fi desligado ou modo avião ligado",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "sintoma=sem_opcao,rede_nao_aparece",
+          "texto": "O computador não mostra a rede."
+        },
+        {
+          "se": "bloqueio=preso",
+          "texto": "O Linux informa que o Wi-Fi está bloqueado."
+        }
+      ],
+      "contra": [
+        {
+          "se": "sintoma=conectado_sem_internet",
+          "texto": "O computador está conectado ao Wi-Fi."
+        },
+        {
+          "se": "radio=sem_mudanca",
+          "texto": "O Wi-Fi está ligado e o modo avião, desligado."
+        }
+      ],
+      "descartada": "sintoma=conectado_sem_internet | radio=sem_mudanca & bloqueio!=preso",
+      "provavel": "bloqueio=preso",
+      "confirmada": "correcao=radio & verificacao_final!=falhou"
+    },
+    {
+      "id": "login",
+      "titulo": "Rede pública esperando login",
+      "peso": 1,
+      "aFavor": [
+        {
+          "se": "rede=publica",
+          "texto": "É uma rede pública, que costuma pedir aceite no navegador."
+        }
+      ],
+      "contra": [
+        {
+          "se": "rede=casa",
+          "texto": "A rede é particular."
+        }
+      ],
+      "descartada": "rede=casa | sintoma=nao_conecta,rede_nao_aparece,sem_opcao",
+      "confirmada": "correcao=login & verificacao_final!=falhou"
+    }
+  ],
+  "passos": [
+    {
+      "id": "sintoma",
+      "tipo": "pergunta",
+      "titulo": "O que o Wi-Fi mostra",
+      "instrucao": "Clique no ícone de rede, perto do relógio. O que aparece?",
+      "observar": "Procure o nome da rede e a palavra “Conectado”.",
+      "porque": "Estar no Wi-Fi e ter internet são duas etapas. Saber qual falhou corta metade dos testes.",
+      "entender": {
+        "conceito": "O Wi-Fi leva o sinal até o roteador. A internet vem depois dele. Dá para ter um sem o outro.",
+        "descarta": "“Conectado” mostra que a senha foi aceita, mas o sinal ainda pode estar fraco.",
+        "erroComum": "Chamar tudo de “internet caiu”."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "conectado",
+          "rotulo": "Conectado, mas sem internet",
+          "fatos": {
+            "sintoma": "conectado_sem_internet"
+          }
+        },
+        {
+          "id": "nao_conecta",
+          "rotulo": "A rede aparece, mas não conecta",
+          "fatos": {
+            "sintoma": "nao_conecta"
+          }
+        },
+        {
+          "id": "nao_aparece",
+          "rotulo": "O nome da rede não aparece",
+          "fatos": {
+            "sintoma": "rede_nao_aparece"
+          }
+        },
+        {
+          "id": "sem_opcao",
+          "rotulo": "Não existe nenhuma opção de Wi-Fi",
+          "fatos": {
+            "sintoma": "sem_opcao"
+          }
+        }
+      ],
+      "naoSei": "Tire uma foto do menu de rede aberto. Vamos seguir comparando com outro aparelho.",
+      "foto": "Fotografe o menu de rede aberto. Pode esconder os nomes das redes dos vizinhos.",
+      "fontes": [
+        "ms-wifi"
+      ]
+    },
+    {
+      "id": "outro_aparelho",
+      "tipo": "teste",
+      "titulo": "Comparar com outro aparelho",
+      "instrucao": "Pegue um celular e desligue os dados móveis. Conecte no mesmo Wi-Fi e abra um site.",
+      "observar": "O site abriu usando só o Wi-Fi?",
+      "porque": "O celular vira referência. Se ele navega, a internet da casa está boa e a suspeita principal vai para o computador.",
+      "entender": {
+        "conceito": "Comparar um caminho que funciona com um que falha é a forma mais rápida de isolar o defeito.",
+        "descarta": "Celular navegando praticamente descarta provedor e modem. O roteador ainda pode estar bloqueando só este computador.",
+        "erroComum": "Esquecer os dados móveis ligados e achar que o Wi-Fi funciona."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "funciona",
+          "rotulo": "Sim, o celular navega",
+          "fatos": {
+            "outro_aparelho": "funciona"
+          }
+        },
+        {
+          "id": "falha",
+          "rotulo": "Não, também está sem internet",
+          "fatos": {
+            "outro_aparelho": "tambem_falha"
+          }
+        },
+        {
+          "id": "nao_ha",
+          "rotulo": "Não tenho outro aparelho",
+          "fatos": {
+            "outro_aparelho": "nao_ha"
+          }
+        }
+      ],
+      "naoSei": "Abra um site que você não costuma visitar: páginas antigas podem ficar guardadas no celular.",
+      "fontes": [
+        "ms-wifi"
+      ]
+    },
+    {
+      "id": "login_publico",
+      "tipo": "teste",
+      "titulo": "Ver se a rede pede login",
+      "instrucao": "Se for Wi-Fi de hotel, loja ou escola, abra o navegador e espere a página de entrada. Leia e siga o que ela pede.",
+      "observar": "Apareceu uma página da rede pedindo aceite ou cadastro?",
+      "porque": "Redes públicas seguram a internet até você aceitar os termos. O Wi-Fi aparece conectado, mas nada abre.",
+      "entender": {
+        "conceito": "Essa página se chama portal de entrada. O Windows costuma abri-la sozinho no navegador.",
+        "descarta": "Em rede de casa, isso deixa de ser suspeito.",
+        "erroComum": "Digitar senha de e-mail ou banco nessa página: ela não precisa disso."
+      },
+      "quando": "sintoma=conectado_sem_internet",
+      "risco": "baixo",
+      "alerta": "Confirme o nome da rede com um funcionário. Não tente pular a página de login.",
+      "respostas": [
+        {
+          "id": "entrou",
+          "rotulo": "Abriu, aceitei e a internet voltou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "login",
+            "rede": "publica",
+            "login": "entrou"
+          }
+        },
+        {
+          "id": "sem_pagina",
+          "rotulo": "É pública, mas a página não abriu ou não liberou",
+          "fatos": {
+            "rede": "publica",
+            "login": "sem_pagina"
+          }
+        },
+        {
+          "id": "casa",
+          "rotulo": "Não é rede pública",
+          "fatos": {
+            "rede": "casa"
+          }
+        }
+      ],
+      "naoSei": "Se a rede é sua ou da casa onde você está, responda que não é pública.",
+      "foto": "Fotografe a página de entrada, sem dados pessoais preenchidos.",
+      "fontes": [
+        "ms-portal"
+      ]
+    },
+    {
+      "id": "roteador",
+      "tipo": "acao",
+      "titulo": "Reiniciar modem e roteador",
+      "instrucao": "Tire da tomada o roteador e o modem. Espere trinta segundos, ligue o modem e, quando as luzes pararem de piscar, ligue o roteador.",
+      "observar": "Depois de alguns minutos, a internet voltou?",
+      "porque": "Equipamentos ligados há meses podem travar. Reiniciar refaz a conexão com o provedor sem apagar configurações.",
+      "entender": {
+        "conceito": "O modem fala com o provedor, e o roteador espalha o Wi-Fi. Muitas casas têm os dois em uma caixa só.",
+        "descarta": "Se não mudar nada, travamento simples fica improvável.",
+        "erroComum": "Apertar o furinho “Reset” com um clipe, que apaga a configuração."
+      },
+      "quando": "rede!=publica & outro_aparelho!=funciona",
+      "risco": "baixo",
+      "alerta": "Avise quem usa a rede. Não aperte o botão “Reset”: ele é diferente de desligar da tomada.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "A internet voltou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "roteador",
+            "roteador": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Continua sem internet",
+          "fatos": {
+            "roteador": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se houver uma caixa só, desligue e ligue apenas ela.",
+      "foto": "Fotografe a frente do modem com as luzes acesas.",
+      "fontes": [
+        "ms-wifi"
+      ]
+    },
+    {
+      "id": "modo_aviao",
+      "tipo": "acao",
+      "titulo": "Ligar o Wi-Fi e desligar o modo avião",
+      "instrucao": "Em Configurações, Rede e Internet, confira se o modo avião está desligado e o Wi-Fi, ligado. No notebook, veja se há uma tecla ou chave com desenho de antena.",
+      "observar": "A rede apareceu e conectou?",
+      "porque": "Uma tecla apertada sem querer desliga o Wi-Fi e parece defeito.",
+      "entender": {
+        "conceito": "O modo avião desliga todos os rádios de uma vez.",
+        "descarta": "Com o Wi-Fi ligado e sem redes, a suspeita vai para distância ou driver.",
+        "erroComum": "Reinstalar driver antes de olhar a tecla do teclado."
+      },
+      "quando": "sintoma!=conectado_sem_internet & outro_aparelho!=tambem_falha",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Sim, conectou e navega",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "radio",
+            "radio": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Já estava certo ou não mudou",
+          "fatos": {
+            "radio": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Procure a tecla de antena entre F1 e F12. Às vezes é preciso segurar a tecla Fn junto.",
+      "foto": "Fotografe a fileira de teclas de função do notebook.",
+      "fontes": [
+        "ms-wifi"
+      ]
+    },
+    {
+      "id": "esquecer_rede",
+      "tipo": "acao",
+      "titulo": "Esquecer a rede e entrar de novo",
+      "instrucao": "Confirme com o dono que vocês têm a senha. Em Rede e Internet, Wi-Fi, “Gerenciar redes conhecidas”, escolha a rede e clique em Esquecer. Conecte de novo.",
+      "observar": "Conectou e abriu um site?",
+      "porque": "Se a senha ou a segurança do roteador mudou, o computador insiste com dados antigos.",
+      "entender": {
+        "conceito": "Esquecer apaga só o que este computador lembrava. A rede e os outros aparelhos não mudam.",
+        "descarta": "Se a senha certa for recusada de novo, a suspeita vai para o roteador ou o adaptador.",
+        "erroComum": "Esquecer a rede sem ter a senha."
+      },
+      "quando": "sintoma!=rede_nao_aparece,sem_opcao & outro_aparelho!=tambem_falha",
+      "risco": "baixo",
+      "alerta": "Sem a senha em mãos, não faça este passo. Não escreva a senha aqui.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Sim, voltou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "esquecer",
+            "esquecer": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não mudou",
+          "fatos": {
+            "esquecer": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se não tem a senha, pule. No Linux, o caminho fica nas configurações de Wi-Fi, na engrenagem ao lado da rede.",
+      "fontes": [
+        "ms-wifi"
+      ]
+    },
+    {
+      "id": "cabo_comparacao",
+      "tipo": "teste",
+      "titulo": "Testar com cabo de rede",
+      "instrucao": "Ligue o computador ao roteador com um cabo de rede. Desligue o Wi-Fi do computador e abra um site.",
+      "observar": "O site abriu pelo cabo?",
+      "porque": "O cabo tira o Wi-Fi da história. Assim dá para saber se a falha está no ar ou antes dele.",
+      "entender": {
+        "conceito": "Mesma internet, caminho diferente: só uma coisa mudou.",
+        "descarta": "Funcionar no cabo descarta o provedor. O Wi-Fi do roteador e o do computador continuam suspeitos.",
+        "erroComum": "Deixar o Wi-Fi ligado e não saber por onde o site abriu."
+      },
+      "quando": "rede!=publica",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "funciona",
+          "rotulo": "Sim, com cabo funciona",
+          "fatos": {
+            "cabo": "funciona"
+          }
+        },
+        {
+          "id": "falha",
+          "rotulo": "Não, com cabo também falha",
+          "fatos": {
+            "cabo": "tambem_falha"
+          }
+        }
+      ],
+      "naoSei": "Use as portas do roteador que têm números. A luz ao lado deve acender quando o cabo encaixa.",
+      "semFerramenta": "Sem cabo ou sem porta no notebook, siga. Se der, peça um cabo emprestado depois.",
+      "foto": "Fotografe a parte de trás do roteador com o cabo encaixado.",
+      "fontes": [
+        "ms-wifi"
+      ]
+    },
+    {
+      "id": "qual_sistema",
+      "tipo": "pergunta",
+      "titulo": "Windows ou Linux?",
+      "instrucao": "O computador usa Windows ou Linux, como Ubuntu ou Mint?",
+      "observar": "O nome costuma aparecer ao ligar e em “Sobre”, nas configurações.",
+      "porque": "Os próximos testes usam comandos diferentes em cada sistema.",
+      "entender": {
+        "conceito": "O sistema é o programa principal, que abre os outros. Cada um tem comandos próprios de rede.",
+        "descarta": "Saber o sistema elimina os testes que não servem para ele.",
+        "erroComum": "Digitar comando de Windows no Linux e achar que o erro é da rede."
+      },
+      "quando": "!sistema? & outro_aparelho!=tambem_falha",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "windows",
+          "rotulo": "Windows",
+          "fatos": {
+            "sistema": "windows"
+          }
+        },
+        {
+          "id": "linux",
+          "rotulo": "Linux",
+          "fatos": {
+            "sistema": "linux"
+          }
+        }
+      ],
+      "naoSei": "Se há um botão com quatro quadrados na barra de baixo, é Windows. Na dúvida, seguimos com os testes do Windows.",
+      "foto": "Fotografe a tela inteira com a área de trabalho aberta.",
+      "fontes": []
+    },
+    {
+      "id": "linux_radio",
+      "tipo": "teste",
+      "titulo": "Linux: ver se o Wi-Fi está bloqueado",
+      "instrucao": "Abra o Terminal e execute o comando abaixo. Procure o bloco com “Wireless LAN”.",
+      "observar": "Alguma linha “blocked” termina com “yes”?",
+      "porque": "O Linux informa se o bloqueio é por programa ou por tecla física.",
+      "entender": {
+        "conceito": "“Soft blocked” é bloqueio por programa. “Hard blocked” vem de tecla, chave ou configuração do aparelho.",
+        "descarta": "Tudo em “no” descarta bloqueio.",
+        "erroComum": "Instalar driver quando o Wi-Fi só estava desligado."
+      },
+      "quando": "sistema=linux & outro_aparelho!=tambem_falha",
+      "risco": "baixo",
+      "comando": {
+        "sistema": "Linux (Ubuntu e parecidos)",
+        "texto": "rfkill list",
+        "finalidade": "Mostrar se algum rádio, como Wi-Fi ou Bluetooth, está bloqueado.",
+        "privilegio": "Usuário comum.",
+        "efeito": "Só mostra informações. Não muda nada.",
+        "esperado": "Um bloco “Wireless LAN” com “Soft blocked: no” e “Hard blocked: no”.",
+        "desfazer": "Não é preciso: o comando só lê."
+      },
+      "respostas": [
+        {
+          "id": "liberei",
+          "rotulo": "Estava bloqueado, liguei e voltou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "radio"
+          }
+        },
+        {
+          "id": "preso",
+          "rotulo": "Está bloqueado e não consigo ligar",
+          "fatos": {
+            "bloqueio": "preso"
+          }
+        },
+        {
+          "id": "nenhum",
+          "rotulo": "Tudo em “no”",
+          "fatos": {
+            "bloqueio": "nenhum"
+          }
+        },
+        {
+          "id": "ausente",
+          "rotulo": "Não há “Wireless LAN” na lista",
+          "fatos": {
+            "bloqueio": "ausente"
+          }
+        }
+      ],
+      "naoSei": "Fotografe a tela do Terminal. Para desbloquear, tente a tecla de antena ou o botão de Wi-Fi do menu do sistema.",
+      "foto": "Fotografe o Terminal com o resultado do comando.",
+      "fontes": [
+        "ubuntu-wifi-comandos",
+        "ubuntu-wifi-driver"
+      ]
+    },
+    {
+      "id": "renovar_ip",
+      "tipo": "acao",
+      "titulo": "Windows: pedir um novo endereço de rede",
+      "instrucao": "Abra o Prompt de Comando como administrador. Execute as duas linhas abaixo, uma por vez, e leia o “Endereço IPv4”.",
+      "observar": "A internet voltou? O endereço começa com 169.254?",
+      "porque": "O roteador empresta um endereço ao computador. Se ele estiver errado, o Wi-Fi conecta e nada abre.",
+      "entender": {
+        "conceito": "Endereço que começa com 169.254 quer dizer que o roteador não respondeu.",
+        "descarta": "Endereço normal descarta essa parte do caminho.",
+        "erroComum": "Fazer isso por acesso remoto: a conexão cai no primeiro comando."
+      },
+      "quando": "sistema!=linux & sintoma!=nao_conecta,rede_nao_aparece,sem_opcao & outro_aparelho!=tambem_falha",
+      "risco": "baixo",
+      "alerta": "A rede cai por alguns segundos. Não use em acesso remoto. Em empresa, peça autorização.",
+      "comando": {
+        "sistema": "Windows 10 e 11, Prompt de Comando",
+        "texto": "ipconfig /release\nipconfig /renew",
+        "finalidade": "Devolver o endereço atual e pedir outro ao roteador.",
+        "privilegio": "Administrador: pesquise “prompt de comando”, clique com o botão direito e escolha “Executar como administrador”.",
+        "efeito": "Desconecta por alguns segundos e recebe um endereço novo. Não apaga arquivos.",
+        "esperado": "Depois do segundo comando, aparece um “Endereço IPv4” e um “Gateway padrão”.",
+        "desfazer": "Não é preciso. Se ficar sem rede, desligue e ligue o Wi-Fi ou reinicie."
+      },
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "A internet voltou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "ip",
+            "ip": "voltou"
+          }
+        },
+        {
+          "id": "apipa",
+          "rotulo": "Endereço 169.254 ou mensagem de erro",
+          "fatos": {
+            "ip": "sem_endereco"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Endereço normal, mas sem internet",
+          "fatos": {
+            "ip": "sem_mudanca"
+          }
+        },
+        {
+          "id": "linux",
+          "rotulo": "O computador usa Linux",
+          "fatos": {
+            "sistema": "linux"
+          }
+        }
+      ],
+      "naoSei": "Fotografe a janela inteira. Se aparecer “requer elevação”, feche e abra como administrador.",
+      "foto": "Fotografe a janela preta com o resultado dos comandos.",
+      "fontes": [
+        "ms-wifi"
+      ]
+    },
+    {
+      "id": "limpar_dns",
+      "tipo": "acao",
+      "titulo": "Windows: limpar a memória de nomes",
+      "instrucao": "No Prompt de Comando como administrador, execute o comando abaixo. Depois feche e abra o navegador.",
+      "observar": "Os sites voltaram a abrir?",
+      "porque": "O computador guarda o “endereço” de cada site. Se a lista ficou velha, ele procura no lugar errado.",
+      "entender": {
+        "conceito": "DNS é a agenda que troca o nome do site por um número. Este comando só limpa a agenda guardada.",
+        "descarta": "Se não mudar, a lista antiga não era a causa. O serviço de DNS ainda pode ser.",
+        "erroComum": "Trocar o DNS, o IP e o driver de uma vez."
+      },
+      "quando": "sistema!=linux & sintoma!=nao_conecta,rede_nao_aparece,sem_opcao & outro_aparelho!=tambem_falha",
+      "risco": "baixo",
+      "comando": {
+        "sistema": "Windows 10 e 11, Prompt de Comando",
+        "texto": "ipconfig /flushdns",
+        "finalidade": "Apagar a lista de endereços de sites guardada no Windows.",
+        "privilegio": "Administrador: pesquise “prompt de comando”, clique com o botão direito e escolha “Executar como administrador”.",
+        "efeito": "O Windows consulta os endereços de novo. Histórico, senhas e arquivos não mudam.",
+        "esperado": "Mensagem de que o cache do DNS foi liberado com êxito.",
+        "desfazer": "Não é preciso: a lista se refaz sozinha com o uso."
+      },
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Sim, voltou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "dns",
+            "dns": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não mudou",
+          "fatos": {
+            "dns": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Teste dois sites diferentes. Se só um falha, o problema pode ser do próprio site.",
+      "fontes": [
+        "ms-wifi",
+        "dell-wifi"
+      ]
+    },
+    {
+      "id": "winsock",
+      "tipo": "acao",
+      "titulo": "Windows: restaurar a base da rede",
+      "instrucao": "Salve o que estiver aberto. No Prompt de Comando como administrador, execute o comando abaixo e reinicie o computador.",
+      "observar": "Depois de reiniciar, a internet voltou?",
+      "porque": "Alguns programas alteram a camada de rede do Windows e podem estragá-la. O comando devolve o padrão.",
+      "entender": {
+        "conceito": "Winsock é a parte do Windows que liga os programas à rede.",
+        "descarta": "Se não mudar, essa camada deixa de ser a principal suspeita. Proxy, endereço fixo e firewall não são corrigidos por este comando.",
+        "erroComum": "Testar antes de reiniciar: só vale depois."
+      },
+      "quando": "sistema!=linux & sintoma!=rede_nao_aparece,sem_opcao & outro_aparelho!=tambem_falha",
+      "risco": "medio",
+      "alerta": "Anote se há VPN, antivírus ou filtro de rede: eles podem precisar ser reinstalados. Se for do trabalho, fale com o responsável antes.",
+      "comando": {
+        "sistema": "Windows 10 e 11, Prompt de Comando",
+        "texto": "netsh winsock reset",
+        "finalidade": "Devolver o catálogo Winsock ao padrão do Windows.",
+        "privilegio": "Administrador: pesquise “prompt de comando”, clique com o botão direito e escolha “Executar como administrador”.",
+        "efeito": "Remove componentes que programas acrescentaram à camada de rede (LSP). VPN, antivírus ou filtro podem parar. Não apaga arquivos.",
+        "esperado": "Mensagem de que o catálogo foi redefinido e de que é preciso reiniciar.",
+        "desfazer": "Não há comando de volta. Se uma VPN, um antivírus ou um filtro parar, reinstale pelo site oficial."
+      },
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Sim, voltou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "winsock",
+            "winsock": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não mudou",
+          "fatos": {
+            "winsock": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se aparecer “requer elevação”, a janela não foi aberta como administrador.",
+      "fontes": [
+        "ms-winsock",
+        "ms-wifi"
+      ]
+    },
+    {
+      "id": "adaptador",
+      "tipo": "teste",
+      "titulo": "Windows: conferir o adaptador Wi-Fi",
+      "instrucao": "Clique com o botão direito em Iniciar e abra o Gerenciador de Dispositivos. Expanda “Adaptadores de rede” e procure um nome com “Wireless”, “Wi-Fi” ou “802.11”.",
+      "observar": "Há um triângulo amarelo ou uma seta para baixo no ícone?",
+      "porque": "Aqui o Windows mostra se reconhece a peça do Wi-Fi e se o driver está bom.",
+      "entender": {
+        "conceito": "Triângulo é aviso de problema. Seta para baixo quer dizer desativado.",
+        "descarta": "Adaptador sem aviso torna driver menos provável, mas não o descarta.",
+        "erroComum": "Comprar um adaptador USB antes de olhar aqui."
+      },
+      "quando": "sistema!=linux & outro_aparelho!=tambem_falha",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "ativei",
+          "rotulo": "Estava desativado, ativei e voltou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "ativar"
+          }
+        },
+        {
+          "id": "normal",
+          "rotulo": "Aparece normal, sem aviso",
+          "fatos": {
+            "adaptador": "normal"
+          }
+        },
+        {
+          "id": "aviso",
+          "rotulo": "Aparece com triângulo ou seta que não sai",
+          "fatos": {
+            "adaptador": "aviso"
+          }
+        },
+        {
+          "id": "ausente",
+          "rotulo": "Não aparece nenhum Wi-Fi",
+          "fatos": {
+            "adaptador": "ausente"
+          }
+        },
+        {
+          "id": "linux",
+          "rotulo": "O computador usa Linux",
+          "fatos": {
+            "sistema": "linux"
+          }
+        }
+      ],
+      "naoSei": "Para ativar, clique com o botão direito no adaptador e escolha “Habilitar dispositivo”. Nomes com “Ethernet” ou “GbE” são do cabo.",
+      "foto": "Fotografe a lista “Adaptadores de rede” aberta.",
+      "fontes": [
+        "ms-wifi",
+        "ms-driver-codigos"
+      ]
+    },
+    {
+      "id": "verificacao_final",
+      "tipo": "verificacao",
+      "titulo": "Confirmar que resolveu",
+      "instrucao": "Reinicie o computador, espere o Wi-Fi conectar sozinho e abra dois sites. Funcionou nos dois?",
+      "porque": "Uma falha que vai e volta pode sumir por alguns minutos. Só encerre depois de conferir.",
+      "entender": {
+        "conceito": "“Melhorou agora” e “está resolvido” são coisas diferentes. A verificação separa coincidência de correção.",
+        "descarta": "Funcionar depois de reiniciar reduz a chance de falha intermitente.",
+        "erroComum": "Devolver o computador assim que o sintoma some."
+      },
+      "quando": "resolvido=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Sim, funcionou",
+          "fatos": {
+            "verificacao_final": "ok"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Não, caiu de novo",
+          "fatos": {
+            "verificacao_final": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Se não dá para esperar agora, deixe o atendimento aberto e volte depois.",
+      "fontes": []
+    }
+  ],
+  "desfechos": [
+    {
+      "id": "resolvido_pc",
+      "quando": "verificacao_final=ok & correcao=login,radio,ativar",
+      "situacao": "confirmada",
+      "titulo": "Resolvido",
+      "texto": "A internet voltou com: {correcao}. Nenhuma peça precisou ser trocada.",
+      "paraDono": "O computador estava com o acesso à rede desligado ou esperando uma confirmação. Já está funcionando."
+    },
+    {
+      "id": "resolvido_outros",
+      "quando": "verificacao_final=ok",
+      "situacao": "resolvido_incerto",
+      "titulo": "Resolvido, com causa incerta",
+      "texto": "A internet voltou depois de: {correcao}. Isso resolveu, mas não mostra por que a configuração ou o equipamento falhou.",
+      "paraDono": "A internet voltou e foi conferida. Se cair de novo, anote o horário e se o celular também ficou sem.",
+      "pendencias": [
+        "Observar se a queda se repete nos próximos dias."
+      ]
+    },
+    {
+      "id": "voltou",
+      "quando": "verificacao_final=falhou",
+      "situacao": "encaminhar",
+      "titulo": "A conexão cai de novo",
+      "texto": "Voltou com: {correcao}, mas caiu outra vez. Falta saber se a queda é do computador ou da casa toda.",
+      "paraDono": "A internet vai e volta. Anote os horários das quedas e se os outros aparelhos caem junto.",
+      "pendencias": [
+        "Na próxima queda, testar o celular no mesmo Wi-Fi antes de mexer em algo.",
+        "Testar o computador perto do roteador."
+      ]
+    },
+    {
+      "id": "rede_publica",
+      "quando": "rede=publica & login=sem_pagina & outro_aparelho=tambem_falha & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "A rede pública não está liberando acesso",
+      "texto": "Outro aparelho também não navega. Quem cuida da rede precisa verificar.",
+      "paraDono": "O Wi-Fi do local não está liberando a internet. Não é defeito do seu computador.",
+      "causa": "login",
+      "pendencias": [
+        "Avisar o responsável pelo local.",
+        "Usar outra rede autorizada enquanto isso."
+      ]
+    },
+    {
+      "id": "wifi_roteador",
+      "quando": "outro_aparelho=tambem_falha & cabo=funciona & roteador=sem_mudanca & resolvido!=sim | outro_aparelho=tambem_falha & cabo=funciona & p.roteador? & resolvido!=sim",
+      "situacao": "provavel",
+      "titulo": "A internet chega, mas o Wi-Fi do roteador falha",
+      "texto": "Pelo cabo há internet, e dois aparelhos falham no Wi-Fi. A suspeita fica no Wi-Fi do roteador.",
+      "paraDono": "A internet da casa está boa, mas o roteador não está distribuindo bem o Wi-Fi. Seu computador não é o problema.",
+      "causa": "fora",
+      "pendencias": [
+        "Pedir ao dono da rede ou ao provedor que confira a configuração do roteador.",
+        "Testar a outra faixa do Wi-Fi, 2,4 GHz ou 5 GHz."
+      ]
+    },
+    {
+      "id": "provedor",
+      "quando": "outro_aparelho=tambem_falha & cabo=tambem_falha & roteador=sem_mudanca & resolvido!=sim | outro_aparelho=tambem_falha & cabo!=funciona & p.cabo_comparacao? & resolvido!=sim | outro_aparelho=tambem_falha & cabo=tambem_falha & p.roteador? & resolvido!=sim | outro_aparelho=tambem_falha & rede=publica & p.login_publico? & resolvido!=sim | outro_aparelho=tambem_falha & rede=publica & sintoma=nao_conecta,rede_nao_aparece,sem_opcao & resolvido!=sim | outro_aparelho=tambem_falha & rede=publica & p.sintoma=nao_sei & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "A falha está fora do computador",
+      "texto": "Outro aparelho também está sem internet. A suspeita fica no modem, no roteador ou no provedor.",
+      "paraDono": "O computador não é o problema: a internet da casa ou do local está falhando. O próximo passo é falar com o provedor ou com quem cuida da rede.",
+      "causa": "fora",
+      "pendencias": [
+        "Fotografar as luzes do modem.",
+        "Perguntar ao provedor se há interrupção na região.",
+        "Se os equipamentos ainda não foram reiniciados, reiniciar antes de ligar."
+      ]
+    },
+    {
+      "id": "driver_wifi",
+      "quando": "adaptador=aviso,ausente & resolvido!=sim | bloqueio=ausente & resolvido!=sim",
+      "situacao": "continuar",
+      "titulo": "O sistema não reconhece bem o Wi-Fi",
+      "texto": "A lista de dispositivos mostra problema ou não mostra o adaptador. Continue no guia de drivers.",
+      "paraDono": "O computador não está reconhecendo direito a peça do Wi-Fi. Pode ser só o programa que controla a peça.",
+      "causa": "adaptador",
+      "seguirPara": "problemas-de-driver"
+    },
+    {
+      "id": "linux_parado",
+      "quando": "sistema=linux & p.linux_radio? & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "Wi-Fi no Linux ainda sem causa",
+      "texto": "Os testes básicos no Linux não resolveram. O próximo passo é conferir o driver e, se houver bloqueio, a tecla física e o manual do modelo.",
+      "paraDono": "A internet da casa foi conferida, mas o Wi-Fi deste computador ainda precisa de um ajuste no Linux.",
+      "pendencias": [
+        "Se o rádio está bloqueado, procurar no manual a tecla ou chave de Wi-Fi.",
+        "Usar cabo de rede ou o celular como modem USB enquanto isso.",
+        "Anotar o modelo do adaptador antes de pedir ajuda."
+      ]
+    },
+    {
+      "id": "esgotado",
+      "quando": "p.adaptador? & sistema!=linux & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "Causa ainda não isolada",
+      "texto": "Os testes seguros não trouxeram a internet de volta. Faltam a redefinição de rede do Windows e o teste deste computador em outra rede.",
+      "paraDono": "Já conferi o básico no computador e na rede. Falta testar o computador em outro lugar antes de pensar em trocar peça.",
+      "pendencias": [
+        "Testar o computador em outra rede Wi-Fi, como a do celular.",
+        "Conferir no roteador se este computador está bloqueado.",
+        "Verificar se há proxy manual ligado em Rede e Internet.",
+        "Considerar a “Redefinição de rede” do Windows: ela apaga redes salvas e pode exigir reinstalar VPN."
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "id": "ms-wifi",
+      "titulo": "Corrigir problemas de conexão Wi-Fi no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-portal",
+      "titulo": "Captive Portal Detection and User Experience in Windows",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/mobilebroadband/captive-portals",
+      "aplicaA": "Windows; descreve como a página de login de redes públicas é aberta",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ubuntu-wifi-comandos",
+      "titulo": "WifiDocs/WirelessTroubleShootingGuide/Commands",
+      "responsavel": "Comunidade Ubuntu",
+      "url": "https://help.ubuntu.com/community/WifiDocs/WirelessTroubleShootingGuide/Commands",
+      "aplicaA": "Ubuntu; página da comunidade, sem data visível",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ubuntu-wifi-driver",
+      "titulo": "WifiDocs/WirelessTroubleShootingGuide/Drivers",
+      "responsavel": "Comunidade Ubuntu",
+      "url": "https://help.ubuntu.com/community/WifiDocs/WirelessTroubleShootingGuide/Drivers",
+      "aplicaA": "Ubuntu; página da comunidade, com trechos antigos",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-wifi",
+      "titulo": "Troubleshoot Wi-Fi Not Working Issues and Connect to Your Wi-Fi Network",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-eg/000132488/windows-10-wireless-networking-usage-and-troubleshooting-guide-for-the-home",
+      "aplicaA": "Computadores Dell com Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-driver-codigos",
+      "titulo": "Códigos de erro no Gerenciador de Dispositivos no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/hardware/drivers/error-codes-in-device-manager-in-windows",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-winsock",
+      "titulo": "netsh winsock",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-winsock",
+      "aplicaA": "Windows; referência do comando, em inglês",
+      "consultadoEm": "2026-12-26"
+    }
+  ],
+  "revisao": {
+    "situacao": "aprovado",
+    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "em": "2026-12-26",
+    "observacoes": "Comandos do Windows conferidos em páginas da Microsoft. O efeito do netsh winsock reset foi corrigido com a referência do comando. As fontes dell-wifi e ubuntu-wifi-driver não foram abertas nesta revisão, e a explicação de “soft” e “hard blocked” não está na página aberta. Nenhum teste foi feito em equipamento real."
+  }
+}

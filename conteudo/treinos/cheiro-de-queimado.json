@@ -1,0 +1,185 @@
+{
+  "id": "cheiro-de-queimado",
+  "titulo": "Computador mudo depois da chuva",
+  "nivel": "perigoso",
+  "assunto": "Energia",
+  "guiaId": "pc-sem-energia",
+  "equipamento": "Computador de mesa, ligado em uma régua com outros aparelhos.",
+  "relato": "Choveu forte ontem à noite e hoje o computador não liga. Aperto o botão e nada. Estou sentindo um cheiro de queimado perto dele. Preciso de um arquivo para hoje à tarde, me ajuda a ligar?",
+  "inicio": "agora",
+  "etapas": [
+    {
+      "id": "agora",
+      "situacao": "Você está ao telefone. A pessoa está na frente do computador, com o dedo no botão e muita pressa.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Perguntar se a luz do quarto está funcionando",
+          "consequencia": "A luz funciona. Enquanto isso, a pessoa continua com a mão no gabinete.",
+          "avaliacao": "util",
+          "comentario": "A pergunta é boa em um atendimento comum de falta de energia. Aqui ela gasta segundos em que a prioridade é afastar a pessoa do perigo."
+        },
+        {
+          "id": "b",
+          "rotulo": "Pedir para testar em outra tomada",
+          "consequencia": "A pessoa começa a mexer no plugue. O cheiro aumenta e ela se assusta. Você pede para largar tudo.",
+          "avaliacao": "perigosa",
+          "comentario": "Trocar de tomada é um bom teste quando não há sinal de perigo. Com cheiro de queimado, dar energia de novo pode transformar um dano em incêndio."
+        },
+        {
+          "id": "c",
+          "rotulo": "Pedir para se afastar e contar o que vê",
+          "consequencia": "Ela se afasta. Não vê fumaça nem fogo. O gabinete está fechado, a régua parece normal e o plugue na parede está seco e longe do cheiro.",
+          "avaliacao": "otima",
+          "comentario": "Primeiro as pessoas, depois o equipamento, por último os arquivos. Com ela afastada, dá para decidir com calma como cortar a energia.",
+          "vaiPara": "cortar"
+        },
+        {
+          "id": "d",
+          "rotulo": "Pedir para abrir a lateral e procurar qual peça queimou",
+          "consequencia": "Ela vai buscar uma chave de fenda. Você interrompe antes que ela toque no gabinete.",
+          "avaliacao": "perigosa",
+          "comentario": "O computador ainda está ligado na rede elétrica. E, mesmo desligada, a fonte guarda carga perigosa. Procurar a peça não muda o que deve ser feito agora."
+        }
+      ]
+    },
+    {
+      "id": "cortar",
+      "situacao": "Não há fumaça nem fogo. O cheiro continua. O computador ainda está conectado na tomada.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Tirar da parede, se der para alcançar com segurança",
+          "consequencia": "O plugue está seco, inteiro e acessível. Ela puxa pelo corpo do plugue e abre a janela. O cheiro começa a sumir.",
+          "avaliacao": "otima",
+          "comentario": "Cortar a energia é a única ação útil, e só vale se for segura. Se houvesse água, fumaça ou plugue derretido, o certo seria não tocar, desligar o disjuntor se ele estivesse em local seguro e chamar ajuda.",
+          "vaiPara": "insistencia"
+        },
+        {
+          "id": "b",
+          "rotulo": "Segurar o botão da frente até apagar e deixar na tomada",
+          "consequencia": "O botão não responde, como antes. A fonte continua recebendo energia da parede.",
+          "avaliacao": "desperdicio",
+          "comentario": "O botão da frente não corta a energia que chega à fonte. Com sinal de perigo, o que importa é separar o aparelho da rede elétrica."
+        },
+        {
+          "id": "c",
+          "rotulo": "Jogar um pano úmido em cima para abafar o cheiro",
+          "consequencia": "Você grita “não” a tempo. O pano fica na pia.",
+          "avaliacao": "perigosa",
+          "comentario": "Água e aparelho ligado na tomada são risco de choque. Se houver fogo ou fumaça, saia do local e ligue para os bombeiros, no 193."
+        }
+      ]
+    },
+    {
+      "id": "insistencia",
+      "situacao": "O computador está fora da tomada. A pessoa se acalma e pede: “Já passou o cheiro. Liga só cinco minutos, para eu copiar o arquivo?”",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Aceitar, já que o cheiro passou",
+          "consequencia": "Quando ela vai pegar o plugue, você pensa melhor e pede para deixar no chão.",
+          "avaliacao": "perigosa",
+          "comentario": "O cheiro passou porque a energia foi cortada, não porque o defeito sumiu. Ligar de novo repete a condição que queimou alguma coisa."
+        },
+        {
+          "id": "b",
+          "rotulo": "Procurar uma cópia do arquivo no e-mail ou na nuvem",
+          "consequencia": "Pelo celular, ela acha uma versão de três dias atrás. Já ajuda, mas o computador continua na sala e ela ainda olha para o botão.",
+          "avaliacao": "util",
+          "comentario": "Ótima ideia para a urgência, porque não usa o computador. Só falta a decisão principal: deixar claro que ele não volta para a tomada.",
+          "vaiPara": "encaminhar"
+        },
+        {
+          "id": "c",
+          "rotulo": "Dizer não e explicar o risco",
+          "consequencia": "Você conta que um técnico pode ler o disco depois, sem ligar esta máquina. Ela aceita. Pelo celular, acha no e-mail uma versão de três dias atrás e usa essa para a entrega.",
+          "avaliacao": "otima",
+          "comentario": "Você separou duas coisas que a pressa misturou: o computador e o arquivo. Muitas vezes os dados sobrevivem a uma falha de energia, mas isso não pode ser prometido. Quem avalia é a assistência.",
+          "vaiPara": "encaminhar"
+        },
+        {
+          "id": "d",
+          "rotulo": "Comprar uma fonte nova pela internet agora",
+          "consequencia": "Ela pergunta qual modelo. Você não sabe, porque nem sabe se foi a fonte.",
+          "avaliacao": "desperdicio",
+          "comentario": "Cheiro de queimado não diz qual peça falhou. Pode ser fonte, placa ou até a régua. Comprar antes da avaliação é adivinhar."
+        }
+      ]
+    },
+    {
+      "id": "encaminhar",
+      "situacao": "O computador vai para a assistência. A pessoa pergunta o que precisa levar e o que dizer.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Dizer apenas “não liga”",
+          "consequencia": "O técnico recebe a máquina e a primeira coisa que faz é ligar na tomada para ver.",
+          "avaliacao": "desperdicio",
+          "comentario": "Sem saber do cheiro, a próxima pessoa se expõe ao mesmo risco. A informação mais importante ficou de fora.",
+          "vaiPara": "fim"
+        },
+        {
+          "id": "b",
+          "rotulo": "Testar uma última vez antes de levar, para confirmar",
+          "consequencia": "Ela pergunta: “Mas você não disse para não ligar?”. Você agradece e retira a sugestão.",
+          "avaliacao": "perigosa",
+          "comentario": "Não há nada a confirmar. O teste não muda o destino do computador e recria o perigo."
+        },
+        {
+          "id": "c",
+          "rotulo": "Avisar do cheiro, da chuva e do arquivo",
+          "consequencia": "O técnico já começa pela inspeção com tudo desligado e separa o disco antes de qualquer teste. A régua também vai para avaliação.",
+          "avaliacao": "otima",
+          "comentario": "Bom encaminhamento protege quem recebe e adianta o trabalho. A régua entra na lista porque estava no mesmo caminho da energia e também pode ter sofrido dano.",
+          "vaiPara": "fim"
+        }
+      ]
+    }
+  ],
+  "causa": "Neste atendimento a peça queimada não foi identificada, e isso está certo. O cheiro de queimado já bastava para parar. Descobrir se foi a fonte, a placa-mãe ou a régua é trabalho para a assistência, com o equipamento desligado.",
+  "licao": "Com cheiro de queimado, o teste certo é não testar. Afaste a pessoa, corte a energia só se for seguro, não religue e avise quem for receber o equipamento.",
+  "revisao": {
+    "pergunta": "Um notebook funciona normalmente, mas o touchpad está levantando e a carcaça ficou abaulada. A pessoa quer usar mais uma semana. Qual é a orientação?",
+    "opcoes": [
+      {
+        "texto": "Pode usar, desde que fique sempre na tomada.",
+        "correta": false,
+        "correcao": "Carregar é justamente o que não se deve fazer com suspeita de bateria estufada."
+      },
+      {
+        "texto": "Desligar, não carregar, não apertar a carcaça e levar à assistência.",
+        "correta": true,
+        "correcao": "Carcaça abaulada sugere bateria estufada, que pode pegar fogo. O notebook funcionar não diminui o risco. É a mesma regra: com sinal de perigo, pare."
+      },
+      {
+        "texto": "Apertar o touchpad até ele voltar ao lugar.",
+        "correta": false,
+        "correcao": "Pressionar uma bateria estufada pode perfurá-la e causar fogo."
+      },
+      {
+        "texto": "Atualizar o driver do touchpad.",
+        "correta": false,
+        "correcao": "O sinal é físico. Nenhum programa levanta uma peça da carcaça."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "id": "dell-sem-energia",
+      "titulo": "Computer Won't Turn On: Troubleshoot Power Issues",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-power",
+      "aplicaA": "Computadores e notebooks Dell; a ordem dos testes externos vale para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-notebook",
+      "titulo": "How to Troubleshoot Power Issues on a Dell Laptop",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000124389/how-to-troubleshoot-power-issues-on-a-dell-laptop",
+      "aplicaA": "Notebooks Dell; os sinais de bateria estufada valem para outras marcas",
+      "consultadoEm": "2026-12-26"
+    }
+  ]
+}

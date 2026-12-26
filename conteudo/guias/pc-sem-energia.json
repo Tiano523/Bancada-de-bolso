@@ -1,0 +1,1115 @@
+{
+  "id": "pc-sem-energia",
+  "versao": 1,
+  "atualizadoEm": "2026-12-26",
+  "tipo": "falha",
+  "enquanto": "resolvido!=sim",
+  "titulo": "O computador não liga",
+  "resumo": "Separa falta de energia vinda de fora (tomada, régua, cabo, chave, carregador) de falha interna, sem abrir a fonte e sem medir nada energizado.",
+  "sintomas": [
+    "o pc não liga",
+    "computador morto",
+    "aperto o botão e não acontece nada",
+    "não dá sinal de vida",
+    "liga e desliga na hora",
+    "liga e apaga sozinho",
+    "fica ligando e desligando",
+    "notebook não liga",
+    "notebook não carrega",
+    "parou de ligar depois da queda de luz",
+    "a ventoinha gira e para",
+    "luz do carregador não acende"
+  ],
+  "componentes": [
+    "tomada",
+    "régua",
+    "cabo de força",
+    "fonte",
+    "botão de ligar",
+    "carregador",
+    "bateria",
+    "placa-mãe"
+  ],
+  "codigos": [],
+  "risco": "medio",
+  "precisaModelo": "No notebook, o carregador precisa ser compatível com o modelo exato. No computador de mesa, a posição dos conectores internos está no manual da placa-mãe.",
+  "preRequisitos": [
+    "Conseguir ver a parte de trás do computador ou o carregador do notebook."
+  ],
+  "ferramentas": [
+    "Um aparelho que funcione, para testar a tomada",
+    "Opcional: outro cabo de força igual",
+    "Opcional: carregador compatível com o notebook"
+  ],
+  "criteriosDeParada": [
+    "Cheiro de queimado, fumaça, estalo, faísca, líquido ou bateria estufada: não ligue de novo. Tire da tomada só se for seguro alcançar.",
+    "Nunca abra a fonte nem o carregador: guardam carga perigosa mesmo fora da tomada.",
+    "Não meça nada com o circuito ligado e não una fios ou pinos para forçar a fonte a ligar.",
+    "Cabo com fio aparente, derretido ou pino torto: não use."
+  ],
+  "verificacaoFinal": [
+    "O computador liga três vezes seguidas pelo botão.",
+    "Fica ligado por pelo menos dez minutos."
+  ],
+  "fatos": {
+    "perigo": {
+      "rotulo": "Sinal de perigo",
+      "valores": {
+        "sim": "Há sinal de perigo",
+        "nao": "Nenhum sinal"
+      }
+    },
+    "tipo": {
+      "rotulo": "Tipo de computador",
+      "valores": {
+        "desktop": "Computador de mesa",
+        "notebook": "Notebook"
+      }
+    },
+    "sinal": {
+      "rotulo": "O que acontece ao apertar o botão",
+      "valores": {
+        "nada": "Nada acontece",
+        "liga_desliga": "Liga e desliga em segundos",
+        "sem_imagem": "Fica ligado, sem imagem",
+        "cai_depois": "Abre o Windows e desliga depois"
+      }
+    },
+    "chave_fonte": {
+      "rotulo": "Chave atrás da fonte",
+      "valores": {
+        "voltou": "Estava desligada e o PC ligou",
+        "ligada": "Já estava ligada",
+        "sem_mudanca": "Foi ligada, sem mudança",
+        "nao_tem": "Não tem chave"
+      }
+    },
+    "tomada": {
+      "rotulo": "Ligado direto em tomada testada",
+      "valores": {
+        "voltou": "Ligou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "cabo_forca": {
+      "rotulo": "Outro cabo de força",
+      "valores": {
+        "voltou": "Ligou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "led_carregador": {
+      "rotulo": "Luz do carregador",
+      "valores": {
+        "acesa": "Acesa",
+        "apagada": "Apagada",
+        "apaga": "Apaga ao conectar no notebook",
+        "nao_tem": "Não tem luz"
+      }
+    },
+    "carregador": {
+      "rotulo": "Outro carregador compatível",
+      "valores": {
+        "voltou": "Ligou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "descarga": {
+      "rotulo": "Desligamento completo, sem acessórios",
+      "valores": {
+        "voltou": "Ligou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "botao": {
+      "rotulo": "Botão de ligar",
+      "valores": {
+        "normal": "Afunda e volta",
+        "preso": "Preso ou afundado",
+        "voltou": "Soltou e o PC ligou"
+      }
+    },
+    "conexoes": {
+      "rotulo": "Conectores de energia internos",
+      "valores": {
+        "voltou": "Ligou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "correcao": {
+      "rotulo": "O que foi corrigido",
+      "valores": {
+        "tomada": "Tomada ou régua",
+        "chave": "Chave da fonte",
+        "cabo": "Cabo de força",
+        "carregador": "Carregador",
+        "descarga": "Desligamento completo",
+        "botao": "Botão preso",
+        "conexoes": "Conectores internos"
+      }
+    },
+    "resolvido": {
+      "rotulo": "Falha",
+      "valores": {
+        "sim": "Parou de acontecer"
+      }
+    },
+    "verificacao_final": {
+      "rotulo": "Verificação final",
+      "valores": {
+        "ok": "Funcionando",
+        "falhou": "Falhou de novo"
+      }
+    }
+  },
+  "extratores": [
+    {
+      "padrao": "(?<!\\b(sem|nao|nunca|nem|nenhum) ([a-z]+ )?)(cheiro de queimado|cheirando a queimado|saiu fumaca|saindo fumaca|soltou faisca|saiu faisca)|bateria (esta |ta )?(estufada|inchada)",
+      "fatos": {
+        "perigo": "sim"
+      }
+    },
+    {
+      "padrao": "(notebook|laptop|\\bnote\\b)",
+      "fatos": {
+        "tipo": "notebook"
+      }
+    },
+    {
+      "padrao": "(gabinete|computador de mesa|pc de mesa|desktop|\\bcpu\\b.{0,20}(nao liga|liga))",
+      "fatos": {
+        "tipo": "desktop"
+      }
+    },
+    {
+      "padrao": "(nao da sinal( de vida)?|nao acontece nada|nada acontece|totalmente morto|nao acende (nada|nenhuma luz)|completamente morto)",
+      "fatos": {
+        "sinal": "nada"
+      }
+    },
+    {
+      "padrao": "(liga e (ja |logo )?(desliga|apaga)|ligando e desligando|liga,? .{0,20}segundos?.{0,15}(desliga|apaga)|(gira|roda) e para)",
+      "fatos": {
+        "sinal": "liga_desliga"
+      }
+    },
+    {
+      "padrao": "(?<!nao )(liga|ligado|ligada),? (mas|porem|so que) .{0,15}(nao da imagem|sem imagem|tela preta|nao da video|sem video)",
+      "fatos": {
+        "sinal": "sem_imagem"
+      }
+    },
+    {
+      "padrao": "(?<!nao |nunca |nem |nao ainda |sem )(testei|troquei|tentei|mudei|coloquei|liguei)( em| de| a| na| numa| com)*( outra| direto na) tomada(?!.{0,40}(voltou|funcionou|resolveu|ligou|melhorou))",
+      "fatos": {
+        "tomada": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "(?<!nao |nunca |nem |nao ainda |sem )(troquei|mudei) (de|a) tomada(?!.{0,40}(voltou|funcionou|resolveu|ligou|melhorou))",
+      "fatos": {
+        "tomada": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "(?<!nao |nunca |nem |nao ainda |sem )(troquei( o| de)?|(testei|tentei|usei)( com)? outro) cabo (de forca|de energia|da tomada)(?!.{0,40}(voltou|funcionou|resolveu|ligou|melhorou))",
+      "fatos": {
+        "cabo_forca": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "(?<!nao |nunca |nem |nao ainda |sem )(troquei( o| de)?|(testei|tentei|usei)( com)? outr[oa]) (carregador|fonte do (notebook|note))(?!.{0,40}(voltou|funcionou|resolveu|ligou|melhorou))",
+      "fatos": {
+        "carregador": "sem_mudanca",
+        "tipo": "notebook"
+      }
+    },
+    {
+      "padrao": "(luz|led) do carregador.{0,15}(nao acende|apagad|nao liga)",
+      "fatos": {
+        "led_carregador": "apagada",
+        "tipo": "notebook"
+      }
+    },
+    {
+      "padrao": "(luz|led) do carregador.{0,10}(?<!nao )(acende|acesa|ligada)",
+      "fatos": {
+        "led_carregador": "acesa",
+        "tipo": "notebook"
+      }
+    },
+    {
+      "padrao": "botao.{0,25}(?<!nao (esta |ta )?)(preso|afundado|travado|emperrado)",
+      "fatos": {
+        "botao": "preso"
+      }
+    }
+  ],
+  "hipoteses": [
+    {
+      "id": "energia_externa",
+      "titulo": "Energia não chega ao computador",
+      "peso": 4,
+      "aFavor": [
+        {
+          "se": "sinal=nada",
+          "texto": "Nada acende, como acontece quando falta energia."
+        },
+        {
+          "se": "led_carregador=apagada",
+          "texto": "Nem o carregador acende."
+        }
+      ],
+      "contra": [
+        {
+          "se": "tomada=sem_mudanca",
+          "texto": "Uma tomada testada, sem régua, não mudou nada."
+        },
+        {
+          "se": "cabo_forca=sem_mudanca",
+          "texto": "Outro cabo de força não mudou nada."
+        },
+        {
+          "se": "sinal=liga_desliga",
+          "texto": "Ele chega a ligar, então alguma energia passa."
+        }
+      ],
+      "descartada": "tomada=sem_mudanca & cabo_forca=sem_mudanca | tomada=sem_mudanca & led_carregador=acesa",
+      "confirmada": "correcao=tomada,chave,cabo"
+    },
+    {
+      "id": "carregador",
+      "titulo": "Carregador do notebook sem funcionar",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "led_carregador=apagada & tomada=sem_mudanca",
+          "texto": "A luz do carregador não acende nem em tomada boa."
+        }
+      ],
+      "contra": [
+        {
+          "se": "carregador=sem_mudanca",
+          "texto": "Outro carregador compatível não mudou nada."
+        },
+        {
+          "se": "led_carregador=acesa",
+          "texto": "A luz do carregador acende."
+        }
+      ],
+      "descartada": "tipo=desktop | carregador=sem_mudanca",
+      "provavel": "led_carregador=apagada & tomada=sem_mudanca",
+      "confirmada": "correcao=carregador"
+    },
+    {
+      "id": "botao",
+      "titulo": "Botão de ligar preso ou com mau contato",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "botao=preso",
+          "texto": "O botão não volta à posição normal."
+        },
+        {
+          "se": "sinal=liga_desliga",
+          "texto": "Botão preso pode desligar o computador logo depois de ligar."
+        }
+      ],
+      "contra": [
+        {
+          "se": "botao=normal",
+          "texto": "O botão afunda e volta normalmente."
+        }
+      ],
+      "provavel": "botao=preso | correcao=botao"
+    },
+    {
+      "id": "interno_mesa",
+      "titulo": "Fonte, conector interno ou placa-mãe",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "tomada=sem_mudanca & cabo_forca=sem_mudanca",
+          "texto": "O caminho de energia fora do gabinete foi testado."
+        },
+        {
+          "se": "sinal=liga_desliga",
+          "texto": "Ligar e cair em segundos costuma vir de dentro do gabinete."
+        },
+        {
+          "se": "p.historico=peca",
+          "texto": "Uma peça foi mexida antes da falha."
+        }
+      ],
+      "contra": [
+        {
+          "se": "correcao=tomada,chave,cabo",
+          "texto": "A falha sumiu ao corrigir a energia externa."
+        }
+      ],
+      "descartada": "tipo=notebook | correcao=tomada,chave,cabo",
+      "provavel": "tomada=sem_mudanca & cabo_forca=sem_mudanca & tipo=desktop"
+    },
+    {
+      "id": "interno_note",
+      "titulo": "Bateria, conector de carga ou placa do notebook",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "led_carregador=acesa",
+          "texto": "O carregador recebe energia, mas o notebook não liga."
+        },
+        {
+          "se": "led_carregador=apaga",
+          "texto": "A luz do carregador só apaga quando ele é conectado ao notebook."
+        },
+        {
+          "se": "carregador=sem_mudanca",
+          "texto": "Nem outro carregador compatível fez ligar."
+        },
+        {
+          "se": "p.historico=liquido",
+          "texto": "Houve queda ou líquido antes da falha."
+        }
+      ],
+      "contra": [
+        {
+          "se": "led_carregador=apagada & carregador!=sem_mudanca",
+          "texto": "O carregador ainda é suspeito."
+        }
+      ],
+      "descartada": "tipo=desktop | correcao=carregador",
+      "provavel": "carregador=sem_mudanca & descarga=sem_mudanca"
+    }
+  ],
+  "passos": [
+    {
+      "id": "perigo",
+      "tipo": "pergunta",
+      "titulo": "Antes de tudo, há sinal de perigo?",
+      "instrucao": "Sem ligar nada, olhe e cheire de perto. Há cheiro de queimado, fumaça, líquido, cabo derretido ou bateria estufada?",
+      "observar": "No notebook, veja se o teclado ou o touchpad subiu, ou se ele balança na mesa.",
+      "porque": "Se houver perigo, o teste certo é não testar.",
+      "entender": {
+        "conceito": "Bateria estufada e cabo danificado podem pegar fogo ou dar choque. Isso vem antes de qualquer diagnóstico.",
+        "descarta": "Sem sinais, os testes externos seguintes são seguros.",
+        "erroComum": "Apertar o botão mais uma vez “só para ver” depois de sentir cheiro de queimado."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "nao",
+          "rotulo": "Não, nada disso",
+          "fatos": {
+            "perigo": "nao"
+          }
+        },
+        {
+          "id": "sim",
+          "rotulo": "Sim, há algum sinal",
+          "fatos": {
+            "perigo": "sim"
+          }
+        }
+      ],
+      "naoSei": "Não siga na dúvida: deixe desligado. Se olhar de novo com calma e não achar nada, corrija esta resposta para continuar.",
+      "foto": "Fotografe de longe o computador e o cabo, sem encostar.",
+      "fontes": [
+        "dell-notebook",
+        "dell-sem-energia"
+      ]
+    },
+    {
+      "id": "tipo",
+      "tipo": "pergunta",
+      "titulo": "Computador de mesa ou notebook?",
+      "instrucao": "Qual é o tipo do computador que não liga?",
+      "porque": "O caminho da energia é diferente: um usa cabo e fonte interna, o outro usa carregador e bateria.",
+      "entender": {
+        "conceito": "Seguir o caminho da energia, da tomada até a máquina, evita pular uma causa simples.",
+        "descarta": "O tipo elimina metade dos testes.",
+        "erroComum": "Usar em notebook um teste pensado para fonte de gabinete."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim",
+      "respostas": [
+        {
+          "id": "desktop",
+          "rotulo": "Computador de mesa",
+          "fatos": {
+            "tipo": "desktop"
+          }
+        },
+        {
+          "id": "notebook",
+          "rotulo": "Notebook",
+          "fatos": {
+            "tipo": "notebook"
+          }
+        }
+      ],
+      "naoSei": "Se a tela e o teclado são uma peça só que fecha, é notebook. Se tudo fica atrás da tela, siga como computador de mesa, mas sem abrir.",
+      "fontes": [
+        "dell-sem-energia"
+      ]
+    },
+    {
+      "id": "sinal",
+      "tipo": "pergunta",
+      "titulo": "O que acontece ao apertar o botão",
+      "instrucao": "Aperte o botão de ligar uma vez, firme, e espere dez segundos. O que acontece?",
+      "observar": "Procure luzes, som de ventoinha e bipes.",
+      "porque": "Nada aceso aponta para falta de energia. Ligar e cair aponta para outra direção.",
+      "entender": {
+        "conceito": "Luz e ventoinha mostram que há energia, mas não provam que o computador iniciou.",
+        "descarta": "Se ele fica ligado sem imagem, o problema passa a ser de vídeo.",
+        "erroComum": "Dizer “não liga” quando ele liga e só a tela fica preta."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim",
+      "respostas": [
+        {
+          "id": "nada",
+          "rotulo": "Nada acontece",
+          "fatos": {
+            "sinal": "nada"
+          }
+        },
+        {
+          "id": "liga_desliga",
+          "rotulo": "Liga e desliga em segundos",
+          "fatos": {
+            "sinal": "liga_desliga"
+          }
+        },
+        {
+          "id": "sem_imagem",
+          "rotulo": "Fica ligado, mas sem imagem",
+          "fatos": {
+            "sinal": "sem_imagem"
+          }
+        },
+        {
+          "id": "cai_depois",
+          "rotulo": "Abre o Windows e desliga depois",
+          "fatos": {
+            "sinal": "cai_depois"
+          }
+        }
+      ],
+      "naoSei": "Apague a luz do quarto e encoste o ouvido perto do gabinete. Depois tente responder.",
+      "foto": "Fotografe a frente do computador com as luzes acesas, se houver.",
+      "fontes": [
+        "dell-sem-energia",
+        "intel-nao-liga"
+      ]
+    },
+    {
+      "id": "chave_fonte",
+      "tipo": "acao",
+      "titulo": "Conferir a chave atrás da fonte",
+      "instrucao": "Atrás do gabinete, perto do cabo de força, procure uma chave com “I” e “O”. Ela deve estar em “I”. Se estava em “O”, passe para “I” e aperte o botão de ligar.",
+      "porque": "Na posição “O” a fonte fica desligada e nada acende. Conferir leva segundos.",
+      "entender": {
+        "conceito": "“I” quer dizer ligado e “O” quer dizer desligado.",
+        "descarta": "Chave em “I” elimina uma causa comum depois de limpeza ou mudança de lugar.",
+        "erroComum": "Confundir com o seletor de tensão 115/230, que é outra chave."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim & tipo!=notebook & sinal!=liga_desliga",
+      "alerta": "Não mexa no seletor de tensão (115/230), se houver. Posição errada pode danificar o computador.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Estava em “O” e agora ligou",
+          "fatos": {
+            "chave_fonte": "voltou",
+            "resolvido": "sim",
+            "correcao": "chave"
+          }
+        },
+        {
+          "id": "ligada",
+          "rotulo": "Já estava em “I”",
+          "fatos": {
+            "chave_fonte": "ligada"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Mudei e continua morto",
+          "fatos": {
+            "chave_fonte": "sem_mudanca"
+          }
+        },
+        {
+          "id": "nao_tem",
+          "rotulo": "Não tem chave",
+          "fatos": {
+            "chave_fonte": "nao_tem"
+          }
+        }
+      ],
+      "naoSei": "Use a lanterna do celular. Muitos computadores de marca não têm essa chave; nesse caso escolha “Não tem chave”.",
+      "foto": "Fotografe a traseira do gabinete, mostrando a chave e o cabo de força.",
+      "fontes": [
+        "intel-nao-liga",
+        "asus-sem-energia",
+        "dell-mesa"
+      ]
+    },
+    {
+      "id": "tomada",
+      "tipo": "teste",
+      "titulo": "Ligar direto em uma tomada testada",
+      "instrucao": "Teste uma tomada com um aparelho que funcione. Depois ligue o computador, ou o carregador do notebook, direto nela, sem régua, filtro ou extensão. Aperte o botão de ligar.",
+      "observar": "Alguma luz acendeu?",
+      "porque": "Régua desligada e tomada sem energia são as causas mais simples e não exigem abrir nada.",
+      "entender": {
+        "conceito": "Testar a tomada com algo que você sabe que funciona muda uma coisa por vez.",
+        "descarta": "Se continuar morto, a tomada e a régua deixam de ser suspeitas.",
+        "erroComum": "Trocar de saída na mesma régua, que pode ser a parte com defeito."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim",
+      "alerta": "Não use tomada frouxa, queimada ou que solte faísca.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Ligou",
+          "fatos": {
+            "tomada": "voltou",
+            "resolvido": "sim",
+            "correcao": "tomada"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Nada mudou",
+          "fatos": {
+            "tomada": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se não alcança outra tomada, ao menos teste a atual com um abajur ou carregador de celular.",
+      "fontes": [
+        "dell-sem-energia",
+        "intel-nao-liga",
+        "msi-liga-desliga"
+      ]
+    },
+    {
+      "id": "cabo_forca",
+      "tipo": "teste",
+      "titulo": "Trocar só o cabo de força",
+      "instrucao": "Tire o cabo da tomada e do computador. Encaixe firme outro cabo igual, em bom estado, como o do monitor se for do mesmo tipo. Ligue na tomada testada e aperte o botão.",
+      "observar": "Alguma luz acendeu?",
+      "porque": "O cabo é a última parte externa antes de suspeitarmos do interior.",
+      "entender": {
+        "conceito": "O cabo do monitor serve de comparação porque você sabe que ele funciona.",
+        "descarta": "Sem mudança, o caminho externo está praticamente descartado.",
+        "erroComum": "Usar um cabo mais fino do que o original em computador potente."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim & tipo!=notebook",
+      "alerta": "Não use cabo com fio aparente, derretido ou pino torto. Segure pelo plugue, não pelo fio.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Ligou",
+          "fatos": {
+            "cabo_forca": "voltou",
+            "resolvido": "sim",
+            "correcao": "cabo"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Nada mudou",
+          "fatos": {
+            "cabo_forca": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Compare o formato do conector e a grossura do cabo. Se forem diferentes, não use.",
+      "semFerramenta": "Sem outro cabo, reencaixe o atual com firmeza nas duas pontas e siga. O cabo fica anotado como pendência.",
+      "foto": "Fotografe as duas pontas do cabo, fora da tomada.",
+      "fontes": [
+        "dell-sem-energia",
+        "intel-nao-liga"
+      ]
+    },
+    {
+      "id": "led_carregador",
+      "tipo": "pergunta",
+      "titulo": "Luz do carregador",
+      "instrucao": "Deixe o carregador ligado na tomada testada. A luz dele acende e continua acesa?",
+      "observar": "A luz pode ficar na caixinha, na ponta do cabo ou ao lado da entrada do notebook.",
+      "porque": "A luz mostra se o carregador está recebendo energia.",
+      "entender": {
+        "conceito": "O carregador transforma a energia da tomada. A luz indica que ele está alimentado, não que a potência é suficiente.",
+        "descarta": "Luz apagada em tomada boa coloca o carregador como principal suspeito.",
+        "erroComum": "Culpar a bateria sem olhar o carregador."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim & tipo=notebook",
+      "respostas": [
+        {
+          "id": "acesa",
+          "rotulo": "Fica acesa",
+          "fatos": {
+            "led_carregador": "acesa"
+          }
+        },
+        {
+          "id": "apagada",
+          "rotulo": "Fica apagada",
+          "fatos": {
+            "led_carregador": "apagada"
+          }
+        },
+        {
+          "id": "apaga",
+          "rotulo": "Acende, mas apaga ao conectar no notebook",
+          "fatos": {
+            "led_carregador": "apaga"
+          }
+        },
+        {
+          "id": "nao_tem",
+          "rotulo": "Não tem luz",
+          "fatos": {
+            "led_carregador": "nao_tem"
+          }
+        }
+      ],
+      "naoSei": "Muitos carregadores não têm luz. Nesse caso, escolha “Não tem luz”.",
+      "foto": "Fotografe o carregador inteiro e a etiqueta, escondendo o número de série.",
+      "fontes": [
+        "dell-sem-energia",
+        "dell-carregador"
+      ]
+    },
+    {
+      "id": "carregador",
+      "tipo": "teste",
+      "titulo": "Testar outro carregador compatível",
+      "instrucao": "Use só um carregador que o fabricante indica para o seu modelo. Nas etiquetas, a tensão de saída (V) e o conector devem ser iguais, e a potência (W) não pode ser menor. Conecte, espere dez minutos e aperte o botão.",
+      "observar": "Alguma luz do notebook acendeu?",
+      "porque": "Trocar só o carregador separa defeito nele de defeito no notebook.",
+      "entender": {
+        "conceito": "Encaixar não é o mesmo que ser compatível. A etiqueta manda.",
+        "descarta": "Se nada mudar com um carregador bom, a suspeita vai para dentro do notebook.",
+        "erroComum": "Usar um carregador “parecido” com tensão diferente."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim & tipo=notebook",
+      "alerta": "Nunca use carregador de tensão diferente, com cabo descascado ou que faça zumbido.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Ligou",
+          "fatos": {
+            "carregador": "voltou",
+            "resolvido": "sim",
+            "correcao": "carregador"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Nada mudou",
+          "fatos": {
+            "carregador": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Procure o modelo exato do notebook no site do fabricante e veja qual carregador ele pede. Carregador USB-C mostra várias tensões: nesse caso, vale a lista do fabricante, não a etiqueta.",
+      "semFerramenta": "Sem carregador compatível, não improvise. Peça à assistência para testar com um deles antes de comprar.",
+      "foto": "Fotografe as etiquetas dos dois carregadores, escondendo os números de série.",
+      "fontes": [
+        "dell-carregador",
+        "dell-sem-energia"
+      ]
+    },
+    {
+      "id": "descarga",
+      "tipo": "acao",
+      "titulo": "Desligar por completo e tirar acessórios",
+      "instrucao": "Tire o cabo ou o carregador e desconecte pendrives, impressora e outros acessórios. Segure o botão de ligar por cerca de 30 segundos. Reconecte só a energia e aperte o botão uma vez.",
+      "observar": "Ligou sem os acessórios?",
+      "porque": "Isso remove a energia que sobrou e tira de cena um acessório com defeito. É reversível.",
+      "entender": {
+        "conceito": "Mesmo sem cabo, sobra carga por alguns instantes. Descarregar faz a placa começar do zero.",
+        "descarta": "Se ligar, devolva um acessório por vez para ver se algum causa a falha.",
+        "erroComum": "Apertar o botão com o cabo ainda conectado."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Ligou",
+          "fatos": {
+            "descarga": "voltou",
+            "resolvido": "sim",
+            "correcao": "descarga"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Nada mudou",
+          "fatos": {
+            "descarga": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Conte devagar até trinta com o botão apertado. Se soltar antes, repita.",
+      "fontes": [
+        "dell-mesa",
+        "dell-carregador"
+      ]
+    },
+    {
+      "id": "botao",
+      "tipo": "pergunta",
+      "titulo": "O botão de ligar volta sozinho?",
+      "instrucao": "Com o cabo fora da tomada, aperte e solte o botão algumas vezes. Se estiver preso, solte com delicadeza e tente ligar de novo com o cabo conectado.",
+      "observar": "Compare com o botão de outro aparelho: ele deve afundar e voltar.",
+      "porque": "Um botão afundado impede o computador de ligar ou faz com que ele desligue em seguida.",
+      "entender": {
+        "conceito": "O botão só envia um pedido curto à placa-mãe. Preso, o pedido nunca termina.",
+        "descarta": "Botão normal ao toque reduz a suspeita, mas não prova que o fio dele está bom.",
+        "erroComum": "Forçar o botão com chave de fenda e quebrar o encaixe."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim",
+      "respostas": [
+        {
+          "id": "normal",
+          "rotulo": "Afunda e volta normalmente",
+          "fatos": {
+            "botao": "normal"
+          }
+        },
+        {
+          "id": "preso",
+          "rotulo": "Está preso e não soltou",
+          "fatos": {
+            "botao": "preso"
+          }
+        },
+        {
+          "id": "voltou",
+          "rotulo": "Soltou e o computador ligou",
+          "fatos": {
+            "botao": "voltou",
+            "resolvido": "sim",
+            "correcao": "botao"
+          }
+        }
+      ],
+      "naoSei": "Sujeira em volta pode disfarçar. Passe um pincel macio e seco e teste outra vez.",
+      "foto": "Fotografe o botão de perto, de lado.",
+      "fontes": [
+        "dell-sem-energia",
+        "intel-nao-liga"
+      ]
+    },
+    {
+      "id": "conexoes",
+      "tipo": "teste",
+      "titulo": "Conferir os conectores internos de energia",
+      "instrucao": "Desligue, tire o cabo da tomada e segure o botão por 15 segundos. Abra só a lateral do gabinete e toque no metal. Empurre até o fim o conector largo de 24 pinos e o do processador, perto dele.",
+      "observar": "Feche a lateral, reconecte o cabo e veja se ligou.",
+      "porque": "Conector meio solto causa os dois sintomas: não ligar ou ligar e cair.",
+      "entender": {
+        "conceito": "Os conectores da fonte alimentam a placa e o processador por caminhos separados. Os dois são necessários.",
+        "descarta": "Se nada mudar, resta comparar com uma fonte boa, o que é trabalho de assistência.",
+        "erroComum": "Abrir a caixa da fonte. Ela é uma peça fechada e perigosa."
+      },
+      "risco": "medio",
+      "quando": "perigo!=sim & tipo=desktop",
+      "alerta": "Só com o cabo fora da tomada. Nunca abra a fonte. Em computador na garantia, confira antes se abrir é permitido. Tudo-em-um, com o computador atrás da tela: não abra.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "Ligou",
+          "fatos": {
+            "conexoes": "voltou",
+            "resolvido": "sim",
+            "correcao": "conexoes"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Nada mudou",
+          "fatos": {
+            "conexoes": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "O manual da placa-mãe mostra onde ficam os dois conectores. Se não tiver certeza, pare aqui.",
+      "semFerramenta": "Se não puder abrir a lateral, pule. O resumo já ajuda a assistência.",
+      "foto": "Fotografe a placa-mãe inteira, de frente, com o cabo fora da tomada.",
+      "fontes": [
+        "msi-sem-energia",
+        "asus-sem-energia",
+        "intel-nao-liga"
+      ]
+    },
+    {
+      "id": "historico",
+      "tipo": "pergunta",
+      "titulo": "O que aconteceu antes da falha",
+      "instrucao": "Pense na última vez em que ele ligou. O que mudou entre aquele dia e hoje?",
+      "porque": "Esta resposta não prova a causa, mas mostra à assistência por onde começar.",
+      "entender": {
+        "conceito": "O que mudou logo antes da falha é a melhor pista quando os testes externos acabam.",
+        "descarta": "Nenhuma mudança torna erro de montagem menos provável.",
+        "erroComum": "Esconder que caiu líquido. Isso muda o cuidado no conserto."
+      },
+      "risco": "baixo",
+      "quando": "perigo!=sim",
+      "respostas": [
+        {
+          "id": "peca",
+          "rotulo": "Alguém mexeu ou trocou uma peça",
+          "fatos": {}
+        },
+        {
+          "id": "luz",
+          "rotulo": "Caiu a luz ou houve pico de energia",
+          "fatos": {}
+        },
+        {
+          "id": "liquido",
+          "rotulo": "Caiu no chão ou pegou líquido",
+          "fatos": {}
+        },
+        {
+          "id": "nada",
+          "rotulo": "Nada que eu saiba",
+          "fatos": {}
+        }
+      ],
+      "naoSei": "Pergunte a quem usa o computador. Se ninguém lembrar, escolha “Nada que eu saiba”.",
+      "fontes": [
+        "dell-notebook",
+        "msi-liga-desliga"
+      ]
+    },
+    {
+      "id": "verificacao_final",
+      "tipo": "verificacao",
+      "titulo": "Confirmar que resolveu",
+      "instrucao": "Desligue e ligue três vezes pelo botão. Depois deixe ligado por dez minutos. Funcionou em todas?",
+      "porque": "Uma falha intermitente pode voltar logo depois. Só encerre depois de conferir.",
+      "entender": {
+        "conceito": "“Ligou uma vez” e “está resolvido” são coisas diferentes. Mau contato costuma enganar na primeira tentativa.",
+        "descarta": "Funcionar em mais de uma tentativa reduz a chance de ter sido coincidência.",
+        "erroComum": "Encerrar no primeiro sinal de melhora."
+      },
+      "risco": "baixo",
+      "quando": "resolvido=sim",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Sim, continuou bom",
+          "fatos": {
+            "verificacao_final": "ok"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Não, falhou de novo",
+          "fatos": {
+            "verificacao_final": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Se não dá para esperar agora, deixe o atendimento aberto e volte depois.",
+      "fontes": []
+    }
+  ],
+  "desfechos": [
+    {
+      "id": "perigo",
+      "quando": "perigo=sim | p.perigo=nao_sei",
+      "situacao": "encaminhar",
+      "titulo": "Pare: não ligue este computador",
+      "texto": "Há, ou pode haver, sinal de perigo. Tire da tomada só se for seguro alcançar o plugue. Não carregue, não abra e não teste de novo.",
+      "paraDono": "O computador mostrou um sinal de risco. Por segurança, ele não deve ser ligado até uma assistência avaliar.",
+      "pendencias": [
+        "Deixar longe de cama, papel e outras coisas que queimam.",
+        "Contar à assistência exatamente o que foi visto ou sentido.",
+        "Bateria estufada: não furar, não apertar e não jogar no lixo comum."
+      ]
+    },
+    {
+      "id": "fica_ligado",
+      "quando": "sinal=sem_imagem",
+      "situacao": "continuar",
+      "titulo": "Ele liga, mas não mostra imagem",
+      "texto": "Há energia e o computador fica ligado. O problema agora é de imagem. Continue no guia da tela.",
+      "paraDono": "O computador está recebendo energia. Falta descobrir por que a imagem não aparece.",
+      "seguirPara": "tela-nao-liga"
+    },
+    {
+      "id": "cai_no_uso",
+      "quando": "sinal=cai_depois",
+      "situacao": "continuar",
+      "titulo": "Ele liga e cai durante o uso",
+      "texto": "O computador inicia, então a energia básica existe. Continue no guia de reinicializações.",
+      "paraDono": "O computador liga, mas desliga sozinho depois. A investigação é outra.",
+      "seguirPara": "reinicializacoes"
+    },
+    {
+      "id": "energia_corrigida",
+      "quando": "verificacao_final=ok & correcao=tomada,chave,cabo",
+      "situacao": "confirmada",
+      "causa": "energia_externa",
+      "titulo": "Resolvido: faltava energia chegando",
+      "texto": "O computador voltou ao corrigir só isto: {correcao}. Nenhuma peça interna precisou ser trocada.",
+      "paraDono": "A energia não estava chegando até o computador. Isso foi corrigido e ele ligou várias vezes seguidas.",
+      "pendencias": [
+        "Descartar régua ou cabo que falhou.",
+        "Se a falha era na tomada da parede, chamar um eletricista."
+      ]
+    },
+    {
+      "id": "carregador_corrigido",
+      "quando": "verificacao_final=ok & correcao=carregador",
+      "situacao": "confirmada",
+      "causa": "carregador",
+      "titulo": "Resolvido: o carregador não funcionava",
+      "texto": "O notebook ligou ao trocar só o carregador por outro compatível.",
+      "paraDono": "O notebook ligou com outro carregador compatível. O antigo deve ser testado mais uma vez antes de comprar um novo.",
+      "pendencias": [
+        "Antes de comprar, ligar o carregador antigo mais uma vez na mesma tomada. Se falhar de novo, a troca se justifica.",
+        "Se a troca se justificar, comprar o carregador que o fabricante indica para o modelo exato."
+      ]
+    },
+    {
+      "id": "resolvido_outros",
+      "quando": "verificacao_final=ok",
+      "situacao": "resolvido_incerto",
+      "titulo": "Resolvido, com causa incerta",
+      "texto": "O computador voltou depois de: {correcao}. Isso resolveu, mas não prova sozinho qual era o defeito.",
+      "paraDono": "O computador voltou a ligar e foi conferido. A causa exata não ficou provada, então me avise se acontecer de novo.",
+      "pendencias": [
+        "Devolver um acessório por vez.",
+        "Observar se a falha volta nos próximos dias."
+      ]
+    },
+    {
+      "id": "intermitente",
+      "quando": "verificacao_final=falhou",
+      "situacao": "encaminhar",
+      "titulo": "A falha vai e volta",
+      "texto": "Ele ligou depois de: {correcao}, mas falhou de novo. Isso combina com mau contato ou peça enfraquecendo.",
+      "paraDono": "O computador liga às vezes. Aproveite quando ligar para copiar os arquivos importantes e leve à assistência.",
+      "pendencias": [
+        "Copiar os arquivos importantes assim que ligar.",
+        "Anotar quando falha: frio, quente ou depois de mexer no cabo."
+      ]
+    },
+    {
+      "id": "notebook_assistencia",
+      "quando": "p.historico? & tipo=notebook",
+      "situacao": "encaminhar",
+      "titulo": "Falta testar o notebook por dentro",
+      "texto": "Os testes que dá para fazer por fora terminaram. Resta o carregador, se não foi testado, ou bateria, conector de carga e placa. Não há prova para comprar peça.",
+      "paraDono": "O notebook não ligou com os testes seguros. A assistência precisa medir por dentro. Avise que os arquivos são importantes antes de qualquer conserto.",
+      "pendencias": [
+        "Pedir teste com carregador compatível antes de aceitar orçamento de placa.",
+        "Conferir a garantia.",
+        "Avisar a assistência se há arquivos importantes sem cópia."
+      ]
+    },
+    {
+      "id": "mesa_assistencia",
+      "quando": "p.historico?",
+      "situacao": "encaminhar",
+      "titulo": "Falta comparar com uma fonte boa",
+      "texto": "Os testes externos terminaram. Fonte, botão, processador e placa-mãe continuam possíveis. Quem separa isso é uma fonte sabidamente boa, na assistência.",
+      "paraDono": "O computador não ligou com os testes seguros. A assistência deve testar com outra fonte antes de trocar qualquer peça.",
+      "pendencias": [
+        "Pedir teste com fonte boa antes de comprar uma.",
+        "Se alguém mexeu em peça, contar qual foi.",
+        "Se o cabo de força não foi trocado, testar outro antes de pagar orçamento."
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "id": "dell-sem-energia",
+      "titulo": "Computer Won't Turn On: Troubleshoot Power Issues",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-power",
+      "aplicaA": "Computadores e notebooks Dell; a ordem dos testes externos vale para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-mesa",
+      "titulo": "How to Troubleshoot Power Issues on a Dell Desktop or All in One",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000125186/how-to-troubleshoot-power-issue-on-a-dell-desktop-or-all-in-one",
+      "aplicaA": "Computadores de mesa e tudo-em-um Dell; tempos e botões mudam em outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-notebook",
+      "titulo": "How to Troubleshoot Power Issues on a Dell Laptop",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000124389/how-to-troubleshoot-power-issues-on-a-dell-laptop",
+      "aplicaA": "Notebooks Dell; os sinais de bateria estufada valem para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-carregador",
+      "titulo": "Laptop Battery Not Charging: Resolve AC Adapter Issues",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/battery-and-power/ac-adapter",
+      "aplicaA": "Carregadores de notebooks Dell; em outra marca, siga a etiqueta e o fabricante",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "intel-nao-liga",
+      "titulo": "Troubleshooting - Why Won't My Computer Turn On?",
+      "responsavel": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/gaming/resources/why-wont-my-computer-turn-on.html",
+      "aplicaA": "Computadores de mesa. O guia não usa os testes de curto em pinos citados na página",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "asus-sem-energia",
+      "titulo": "[Motherboard] Troubleshooting - No Power/No Boot/No Display",
+      "responsavel": "ASUS",
+      "url": "https://www.asus.com/us/support/faq/1042632/",
+      "aplicaA": "Placas-mãe ASUS; nomes de conectores mudam em outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "msi-sem-energia",
+      "titulo": "How to fix a PC that shows no sign of power?",
+      "responsavel": "MSI",
+      "url": "https://www.msi.com/support/technical_details/VGA_Boot_No_Power",
+      "aplicaA": "Placas-mãe MSI. O guia não usa o teste de curto em pinos citado na página",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "msi-liga-desliga",
+      "titulo": "How to fix a PC that starts up then immediately shuts down?",
+      "responsavel": "MSI",
+      "url": "https://us.msi.com/support/technical_details/MB_Boot_PowerOff",
+      "aplicaA": "Computadores com placa-mãe MSI que ligam e desligam em seguida",
+      "consultadoEm": "2026-12-26"
+    }
+  ],
+  "revisao": {
+    "situacao": "aprovado",
+    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "em": "2026-12-26",
+    "observacoes": "Aprovado para os testes externos e o reencaixe de dois conectores. Não prova defeito de fonte, bateria ou placa. A compatibilidade do carregador depende da lista do fabricante para o modelo exato. Detalhes em docs/revisoes/revisao-b.md."
+  }
+}

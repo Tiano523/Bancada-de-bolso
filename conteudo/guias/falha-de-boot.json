@@ -1,0 +1,1236 @@
+{
+  "id": "falha-de-boot",
+  "versao": 1,
+  "atualizadoEm": "2026-12-26",
+  "titulo": "O computador liga, mas o sistema não abre",
+  "tipo": "falha",
+  "resumo": "Separa pendrive esquecido, ordem de inicialização, disco que sumiu e Windows danificado, sem apagar nada antes de salvar os arquivos.",
+  "sintomas": [
+    "o windows não inicia",
+    "não entra no windows",
+    "no bootable device",
+    "nenhum dispositivo de inicialização encontrado",
+    "liga e vai direto para a bios",
+    "reparo automático em repetição",
+    "preparando reparo automático",
+    "fica no logo e não entra",
+    "sistema operacional não encontrado",
+    "pede chave de recuperação do bitlocker",
+    "formatei e não inicia",
+    "caiu no grub"
+  ],
+  "componentes": [
+    "BIOS",
+    "UEFI",
+    "disco",
+    "SSD",
+    "Windows",
+    "pendrive"
+  ],
+  "codigos": [
+    "No bootable device",
+    "Boot device not found",
+    "Operating System not found",
+    "Reboot and select proper boot device",
+    "INACCESSIBLE_BOOT_DEVICE",
+    "0x0000007B",
+    "Bootmgr is missing",
+    "grub rescue"
+  ],
+  "risco": "alto",
+  "precisaModelo": "As teclas da BIOS e do menu de inicialização mudam com a marca. Procure a tecla no manual do modelo.",
+  "preRequisitos": [
+    "O computador liga e mostra imagem.",
+    "Saber de quem é o computador e se há arquivos que não podem ser perdidos."
+  ],
+  "ferramentas": [
+    "Celular para fotografar as telas",
+    "Opcional: HD externo para copiar os arquivos",
+    "Opcional: pendrive com 8 GB ou mais"
+  ],
+  "criteriosDeParada": [
+    "Disco com estalos ou que some e volta: desligue. Os arquivos vêm antes do conserto.",
+    "Se pedir a chave do BitLocker e ninguém tiver, não reinstale: os arquivos seriam perdidos.",
+    "Se uma tela falar em formatar, limpar ou remover tudo, pare e volte a este guia."
+  ],
+  "verificacaoFinal": [
+    "O sistema abre duas vezes seguidas, sem pendrive conectado.",
+    "Os arquivos do dono estão no lugar.",
+    "A data e a hora continuam certas depois de desligar."
+  ],
+  "enquanto": "resolvido!=sim",
+  "fatos": {
+    "tela": {
+      "rotulo": "O que aparece ao ligar",
+      "valores": {
+        "sem_dispositivo": "Aviso de que não há dispositivo de inicialização",
+        "bios": "Abre direto a tela da BIOS",
+        "reparo_loop": "“Reparo automático” em repetição ou parado no logo",
+        "disco_inacessivel": "Código INACCESSIBLE_BOOT_DEVICE",
+        "chave": "Pede a chave de recuperação do BitLocker",
+        "outro_codigo": "Tela azul com outro código",
+        "grub": "Tela ou erro do GRUB (Linux)"
+      }
+    },
+    "externos": {
+      "rotulo": "Tirar pendrives e aparelhos USB",
+      "valores": {
+        "voltou": "O sistema abriu",
+        "sem_mudanca": "Continua sem abrir"
+      }
+    },
+    "disco_bios": {
+      "rotulo": "Disco interno na BIOS",
+      "valores": {
+        "aparece": "Aparece com nome e tamanho",
+        "sumiu": "Não aparece"
+      }
+    },
+    "ordem": {
+      "rotulo": "Colocar o disco do sistema em primeiro",
+      "valores": {
+        "voltou": "O sistema abriu",
+        "sem_mudanca": "Continua sem abrir"
+      }
+    },
+    "desfeito": {
+      "rotulo": "Desfazer mudança recente",
+      "valores": {
+        "voltou": "O sistema abriu",
+        "sem_mudanca": "Continua sem abrir"
+      }
+    },
+    "origem": {
+      "rotulo": "Situação antes da falha",
+      "valores": {
+        "instalacao": "Um sistema acabou de ser instalado",
+        "nada": "Nada foi mexido"
+      }
+    },
+    "chave": {
+      "rotulo": "Chave do BitLocker",
+      "valores": {
+        "nao_pede": "O computador não pede",
+        "tenho": "O dono tem a chave",
+        "nao_tenho": "Ninguém tem a chave"
+      }
+    },
+    "reparo": {
+      "rotulo": "Reparo de Inicialização",
+      "valores": {
+        "voltou": "O sistema abriu",
+        "sem_mudanca": "Continua sem abrir"
+      }
+    },
+    "ponto": {
+      "rotulo": "Restauração do Sistema",
+      "valores": {
+        "voltou": "O sistema abriu",
+        "sem_mudanca": "Continua sem abrir"
+      }
+    },
+    "copia": {
+      "rotulo": "Cópia dos arquivos",
+      "valores": {
+        "feita": "Copiados para outro lugar",
+        "impossivel": "Não foi possível copiar"
+      }
+    },
+    "copia_conferida": {
+      "rotulo": "Cópia aberta em outro aparelho",
+      "valores": {
+        "sim": "Conferida",
+        "nao": "Faltam arquivos ou dá erro"
+      }
+    },
+    "alvo": {
+      "rotulo": "Reinstalação autorizada",
+      "valores": {
+        "confirmado": "Computador certo e dono de acordo",
+        "recusado": "Prefere não reinstalar"
+      }
+    },
+    "reset": {
+      "rotulo": "Reinstalação removendo tudo",
+      "valores": {
+        "pronta": "Terminou",
+        "erro": "Deu erro"
+      }
+    },
+    "correcao": {
+      "rotulo": "O que resolveu",
+      "valores": {
+        "externos": "Tirar o pendrive ou aparelho USB",
+        "ordem": "Ordem de inicialização",
+        "desfeito": "Desfazer a mudança recente",
+        "chave": "Digitar a chave de recuperação",
+        "reparo": "Reparo de Inicialização",
+        "ponto": "Restauração do Sistema",
+        "reset": "Reinstalação do Windows",
+        "manter": "Restauração do PC mantendo os arquivos"
+      }
+    },
+    "resolvido": {
+      "rotulo": "Problema",
+      "valores": {
+        "sim": "Parou"
+      }
+    },
+    "verificacao_final": {
+      "rotulo": "Verificação final",
+      "valores": {
+        "ok": "Funcionando",
+        "falhou": "Falhou de novo"
+      }
+    },
+    "manter": {
+      "rotulo": "Restauração mantendo os arquivos",
+      "valores": {
+        "voltou": "Windows voltou a abrir",
+        "sem_mudanca": "Falhou ou a opção não apareceu"
+      }
+    }
+  },
+  "extratores": [
+    {
+      "padrao": "no boot(able)? device|boot device not found|(nenhum|sem|nao (ha|encontra)\\w*).{0,15}dispositivo de (inicializacao|boot)|(operating system|sistema operacional) (not found|nao encontrado)|select proper boot|bootmgr",
+      "fatos": {
+        "tela": "sem_dispositivo"
+      }
+    },
+    {
+      "padrao": "(vai|entra|abre|cai|liga).{0,15}(direto )?(n|para |pra )(a )?bios|so (abre|entra|aparece) (n?a )?bios",
+      "fatos": {
+        "tela": "bios"
+      }
+    },
+    {
+      "padrao": "reparo automatico|reparacao automatica|automatic repair|(parado|preso|trava|travado|fica).{0,12}(no|na) (logo|logotipo|bolinha)",
+      "fatos": {
+        "tela": "reparo_loop"
+      }
+    },
+    {
+      "padrao": "inaccessible[ _]boot[ _]device|0x0*7b\\b",
+      "fatos": {
+        "tela": "disco_inacessivel"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nem) )(pede|pedindo|pediu|quer)\\b.{0,20}(chave|bitlocker)|(?<!\\b(nao|nem)\\b.{0,12})chave de recuperacao",
+      "fatos": {
+        "tela": "chave"
+      }
+    },
+    {
+      "padrao": "\\bgrub\\b",
+      "fatos": {
+        "tela": "grub"
+      }
+    },
+    {
+      "padrao": "(?<!nao )(?<!nem )(tirei|removi|desconectei|(mesmo|liga|liguei|ligo|continua) sem).{0,20}(pen ?drive|usb)(?!(?:(?!\\bnao\\b).){0,40}(voltou|resolveu|funcionou|melhorou|parou))",
+      "fatos": {
+        "externos": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "(disco|hd|ssd|nvme).{0,20}(nao aparece|sumiu|desapareceu).{0,12}bios|bios.{0,20}nao (acha|mostra|reconhece|encontra|detecta).{0,10}(disco|hd|ssd|nvme)",
+      "fatos": {
+        "disco_bios": "sumiu"
+      }
+    },
+    {
+      "padrao": "(disco|hd|ssd|nvme).{0,12}(?<!nao )aparece.{0,8}bios",
+      "fatos": {
+        "disco_bios": "aparece"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nunca) )(formatei|(acabei de|depois de) formatar|(acabei de|depois de) instalar (o )?(windows|linux|ubuntu|sistema)|instalei (o )?(windows|linux|ubuntu)(?! update)|troquei (o|de) sistema)",
+      "fatos": {
+        "origem": "instalacao"
+      }
+    },
+    {
+      "padrao": "(?<!nao )(rodei|fiz|usei|tentei) (o )?reparo de inicializacao(?!(?:(?!\\bnao\\b).){0,40}(voltou|resolveu|funcionou|melhorou|parou))",
+      "fatos": {
+        "reparo": "sem_mudanca"
+      }
+    }
+  ],
+  "hipoteses": [
+    {
+      "id": "pendrive",
+      "titulo": "Pendrive ou aparelho USB atrapalhando",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "tela=sem_dispositivo,bios",
+          "texto": "O computador pode estar procurando o sistema no lugar errado."
+        }
+      ],
+      "contra": [
+        {
+          "se": "externos=sem_mudanca",
+          "texto": "Sem nada na USB, continua igual."
+        }
+      ],
+      "descartada": "externos=sem_mudanca",
+      "confirmada": "correcao=externos & verificacao_final!=falhou"
+    },
+    {
+      "id": "ordem",
+      "titulo": "Ordem ou configuração de inicialização errada",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "tela=sem_dispositivo,bios & disco_bios=aparece",
+          "texto": "A BIOS vê o disco, mas o sistema não começa por ele."
+        },
+        {
+          "se": "tela=disco_inacessivel",
+          "texto": "Este código também aparece quando o modo do disco muda na BIOS."
+        }
+      ],
+      "contra": [
+        {
+          "se": "ordem=sem_mudanca",
+          "texto": "Colocar o disco em primeiro não resolveu."
+        },
+        {
+          "se": "tela=reparo_loop",
+          "texto": "O Windows começa a carregar, então a BIOS achou o disco."
+        }
+      ],
+      "confirmada": "correcao=ordem,desfeito & verificacao_final!=falhou",
+      "descartada": "ordem=sem_mudanca & desfeito=sem_mudanca"
+    },
+    {
+      "id": "disco",
+      "titulo": "Disco solto, desligado ou com defeito",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "disco_bios=sumiu",
+          "texto": "A BIOS não mostra o disco."
+        },
+        {
+          "se": "tela=disco_inacessivel",
+          "texto": "O Windows perdeu o acesso ao disco."
+        },
+        {
+          "se": "copia=impossivel",
+          "texto": "Não foi possível ler os arquivos."
+        }
+      ],
+      "contra": [
+        {
+          "se": "disco_bios=aparece",
+          "texto": "A BIOS mostra o disco com nome e tamanho."
+        }
+      ],
+      "provavel": "disco_bios=sumiu"
+    },
+    {
+      "id": "sistema",
+      "titulo": "Arquivos de inicialização do sistema danificados",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "tela=reparo_loop",
+          "texto": "O Windows começa, falha e tenta se consertar."
+        },
+        {
+          "se": "disco_bios=aparece & ordem=sem_mudanca",
+          "texto": "Disco presente e em primeiro, mas o sistema não abre."
+        },
+        {
+          "se": "origem=instalacao",
+          "texto": "A falha veio logo depois de uma instalação."
+        }
+      ],
+      "contra": [
+        {
+          "se": "disco_bios=sumiu",
+          "texto": "Sem o disco, não dá para culpar o sistema."
+        }
+      ],
+      "descartada": "disco_bios=sumiu",
+      "provavel": "reparo=sem_mudanca & disco_bios=aparece | tela=reparo_loop & disco_bios=aparece",
+      "confirmada": "correcao=reparo & verificacao_final!=falhou"
+    }
+  ],
+  "passos": [
+    {
+      "id": "tela_ao_ligar",
+      "tipo": "pergunta",
+      "titulo": "O que aparece ao ligar",
+      "instrucao": "Ligue o computador e espere dois minutos. Qual destas telas aparece?",
+      "observar": "Leia a mensagem inteira, mesmo em inglês.",
+      "porque": "A mensagem mostra em que etapa o computador parou: antes de achar o disco ou já carregando o sistema.",
+      "entender": {
+        "conceito": "Ao ligar, a BIOS acorda as peças, escolhe um disco e entrega o controle ao sistema.",
+        "descarta": "Ver o logo do Windows com bolinhas mostra que a BIOS achou o disco.",
+        "erroComum": "Chamar qualquer tela preta de “HD queimado”."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sem_dispositivo",
+          "rotulo": "Mensagem de que não achou onde iniciar",
+          "fatos": {
+            "tela": "sem_dispositivo"
+          }
+        },
+        {
+          "id": "bios",
+          "rotulo": "Abre a BIOS sozinho",
+          "fatos": {
+            "tela": "bios"
+          }
+        },
+        {
+          "id": "reparo",
+          "rotulo": "“Reparo automático” ou preso no logo",
+          "fatos": {
+            "tela": "reparo_loop"
+          }
+        },
+        {
+          "id": "inacessivel",
+          "rotulo": "Tela azul INACCESSIBLE_BOOT_DEVICE",
+          "fatos": {
+            "tela": "disco_inacessivel"
+          }
+        },
+        {
+          "id": "chave",
+          "rotulo": "Pede chave de recuperação do BitLocker",
+          "fatos": {
+            "tela": "chave"
+          }
+        },
+        {
+          "id": "outro_codigo",
+          "rotulo": "Tela azul com outro código",
+          "fatos": {
+            "tela": "outro_codigo"
+          }
+        },
+        {
+          "id": "grub",
+          "rotulo": "Tela ou erro do GRUB (Linux)",
+          "fatos": {
+            "tela": "grub"
+          }
+        }
+      ],
+      "naoSei": "Fotografe a tela em que ele para. Dá para seguir: o próximo teste serve para todos os casos.",
+      "foto": "Fotografe a tela inteira, com a mensagem legível. Esconda a chave de recuperação, se aparecer.",
+      "fontes": [
+        "ms-inicio",
+        "dell-boot"
+      ]
+    },
+    {
+      "id": "tirar_usb",
+      "tipo": "teste",
+      "titulo": "Tirar pendrives e aparelhos USB",
+      "instrucao": "Desligue o computador. Tire pendrives, cartões, HD externo e impressora, deixando só teclado e mouse. Ligue de novo.",
+      "observar": "O sistema abriu?",
+      "porque": "Um pendrive esquecido pode ser escolhido no lugar do disco. É a causa mais barata de todas.",
+      "entender": {
+        "conceito": "A BIOS segue uma fila de lugares para procurar o sistema. A USB pode estar na frente.",
+        "descarta": "Continuar igual sem nada conectado descarta essa causa.",
+        "erroComum": "Deixar o pendrive de instalação espetado depois de instalar."
+      },
+      "quando": "tela!=outro_codigo",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "abriu",
+          "rotulo": "Sim, abriu",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "externos",
+            "externos": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não, continua igual",
+          "fatos": {
+            "externos": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Olhe também as portas de trás e o leitor de cartão do notebook.",
+      "foto": "Fotografe a frente e a traseira com o que está conectado.",
+      "fontes": [
+        "dell-boot",
+        "ms-inicio"
+      ]
+    },
+    {
+      "id": "disco_na_bios",
+      "tipo": "teste",
+      "titulo": "Ver se a BIOS enxerga o disco",
+      "instrucao": "Reinicie e aperte várias vezes a tecla da BIOS, em geral F2 ou Delete. Procure “Storage”, “SATA”, “NVMe” ou “Informações do sistema”. Não mude nada.",
+      "observar": "Aparece um disco com nome e tamanho?",
+      "porque": "Se a BIOS não vê o disco, nenhum conserto do Windows vai funcionar.",
+      "entender": {
+        "conceito": "A BIOS fica na placa-mãe e funciona mesmo sem Windows. Ela mostra só o que está fisicamente presente.",
+        "descarta": "Disco visível descarta cabo totalmente solto, mas não garante que ele esteja saudável.",
+        "erroComum": "Reinstalar o Windows em um disco que a BIOS não encontra."
+      },
+      "quando": "tela!=outro_codigo,chave",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "aparece",
+          "rotulo": "Sim, o disco aparece",
+          "fatos": {
+            "disco_bios": "aparece"
+          }
+        },
+        {
+          "id": "sumiu",
+          "rotulo": "Não aparece nenhum disco interno",
+          "fatos": {
+            "disco_bios": "sumiu"
+          }
+        }
+      ],
+      "naoSei": "Pesquise no manual do modelo “tecla da BIOS”. Para sair sem gravar, procure “Exit without saving”.",
+      "foto": "Fotografe a tela da BIOS com a lista de discos. Esconda o número de série.",
+      "fontes": [
+        "dell-boot",
+        "dell-disco"
+      ]
+    },
+    {
+      "id": "ordem_boot",
+      "tipo": "acao",
+      "titulo": "Colocar o disco do sistema em primeiro",
+      "instrucao": "Fotografe a tela “Boot”. Coloque em primeiro “Windows Boot Manager”, “ubuntu” ou o disco do sistema. Salve e saia.",
+      "observar": "O sistema abriu?",
+      "porque": "O disco existe, mas pode não ser o primeiro da fila. Mudar a ordem não mexe nos arquivos.",
+      "entender": {
+        "conceito": "Em computadores recentes, o item certo costuma ter o nome do sistema, não o do disco.",
+        "descarta": "Se não abrir, a falha está no sistema ou em outra configuração.",
+        "erroComum": "Mudar várias opções da BIOS e não saber qual fez efeito."
+      },
+      "quando": "disco_bios=aparece & tela!=reparo_loop,chave,outro_codigo",
+      "risco": "medio",
+      "alerta": "Mude só a ordem. Não mexa em modo SATA, Secure Boot nem TPM: isso pode impedir o Windows de abrir ou pedir a chave do BitLocker. Se a chave for pedida depois da troca, volte à ordem da foto.",
+      "respostas": [
+        {
+          "id": "abriu",
+          "rotulo": "Sim, abriu",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "ordem",
+            "ordem": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Já estava certo ou não resolveu",
+          "fatos": {
+            "ordem": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Compare com a sua foto. Se nada se parece com o sistema, saia sem salvar.",
+      "foto": "Fotografe a tela da ordem antes e depois.",
+      "fontes": [
+        "dell-boot",
+        "dell-disco"
+      ]
+    },
+    {
+      "id": "desfazer_mudanca",
+      "tipo": "acao",
+      "titulo": "Desfazer a mudança mais recente",
+      "instrucao": "Alguma peça ou opção da BIOS foi mexida antes da falha? Se foi, volte só essa mudança ao que era e ligue.",
+      "observar": "O sistema abriu?",
+      "porque": "Trocar o modo do disco na BIOS ou adicionar uma peça pode impedir o Windows de achar o próprio disco.",
+      "entender": {
+        "conceito": "Voltar uma mudança por vez mostra qual delas causou a falha.",
+        "descarta": "Se nada foi mexido, essa hipótese perde força.",
+        "erroComum": "Restaurar a BIOS inteira sem fotografar como estava."
+      },
+      "quando": "tela!=outro_codigo",
+      "risco": "medio",
+      "alerta": "Para mexer dentro do gabinete, desligue e tire o cabo da tomada. Não abra a fonte.",
+      "respostas": [
+        {
+          "id": "abriu",
+          "rotulo": "Desfiz e abriu",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "desfeito",
+            "desfeito": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Desfiz e continua igual",
+          "fatos": {
+            "desfeito": "sem_mudanca"
+          }
+        },
+        {
+          "id": "instalacao",
+          "rotulo": "Não, mas um sistema acabou de ser instalado",
+          "fatos": {
+            "origem": "instalacao"
+          }
+        },
+        {
+          "id": "nada",
+          "rotulo": "Não, nada foi mexido",
+          "fatos": {
+            "origem": "nada"
+          }
+        }
+      ],
+      "naoSei": "Pergunte ao dono sobre visita de técnico, troca de bateria da placa-mãe ou atualização da BIOS.",
+      "foto": "Fotografe a configuração atual antes de voltar atrás.",
+      "fontes": [
+        "ms-7b",
+        "dell-disco",
+        "ms-bitlocker"
+      ]
+    },
+    {
+      "id": "chave_bitlocker",
+      "tipo": "pergunta",
+      "titulo": "O computador pede a chave do BitLocker?",
+      "instrucao": "Se aparecer a tela da chave de recuperação, o dono pode procurá-la em aka.ms/myrecoverykey, usando outro aparelho e a própria conta.",
+      "observar": "O começo do código da chave precisa bater com o da tela.",
+      "porque": "Os reparos seguintes podem pedir essa chave. Sem ela, os arquivos ficam trancados.",
+      "entender": {
+        "conceito": "BitLocker embaralha o disco para protegê-lo de estranhos. A chave tem 48 números.",
+        "descarta": "Se o computador nunca pede, siga sem ela.",
+        "erroComum": "Reinstalar para “tirar o BitLocker”, o que apaga tudo."
+      },
+      "quando": "tela!=grub,outro_codigo",
+      "risco": "baixo",
+      "alerta": "Só o dono deve ver e digitar a chave. Não a fotografe nem a escreva aqui.",
+      "respostas": [
+        {
+          "id": "nao_pede",
+          "rotulo": "Não pede chave",
+          "fatos": {
+            "chave": "nao_pede"
+          }
+        },
+        {
+          "id": "entrou",
+          "rotulo": "O dono digitou e o Windows abriu",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "chave",
+            "chave": "tenho"
+          }
+        },
+        {
+          "id": "tenho",
+          "rotulo": "O dono tem a chave, mas o Windows não abriu",
+          "fatos": {
+            "chave": "tenho"
+          }
+        },
+        {
+          "id": "nao_tenho",
+          "rotulo": "Pede, e ninguém tem a chave",
+          "fatos": {
+            "chave": "nao_tenho"
+          }
+        }
+      ],
+      "naoSei": "Procure também em papel impresso, em pendrive ou com o suporte da empresa ou escola.",
+      "fontes": [
+        "ms-bitlocker"
+      ]
+    },
+    {
+      "id": "reparo_inicializacao",
+      "tipo": "acao",
+      "titulo": "Usar o Reparo de Inicialização",
+      "instrucao": "No menu de recuperação, escolha Solucionar problemas, Opções avançadas e Reparo de Inicialização. Espere terminar e reinicie.",
+      "observar": "O Windows abriu ou disse que não conseguiu reparar?",
+      "porque": "A ferramenta tenta consertar os arquivos que dão a partida no Windows. Ela não é uma reinstalação.",
+      "entender": {
+        "conceito": "Ela confere a lista de inicialização, arquivos do sistema e drivers incompatíveis.",
+        "descarta": "Se falhar, a suspeita vai para dano maior no Windows ou no disco.",
+        "erroComum": "Escolher “Restaurar o PC” achando que é a mesma coisa."
+      },
+      "quando": "tela!=grub,outro_codigo",
+      "risco": "medio",
+      "alerta": "Notebook na tomada. Escolha só “Reparo de Inicialização”. Não clique em “Restaurar o PC”.",
+      "respostas": [
+        {
+          "id": "abriu",
+          "rotulo": "Sim, o Windows abriu",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "reparo",
+            "reparo": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não conseguiu reparar",
+          "fatos": {
+            "reparo": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Para chegar ao menu, ligue e desligue pelo botão quando o logo aparecer. Na terceira vez ele deve abrir. Também dá para usar a mídia de instalação oficial, em “Reparar”.",
+      "foto": "Fotografe a mensagem final do reparo.",
+      "fontes": [
+        "ms-reparo",
+        "ms-winre",
+        "dell-boot"
+      ]
+    },
+    {
+      "id": "ponto_restauracao",
+      "tipo": "acao",
+      "titulo": "Voltar a um ponto de restauração",
+      "instrucao": "No mesmo menu, em Opções avançadas, abra Restauração do Sistema. Escolha uma data em que o computador funcionava.",
+      "observar": "O Windows abriu?",
+      "porque": "Desfaz mudanças de programas, drivers e configurações sem tocar nos arquivos pessoais.",
+      "entender": {
+        "conceito": "Ponto de restauração guarda o estado do Windows, não os documentos.",
+        "descarta": "Se não resolver, os arquivos precisam ser salvos antes do próximo passo.",
+        "erroComum": "Confundir “Restauração do Sistema” com “Restaurar o PC”."
+      },
+      "quando": "tela!=grub,outro_codigo & origem!=instalacao",
+      "risco": "medio",
+      "alerta": "Programas instalados depois da data escolhida saem. Não desligue durante o processo.",
+      "respostas": [
+        {
+          "id": "abriu",
+          "rotulo": "Sim, abriu",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "ponto",
+            "ponto": "voltou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não resolveu ou não há ponto",
+          "fatos": {
+            "ponto": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se a lista estiver vazia, responda que não há ponto.",
+      "foto": "Fotografe a lista de datas.",
+      "fontes": [
+        "ms-restauracao",
+        "ms-opcoes"
+      ]
+    },
+    {
+      "id": "copiar_arquivos",
+      "tipo": "acao",
+      "titulo": "Salvar os arquivos antes de continuar",
+      "instrucao": "Inicie por um pendrive do Ubuntu e escolha “Try Ubuntu”, sem instalar. Abra o disco do Windows e copie os arquivos do dono para um HD externo.",
+      "observar": "As pastas importantes foram copiadas até o fim?",
+      "porque": "O próximo passo pode apagar tudo. Primeiro os arquivos, depois o conserto.",
+      "entender": {
+        "conceito": "O pendrive carrega outro sistema, que consegue ler o disco do Windows. Se o Windows ficou hibernado, o disco pode abrir só para leitura, e isso basta para copiar.",
+        "descarta": "Se os arquivos abrirem, o disco ainda responde.",
+        "erroComum": "Clicar em “Install” no lugar de “Try”."
+      },
+      "quando": "tela!=grub,outro_codigo & origem!=instalacao",
+      "risco": "medio",
+      "alerta": "Só copie: não mova, não apague e não formate nada no disco do Windows. Criar o pendrive apaga o que há nele: use um vazio. Se o disco estalar ou travar, pare e procure recuperação de dados.",
+      "respostas": [
+        {
+          "id": "feita",
+          "rotulo": "Sim, copiei tudo que importa",
+          "fatos": {
+            "copia": "feita"
+          }
+        },
+        {
+          "id": "impossivel",
+          "rotulo": "Não consegui abrir ou copiar",
+          "fatos": {
+            "copia": "impossivel"
+          }
+        }
+      ],
+      "naoSei": "Os arquivos ficam em Usuários ou Users, nas pastas Documentos, Imagens e Área de Trabalho. Se o disco não abrir ou aparecer trancado, não force nem use comando de conserto: responda que não conseguiu.",
+      "semFerramenta": "Sem pendrive ou HD externo, pare aqui. Uma assistência pode copiar os arquivos sem reinstalar.",
+      "foto": "Fotografe a lista de pastas copiadas, sem abrir documentos pessoais.",
+      "fontes": [
+        "ubuntu-testar",
+        "ubuntu-ntfs",
+        "ms-opcoes"
+      ]
+    },
+    {
+      "id": "conferir_copia",
+      "tipo": "teste",
+      "titulo": "Conferir a cópia em outro aparelho",
+      "instrucao": "Ligue o HD externo em outro computador. Abra fotos, documentos e um vídeo de pastas diferentes, junto com o dono.",
+      "observar": "Tudo que é insubstituível está lá e abre?",
+      "porque": "Cópia que não abre não é cópia. Depois da reinstalação não há como voltar.",
+      "entender": {
+        "conceito": "Compare o tamanho e o número de arquivos das pastas, não só os nomes.",
+        "descarta": "Arquivo que abre em outro aparelho não depende do disco original.",
+        "erroComum": "Conferir no mesmo computador e abrir o original sem perceber."
+      },
+      "quando": "copia=feita",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Sim, tudo abre",
+          "fatos": {
+            "copia_conferida": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Falta algo ou dá erro",
+          "fatos": {
+            "copia_conferida": "nao"
+          }
+        }
+      ],
+      "naoSei": "Peça ao dono três arquivos que ele não pode perder e procure por eles.",
+      "fontes": [
+        "ms-opcoes",
+        "ms-backup"
+      ]
+    },
+    {
+      "id": "confirmar_alvo",
+      "tipo": "pergunta",
+      "titulo": "Confirmar o computador e a autorização",
+      "instrucao": "Confira com o dono: é este o computador, e ele aceita perder programas, configurações e tudo que não foi copiado?",
+      "observar": "Desconecte o HD da cópia antes de responder.",
+      "porque": "Reinstalar removendo tudo não tem volta. A decisão é do dono, não de quem conserta.",
+      "entender": {
+        "conceito": "“Alvo” é o disco que será apagado. O HD da cópia nunca pode estar conectado nessa hora.",
+        "descarta": "Se houver dúvida sobre licença ou programa, ainda dá tempo de parar.",
+        "erroComum": "Decidir pelo dono para terminar mais rápido."
+      },
+      "quando": "tela!=grub,outro_codigo & origem!=instalacao & copia_conferida=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "confirmado",
+          "rotulo": "Sim, é este e o dono concorda",
+          "fatos": {
+            "alvo": "confirmado"
+          }
+        },
+        {
+          "id": "recusado",
+          "rotulo": "Não, prefere outro caminho",
+          "fatos": {
+            "alvo": "recusado"
+          }
+        }
+      ],
+      "naoSei": "Sem certeza, não continue. Ligue para o dono e leia a pergunta para ele.",
+      "fontes": [
+        "ms-reset"
+      ]
+    },
+    {
+      "id": "manter_arquivos",
+      "tipo": "acao",
+      "titulo": "Restaurar o PC mantendo os arquivos",
+      "instrucao": "No menu de recuperação, abra Solucionar problemas e “Restaurar o PC”. Escolha “Manter meus arquivos” e siga as telas.",
+      "observar": "O processo terminou e o Windows abriu? A tela pode ficar preta por mais de quinze minutos: não desligue.",
+      "porque": "Reinstala o Windows preservando os documentos. É menos destrutivo do que remover tudo, por isso vem antes.",
+      "entender": {
+        "conceito": "“Manter meus arquivos” remove programas e configurações, mas preserva documentos e fotos.",
+        "descarta": "Se funcionar, o dano estava no Windows instalado, embora a causa do dano continue desconhecida.",
+        "erroComum": "Clicar em “Remover tudo” por ser a opção ao lado."
+      },
+      "quando": "tela!=grub,outro_codigo & origem!=instalacao & p.ponto_restauracao?",
+      "risco": "alto",
+      "irreversivel": true,
+      "alerta": "Confirme que a opção é “Manter meus arquivos” e só faça com a cópia conferida. Notebook na tomada. Se pedir a chave do BitLocker, só o dono digita.",
+      "exige": [
+        {
+          "se": "copia=feita & p.copiar_arquivos=feita",
+          "falta": "Os arquivos ainda não foram copiados.",
+          "passo": "copiar_arquivos"
+        },
+        {
+          "se": "copia_conferida=sim & p.conferir_copia=sim",
+          "falta": "A cópia ainda não foi aberta e conferida em outro aparelho.",
+          "passo": "conferir_copia"
+        },
+        {
+          "se": "chave=nao_pede,tenho & p.chave_bitlocker=nao_pede,entrou,tenho",
+          "falta": "Falta saber se o disco usa BitLocker e se o dono tem a chave.",
+          "passo": "chave_bitlocker"
+        },
+        {
+          "se": "alvo=confirmado & p.confirmar_alvo=confirmado",
+          "falta": "O computador certo e a autorização do dono ainda não foram confirmados.",
+          "passo": "confirmar_alvo"
+        }
+      ],
+      "impacto": "Remove programas e configurações. Os arquivos pessoais devem ficar, mas uma falha no processo pode afetá-los.",
+      "recuperacao": "Reinstale os programas. Se faltar algum arquivo, copie de volta a partir do HD externo.",
+      "respostas": [
+        {
+          "id": "abriu",
+          "rotulo": "Terminou e o Windows abriu",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "manter",
+            "manter": "voltou"
+          }
+        },
+        {
+          "id": "erro",
+          "rotulo": "Deu erro ou a opção não apareceu",
+          "fatos": {
+            "manter": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se a tela não mostrar “Manter meus arquivos”, clique em Cancelar. Se o processo já começou, espere e não desligue.",
+      "fontes": [
+        "ms-reset",
+        "ms-opcoes"
+      ]
+    },
+    {
+      "id": "remover_tudo",
+      "tipo": "acao",
+      "titulo": "Restaurar o PC removendo tudo",
+      "instrucao": "No menu de recuperação, abra Solucionar problemas e “Restaurar o PC”. Confira de novo a cópia, escolha “Remover tudo” e siga as telas.",
+      "observar": "O processo terminou e o Windows pediu a configuração inicial?",
+      "porque": "É o último recurso: reinstala o Windows do zero quando os reparos falharam.",
+      "entender": {
+        "conceito": "Esta opção só vem depois que os reparos e “Manter meus arquivos” falharam.",
+        "descarta": "Se falhar mesmo assim, a suspeita vai para o disco.",
+        "erroComum": "Fazer isto como primeira tentativa."
+      },
+      "quando": "tela!=grub,outro_codigo & origem!=instalacao & p.ponto_restauracao?",
+      "risco": "alto",
+      "alerta": "Apaga arquivos, programas e configurações. Desconecte o HD da cópia. Se a tela perguntar quais unidades apagar, escolha só a do Windows. Deixe o notebook na tomada.",
+      "irreversivel": true,
+      "exige": [
+        {
+          "se": "copia=feita & p.copiar_arquivos=feita",
+          "falta": "Os arquivos ainda não foram copiados.",
+          "passo": "copiar_arquivos"
+        },
+        {
+          "se": "copia_conferida=sim & p.conferir_copia=sim",
+          "falta": "A cópia ainda não foi aberta e conferida em outro aparelho.",
+          "passo": "conferir_copia"
+        },
+        {
+          "se": "chave=nao_pede,tenho & p.chave_bitlocker=nao_pede,entrou,tenho",
+          "falta": "Falta saber se o disco usa BitLocker e se o dono tem a chave.",
+          "passo": "chave_bitlocker"
+        },
+        {
+          "se": "alvo=confirmado & p.confirmar_alvo=confirmado",
+          "falta": "O computador certo e a autorização do dono ainda não foram confirmados.",
+          "passo": "confirmar_alvo"
+        },
+        {
+          "se": "manter=sem_mudanca & p.manter_arquivos=erro",
+          "falta": "Falta tentar antes a opção que mantém os arquivos.",
+          "passo": "manter_arquivos"
+        }
+      ],
+      "impacto": "Remove arquivos pessoais, aplicativos e configurações deste computador. Depois disso, só a cópia traz os arquivos de volta.",
+      "recuperacao": "Copie os arquivos de volta a partir do HD externo e reinstale os programas. Se algo não foi copiado, pare de usar o disco e procure recuperação de dados.",
+      "respostas": [
+        {
+          "id": "abriu",
+          "rotulo": "Terminou e o Windows abriu",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "reset",
+            "reset": "pronta"
+          }
+        },
+        {
+          "id": "erro",
+          "rotulo": "Deu erro ou voltou ao começo",
+          "fatos": {
+            "reset": "erro"
+          }
+        }
+      ],
+      "naoSei": "Se tiver qualquer dúvida, clique em Cancelar. A tela pode ficar preta por mais de quinze minutos: não desligue.",
+      "foto": "Fotografe a tela que resume o que será removido, antes de confirmar.",
+      "fontes": [
+        "ms-reset",
+        "ms-opcoes"
+      ]
+    },
+    {
+      "id": "verificacao_final",
+      "tipo": "verificacao",
+      "titulo": "Confirmar que resolveu",
+      "instrucao": "Sem pendrive conectado, desligue e ligue duas vezes. O sistema abriu nas duas e os arquivos estão no lugar?",
+      "porque": "Uma falha que vai e volta pode sumir por alguns minutos. Só encerre depois de conferir.",
+      "entender": {
+        "conceito": "“Melhorou agora” e “está resolvido” são coisas diferentes. A verificação separa coincidência de correção.",
+        "descarta": "Funcionar depois de reiniciar reduz a chance de falha intermitente.",
+        "erroComum": "Devolver o computador assim que o sintoma some."
+      },
+      "quando": "resolvido=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Sim, abriu nas duas",
+          "fatos": {
+            "verificacao_final": "ok"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Não, falhou de novo",
+          "fatos": {
+            "verificacao_final": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Se não dá para esperar agora, deixe o atendimento aberto e volte depois.",
+      "fontes": []
+    }
+  ],
+  "desfechos": [
+    {
+      "id": "causa_simples",
+      "quando": "verificacao_final=ok & correcao=externos,ordem,desfeito",
+      "situacao": "confirmada",
+      "titulo": "Resolvido: algo ligado ou configurado impedia a partida",
+      "texto": "O sistema voltou a abrir com: {correcao}. Nada foi apagado.",
+      "paraDono": "Um aparelho ligado ou uma configuração impedia o sistema de abrir. Corrigi isso, e nada foi apagado."
+    },
+    {
+      "id": "resolvido_outros",
+      "quando": "verificacao_final=ok",
+      "situacao": "resolvido_incerto",
+      "titulo": "Resolvido, com causa incerta",
+      "texto": "O sistema voltou a abrir depois de: {correcao}. Falta saber o que danificou ou travou a inicialização.",
+      "paraDono": "O computador voltou a abrir e foi conferido. Como a causa não ficou provada, mantenha uma cópia dos arquivos em dia.",
+      "pendencias": [
+        "Rodar o diagnóstico de disco do fabricante.",
+        "Manter uma cópia recente dos arquivos.",
+        "Se o Windows foi reinstalado, copiar os arquivos de volta e reinstalar os programas."
+      ]
+    },
+    {
+      "id": "voltou",
+      "quando": "verificacao_final=falhou",
+      "situacao": "encaminhar",
+      "titulo": "A falha voltou",
+      "texto": "O sistema abriu com: {correcao}, mas falhou de novo. Um disco com problema pode agir assim.",
+      "paraDono": "O defeito vai e volta. Salve os arquivos agora, enquanto o computador ainda abre.",
+      "causa": "disco",
+      "pendencias": [
+        "Copiar os arquivos importantes na próxima vez que abrir.",
+        "Rodar o diagnóstico de disco do fabricante.",
+        "Se a data e a hora se perdem, testar a bateria da placa-mãe."
+      ]
+    },
+    {
+      "id": "outro_codigo",
+      "quando": "tela=outro_codigo & resolvido!=sim",
+      "situacao": "continuar",
+      "titulo": "É um caso de tela azul",
+      "texto": "O código mostra o caminho. Continue no guia de tela azul.",
+      "paraDono": "O Windows começa a abrir e para com um código de erro. Vou usar esse código para achar a causa.",
+      "seguirPara": "tela-azul"
+    },
+    {
+      "id": "disco_sumiu",
+      "quando": "disco_bios=sumiu & resolvido!=sim",
+      "situacao": "continuar",
+      "titulo": "A BIOS não encontra o disco",
+      "texto": "O sistema não abre porque o disco não aparece. Ainda não há prova de defeito: pode ser encaixe, cabo ou configuração. Continue no guia de SSD não reconhecido.",
+      "paraDono": "O computador não está enxergando o disco onde ficam os arquivos. Pode ser só um encaixe. Nada será apagado.",
+      "causa": "disco",
+      "seguirPara": "ssd-nao-reconhecido"
+    },
+    {
+      "id": "sem_chave",
+      "quando": "chave=nao_tenho & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "Falta a chave de recuperação",
+      "texto": "O disco está protegido e ninguém tem a chave. Não reinstale: isso apagaria os arquivos. Só o dono da conta pode recuperá-la.",
+      "paraDono": "O disco está trancado por segurança e precisa de uma chave que fica na sua conta Microsoft, impressa ou com a empresa. Sem ela, ninguém abre os arquivos.",
+      "pendencias": [
+        "Procurar em todas as contas Microsoft do dono.",
+        "Perguntar ao suporte da empresa ou escola, se for o caso.",
+        "Não reinstalar enquanto houver arquivos sem cópia."
+      ]
+    },
+    {
+      "id": "instalacao_falhou",
+      "quando": "origem=instalacao & reparo=sem_mudanca & resolvido!=sim | origem=instalacao & p.reparo_inicializacao? & resolvido!=sim",
+      "situacao": "continuar",
+      "titulo": "A instalação do sistema não ficou completa",
+      "texto": "O sistema recém-instalado não abre nem com o reparo. Volte ao guia de troca de sistema e confira a mídia, o disco escolhido e a cópia dos arquivos. Se algum arquivo ficou sem cópia, pare de usar o disco e procure recuperação de dados antes.",
+      "paraDono": "A instalação não terminou bem e pode ser refeita. Antes, preciso confirmar com você se todos os arquivos importantes têm cópia.",
+      "causa": "sistema",
+      "seguirPara": "trocar-sistema"
+    },
+    {
+      "id": "dados_primeiro",
+      "quando": "copia=impossivel & resolvido!=sim | copia_conferida=nao & resolvido!=sim | p.copiar_arquivos=sem_ferramenta & resolvido!=sim | alvo=recusado & resolvido!=sim | reset=erro & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "Parar aqui e proteger os arquivos",
+      "texto": "Os reparos sem risco acabaram, e a reinstalação não é segura ou não funcionou. O próximo passo é uma assistência que copie os dados e teste o disco.",
+      "paraDono": "O Windows não abre com os reparos simples. Antes de reinstalar, alguém precisa garantir a cópia dos seus arquivos.",
+      "causa": "disco",
+      "pendencias": [
+        "Não usar mais o disco até a cópia estar garantida.",
+        "Pedir à assistência que copie os arquivos antes de reinstalar.",
+        "Pedir o diagnóstico do disco por escrito."
+      ]
+    },
+    {
+      "id": "grub_linux",
+      "quando": "tela=grub & p.desfazer_mudanca? & resolvido!=sim | tela=grub & origem=instalacao & ordem=sem_mudanca & resolvido!=sim | tela=grub & origem=instalacao & p.ordem_boot? & resolvido!=sim | tela=grub & origem=instalacao & p.disco_na_bios=nao_sei & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "O Linux não consegue iniciar",
+      "texto": "O computador chega ao GRUB, que é o iniciador do Linux, mas o sistema não abre. Os arquivos ainda podem ser lidos por um pendrive do Ubuntu, sem instalar.",
+      "paraDono": "A parte que dá a partida no Linux está com problema. Os arquivos devem ser copiados antes do conserto.",
+      "causa": "sistema",
+      "pendencias": [
+        "Iniciar pelo pendrive do Ubuntu em “Try Ubuntu” e copiar os arquivos.",
+        "Fotografar a mensagem exata do GRUB para quem for ajudar."
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "id": "ms-inicio",
+      "titulo": "Advanced troubleshooting for Windows startup issues",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting",
+      "aplicaA": "Windows; material técnico em inglês",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-boot",
+      "titulo": "Computer Cannot Boot into Windows",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-boot",
+      "aplicaA": "Computadores Dell; F2 e F12 mudam em outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-disco",
+      "titulo": "Fix Hard Drive and SSD Issues",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/data-storage-backup-and-recovery/hard-drive-ssd-issues",
+      "aplicaA": "Computadores Dell; teclas e nomes de menu mudam em outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-7b",
+      "titulo": "Bug Check 0x7B INACCESSIBLE_BOOT_DEVICE",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7b--inaccessible-boot-device",
+      "aplicaA": "Windows, código INACCESSIBLE_BOOT_DEVICE",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-bitlocker",
+      "titulo": "Localizar sua chave de recuperação do BitLocker",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/security/encryption/find-your-bitlocker-recovery-key",
+      "aplicaA": "Windows com BitLocker ou criptografia do dispositivo",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-reparo",
+      "titulo": "Reparo de inicialização",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/startup-boot/startup-repair",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-winre",
+      "titulo": "Ambiente de recuperação do Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/windows-recovery-environment",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-restauracao",
+      "titulo": "Restauração do Sistema",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/system-restore",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-opcoes",
+      "titulo": "Opções de recuperação no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/recovery-options-in-windows",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ubuntu-testar",
+      "titulo": "Try Ubuntu Desktop",
+      "responsavel": "Canonical",
+      "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/try-ubuntu-desktop/",
+      "aplicaA": "Ubuntu Desktop, versão atual",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-backup",
+      "titulo": "Backup, restauração e recuperação no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/backup-restore-and-recovery-in-windows",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-reset",
+      "titulo": "Restaurar o computador",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/reset-your-pc",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ubuntu-ntfs",
+      "titulo": "Ubuntu Manpage: ntfs-3g, Third Generation Read/Write NTFS Driver",
+      "responsavel": "Ubuntu",
+      "url": "https://manpages.ubuntu.com/manpages/focal/man8/ntfs-3g.8.html",
+      "aplicaA": "Ubuntu; leitura de discos do Windows (NTFS). Material técnico em inglês",
+      "consultadoEm": "2026-12-26"
+    }
+  ],
+  "revisao": {
+    "situacao": "pendente",
+    "revisor": "Dois agentes de revisão (IA), sem revisão humana",
+    "em": "2026-12-26",
+    "observacoes": "“Manter meus arquivos” foi conferido na página da Microsoft por um segundo agente e exige cópia, chave e autorização respondidas pela pessoa. Falta uma pessoa executar em computador de teste e conferir a escolha de unidades em “Remover tudo”."
+  }
+}

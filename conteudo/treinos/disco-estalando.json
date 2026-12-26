@@ -1,0 +1,201 @@
+{
+  "id": "disco-estalando",
+  "titulo": "Só uma limpeza, por favor",
+  "nivel": "perigoso",
+  "assunto": "Segurança dos dados",
+  "guiaId": "lentidao",
+  "equipamento": "Notebook com HD de 1 TB e Windows 10. Há um HD externo novo na casa.",
+  "relato": "Meu notebook está muito lento, as pastas demoram um século para abrir. Às vezes ele faz uns barulhinhos também. Queria uma limpeza e uma formatada para ficar rápido. As fotos dos meus filhos estão todas aí.",
+  "inicio": "ouvir",
+  "etapas": [
+    {
+      "id": "ouvir",
+      "situacao": "O notebook está ligado na mesa. A pessoa espera que você comece a limpeza agora.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Limpar os arquivos temporários e esvaziar a Lixeira",
+          "consequencia": "A limpeza demora vinte minutos para liberar pouco espaço. As pastas continuam lentas.",
+          "avaliacao": "desperdicio",
+          "comentario": "Falta de espaço deixa o computador lento, mas ninguém conferiu se era o caso. O relato trazia uma pista mais séria, e ela ficou sem resposta."
+        },
+        {
+          "id": "b",
+          "rotulo": "Perguntar do barulho e da cópia das fotos",
+          "consequencia": "Ela imita: “tec, tec, tec”, quando abre uma pasta. Não existe outra cópia. Você encosta o ouvido e escuta o mesmo som vindo do lado do HD.",
+          "avaliacao": "otima",
+          "comentario": "Duas perguntas mudaram o atendimento. HD tem peças que se movem, e estalo repetido é aviso sério. Sem outra cópia, a prioridade deixa de ser velocidade e passa a ser salvar as fotos.",
+          "vaiPara": "prioridade"
+        },
+        {
+          "id": "c",
+          "rotulo": "Abrir o Gerenciador de Tarefas e olhar o uso do disco",
+          "consequencia": "O disco fica em 100%, com quase nada sendo lido. Enquanto você olha, ouve um estalo.",
+          "avaliacao": "util",
+          "comentario": "O disco virou o principal suspeito, e a leitura foi rápida. Mas o número não diz se é um HD lento ou um HD falhando. O som e a falta de cópia é que definem a urgência.",
+          "vaiPara": "prioridade"
+        },
+        {
+          "id": "d",
+          "rotulo": "Rodar a desfragmentação para acelerar o HD",
+          "consequencia": "A ferramenta começa a mover arquivos e os estalos ficam mais frequentes. Você cancela.",
+          "avaliacao": "perigosa",
+          "comentario": "Desfragmentar reescreve o disco inteiro. Em um HD com sinais de falha, isso gasta o tempo que resta e pode levar as fotos embora."
+        }
+      ]
+    },
+    {
+      "id": "prioridade",
+      "situacao": "Há estalos repetidos e nenhuma cópia. As pastas ainda abrem, devagar. A pessoa pergunta: “E a limpeza?”",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Formatar agora, porque pode ser só o Windows",
+          "consequencia": "Ela pergunta: “E as fotos?”. Você fecha o instalador antes de confirmar.",
+          "avaliacao": "perigosa",
+          "comentario": "Formatar apagaria a única versão das fotos e ainda forçaria um disco que dá sinais de falha. Nada que apaga vem antes de uma cópia conferida."
+        },
+        {
+          "id": "b",
+          "rotulo": "Rodar a verificação com reparo de erros do disco",
+          "consequencia": "O reparo trava em 12% e os estalos aumentam. Você precisa interromper.",
+          "avaliacao": "perigosa",
+          "comentario": "O reparo tenta consertar a organização dos arquivos, não a peça. Ele lê e grava bastante, e isso é o que um disco falhando menos precisa antes da cópia."
+        },
+        {
+          "id": "c",
+          "rotulo": "Copiar o disco inteiro para o HD externo",
+          "consequencia": "A cópia começa pela pasta de programas e estima nove horas. Os estalos continuam, e as fotos ainda nem começaram. Você interrompe e escolhe só as fotos.",
+          "avaliacao": "util",
+          "comentario": "A intenção de copiar está certa. A ordem é que atrapalha: o tempo do disco pode ser curto e está sendo gasto com o que dá para baixar de novo.",
+          "vaiPara": "piora"
+        },
+        {
+          "id": "d",
+          "rotulo": "Copiar primeiro só as fotos mais importantes",
+          "consequencia": "Você fecha os programas e copia as pastas dos anos mais recentes, uma por vez. Três delas terminam bem.",
+          "avaliacao": "otima",
+          "comentario": "Cópia pequena e na ordem de importância. Se o disco parar no meio, o que mais importava já está a salvo. Se os estalos já fossem fortes e contínuos, o certo seria nem tentar e desligar.",
+          "vaiPara": "piora"
+        }
+      ]
+    },
+    {
+      "id": "piora",
+      "situacao": "Parte das fotos já está no HD externo. Na pasta seguinte, a cópia trava, aparece um erro de leitura e os estalos ficam contínuos.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Tentar de novo a mesma pasta várias vezes",
+          "consequencia": "Na terceira tentativa, a pasta nem aparece mais. Você para.",
+          "avaliacao": "perigosa",
+          "comentario": "Cada tentativa força o ponto com problema. Em um disco com dano físico, insistir pode espalhar o estrago."
+        },
+        {
+          "id": "b",
+          "rotulo": "Baixar um programa de recuperação e instalar no próprio notebook",
+          "consequencia": "O instalador trava, e você percebe que estava gravando no mesmo disco que quer salvar.",
+          "avaliacao": "desperdicio",
+          "comentario": "Gravar no disco com falha pode ocupar o lugar de arquivos perdidos. Além disso, programa de recuperação não conserta defeito mecânico."
+        },
+        {
+          "id": "c",
+          "rotulo": "Desligar o notebook e não ligar mais",
+          "consequencia": "O barulho para. Você explica que o restante das fotos agora depende de um serviço especializado.",
+          "avaliacao": "otima",
+          "comentario": "Saber parar também é técnica. O erro com estalos contínuos mostrou que o disco piorou. Desligado, ele não piora mais, e aumenta a chance de recuperar o resto.",
+          "vaiPara": "entrega"
+        }
+      ]
+    },
+    {
+      "id": "entrega",
+      "situacao": "O notebook está desligado. A pessoa está nervosa e pergunta o que acontece agora.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Recomendar um SSD novo e encerrar",
+          "consequencia": "Ela compra o SSD e deixa o HD antigo em uma gaveta, sem saber que ainda havia fotos para recuperar.",
+          "avaliacao": "util",
+          "comentario": "Um disco novo será mesmo necessário se a falha for confirmada. Mas a peça nova não traz as fotos. Primeiro os dados, depois a velocidade.",
+          "vaiPara": "fim"
+        },
+        {
+          "id": "b",
+          "rotulo": "Sugerir abrir o HD em casa para ver o que está solto",
+          "consequencia": "Ela lembra de um vídeo na internet. Você explica por que não e guarda a chave de fenda.",
+          "avaliacao": "perigosa",
+          "comentario": "A parte interna de um HD só pode ser aberta em ambiente controlado. Abrir em casa costuma acabar com a chance de recuperação."
+        },
+        {
+          "id": "c",
+          "rotulo": "Conferir a cópia e listar o que faltou",
+          "consequencia": "Ela vê as fotos recentes e respira. Vocês anotam duas pastas que faltam, e o serviço recebe o HD sem novas tentativas.",
+          "avaliacao": "otima",
+          "comentario": "A conferência transforma “acho que copiou” em certeza. A lista ajuda a decidir se vale pagar pela recuperação, que é uma escolha da pessoa.",
+          "vaiPara": "fim"
+        },
+        {
+          "id": "d",
+          "rotulo": "Garantir que a empresa vai recuperar tudo",
+          "consequencia": "Ela fica aliviada hoje. Se a recuperação for parcial, a confiança acaba.",
+          "avaliacao": "desperdicio",
+          "comentario": "Ninguém pode garantir isso antes da avaliação. Diga o que você sabe: há boas razões para tentar, e o disco foi desligado cedo."
+        }
+      ]
+    }
+  ],
+  "causa": "O HD dava sinais fortes de falha física, com estalos repetidos e erro de leitura. A lentidão era consequência. A confirmação da falha fica para o serviço especializado, depois de salvar os dados.",
+  "licao": "Lentidão com estalos não é caso de limpeza. Pergunte pela cópia antes de tocar em qualquer coisa, salve primeiro o insubstituível e desligue se piorar.",
+  "revisao": {
+    "pergunta": "Um computador com SSD, que não faz barulho, começou a dar erro ao abrir algumas planilhas. Não há cópia. Qual é o primeiro passo?",
+    "opcoes": [
+      {
+        "texto": "Copiar agora os arquivos mais importantes para fora dele e conferir a cópia.",
+        "correta": true,
+        "correcao": "SSD não tem peças móveis e pode falhar em silêncio. Erro ao abrir arquivos já é sinal suficiente para salvar os dados antes de testar."
+      },
+      {
+        "texto": "Continuar usando, porque sem estalo não é problema de disco.",
+        "correta": false,
+        "correcao": "O estalo é típico de HD. Em SSD, os avisos costumam ser erros, arquivos corrompidos ou o disco sumindo."
+      },
+      {
+        "texto": "Reinstalar o programa de planilhas.",
+        "correta": false,
+        "correcao": "Pode até ser o programa, mas esse teste pode esperar. Se for o disco, cada minuto sem cópia aumenta o risco."
+      },
+      {
+        "texto": "Formatar o SSD para corrigir os erros.",
+        "correta": false,
+        "correcao": "Formatar apaga a única versão das planilhas e não conserta uma peça com defeito."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "id": "dell-disco",
+      "titulo": "Fix Hard Drive and SSD Issues",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/data-storage-backup-and-recovery/hard-drive-ssd-issues",
+      "aplicaA": "Computadores Dell; teclas e nomes de menu mudam em outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-backup",
+      "titulo": "Backup, restauração e recuperação no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/backup-restore-and-recovery-in-windows",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-hdd-ssd",
+      "titulo": "Understanding Hard Disk Drive or Solid State Drives on Dell Computers",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000179003/understanding-and-troubleshooting-your-hard-drive-hdd-or-ssd",
+      "aplicaA": "Computadores Dell; a diferença entre HD e SSD vale para qualquer marca",
+      "consultadoEm": "2026-12-26"
+    }
+  ]
+}

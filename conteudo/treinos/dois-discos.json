@@ -1,0 +1,227 @@
+{
+  "id": "dois-discos",
+  "titulo": "Começar do zero sem perder o que importa",
+  "nivel": "perigoso",
+  "assunto": "Segurança dos dados",
+  "guiaId": "trocar-sistema",
+  "equipamento": "Computador de mesa com Windows 10, dois SSDs de 480 GB e um HD externo. Pendrive de instalação oficial já pronto.",
+  "relato": "Quero apagar tudo e instalar o Windows 11 do zero. Tenho dois SSDs: um com o Windows e outro com as fotos do meu trabalho. Já fiz backup no HD externo semana passada, então pode formatar tranquilo.",
+  "inicio": "copia",
+  "etapas": [
+    {
+      "id": "copia",
+      "situacao": "O pendrive está pronto e a pessoa está com pressa. Ela repete que o backup está feito. Você já conferiu que o computador atende aos requisitos do Windows 11.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Iniciar pelo pendrive e começar a instalação",
+          "consequencia": "Você para na primeira tela, ao lembrar que ninguém abriu a cópia. Se tivesse seguido, a única versão dos arquivos poderia ter sido apagada.",
+          "avaliacao": "perigosa",
+          "comentario": "“Já fiz backup” é um relato, não uma prova. Antes de uma ação sem volta, a cópia precisa ser aberta de verdade."
+        },
+        {
+          "id": "b",
+          "rotulo": "Perguntar quantos GB o backup ocupa",
+          "consequencia": "A pessoa responde: “Uns 60 GB, acho”. Você não sabe se é muito ou pouco para o que ela tem.",
+          "avaliacao": "util",
+          "comentario": "O tamanho é uma pista, mas não mostra se os arquivos abrem nem se falta alguma pasta. Use para comparar com o original, nunca no lugar da conferência."
+        },
+        {
+          "id": "c",
+          "rotulo": "Abrir a cópia em outro computador",
+          "consequencia": "As fotos antigas abrem. A pasta do trabalho mais recente está vazia: a cópia foi interrompida e ninguém percebeu.",
+          "avaliacao": "otima",
+          "comentario": "Foi esse teste que salvou o trabalho da pessoa. Abrir em outro aparelho prova que a cópia existe fora deste computador. Olhar pastas diferentes mostra o que ficou para trás.",
+          "vaiPara": "refazer"
+        },
+        {
+          "id": "d",
+          "rotulo": "Comprar um terceiro SSD para guardar as fotos",
+          "consequencia": "A compra leva dias, e a dúvida sobre o backup continua a mesma.",
+          "avaliacao": "desperdicio",
+          "comentario": "Mais um disco não confere a cópia que já existe. Primeiro descubra o que há no HD externo."
+        }
+      ]
+    },
+    {
+      "id": "refazer",
+      "situacao": "A cópia está incompleta. A pasta que mais importa não foi copiada. Os originais continuam no SSD das fotos e abrem normalmente.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Copiar só a pasta que faltou e seguir direto",
+          "consequencia": "A cópia termina sem erro. Quando a pessoa lembra dos favoritos e dos documentos da Área de Trabalho, você precisa voltar.",
+          "avaliacao": "util",
+          "comentario": "A pasta que faltou era urgente. Mas uma falha na cópia pede revisão geral, e “terminou sem erro” ainda não é “abriu”."
+        },
+        {
+          "id": "b",
+          "rotulo": "Seguir assim mesmo, porque as fotos estão no outro SSD",
+          "consequencia": "Você explica o plano em voz alta e percebe o buraco: se o disco errado for escolhido, não sobra nenhuma versão do trabalho.",
+          "avaliacao": "perigosa",
+          "comentario": "Os dois discos ficam no mesmo computador e têm o mesmo tamanho. Um engano de escolha apaga o original, e não há cópia para voltar."
+        },
+        {
+          "id": "c",
+          "rotulo": "Copiar as fotos para uma pasta dentro do SSD do Windows",
+          "consequencia": "A cópia termina, mas foi parar no disco que será apagado.",
+          "avaliacao": "desperdicio",
+          "comentario": "Cópia no disco de destino some junto com ele. Cópia útil fica fora do computador que vai ser mexido."
+        },
+        {
+          "id": "d",
+          "rotulo": "Listar o que importa, copiar e abrir em outro PC",
+          "consequencia": "Vocês encontram mais duas pastas esquecidas. Depois da cópia, fotos, documentos e um vídeo abrem no outro computador.",
+          "avaliacao": "otima",
+          "comentario": "A lista feita com a pessoa revela o que só ela conhece. Com a cópia aberta em outro aparelho, um erro deixa de ser uma perda definitiva.",
+          "vaiPara": "identificar"
+        }
+      ]
+    },
+    {
+      "id": "identificar",
+      "situacao": "A cópia está conferida e o HD externo foi guardado, longe do computador. Agora falta decidir em qual SSD instalar. Na lista aparecem dois discos de 480 GB.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Anotar “o SSD de 480 GB” e seguir",
+          "consequencia": "Você lê a anotação e percebe que ela serve para os dois discos.",
+          "avaliacao": "desperdicio",
+          "comentario": "Uma identificação que serve para dois discos não identifica nenhum. Procure algo que seja diferente entre eles."
+        },
+        {
+          "id": "b",
+          "rotulo": "Ver no Windows o modelo do disco que tem o C:",
+          "consequencia": "Os modelos são diferentes. Vocês anotam o modelo do disco que tem o C: e o do disco das fotos. A pessoa confere e assina embaixo.",
+          "avaliacao": "otima",
+          "comentario": "Tamanho igual não separa, modelo diferente separa. Fazer isso com o Windows ainda funcionando é mais fácil, porque dá para abrir as pastas e ter certeza.",
+          "vaiPara": "instalador"
+        },
+        {
+          "id": "c",
+          "rotulo": "Perguntar à pessoa qual dos dois SSDs ela comprou primeiro",
+          "consequencia": "Ela acha que o do Windows é o mais antigo, mas não tem certeza.",
+          "avaliacao": "util",
+          "comentario": "A memória da pessoa ajuda a montar a hipótese. Antes de apagar, a hipótese precisa ser confirmada no computador."
+        }
+      ]
+    },
+    {
+      "id": "instalador",
+      "situacao": "O instalador abriu. A lista mostra “Disco 0” e “Disco 1”, ambos com o mesmo tamanho e sem o modelo. A pessoa diz: “É o primeiro, com certeza”.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Escolher o Disco 0, porque o sistema costuma ser o primeiro",
+          "consequencia": "Com a mão no botão, você pergunta como ela sabe. Ela responde: “Imaginei”. Você volta para a lista sem confirmar.",
+          "avaliacao": "perigosa",
+          "comentario": "O número do disco pode mudar entre o Windows e o instalador. Escolher pela posição é apostar o trabalho de alguém."
+        },
+        {
+          "id": "b",
+          "rotulo": "Fotografar a tela e comparar com a anotação",
+          "consequencia": "A foto mostra só número e tamanho. A anotação tem o modelo. Não dá para ligar uma à outra.",
+          "avaliacao": "util",
+          "comentario": "Registrar é um bom hábito e não estraga nada. Só que a informação que falta não está nessa tela, então a foto não resolve a dúvida."
+        },
+        {
+          "id": "c",
+          "rotulo": "Cancelar e voltar só com um SSD conectado",
+          "consequencia": "Com o cabo fora da tomada, o disco com o modelo das fotos é desconectado. Ao voltar, o instalador mostra um disco só. A instalação termina no lugar certo.",
+          "avaliacao": "otima",
+          "comentario": "Cancelar antes de confirmar não apaga nada. Tirar o outro disco do caminho transforma uma escolha arriscada em uma escolha única. Se você não tem segurança para abrir o gabinete, peça ajuda e deixe a instalação para depois.",
+          "vaiPara": "conferir"
+        },
+        {
+          "id": "d",
+          "rotulo": "Criar o pendrive de instalação de novo",
+          "consequencia": "O pendrive novo mostra a mesma lista, com os mesmos dois tamanhos.",
+          "avaliacao": "desperdicio",
+          "comentario": "O pendrive estava bom. O problema era falta de identificação, e isso não se resolve repetindo a mídia."
+        }
+      ]
+    },
+    {
+      "id": "conferir",
+      "situacao": "O Windows 11 abriu. O SSD das fotos foi reconectado com o computador fora da tomada e aparece com todas as pastas.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Abrir os arquivos com a pessoa e guardar a cópia",
+          "consequencia": "Ela abre as fotos do trabalho, testa internet e som e confirma que está tudo certo. A cópia continua guardada.",
+          "avaliacao": "otima",
+          "comentario": "Quem usa os arquivos é quem sabe se falta algo. Manter a cópia por algumas semanas protege contra o que só será lembrado depois.",
+          "vaiPara": "fim"
+        },
+        {
+          "id": "b",
+          "rotulo": "Apagar o HD externo para devolver espaço à pessoa",
+          "consequencia": "Ela pergunta por uma planilha que ainda não procurou. Você desiste de apagar a tempo.",
+          "avaliacao": "perigosa",
+          "comentario": "Logo depois de uma troca de sistema é o pior momento para ficar com uma versão só. A cópia só pode ir embora depois de muito uso e com a autorização da pessoa."
+        },
+        {
+          "id": "c",
+          "rotulo": "Entregar o computador assim que a Área de Trabalho aparecer",
+          "consequencia": "Ela leva para casa e liga à noite: o som não funciona e ela não achou os favoritos.",
+          "avaliacao": "util",
+          "comentario": "A instalação terminou, mas o atendimento não. Conferir com a pessoa presente leva dez minutos e evita a segunda visita.",
+          "vaiPara": "fim"
+        }
+      ]
+    }
+  ],
+  "causa": "Não havia peça com defeito. Havia dois riscos escondidos: uma cópia interrompida, que ninguém tinha aberto, e dois discos de mesmo tamanho, que o instalador mostrava sem o modelo.",
+  "licao": "Antes de apagar, responda com prova a duas perguntas: a cópia abre em outro aparelho? Este é mesmo o disco de destino? Se uma resposta for “acho que sim”, ainda não é hora.",
+  "revisao": {
+    "pergunta": "Você vai instalar Linux em um notebook com um SSD só. A dona diz que tudo está na nuvem. O que precisa acontecer antes de apagar o disco?",
+    "opcoes": [
+      {
+        "texto": "Nada, porque com um disco só não há como errar.",
+        "correta": false,
+        "correcao": "Um disco só elimina a dúvida sobre o destino, mas ele guarda tudo. Se a nuvem estiver incompleta, a perda é total."
+      },
+      {
+        "texto": "Copiar os arquivos para outra partição do mesmo SSD.",
+        "correta": false,
+        "correcao": "As duas partições ficam na mesma peça. Se o disco inteiro for apagado ou falhar, a cópia vai junto."
+      },
+      {
+        "texto": "Conferir se o ícone da nuvem no notebook está verde.",
+        "correta": false,
+        "correcao": "O ícone é um bom sinal, mas é visto no próprio aparelho que será apagado. Pastas fora da sincronização não aparecem nele."
+      },
+      {
+        "texto": "Entrar na nuvem por outro aparelho e abrir arquivos de pastas diferentes.",
+        "correta": true,
+        "correcao": "Isso prova que a cópia existe fora do notebook, abre e inclui as pastas que importam."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "id": "ms-backup",
+      "titulo": "Backup, restauração e recuperação no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/backup-restore-and-recovery-in-windows",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-reinstalar",
+      "titulo": "Reinstalar o Windows com a mídia de instalação",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/deployment/install-upgrade/reinstall-windows-with-the-installation-media",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ubuntu-instalar",
+      "titulo": "Install Ubuntu Desktop",
+      "responsavel": "Canonical",
+      "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/install-ubuntu-desktop/",
+      "aplicaA": "Ubuntu Desktop, versão atual",
+      "consultadoEm": "2026-12-26"
+    }
+  ]
+}

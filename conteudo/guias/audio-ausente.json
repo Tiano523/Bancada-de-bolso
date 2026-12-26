@@ -1,0 +1,1077 @@
+{
+  "id": "audio-ausente",
+  "versao": 1,
+  "atualizadoEm": "2026-12-26",
+  "tipo": "falha",
+  "enquanto": "resolvido!=sim",
+  "titulo": "O computador está sem som",
+  "resumo": "Confere a saída escolhida, o volume, o conector e o aparelho antes de mexer em driver ou serviço do Windows.",
+  "sintomas": [
+    "o pc está sem som",
+    "não sai som",
+    "o fone não funciona no pc",
+    "caixa de som não funciona",
+    "o som sumiu",
+    "notebook mudo",
+    "fone bluetooth conecta mas não sai som",
+    "sem áudio no monitor",
+    "não escuto nada no vídeo",
+    "só um programa está sem som",
+    "parou o som depois da atualização",
+    "nenhum dispositivo de saída encontrado"
+  ],
+  "componentes": [
+    "caixa de som",
+    "fone",
+    "conector P2",
+    "Bluetooth",
+    "driver de áudio",
+    "monitor HDMI"
+  ],
+  "codigos": [
+    "Nenhum dispositivo de saída de áudio",
+    "No audio output device is installed"
+  ],
+  "risco": "baixo",
+  "preRequisitos": [
+    "Um vídeo ou música que você sabe que tem som.",
+    "Começar com o volume do fone baixo, longe do ouvido."
+  ],
+  "ferramentas": [
+    "Opcional: outro fone ou caixa de som",
+    "Opcional: celular, para testar o fone"
+  ],
+  "criteriosDeParada": [
+    "Caixa de som ou fonte com cheiro de queimado, estalo ou fio exposto: tire da tomada e não use.",
+    "Não abra caixa de som, monitor nem notebook por causa do som.",
+    "Baixe driver só do Windows Update ou do fabricante do computador."
+  ],
+  "verificacaoFinal": [
+    "O som toca em dois programas diferentes.",
+    "O som continua depois de reiniciar."
+  ],
+  "fatos": {
+    "aparelho": {
+      "rotulo": "Por onde o som deveria sair",
+      "valores": {
+        "interno": "Alto-falante do notebook",
+        "p2": "Fone ou caixa com fio e plugue redondo",
+        "usb": "Fone ou caixa USB",
+        "bluetooth": "Fone ou caixa Bluetooth",
+        "monitor": "Monitor ou TV pelo HDMI"
+      }
+    },
+    "alcance": {
+      "rotulo": "Onde falta som",
+      "valores": {
+        "tudo": "Em tudo",
+        "um_programa": "Só em um programa"
+      }
+    },
+    "saida": {
+      "rotulo": "Saída escolhida no Windows",
+      "valores": {
+        "voltou": "Era outra e o som voltou",
+        "sem_mudanca": "A certa está escolhida e não há som",
+        "nao_aparece": "O aparelho não aparece na lista"
+      }
+    },
+    "volume": {
+      "rotulo": "Volume e mudo",
+      "valores": {
+        "voltou": "O som voltou",
+        "sem_mudanca": "Continua sem som"
+      }
+    },
+    "mixer": {
+      "rotulo": "Volume do programa",
+      "valores": {
+        "voltou": "O som voltou",
+        "sem_mudanca": "Continua sem som"
+      }
+    },
+    "conector": {
+      "rotulo": "Plugue na entrada de fone ou caixa",
+      "valores": {
+        "voltou": "O som voltou",
+        "sem_mudanca": "Continua sem som"
+      }
+    },
+    "bluetooth": {
+      "rotulo": "Emparelhar de novo",
+      "valores": {
+        "voltou": "O som voltou",
+        "sem_mudanca": "Continua sem som"
+      }
+    },
+    "monitor_som": {
+      "rotulo": "O monitor tem alto-falante ou saída de fone",
+      "valores": {
+        "sim": "Tem",
+        "nao": "Não tem"
+      }
+    },
+    "outro_aparelho": {
+      "rotulo": "Fone ou caixa em outro aparelho",
+      "valores": {
+        "funciona": "Funciona",
+        "nao_funciona": "Não funciona"
+      }
+    },
+    "servico": {
+      "rotulo": "Serviço de áudio reiniciado",
+      "valores": {
+        "voltou": "O som voltou",
+        "sem_mudanca": "Continua sem som"
+      }
+    },
+    "driver": {
+      "rotulo": "Driver de áudio atualizado",
+      "valores": {
+        "voltou": "O som voltou",
+        "sem_mudanca": "Continua sem som"
+      }
+    },
+    "correcao": {
+      "rotulo": "O que foi corrigido",
+      "valores": {
+        "saida": "Saída de som escolhida",
+        "volume": "Volume ou mudo",
+        "mixer": "Volume do programa",
+        "conector": "Entrada do plugue",
+        "bluetooth": "Emparelhamento Bluetooth",
+        "servico": "Serviço de áudio",
+        "driver": "Driver de áudio"
+      }
+    },
+    "resolvido": {
+      "rotulo": "Falha",
+      "valores": {
+        "sim": "Parou de acontecer"
+      }
+    },
+    "verificacao_final": {
+      "rotulo": "Verificação final",
+      "valores": {
+        "ok": "Funcionando",
+        "falhou": "Falhou de novo"
+      }
+    }
+  },
+  "extratores": [
+    {
+      "padrao": "(?<!\\b(nao|sem) ([a-z]+ )?)bluetooth|\\bbt\\b|airpods|\\bbuds\\b",
+      "fatos": {
+        "aparelho": "bluetooth"
+      }
+    },
+    {
+      "padrao": "(fone|headset|caixa|caixinha).{0,15}\\busb\\b",
+      "fatos": {
+        "aparelho": "usb"
+      }
+    },
+    {
+      "padrao": "(fone|headset|caixa|caixinha).{0,20}(com fio|\\bp2\\b|plugue|conector redondo)|\\bp2\\b",
+      "fatos": {
+        "aparelho": "p2"
+      }
+    },
+    {
+      "padrao": "(som|audio) (n[oa]|d[oa]|pel[oa]) (monitor|tv|hdmi|televisao)",
+      "fatos": {
+        "aparelho": "monitor"
+      }
+    },
+    {
+      "padrao": "(alto[- ]?falante|som) (do|no) (meu )?(notebook|laptop|note)\\b|notebook (esta |ficou |ta )?(mudo|sem som)",
+      "fatos": {
+        "aparelho": "interno"
+      }
+    },
+    {
+      "padrao": "(so|somente|apenas) (n[oa]|em um|num|o|a) .{0,20}(jogo|programa|navegador|chrome|youtube|discord|zoom|teams|spotify)",
+      "fatos": {
+        "alcance": "um_programa"
+      }
+    },
+    {
+      "padrao": "(sem som|nao sai som|sem audio) em (nada|nenhum|tudo)",
+      "fatos": {
+        "alcance": "tudo"
+      }
+    },
+    {
+      "padrao": "(nenhum dispositivo de (saida|audio)|no audio output|fone nao aparece|dispositivo nao aparece)",
+      "fatos": {
+        "saida": "nao_aparece"
+      }
+    },
+    {
+      "padrao": "(?<!nao (esta |ta )?)(no maximo|volume (esta |ta )?(alto|cheio)|(?<!nao )aumentei o volume)(?!.{0,40}(voltou|funcionou|resolveu))",
+      "fatos": {
+        "volume": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "(fone|caixa|headset|ele|ela) (tambem )?(funciona|pega|toca)( normal| bem)? (no|em) (outro|celular|meu celular)",
+      "fatos": {
+        "outro_aparelho": "funciona"
+      }
+    },
+    {
+      "padrao": "(fone|caixa|headset|ele|ela) (tambem )?nao (funciona|pega|toca) (nem )?(no|em) (outro|celular|meu celular)",
+      "fatos": {
+        "outro_aparelho": "nao_funciona"
+      }
+    },
+    {
+      "padrao": "(?<!nao |nunca |nem |nao ainda |sem )(troquei|testei|mudei)( o| de| a| em| plugue| fone| cabo| outra| de)* (entrada|porta|conector)(?!.{0,40}(voltou|funcionou|resolveu))",
+      "fatos": {
+        "conector": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "(?<!nao |nunca |nem |nao ainda |sem )(atualizei|reinstalei)( o)? driver (de |do )?(som|audio)(?!.{0,40}(voltou|funcionou|resolveu))",
+      "fatos": {
+        "driver": "sem_mudanca"
+      }
+    }
+  ],
+  "hipoteses": [
+    {
+      "id": "configuracao",
+      "titulo": "Saída errada ou som mudo no Windows",
+      "peso": 4,
+      "aFavor": [
+        {
+          "se": "alcance=um_programa",
+          "texto": "Só um programa está sem som."
+        },
+        {
+          "se": "aparelho=monitor,bluetooth",
+          "texto": "O Windows pode mudar a saída sozinho quando um aparelho novo é ligado."
+        }
+      ],
+      "contra": [
+        {
+          "se": "saida=sem_mudanca",
+          "texto": "A saída certa já está escolhida."
+        },
+        {
+          "se": "volume=sem_mudanca",
+          "texto": "O volume está alto e sem mudo."
+        }
+      ],
+      "descartada": "saida=sem_mudanca & volume=sem_mudanca & alcance=tudo",
+      "confirmada": "correcao=saida,volume,mixer"
+    },
+    {
+      "id": "conexao",
+      "titulo": "Plugue na entrada errada ou Bluetooth mal emparelhado",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "aparelho=p2",
+          "texto": "Entradas de fone e microfone têm o mesmo formato."
+        },
+        {
+          "se": "aparelho=bluetooth & saida=nao_aparece",
+          "texto": "O aparelho Bluetooth não aparece como saída."
+        }
+      ],
+      "contra": [
+        {
+          "se": "conector=sem_mudanca",
+          "texto": "O plugue foi testado na entrada certa."
+        },
+        {
+          "se": "bluetooth=sem_mudanca",
+          "texto": "Emparelhar de novo não resolveu."
+        }
+      ],
+      "descartada": "conector=sem_mudanca | bluetooth=sem_mudanca | aparelho=interno",
+      "confirmada": "correcao=conector,bluetooth"
+    },
+    {
+      "id": "aparelho",
+      "titulo": "Fone ou caixa com defeito",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "outro_aparelho=nao_funciona",
+          "texto": "O fone ou a caixa também falha em outro aparelho."
+        }
+      ],
+      "contra": [
+        {
+          "se": "outro_aparelho=funciona",
+          "texto": "O fone ou a caixa funciona em outro aparelho."
+        }
+      ],
+      "descartada": "outro_aparelho=funciona | aparelho=interno",
+      "provavel": "outro_aparelho=nao_funciona"
+    },
+    {
+      "id": "software",
+      "titulo": "Serviço ou driver de áudio do Windows",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "outro_aparelho=funciona",
+          "texto": "O fone está bom, então a falha está no computador."
+        },
+        {
+          "se": "saida=nao_aparece",
+          "texto": "O Windows não mostra o aparelho na lista de saídas."
+        }
+      ],
+      "contra": [
+        {
+          "se": "driver=sem_mudanca",
+          "texto": "Atualizar o driver não mudou nada."
+        },
+        {
+          "se": "p.outra_saida=tem",
+          "texto": "Outra saída toca som neste mesmo Windows."
+        }
+      ],
+      "descartada": "p.outra_saida=tem & driver=sem_mudanca",
+      "provavel": "p.outra_saida=nao"
+    },
+    {
+      "id": "porta",
+      "titulo": "Entrada de áudio ou alto-falante do computador",
+      "peso": 1,
+      "aFavor": [
+        {
+          "se": "p.outra_saida=tem",
+          "texto": "O som sai por outro caminho, mas não por este."
+        }
+      ],
+      "contra": [
+        {
+          "se": "p.outra_saida=nao",
+          "texto": "Nenhuma saída toca, o que aponta mais para o Windows."
+        }
+      ],
+      "descartada": "aparelho=bluetooth | correcao?",
+      "provavel": "p.outra_saida=tem & driver=sem_mudanca"
+    }
+  ],
+  "passos": [
+    {
+      "id": "aparelho",
+      "tipo": "pergunta",
+      "titulo": "Por onde o som deveria sair",
+      "instrucao": "Onde você espera ouvir o som?",
+      "porque": "Cada caminho tem um teste próprio. Isso evita mexer no que não tem relação.",
+      "entender": {
+        "conceito": "O computador pode ter várias saídas de som ao mesmo tempo, mas toca em uma por vez.",
+        "descarta": "Saber o caminho elimina os testes dos outros.",
+        "erroComum": "Mexer no fone quando o som está indo para o monitor."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "interno",
+          "rotulo": "Alto-falante do notebook",
+          "fatos": {
+            "aparelho": "interno"
+          }
+        },
+        {
+          "id": "p2",
+          "rotulo": "Fone ou caixa com plugue redondo",
+          "fatos": {
+            "aparelho": "p2"
+          }
+        },
+        {
+          "id": "usb",
+          "rotulo": "Fone ou caixa USB",
+          "fatos": {
+            "aparelho": "usb"
+          }
+        },
+        {
+          "id": "bluetooth",
+          "rotulo": "Fone ou caixa Bluetooth",
+          "fatos": {
+            "aparelho": "bluetooth"
+          }
+        },
+        {
+          "id": "monitor",
+          "rotulo": "Monitor ou TV",
+          "fatos": {
+            "aparelho": "monitor"
+          }
+        }
+      ],
+      "naoSei": "Siga o fio do fone ou da caixa até o computador e veja o formato da ponta.",
+      "foto": "Fotografe o plugue e a entrada onde ele está.",
+      "fontes": [
+        "ms-som"
+      ]
+    },
+    {
+      "id": "alcance",
+      "tipo": "pergunta",
+      "titulo": "Falta som em tudo?",
+      "instrucao": "Toque um vídeo no navegador e depois uma música em outro programa. Falta som nos dois?",
+      "porque": "Se um programa toca, o aparelho e o driver estão funcionando.",
+      "entender": {
+        "conceito": "Cada programa tem seu próprio volume e pode usar uma saída diferente.",
+        "descarta": "Som em um programa descarta defeito no fone e no driver.",
+        "erroComum": "Reinstalar driver porque só um site está mudo."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "tudo",
+          "rotulo": "Sim, em tudo",
+          "fatos": {
+            "alcance": "tudo"
+          }
+        },
+        {
+          "id": "um_programa",
+          "rotulo": "Não, só em um",
+          "fatos": {
+            "alcance": "um_programa"
+          }
+        }
+      ],
+      "naoSei": "Abra Configurações, Sistema, Som, clique na sua saída e use o botão “Testar”.",
+      "fontes": [
+        "ms-programa"
+      ]
+    },
+    {
+      "id": "saida",
+      "tipo": "acao",
+      "titulo": "Escolher a saída de som certa",
+      "instrucao": "Clique no ícone de som perto do relógio e abra a lista de saídas, pela seta ao lado do volume. Escolha o aparelho por onde o som deveria sair. Toque algo para testar.",
+      "observar": "O nome pode ser o da marca do fone, do monitor ou “Alto-falantes”. Se é USB e não aparece, teste outra porta direto no computador.",
+      "porque": "O Windows pode trocar de saída sozinho ao ligar um monitor ou um fone.",
+      "entender": {
+        "conceito": "O som pode estar tocando perfeitamente em outro aparelho.",
+        "descarta": "Saída certa escolhida elimina a causa mais comum.",
+        "erroComum": "Aumentar o volume da saída errada."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "O som voltou",
+          "fatos": {
+            "saida": "voltou",
+            "resolvido": "sim",
+            "correcao": "saida"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Já é a certa e não há som",
+          "fatos": {
+            "saida": "sem_mudanca"
+          }
+        },
+        {
+          "id": "nao_aparece",
+          "rotulo": "O aparelho não está na lista",
+          "fatos": {
+            "saida": "nao_aparece"
+          }
+        }
+      ],
+      "naoSei": "Teste cada nome da lista, um por vez, com o som tocando.",
+      "foto": "Fotografe a lista de saídas aberta.",
+      "fontes": [
+        "ms-sem-som",
+        "ms-som",
+        "dell-hdmi"
+      ]
+    },
+    {
+      "id": "volume",
+      "tipo": "acao",
+      "titulo": "Tirar do mudo e aumentar",
+      "instrucao": "Aumente o volume do Windows até a metade e veja se há um “x” no ícone de som. Confira também o volume e o botão de ligar no próprio fone, caixa ou monitor.",
+      "observar": "Teclados e fones podem ter um botão de mudo com luz.",
+      "porque": "O som passa por dois controles: o do computador e o do aparelho. Um no zero basta para silenciar.",
+      "entender": {
+        "conceito": "Volume é uma sequência de torneiras. Todas precisam estar abertas.",
+        "descarta": "Todos abertos, a suspeita passa para conexão ou driver.",
+        "erroComum": "Colocar tudo no máximo com o fone no ouvido."
+      },
+      "risco": "baixo",
+      "alerta": "Tire o fone do ouvido antes de aumentar.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "O som voltou",
+          "fatos": {
+            "volume": "voltou",
+            "resolvido": "sim",
+            "correcao": "volume"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua sem som",
+          "fatos": {
+            "volume": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Aperte a tecla de mudo uma vez, com o som tocando, e veja se o ícone muda.",
+      "fontes": [
+        "ms-som",
+        "dell-sem-som"
+      ]
+    },
+    {
+      "id": "mixer",
+      "tipo": "acao",
+      "titulo": "Conferir o volume do programa",
+      "instrucao": "Clique com o botão direito no ícone de som e abra o “Mixer de volume”. Com o programa aberto e tocando, tire-o do mudo, aumente o volume e escolha a saída certa para ele.",
+      "observar": "O programa só aparece na lista enquanto está aberto.",
+      "porque": "O programa pode estar mudo ou mandando som para outro aparelho.",
+      "entender": {
+        "conceito": "O mixer é a mesa de som do Windows, com um controle para cada programa.",
+        "descarta": "Se tudo está certo aqui, o ajuste está dentro do programa.",
+        "erroComum": "Mexer no volume geral, que já funciona."
+      },
+      "risco": "baixo",
+      "quando": "alcance=um_programa",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "O som voltou",
+          "fatos": {
+            "mixer": "voltou",
+            "resolvido": "sim",
+            "correcao": "mixer"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua sem som",
+          "fatos": {
+            "mixer": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Veja também o volume dentro do próprio programa ou na aba do navegador.",
+      "foto": "Fotografe o Mixer de volume com o programa na lista.",
+      "fontes": [
+        "ms-programa"
+      ]
+    },
+    {
+      "id": "conector",
+      "tipo": "teste",
+      "titulo": "Conferir a entrada do plugue",
+      "instrucao": "Veja se o plugue está na entrada de fone ou caixa, em geral verde ou com desenho de fone. A rosa costuma ser do microfone. Empurre até o fim e, se houver entrada na frente e atrás, teste a outra.",
+      "observar": "O som voltou em alguma delas?",
+      "porque": "As entradas têm o mesmo formato, e a de microfone não toca som.",
+      "entender": {
+        "conceito": "A entrada da frente usa um cabo interno separado. A de trás fica direto na placa.",
+        "descarta": "Se só uma toca, a outra é a suspeita. Se nenhuma toca, siga adiante.",
+        "erroComum": "Deixar o plugue meio encaixado, o que dá chiado ou silêncio."
+      },
+      "risco": "baixo",
+      "quando": "aparelho=p2",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "O som voltou",
+          "fatos": {
+            "conector": "voltou",
+            "resolvido": "sim",
+            "correcao": "conector"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua sem som",
+          "fatos": {
+            "conector": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Use a lanterna do celular para ver a cor ou o desenho ao lado do furo.",
+      "foto": "Fotografe as entradas de áudio, com as cores visíveis.",
+      "fontes": [
+        "asus-som",
+        "dell-conectar"
+      ]
+    },
+    {
+      "id": "bluetooth",
+      "tipo": "acao",
+      "titulo": "Emparelhar o Bluetooth de novo",
+      "instrucao": "Em Configurações, “Bluetooth e dispositivos”, clique nos três pontos do aparelho e em “Remover dispositivo”. Ponha o fone em modo de emparelhar e use “Adicionar dispositivo”. Depois escolha-o como saída.",
+      "observar": "Ele diz “Conectado” e o som sai?",
+      "porque": "Conectado não é o mesmo que tocando. Emparelhar de novo refaz a ligação de áudio.",
+      "entender": {
+        "conceito": "O fone pode estar preso ao celular. Desligue o Bluetooth do celular durante o teste.",
+        "descarta": "Se não resolver, teste o fone em outro aparelho.",
+        "erroComum": "Emparelhar de novo sem remover o cadastro antigo."
+      },
+      "risco": "baixo",
+      "quando": "aparelho=bluetooth",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "O som voltou",
+          "fatos": {
+            "bluetooth": "voltou",
+            "resolvido": "sim",
+            "correcao": "bluetooth"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua sem som",
+          "fatos": {
+            "bluetooth": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Procure no manual do fone como entrar em modo de emparelhar. Em geral é segurar o botão até a luz piscar.",
+      "foto": "Fotografe a tela de Bluetooth com o estado do aparelho.",
+      "fontes": [
+        "ms-bluetooth"
+      ]
+    },
+    {
+      "id": "monitor_som",
+      "tipo": "pergunta",
+      "titulo": "O monitor tem alto-falante?",
+      "instrucao": "Procure o modelo do monitor no site do fabricante e veja se ele tem “alto-falantes” ou “saída de fone”. Tem algum dos dois?",
+      "porque": "Muitos monitores recebem o som pelo cabo, mas não têm por onde tocar.",
+      "entender": {
+        "conceito": "O HDMI leva imagem e som, mas quem toca é o alto-falante.",
+        "descarta": "Sem alto-falante nem saída de fone, não há defeito: falta uma caixa.",
+        "erroComum": "Procurar driver para um monitor que não tem som."
+      },
+      "risco": "baixo",
+      "quando": "aparelho=monitor",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Sim, tem",
+          "fatos": {
+            "monitor_som": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Não tem nenhum",
+          "fatos": {
+            "monitor_som": "nao"
+          }
+        }
+      ],
+      "naoSei": "Olhe atrás do monitor: procure grades de som ou uma entrada com desenho de fone.",
+      "foto": "Fotografe a etiqueta com o modelo e as entradas de trás, escondendo o número de série.",
+      "fontes": [
+        "dell-hdmi",
+        "dell-monitor"
+      ]
+    },
+    {
+      "id": "outro_aparelho",
+      "tipo": "teste",
+      "titulo": "Testar o fone ou a caixa em outro lugar",
+      "instrucao": "Ligue o mesmo fone ou caixa em um celular, TV ou outro computador. Toque algo com volume baixo. Sai som?",
+      "porque": "Este teste separa defeito no fone de defeito no computador.",
+      "entender": {
+        "conceito": "Mudar só o aparelho de som, ou só o computador, mostra de que lado está a falha.",
+        "descarta": "Funcionando em outro lugar, o fone está bom.",
+        "erroComum": "Comprar fone novo antes deste teste."
+      },
+      "risco": "baixo",
+      "quando": "aparelho!=interno,monitor & alcance!=um_programa",
+      "respostas": [
+        {
+          "id": "funciona",
+          "rotulo": "Sim, funciona",
+          "fatos": {
+            "outro_aparelho": "funciona"
+          }
+        },
+        {
+          "id": "nao_funciona",
+          "rotulo": "Não, também falha",
+          "fatos": {
+            "outro_aparelho": "nao_funciona"
+          }
+        }
+      ],
+      "naoSei": "Peça um aparelho emprestado por um minuto. Qualquer um que aceite o mesmo tipo de conexão serve.",
+      "semFerramenta": "Se nenhum outro aparelho aceita esse plugue, faça o contrário: teste outro fone no computador.",
+      "fontes": [
+        "dell-sem-som"
+      ]
+    },
+    {
+      "id": "servico",
+      "tipo": "acao",
+      "titulo": "Reiniciar o serviço de áudio",
+      "instrucao": "Aperte Windows + R, digite o comando abaixo e tecle Enter. Ache “Áudio do Windows”, clique com o botão direito e escolha “Reiniciar”. Depois faça o mesmo com “Construtor de Pontos de Extremidade de Áudio do Windows”.",
+      "observar": "Toque algo de novo. O som voltou?",
+      "porque": "O serviço pode travar e deixar tudo mudo. Reiniciar não apaga nada.",
+      "entender": {
+        "conceito": "Serviço é um programa que trabalha escondido. Este leva o som dos programas até o driver.",
+        "descarta": "Sem mudança, o próximo suspeito é o driver.",
+        "erroComum": "Desativar serviços vizinhos só porque o nome é parecido."
+      },
+      "risco": "baixo",
+      "alerta": "Reinicie só esses dois serviços. Não altere os outros.",
+      "comando": {
+        "sistema": "Windows 10 e 11",
+        "texto": "services.msc",
+        "finalidade": "Abrir a lista de serviços do Windows.",
+        "privilegio": "Administrador, para reiniciar o serviço",
+        "efeito": "Abre a lista. O som para por instantes quando o serviço reinicia.",
+        "esperado": "Os dois serviços ficam como “Em execução”.",
+        "desfazer": "Não é preciso desfazer. Reiniciar o computador deixa tudo no estado normal."
+      },
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "O som voltou",
+          "fatos": {
+            "servico": "voltou",
+            "resolvido": "sim",
+            "correcao": "servico"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua sem som",
+          "fatos": {
+            "servico": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Digite “áudio” com a janela aberta para pular até o nome. Se a janela não abrir, reinicie o computador: isso também reinicia o serviço.",
+      "fontes": [
+        "ms-atualizacao",
+        "ms-som"
+      ],
+      "quando": "alcance!=um_programa"
+    },
+    {
+      "id": "driver",
+      "tipo": "acao",
+      "titulo": "Atualizar o driver de áudio",
+      "instrucao": "Clique com o botão direito no Iniciar e abra o Gerenciador de Dispositivos. Em “Controladores de som, vídeo e jogos”, clique com o botão direito no áudio e escolha “Atualizar driver”, com busca automática. Reinicie.",
+      "observar": "Um triângulo amarelo no ícone indica problema no driver.",
+      "porque": "O driver traduz o som do Windows para a peça que toca. Com defeito, nada sai.",
+      "entender": {
+        "conceito": "Depois do Windows Update, o melhor lugar para o driver é o site do fabricante do computador.",
+        "descarta": "Driver atualizado e sem som deixa a entrada ou o alto-falante como suspeitos.",
+        "erroComum": "Baixar “atualizador de drivers” de site desconhecido."
+      },
+      "risco": "medio",
+      "quando": "alcance!=um_programa",
+      "alerta": "Anote a versão atual do driver antes. Não baixe driver de site desconhecido.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "O som voltou",
+          "fatos": {
+            "driver": "voltou",
+            "resolvido": "sim",
+            "correcao": "driver"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua sem som",
+          "fatos": {
+            "driver": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se o som parou logo após uma atualização, use Propriedades, “Driver” e “Reverter Driver” em vez de atualizar.",
+      "foto": "Fotografe a lista “Controladores de som, vídeo e jogos” aberta.",
+      "fontes": [
+        "ms-atualizacao",
+        "ms-som"
+      ]
+    },
+    {
+      "id": "outra_saida",
+      "tipo": "teste",
+      "titulo": "Testar outra saída de som",
+      "instrucao": "Ligue no computador um fone ou caixa de outro tipo, por exemplo USB no lugar do plugue redondo. Escolha essa saída no ícone de som e toque algo. Sai som?",
+      "porque": "Se outra saída toca, o Windows está bom e a falha fica só naquele caminho.",
+      "entender": {
+        "conceito": "Comparar um caminho bom com um ruim é a forma mais rápida de isolar uma falha.",
+        "descarta": "Som em outra saída descarta falha geral do Windows.",
+        "erroComum": "Esquecer de escolher a nova saída antes de concluir."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "tem",
+          "rotulo": "Sim, nessa sai som",
+          "fatos": {}
+        },
+        {
+          "id": "nao",
+          "rotulo": "Não sai em nenhuma",
+          "fatos": {}
+        },
+        {
+          "id": "nao_ha",
+          "rotulo": "Não tenho outra para testar",
+          "fatos": {}
+        }
+      ],
+      "naoSei": "No notebook, qualquer fone serve de comparação com o alto-falante interno.",
+      "semFerramenta": "Sem outro fone ou caixa, siga. O teste fica anotado como pendência.",
+      "fontes": [
+        "asus-som",
+        "ms-som"
+      ]
+    },
+    {
+      "id": "verificacao_final",
+      "tipo": "verificacao",
+      "titulo": "Confirmar que resolveu",
+      "instrucao": "Toque som em dois programas, reinicie o computador e toque de novo. O som saiu nas duas vezes?",
+      "porque": "Uma falha intermitente pode voltar logo depois. Só encerre depois de conferir.",
+      "entender": {
+        "conceito": "O Windows pode trocar a saída ao reiniciar. Por isso vale conferir depois.",
+        "descarta": "Funcionar em mais de uma tentativa reduz a chance de ter sido coincidência.",
+        "erroComum": "Encerrar no primeiro sinal de melhora."
+      },
+      "risco": "baixo",
+      "quando": "resolvido=sim",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Sim, continuou bom",
+          "fatos": {
+            "verificacao_final": "ok"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Não, falhou de novo",
+          "fatos": {
+            "verificacao_final": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Se não dá para esperar agora, deixe o atendimento aberto e volte depois.",
+      "fontes": []
+    }
+  ],
+  "desfechos": [
+    {
+      "id": "configuracao_corrigida",
+      "quando": "verificacao_final=ok & correcao=saida,volume,mixer",
+      "situacao": "confirmada",
+      "causa": "configuracao",
+      "titulo": "Resolvido: era ajuste do Windows",
+      "texto": "O som voltou ao corrigir só isto: {correcao}. Nenhuma peça tinha defeito.",
+      "paraDono": "O som estava indo para outro lugar ou estava mudo. Ajustei e voltou ao normal.",
+      "pendencias": [
+        "Se ligar um monitor ou fone novo, conferir a saída no ícone de som."
+      ]
+    },
+    {
+      "id": "conexao_corrigida",
+      "quando": "verificacao_final=ok & correcao=conector,bluetooth",
+      "situacao": "confirmada",
+      "causa": "conexao",
+      "titulo": "Resolvido: era a conexão do fone ou da caixa",
+      "texto": "O som voltou ao corrigir só isto: {correcao}.",
+      "paraDono": "O fone ou a caixa não estava bem conectado ao computador. Depois do ajuste, o som voltou."
+    },
+    {
+      "id": "software_corrigido",
+      "quando": "verificacao_final=ok",
+      "situacao": "resolvido_incerto",
+      "causa": "software",
+      "titulo": "Resolvido no Windows, com causa incerta",
+      "texto": "O som voltou depois de: {correcao}. Reiniciar ou atualizar resolve, mas não mostra por que parou.",
+      "paraDono": "O som voltou depois de um ajuste no Windows. A causa exata não ficou provada, então me avise se parar de novo.",
+      "pendencias": [
+        "Anotar se o som parar de novo depois de uma atualização."
+      ]
+    },
+    {
+      "id": "intermitente",
+      "quando": "verificacao_final=falhou",
+      "situacao": "encaminhar",
+      "titulo": "O som vai e volta",
+      "texto": "O som voltou depois de: {correcao}, mas falhou de novo. Observe se ele some ao mexer no fio, ao reiniciar ou ao ligar outro aparelho.",
+      "paraDono": "O som ainda falha às vezes. Vamos anotar quando acontece para achar a causa.",
+      "pendencias": [
+        "Some ao mexer no fio: suspeitar do plugue ou da entrada.",
+        "Some ao reiniciar: conferir a saída escolhida e o driver."
+      ]
+    },
+    {
+      "id": "monitor_mudo",
+      "quando": "monitor_som=nao",
+      "situacao": "encaminhar",
+      "titulo": "Este monitor não toca som",
+      "texto": "O monitor não tem alto-falante nem saída de fone. Não há defeito. Use um fone, uma caixa ligada ao computador ou outra saída.",
+      "paraDono": "O monitor não tem som próprio. Basta usar um fone ou uma caixa de som ligada ao computador.",
+      "pendencias": [
+        "Escolher no Windows a saída do fone ou da caixa."
+      ]
+    },
+    {
+      "id": "aparelho_defeito",
+      "quando": "outro_aparelho=nao_funciona",
+      "situacao": "provavel",
+      "causa": "aparelho",
+      "titulo": "Provável defeito no fone ou na caixa",
+      "texto": "Ele também não toca em outro aparelho. Confira bateria, botão de ligar e volume dele antes de concluir.",
+      "paraDono": "Os testes apontam para o fone ou a caixa, não para o computador.",
+      "pendencias": [
+        "Testar outro fone no computador para confirmar que o som sai.",
+        "Conferir a garantia do fone ou da caixa."
+      ]
+    },
+    {
+      "id": "programa_mudo",
+      "quando": "alcance=um_programa & p.outra_saida?",
+      "situacao": "encaminhar",
+      "titulo": "O ajuste está dentro do programa",
+      "texto": "Os outros programas têm som, então o computador e o aparelho funcionam. Falta ver as opções de áudio desse programa.",
+      "paraDono": "O som do computador funciona. Só um programa precisa de ajuste ou reinstalação.",
+      "pendencias": [
+        "Abrir as opções de áudio do programa e escolher a saída certa.",
+        "Atualizar o programa pelo site oficial."
+      ]
+    },
+    {
+      "id": "porta_suspeita",
+      "quando": "p.outra_saida=tem",
+      "situacao": "encaminhar",
+      "causa": "porta",
+      "titulo": "Só um caminho do som falha",
+      "texto": "Outra saída toca, então o Windows consegue gerar som. Resta a entrada, o alto-falante ou o driver só daquele caminho. Não há prova para trocar peça.",
+      "paraDono": "O computador tem som por outra saída. Dá para usar essa enquanto se avalia a que falhou.",
+      "pendencias": [
+        "Usar a saída que funciona.",
+        "Instalar o driver de áudio do site do fabricante do computador.",
+        "Só depois pedir avaliação da entrada ou do alto-falante."
+      ]
+    },
+    {
+      "id": "sem_causa",
+      "quando": "p.outra_saida?",
+      "situacao": "encaminhar",
+      "titulo": "Falta o driver certo ou uma comparação",
+      "texto": "Os ajustes simples não resolveram. O próximo passo é instalar o driver do fabricante para o modelo exato e comparar com um fone USB.",
+      "paraDono": "O som não voltou com os ajustes seguros. Falta instalar o driver indicado pelo fabricante do seu modelo.",
+      "pendencias": [
+        "Anotar o modelo exato do computador ou da placa-mãe.",
+        "Baixar o driver de áudio no site do fabricante.",
+        "Se parou depois de uma atualização, reverter o driver.",
+        "Testar com um fone USB antes de pensar em peça."
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "id": "ms-som",
+      "titulo": "Fix sound or audio problems in Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/hardware/audio/fix-sound-or-audio-problems-in-windows",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-sem-som",
+      "titulo": "Fix audio issues when no sound plays from speakers or headphones in Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/hardware/audio/fix-audio-issues-when-no-sound-plays-from-speakers-or-headphones-in-windows",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-programa",
+      "titulo": "Fix app audio not working while system sounds work in Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/hardware/audio/fix-app-audio-not-working-while-system-sounds-work-in-windows",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-atualizacao",
+      "titulo": "Fix audio stops working after a Windows update in Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/hardware/audio/fix-audio-stops-working-after-a-windows-update-in-windows",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-bluetooth",
+      "titulo": "Fix Bluetooth connected but no sound issue on Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/hardware/bluetooth/fix-bluetooth-connected-but-no-sound-issue-on-windows",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "asus-som",
+      "titulo": "[Windows 11/10] Troubleshooting - Sound (Speakers/Microphones) problems",
+      "responsavel": "ASUS",
+      "url": "https://www.asus.com/us/support/faq/1015070/",
+      "aplicaA": "Computadores ASUS com Windows 10 ou 11; as cores dos conectores são as usuais, não obrigatórias",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-sem-som",
+      "titulo": "No Sound on Computer: Troubleshoot Audio Issues",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/audio-and-speakers/speakers-and-headphones",
+      "aplicaA": "Computadores Dell; a ordem dos testes vale para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-conectar",
+      "titulo": "How to Connect Speakers or Headphones to Your Dell Computer",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000125795/how-to-connect-speakers-or-headphones-to-a-dell-computer",
+      "aplicaA": "Computadores Dell",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-hdmi",
+      "titulo": "HDMI Ports on Dell Devices: Complete guide",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000139468/frequently-asked-questions-faqs-about-the-hdmi-port-on-a-dell-pc",
+      "aplicaA": "Computadores Dell com Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-monitor",
+      "titulo": "How to Receive Audio from Dell Gaming and Alienware Monitors",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000197984/getting-audio-from-dell-gaming-and-alienware-monitors",
+      "aplicaA": "Monitores Dell Gaming e Alienware; mostra que há monitores sem alto-falante",
+      "consultadoEm": "2026-12-26"
+    }
+  ],
+  "revisao": {
+    "situacao": "aprovado",
+    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "em": "2026-12-26",
+    "observacoes": "Aprovado: todos os passos são reversíveis. Os nomes dos dois serviços em português vêm da tradução do autor; a fonte lida os traz em inglês. Detalhes em docs/revisoes/revisao-b.md."
+  }
+}

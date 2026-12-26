@@ -1,0 +1,185 @@
+{
+  "id": "som-na-tv",
+  "titulo": "O filme ficou mudo",
+  "nivel": "facil",
+  "assunto": "Áudio",
+  "guiaId": "audio-ausente",
+  "equipamento": "Notebook com Windows 11, um par de caixas de som ligado nele e uma TV na sala.",
+  "relato": "Liguei o notebook na TV com um cabo HDMI para ver um filme maior. A imagem foi, mas não sai som nenhum. Ontem, sem a TV, estava tudo normal. Queimou a placa de som?",
+  "inicio": "onde",
+  "etapas": [
+    {
+      "id": "onde",
+      "situacao": "O filme aparece na TV, sem som. O notebook está na estante, com as caixas de som conectadas nele.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Aumentar o volume do Windows até o fim",
+          "consequencia": "A barra vai a 100% e nada muda. Você volta para a metade, para ninguém levar um susto depois.",
+          "avaliacao": "util",
+          "comentario": "Conferir o volume é válido e rápido. Só que ele mexe em uma saída, e ninguém verificou ainda qual saída está em uso."
+        },
+        {
+          "id": "b",
+          "rotulo": "Perguntar por onde o som deve sair",
+          "consequencia": "Ela quer ouvir pelas caixas ligadas no notebook, que são melhores. A TV está com o som desligado há meses, porque ela usa legenda.",
+          "avaliacao": "otima",
+          "comentario": "Som sempre tem um destino. Sem saber qual deveria ser, você pode consertar a saída errada. A resposta ainda revelou que o volume da TV está desligado.",
+          "vaiPara": "todos"
+        },
+        {
+          "id": "c",
+          "rotulo": "Comprar uma placa de som USB",
+          "consequencia": "A loja entrega amanhã. O filme era hoje.",
+          "avaliacao": "desperdicio",
+          "comentario": "Ontem o som funcionava, e a única mudança foi ligar a TV. Peça queimada é uma explicação grande demais para uma mudança tão pequena."
+        }
+      ]
+    },
+    {
+      "id": "todos",
+      "situacao": "Ela quer o som nas caixas do notebook. O filme está aberto em um programa de vídeo.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Tocar uma música em outro programa",
+          "consequencia": "A música também fica muda. No ícone de som, a barrinha se mexe enquanto ela toca.",
+          "avaliacao": "otima",
+          "comentario": "Se dois programas falham, a culpa não é do filme. E a barrinha em movimento mostra que o Windows está enviando som para algum lugar.",
+          "vaiPara": "saida"
+        },
+        {
+          "id": "b",
+          "rotulo": "Baixar o filme de novo, em outra versão",
+          "consequencia": "Mais quarenta minutos de espera, e o filme continua mudo.",
+          "avaliacao": "desperdicio",
+          "comentario": "Trocar o arquivo só faria sentido se os outros sons funcionassem. Era preciso testar outro programa antes."
+        },
+        {
+          "id": "c",
+          "rotulo": "Reiniciar o programa de vídeo",
+          "consequencia": "O filme volta do mesmo ponto, sem som.",
+          "avaliacao": "util",
+          "comentario": "Fechar e abrir é barato, mas testa só esse programa. Tocar som em outro lugar responde se o problema é geral."
+        },
+        {
+          "id": "d",
+          "rotulo": "Encostar o plugue das caixas no metal para ouvir se faz ruído",
+          "consequencia": "Você pensa em fazer isso e lembra que o notebook está ligado. O plugue fica onde está.",
+          "avaliacao": "perigosa",
+          "comentario": "Improvisar contato elétrico em aparelho ligado pode danificar a peça e não dá uma resposta confiável. O teste seguro é ligar as caixas em outro aparelho."
+        }
+      ]
+    },
+    {
+      "id": "saida",
+      "situacao": "Nenhum programa faz som nas caixas, mas o Windows mostra que está tocando. As caixas têm luz acesa.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Ligar as caixas no celular para ver se funcionam",
+          "consequencia": "As caixas tocam a música do celular. Elas estão boas.",
+          "avaliacao": "util",
+          "comentario": "O teste isola bem as caixas e tira uma peça da lista. Só que ainda falta olhar para onde o Windows manda o som, e isso não exige desligar nada."
+        },
+        {
+          "id": "b",
+          "rotulo": "Desinstalar o driver de áudio",
+          "consequencia": "O Windows reinstala o driver depois de reiniciar e tudo fica igual.",
+          "avaliacao": "desperdicio",
+          "comentario": "O driver funcionava ontem, e a barrinha mostra que ele responde hoje. Mexer nele antes de ver a saída escolhida é pular etapas."
+        },
+        {
+          "id": "c",
+          "rotulo": "Ver qual saída de som está escolhida",
+          "consequencia": "A lista mostra a TV selecionada. As caixas aparecem logo abaixo, sem seleção.",
+          "avaliacao": "otima",
+          "comentario": "Aí está o destino. O cabo HDMI leva imagem e som, e o Windows pode passar a usar a TV como saída quando ela é conectada. O som estava indo para um aparelho com o volume desligado.",
+          "vaiPara": "corrigir"
+        }
+      ]
+    },
+    {
+      "id": "corrigir",
+      "situacao": "O Windows está mandando o som para a TV, que está sem volume. Ela quer ouvir nas caixas.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Tirar o cabo HDMI e assistir na tela do notebook",
+          "consequencia": "O som volta nas caixas, mas a imagem some da TV.",
+          "avaliacao": "desperdicio",
+          "comentario": "A pista foi confirmada, só que ela perdeu justamente o que queria: ver o filme na tela grande. Existe um ajuste que mantém as duas coisas."
+        },
+        {
+          "id": "b",
+          "rotulo": "Selecionar as caixas na lista de saídas",
+          "consequencia": "O som do filme sai nas caixas e a imagem continua na TV. Você tira e recoloca o cabo HDMI: ela mesma confere a lista e escolhe as caixas de novo.",
+          "avaliacao": "otima",
+          "comentario": "Uma mudança só, no ponto certo. Repetir a situação que causou a falha mostra a ela o que fazer se o Windows voltar a escolher a TV.",
+          "vaiPara": "fim"
+        },
+        {
+          "id": "c",
+          "rotulo": "Aumentar o volume da TV",
+          "consequencia": "O som sai na TV. Ela aceita, mas comenta que preferia as caixas.",
+          "avaliacao": "util",
+          "comentario": "Funciona e confirma para onde o som ia. Mas o pedido era outro, e perguntar no começo serve para isso.",
+          "vaiPara": "fim"
+        }
+      ]
+    }
+  ],
+  "causa": "Ao conectar o cabo HDMI, o Windows passou a mandar o som para a TV, que estava com o volume desligado. As caixas, o driver e a parte de som do notebook estavam bons.",
+  "licao": "Antes de suspeitar de peça, descubra por onde o som deveria sair e por onde ele está saindo. Se a falha começou ao ligar um cabo, comece por ele.",
+  "revisao": {
+    "pergunta": "Uma pessoa ligou um fone Bluetooth ontem. Hoje o fone está guardado na mochila, ainda ligado, e o notebook parece sem som. O que conferir primeiro?",
+    "opcoes": [
+      {
+        "texto": "Se o alto-falante do notebook queimou.",
+        "correta": false,
+        "correcao": "É possível, mas pouco provável. A mudança recente aponta para outro lugar, e a conferência é grátis."
+      },
+      {
+        "texto": "Se é preciso reinstalar o Windows.",
+        "correta": false,
+        "correcao": "Reinstalar é demorado e arriscado. Não há nenhum sinal de que o sistema esteja com defeito."
+      },
+      {
+        "texto": "Se o vídeo que ela abriu tem som.",
+        "correta": false,
+        "correcao": "Vale conferir em algum momento, mas ela diz que o notebook inteiro está mudo. A saída escolhida explica melhor isso."
+      },
+      {
+        "texto": "Se a saída de som escolhida ainda é o fone.",
+        "correta": true,
+        "correcao": "O fone ligado por perto pode continuar conectado e receber o som. É a mesma ideia: descobrir para onde o som está indo."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "id": "ms-sem-som",
+      "titulo": "Fix audio issues when no sound plays from speakers or headphones in Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/hardware/audio/fix-audio-issues-when-no-sound-plays-from-speakers-or-headphones-in-windows",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-som",
+      "titulo": "Fix sound or audio problems in Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/hardware/audio/fix-sound-or-audio-problems-in-windows",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-hdmi",
+      "titulo": "HDMI Ports on Dell Devices: Complete guide",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000139468/frequently-asked-questions-faqs-about-the-hdmi-port-on-a-dell-pc",
+      "aplicaA": "Computadores Dell com Windows",
+      "consultadoEm": "2026-12-26"
+    }
+  ]
+}

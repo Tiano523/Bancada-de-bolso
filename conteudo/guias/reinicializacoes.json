@@ -1,0 +1,1164 @@
+{
+  "id": "reinicializacoes",
+  "versao": 1,
+  "atualizadoEm": "2026-12-26",
+  "tipo": "falha",
+  "enquanto": "resolvido!=sim",
+  "titulo": "O computador reinicia ou desliga sozinho",
+  "resumo": "Usa o histórico do próprio Windows para separar calor, energia, atualização, driver e memória, mudando uma coisa por vez.",
+  "sintomas": [
+    "o pc reinicia sozinho",
+    "desliga do nada",
+    "reinicia no meio do jogo",
+    "apaga e liga de novo",
+    "computador fica reiniciando",
+    "tela azul e reinicia",
+    "desligou enquanto eu trabalhava",
+    "reinicia depois da atualização",
+    "notebook desliga sozinho",
+    "o pc dá reboot sozinho",
+    "cai quando abro programa pesado"
+  ],
+  "componentes": [
+    "fonte",
+    "memória RAM",
+    "driver",
+    "Windows Update",
+    "processador"
+  ],
+  "codigos": [
+    "Kernel-Power 41",
+    "Event ID 41",
+    "Event ID 6008",
+    "Event ID 1074",
+    "BugCheck 1001"
+  ],
+  "risco": "medio",
+  "preRequisitos": [
+    "O Windows precisa ficar aberto por alguns minutos.",
+    "Copiar os arquivos importantes antes dos testes: uma queda pode corromper o que está aberto."
+  ],
+  "ferramentas": [
+    "Papel ou celular para anotar data e hora das quedas"
+  ],
+  "criteriosDeParada": [
+    "Cheiro de queimado, estalo, fumaça ou bateria estufada: desligue e não teste mais.",
+    "Arquivos sumindo ou disco fazendo cliques: pare e preserve os dados.",
+    "Nunca abra a fonte e não meça nada energizado."
+  ],
+  "verificacaoFinal": [
+    "Uso normal por mais tempo do que o maior intervalo entre as quedas.",
+    "Nenhum evento crítico novo no Monitor de Confiabilidade."
+  ],
+  "fatos": {
+    "momento": {
+      "rotulo": "Quando reinicia",
+      "valores": {
+        "antes": "Antes de abrir o Windows",
+        "pesado": "Em jogo ou programa pesado",
+        "aleatorio": "A qualquer momento",
+        "parado": "Parado, sem uso"
+      }
+    },
+    "mudanca": {
+      "rotulo": "O que mudou antes",
+      "valores": {
+        "atualizacao": "Atualização do Windows",
+        "driver": "Driver ou programa novo",
+        "peca": "Peça ou acessório novo",
+        "nada": "Nada que se saiba"
+      }
+    },
+    "calor": {
+      "rotulo": "Muito quente na hora da queda",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "historico_conf": {
+      "rotulo": "Monitor de Confiabilidade na hora da queda",
+      "valores": {
+        "programa": "Um programa ou driver falhou",
+        "desligou": "Só diz que o Windows não foi desligado corretamente",
+        "nada": "Nada na hora da queda"
+      }
+    },
+    "evento": {
+      "rotulo": "Evento registrado na queda",
+      "valores": {
+        "planejado": "1074: reinício pedido",
+        "tela_azul": "Tela azul registrada",
+        "energia": "41 com código 0, ou só 6008",
+        "nada": "Nenhum desses"
+      }
+    },
+    "atualizar": {
+      "rotulo": "Atualizações pendentes instaladas",
+      "valores": {
+        "estavel": "Parou de reiniciar",
+        "sem_mudanca": "Reiniciou de novo"
+      }
+    },
+    "desinstalar": {
+      "rotulo": "Atualização recente removida",
+      "valores": {
+        "estavel": "Parou de reiniciar",
+        "sem_mudanca": "Reiniciou de novo"
+      }
+    },
+    "driver": {
+      "rotulo": "Driver recente revertido",
+      "valores": {
+        "estavel": "Parou de reiniciar",
+        "sem_mudanca": "Reiniciou de novo"
+      }
+    },
+    "acessorios": {
+      "rotulo": "Uso sem acessórios",
+      "valores": {
+        "estavel": "Parou de reiniciar",
+        "sem_mudanca": "Reiniciou de novo"
+      }
+    },
+    "energia_direta": {
+      "rotulo": "Ligado direto em outra tomada",
+      "valores": {
+        "estavel": "Parou de reiniciar",
+        "sem_mudanca": "Reiniciou de novo"
+      }
+    },
+    "memoria": {
+      "rotulo": "Diagnóstico de Memória",
+      "valores": {
+        "erro": "Encontrou erros",
+        "limpa": "Nenhum erro"
+      }
+    },
+    "correcao": {
+      "rotulo": "O que foi corrigido",
+      "valores": {
+        "atualizacao": "Atualizações instaladas",
+        "desinstalou": "Atualização removida",
+        "driver": "Driver ou programa que mudou",
+        "acessorio": "Acessório desconectado",
+        "energia": "Outra tomada, sem régua"
+      }
+    },
+    "resolvido": {
+      "rotulo": "Falha",
+      "valores": {
+        "sim": "Parou de acontecer"
+      }
+    },
+    "verificacao_final": {
+      "rotulo": "Verificação final",
+      "valores": {
+        "ok": "Funcionando",
+        "falhou": "Falhou de novo"
+      }
+    }
+  },
+  "extratores": [
+    {
+      "padrao": "(antes de (abrir|entrar|carregar)( n?o)? windows|nem chega (a abrir |a entrar )?n?o windows|liga e (ja )?desliga na hora)",
+      "fatos": {
+        "momento": "antes"
+      }
+    },
+    {
+      "padrao": "(do nada|a qualquer momento|sem motivo|aleatori)",
+      "fatos": {
+        "momento": "aleatorio"
+      }
+    },
+    {
+      "padrao": "(?<!nao e so (em |no |jogando |quando )?)(jogo|jogando|jogar|renderiz|programa pesado)",
+      "fatos": {
+        "momento": "pesado"
+      }
+    },
+    {
+      "padrao": "(mesmo parado|sem ninguem usar|sem fazer nada|parado na area de trabalho)",
+      "fatos": {
+        "momento": "parado"
+      }
+    },
+    {
+      "padrao": "(depois|desde|apos|logo que).{0,25}(atualiz|update)(?!.{0,12}driver)",
+      "fatos": {
+        "mudanca": "atualizacao"
+      }
+    },
+    {
+      "padrao": "(depois|desde|apos).{0,30}(driver)",
+      "fatos": {
+        "mudanca": "driver"
+      }
+    },
+    {
+      "padrao": "(depois|desde|apos).{0,30}(troquei|coloquei|instalei|troca|instalar).{0,20}(memoria|placa de video|fonte|ssd|hd\\b|peca)",
+      "fatos": {
+        "mudanca": "peca"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nunca|sem|nem|nenhuma) ([a-z]+ )?)tela azul",
+      "fatos": {
+        "evento": "tela_azul"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nunca|nem) ([a-z]+ )?)(muito quente|fervendo|pelando|superaquec|esquentando muito)",
+      "fatos": {
+        "calor": "sim"
+      }
+    },
+    {
+      "padrao": "(nao (esta |fica |parece )?(muito )?quente|nao esquenta)",
+      "fatos": {
+        "calor": "nao"
+      }
+    },
+    {
+      "padrao": "(?<!nao |nunca |nem |nao ainda |sem )((testei|troquei|tentei|mudei|liguei)( em| de| a| na| numa| com)*( outra| direto na)|(troquei|mudei) (de|a)) tomada(?!.{0,40}(parou|resolveu|funcionou))",
+      "fatos": {
+        "energia_direta": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "(?<!nao )(teste|diagnostico) de memoria.{0,30}(nao (deu|achou|encontrou)|sem) (nenhum )?(erro|problema)",
+      "fatos": {
+        "memoria": "limpa"
+      }
+    },
+    {
+      "padrao": "(teste|diagnostico) de memoria.{0,20}(?<!nao |nao deu |sem )(deu erro|achou erro|encontrou erro|acusou)",
+      "fatos": {
+        "memoria": "erro"
+      }
+    }
+  ],
+  "hipoteses": [
+    {
+      "id": "calor",
+      "titulo": "Computador se protegendo do calor",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "calor=sim",
+          "texto": "Ele estava muito quente na hora da queda."
+        },
+        {
+          "se": "momento=pesado",
+          "texto": "A queda acontece em uso pesado, quando esquenta mais."
+        }
+      ],
+      "contra": [
+        {
+          "se": "calor=nao",
+          "texto": "Não parecia quente por fora na hora da queda."
+        },
+        {
+          "se": "evento=tela_azul,planejado",
+          "texto": "O Windows registrou outro motivo para o reinício."
+        }
+      ],
+      "provavel": "calor=sim"
+    },
+    {
+      "id": "energia",
+      "titulo": "Queda de energia, bateria ou fonte",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "evento=energia",
+          "texto": "O Windows registrou que parou de repente, sem código de erro."
+        },
+        {
+          "se": "historico_conf=desligou",
+          "texto": "O histórico só mostra que ele não foi desligado corretamente."
+        },
+        {
+          "se": "momento=pesado",
+          "texto": "Uso pesado exige mais da fonte."
+        }
+      ],
+      "contra": [
+        {
+          "se": "evento=tela_azul,planejado",
+          "texto": "O Windows teve tempo de registrar o motivo."
+        },
+        {
+          "se": "energia_direta=sem_mudanca",
+          "texto": "Outra tomada, sem régua, não mudou nada. A fonte ainda não foi testada."
+        }
+      ],
+      "descartada": "evento=planejado",
+      "provavel": "evento=energia & calor=nao"
+    },
+    {
+      "id": "programa",
+      "titulo": "Atualização, driver ou programa",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "mudanca=atualizacao,driver",
+          "texto": "A falha começou depois de uma mudança no sistema."
+        },
+        {
+          "se": "historico_conf=programa",
+          "texto": "Um programa ou driver falhou na hora da queda."
+        },
+        {
+          "se": "evento=tela_azul",
+          "texto": "Tela azul muitas vezes envolve driver."
+        },
+        {
+          "se": "evento=planejado",
+          "texto": "O reinício foi pedido por um programa ou pelo próprio Windows."
+        }
+      ],
+      "contra": [
+        {
+          "se": "evento=energia",
+          "texto": "Não há código de erro registrado."
+        },
+        {
+          "se": "desinstalar=sem_mudanca",
+          "texto": "Remover a atualização não mudou nada."
+        },
+        {
+          "se": "driver=sem_mudanca",
+          "texto": "Voltar o driver não mudou nada."
+        }
+      ],
+      "provavel": "evento=planejado | evento=tela_azul & mudanca=driver,atualizacao",
+      "confirmada": "correcao=driver,desinstalou"
+    },
+    {
+      "id": "memoria",
+      "titulo": "Memória RAM com erro",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "memoria=erro",
+          "texto": "O teste do Windows encontrou erros de memória."
+        },
+        {
+          "se": "evento=tela_azul",
+          "texto": "Memória com erro pode causar tela azul."
+        }
+      ],
+      "contra": [
+        {
+          "se": "memoria=limpa",
+          "texto": "O teste do Windows não encontrou erros."
+        },
+        {
+          "se": "evento=planejado",
+          "texto": "O reinício foi pedido, não foi travamento."
+        }
+      ],
+      "descartada": "evento=planejado",
+      "provavel": "memoria=erro"
+    },
+    {
+      "id": "acessorio",
+      "titulo": "Acessório ligado ao computador",
+      "peso": 1,
+      "aFavor": [
+        {
+          "se": "mudanca=peca",
+          "texto": "Uma peça ou acessório novo entrou antes da falha."
+        }
+      ],
+      "contra": [
+        {
+          "se": "acessorios=sem_mudanca",
+          "texto": "Sem acessórios, continuou reiniciando."
+        }
+      ],
+      "descartada": "acessorios=sem_mudanca | evento=planejado",
+      "provavel": "correcao=acessorio"
+    }
+  ],
+  "passos": [
+    {
+      "id": "momento",
+      "tipo": "pergunta",
+      "titulo": "Quando ele reinicia ou desliga",
+      "instrucao": "Em que momento a queda acontece?",
+      "porque": "O momento separa falha de energia, calor e sistema antes de qualquer teste.",
+      "entender": {
+        "conceito": "Cair antes do Windows abrir não pode ser culpa de um programa.",
+        "descarta": "Cair só em uso pesado aponta para calor ou energia.",
+        "erroComum": "Formatar o computador antes de olhar o padrão da falha."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "antes",
+          "rotulo": "Antes de abrir o Windows",
+          "fatos": {
+            "momento": "antes"
+          }
+        },
+        {
+          "id": "pesado",
+          "rotulo": "Em jogo ou programa pesado",
+          "fatos": {
+            "momento": "pesado"
+          }
+        },
+        {
+          "id": "aleatorio",
+          "rotulo": "A qualquer momento, em uso",
+          "fatos": {
+            "momento": "aleatorio"
+          }
+        },
+        {
+          "id": "parado",
+          "rotulo": "Parado, sem ninguém usar",
+          "fatos": {
+            "momento": "parado"
+          }
+        }
+      ],
+      "naoSei": "Anote data, hora e o que estava aberto nas próximas duas quedas. Podemos seguir enquanto isso.",
+      "fontes": [
+        "ms-evento41",
+        "dell-quedas"
+      ]
+    },
+    {
+      "id": "mudanca",
+      "tipo": "pergunta",
+      "titulo": "O que mudou antes das quedas",
+      "instrucao": "Pense em quando começou. O que mudou nos dias anteriores?",
+      "porque": "Desfazer a última mudança costuma ser o teste mais curto.",
+      "entender": {
+        "conceito": "Falha nova costuma ter mudança nova. Mas coincidência existe, então ainda é preciso testar.",
+        "descarta": "Sem mudança recente, cresce a chance de calor, energia ou desgaste.",
+        "erroComum": "Desfazer várias mudanças de uma vez e não saber qual resolveu."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "atualizacao",
+          "rotulo": "O Windows atualizou",
+          "fatos": {
+            "mudanca": "atualizacao"
+          }
+        },
+        {
+          "id": "driver",
+          "rotulo": "Instalei driver ou programa",
+          "fatos": {
+            "mudanca": "driver"
+          }
+        },
+        {
+          "id": "peca",
+          "rotulo": "Coloquei peça ou acessório",
+          "fatos": {
+            "mudanca": "peca"
+          }
+        },
+        {
+          "id": "nada",
+          "rotulo": "Nada que eu saiba",
+          "fatos": {
+            "mudanca": "nada"
+          }
+        }
+      ],
+      "naoSei": "O próximo passo mostra um calendário com o que foi instalado. Siga em frente.",
+      "fontes": [
+        "dell-quedas"
+      ]
+    },
+    {
+      "id": "calor",
+      "tipo": "pergunta",
+      "titulo": "Ele estava muito quente?",
+      "instrucao": "Logo depois de uma queda, coloque a mão perto da saída de ar. Está muito quente, ou a ventoinha estava no máximo pouco antes?",
+      "observar": "Compare com o calor de um dia de uso leve.",
+      "porque": "O processador pode desligar o computador para não se danificar.",
+      "entender": {
+        "conceito": "Calor em uso pesado é esperado. Calor seguido de desligamento é proteção.",
+        "descarta": "Computador morno na queda enfraquece a hipótese de calor, mas não a elimina: com o cooler solto, o calor não chega à saída de ar.",
+        "erroComum": "Pôr um ventilador na frente e achar que consertou."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Sim, muito quente",
+          "fatos": {
+            "calor": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Não, estava normal",
+          "fatos": {
+            "calor": "nao"
+          }
+        }
+      ],
+      "naoSei": "Espere a próxima queda para sentir. Enquanto isso, seguimos com o histórico do Windows.",
+      "fontes": [
+        "ms-evento41",
+        "intel-limite"
+      ]
+    },
+    {
+      "id": "historico_conf",
+      "tipo": "pergunta",
+      "titulo": "Ler o Monitor de Confiabilidade",
+      "instrucao": "Aperte Windows + R, digite o comando abaixo e tecle Enter. Clique no dia da última queda e leia os itens da lista de baixo. O que aparece na hora da queda?",
+      "observar": "Os itens críticos vêm primeiro. Compare o horário com o que você anotou.",
+      "porque": "O calendário mostra falhas e instalações lado a lado, sem precisar decifrar códigos.",
+      "entender": {
+        "conceito": "O Windows guarda um diário de estabilidade. Ele diz o que falhou, não quem é o culpado.",
+        "descarta": "Um programa que falha sempre no mesmo minuto da queda vira suspeito.",
+        "erroComum": "Culpar todo “X” vermelho. Falhas sem relação com a queda também aparecem ali."
+      },
+      "risco": "baixo",
+      "comando": {
+        "sistema": "Windows 10 e 11",
+        "texto": "perfmon /rel",
+        "finalidade": "Abrir o histórico de confiabilidade.",
+        "privilegio": "Usuário comum",
+        "efeito": "Só abre uma tela de consulta. Não muda nada.",
+        "esperado": "Um calendário com marcas de erro, aviso e informação.",
+        "desfazer": "Não há o que desfazer. Feche a janela."
+      },
+      "respostas": [
+        {
+          "id": "programa",
+          "rotulo": "Um programa ou driver falhou",
+          "fatos": {
+            "historico_conf": "programa"
+          }
+        },
+        {
+          "id": "desligou",
+          "rotulo": "Só que o Windows não foi desligado corretamente",
+          "fatos": {
+            "historico_conf": "desligou"
+          }
+        },
+        {
+          "id": "nada",
+          "rotulo": "Nada nesse horário",
+          "fatos": {
+            "historico_conf": "nada"
+          }
+        }
+      ],
+      "naoSei": "Fotografe a lista do dia da queda. Se o calendário estiver vazio, siga para o próximo passo.",
+      "foto": "Fotografe o calendário e a lista do dia, sem mostrar nomes de arquivos pessoais.",
+      "fontes": [
+        "dell-confiabilidade"
+      ]
+    },
+    {
+      "id": "evento",
+      "tipo": "pergunta",
+      "titulo": "Procurar o registro da queda",
+      "instrucao": "Aperte Windows + R, digite o comando abaixo e tecle Enter. Abra “Logs do Windows” e “Sistema”. No horário da queda, procure os números 1074, 1001, 41 ou 6008.",
+      "observar": "O 1074 só vale se estiver no minuto da queda e ninguém tiver mandado desligar. Se não houver, procure 1001 e depois 41. No 41, clique duas vezes nele, abra “Detalhes” e procure a linha BugcheckCode: ela é 0?",
+      "porque": "O número diz se o reinício foi pedido, se houve tela azul ou se o computador simplesmente parou.",
+      "entender": {
+        "conceito": "O 1074 (origem User32) é um reinício pedido. O 1001 é tela azul. O 41 e o 6008 só dizem que o computador parou sem aviso.",
+        "descarta": "Um 1074 descarta defeito de peça naquele reinício.",
+        "erroComum": "Ler “Kernel-Power 41” e concluir que a fonte queimou. Ele é a consequência, não a causa."
+      },
+      "risco": "baixo",
+      "comando": {
+        "sistema": "Windows 10 e 11",
+        "texto": "eventvwr.msc",
+        "finalidade": "Abrir o Visualizador de Eventos.",
+        "privilegio": "Usuário comum",
+        "efeito": "Só abre uma tela de consulta. Não muda nada.",
+        "esperado": "Uma janela com “Logs do Windows” na lista da esquerda.",
+        "desfazer": "Não há o que desfazer. Feche a janela."
+      },
+      "respostas": [
+        {
+          "id": "planejado",
+          "rotulo": "1074 na hora da queda, e não fui eu que mandei desligar",
+          "fatos": {
+            "evento": "planejado"
+          }
+        },
+        {
+          "id": "tela_azul",
+          "rotulo": "1001, ou 41 com código diferente de 0",
+          "fatos": {
+            "evento": "tela_azul"
+          }
+        },
+        {
+          "id": "energia",
+          "rotulo": "41 com código 0, ou só 6008",
+          "fatos": {
+            "evento": "energia"
+          }
+        },
+        {
+          "id": "nada",
+          "rotulo": "Nenhum desses",
+          "fatos": {
+            "evento": "nada"
+          }
+        }
+      ],
+      "naoSei": "Se achou o 41, mas não a linha BugcheckCode, toque em “Não sei”: é melhor do que chutar. Fotografe a lista e a aba “Detalhes”. Muitos erros sem relação com a queda são comuns.",
+      "foto": "Fotografe a lista de eventos no horário da queda, com as colunas de data e ID visíveis.",
+      "fontes": [
+        "ms-eventos",
+        "ms-evento41"
+      ]
+    },
+    {
+      "id": "desinstalar",
+      "tipo": "teste",
+      "titulo": "Remover a atualização mais recente",
+      "instrucao": "Abra Configurações, Windows Update e “Histórico de atualizações”. Clique em “Desinstalar atualizações” e remova só a que foi instalada no dia em que a falha começou. Reinicie e use normalmente.",
+      "observar": "As quedas pararam pelo tempo em que antes já teriam acontecido?",
+      "porque": "Se a falha some ao tirar só essa atualização, a causa fica isolada.",
+      "entender": {
+        "conceito": "Remover uma atualização não apaga seus arquivos. Algumas não podem ser removidas.",
+        "descarta": "Se continuar caindo, reinstale a atualização e siga para outra hipótese.",
+        "erroComum": "Ficar sem atualizações para sempre. Elas corrigem falhas de segurança."
+      },
+      "risco": "medio",
+      "quando": "mudanca=atualizacao",
+      "alerta": "Copie os arquivos importantes antes e anote o código KB da atualização removida. Tirar uma correção de segurança deixa o computador mais exposto: use só como teste.",
+      "respostas": [
+        {
+          "id": "estavel",
+          "rotulo": "Parou de reiniciar",
+          "fatos": {
+            "desinstalar": "estavel",
+            "resolvido": "sim",
+            "correcao": "desinstalou"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Reiniciou de novo",
+          "fatos": {
+            "desinstalar": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Compare a data da atualização com a primeira queda no Monitor de Confiabilidade. Se não baterem, pule.",
+      "fontes": [
+        "ms-remover",
+        "ms-recuperacao"
+      ]
+    },
+    {
+      "id": "driver",
+      "tipo": "teste",
+      "titulo": "Voltar o driver que mudou",
+      "instrucao": "Clique com o botão direito no Iniciar e abra o Gerenciador de Dispositivos. Abra as Propriedades do dispositivo que mudou e, em “Driver”, clique em “Reverter Driver”. Reinicie e use normalmente.",
+      "observar": "As quedas pararam?",
+      "porque": "Voltar uma versão desfaz só a última mudança e mantém o resto igual.",
+      "entender": {
+        "conceito": "Driver é o tradutor entre o Windows e uma peça. Um tradutor com defeito derruba o sistema todo.",
+        "descarta": "Se nada mudar, atualize o driver de novo e procure outra causa.",
+        "erroComum": "Baixar driver de site que não é do fabricante."
+      },
+      "risco": "medio",
+      "quando": "mudanca=driver",
+      "alerta": "Anote a versão atual do driver antes de reverter.",
+      "respostas": [
+        {
+          "id": "estavel",
+          "rotulo": "Parou de reiniciar",
+          "fatos": {
+            "driver": "estavel",
+            "resolvido": "sim",
+            "correcao": "driver"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Reiniciou de novo",
+          "fatos": {
+            "driver": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se foi um programa e não um driver, desinstale só esse programa. Se o botão estiver cinza, não há versão anterior: escolha “Não sei”.",
+      "foto": "Fotografe a aba “Driver” com a versão e a data.",
+      "fontes": [
+        "ms-driver",
+        "ms-parada"
+      ]
+    },
+    {
+      "id": "atualizar",
+      "tipo": "acao",
+      "titulo": "Instalar as atualizações pendentes",
+      "instrucao": "Salve tudo. Abra Configurações, Windows Update e clique em “Verificar se há atualizações”. Instale o que aparecer, reinicie uma vez e use normalmente.",
+      "observar": "As quedas pararam?",
+      "porque": "Atualizações pendentes podem reiniciar o computador e também corrigem falhas conhecidas.",
+      "entender": {
+        "conceito": "O Windows pode reiniciar para concluir uma instalação.",
+        "descarta": "Sem pendências, reinício por atualização fica improvável.",
+        "erroComum": "Desligar pelo botão no meio da instalação."
+      },
+      "risco": "baixo",
+      "quando": "mudanca!=atualizacao & evento!=energia",
+      "alerta": "Não desligue durante a instalação. No notebook, deixe o carregador conectado.",
+      "respostas": [
+        {
+          "id": "estavel",
+          "rotulo": "Parou de reiniciar",
+          "fatos": {
+            "atualizar": "estavel",
+            "resolvido": "sim",
+            "correcao": "atualizacao"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Reiniciou de novo ou não havia nada",
+          "fatos": {
+            "atualizar": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se a tela disser “Você está atualizado”, escolha “Reiniciou de novo”, porque nada mudou.",
+      "fontes": [
+        "dell-reinicia",
+        "ms-parada",
+        "ms-horario"
+      ]
+    },
+    {
+      "id": "acessorios",
+      "tipo": "teste",
+      "titulo": "Usar sem acessórios",
+      "instrucao": "Desligue e deixe só tela, teclado e mouse conectados. Tire pendrives, impressora, adaptadores e base. Use normalmente pelo tempo em que antes ele já teria caído.",
+      "observar": "As quedas pararam?",
+      "porque": "Um acessório com defeito pode derrubar o sistema, e desconectar não custa nada.",
+      "entender": {
+        "conceito": "Tirar tudo e devolver um por vez encontra o culpado sem adivinhar.",
+        "descarta": "Se continuar caindo, os acessórios estão descartados.",
+        "erroComum": "Devolver todos juntos assim que melhora."
+      },
+      "risco": "baixo",
+      "quando": "evento!=planejado",
+      "respostas": [
+        {
+          "id": "estavel",
+          "rotulo": "Parou de reiniciar",
+          "fatos": {
+            "acessorios": "estavel",
+            "resolvido": "sim",
+            "correcao": "acessorio"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Reiniciou de novo",
+          "fatos": {
+            "acessorios": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se precisa de um acessório para trabalhar, tire os outros e anote qual ficou.",
+      "fontes": [
+        "dell-quedas"
+      ]
+    },
+    {
+      "id": "energia_direta",
+      "tipo": "teste",
+      "titulo": "Ligar direto em outra tomada",
+      "instrucao": "Desligue e ligue o cabo direto em outra tomada, sem régua, filtro ou nobreak. Encaixe firme nas duas pontas. Use normalmente pelo tempo em que antes ele já teria caído.",
+      "observar": "As quedas pararam?",
+      "porque": "Queda rápida de energia derruba o computador sem deixar código de erro.",
+      "entender": {
+        "conceito": "O Windows não consegue registrar uma falta de energia. Só percebe depois, ao ligar.",
+        "descarta": "Se continuar, tomada e régua perdem força. A fonte continua possível.",
+        "erroComum": "Comprar uma fonte nova sem testar outra tomada."
+      },
+      "risco": "baixo",
+      "quando": "evento!=planejado,tela_azul",
+      "alerta": "Não use tomada frouxa, escurecida ou que solte faísca.",
+      "respostas": [
+        {
+          "id": "estavel",
+          "rotulo": "Parou de reiniciar",
+          "fatos": {
+            "energia_direta": "estavel",
+            "resolvido": "sim",
+            "correcao": "energia"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Reiniciou de novo",
+          "fatos": {
+            "energia_direta": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "No notebook, teste uma vez só com a bateria e outra só com o carregador. Anote em qual ele cai.",
+      "fontes": [
+        "ms-evento41",
+        "msi-liga-desliga"
+      ]
+    },
+    {
+      "id": "memoria",
+      "tipo": "teste",
+      "titulo": "Testar a memória com o Windows",
+      "instrucao": "Salve tudo e feche os programas. Aperte Windows + R, digite o comando abaixo e escolha “Reiniciar agora e verificar se há problemas”. Espere o teste terminar e entre no Windows.",
+      "observar": "O resultado aparece como notificação alguns minutos depois de entrar.",
+      "porque": "Memória com erro derruba o Windows em momentos aleatórios. Este teste não exige abrir nada.",
+      "entender": {
+        "conceito": "O teste escreve e lê a memória inteira para ver se ela devolve o que recebeu.",
+        "descarta": "Sem erros, a suspeita cai, mas um teste curto não garante que a memória é perfeita.",
+        "erroComum": "Desligar no meio porque a tela parece parada. O teste demora."
+      },
+      "risco": "baixo",
+      "quando": "evento!=planejado",
+      "alerta": "O computador vai reiniciar na hora. Salve seus arquivos antes.",
+      "comando": {
+        "sistema": "Windows 10 e 11",
+        "texto": "mdsched",
+        "finalidade": "Iniciar o Diagnóstico de Memória do Windows.",
+        "privilegio": "Pode pedir senha de administrador",
+        "efeito": "Reinicia o computador e testa a memória. Não altera arquivos.",
+        "esperado": "Tela azul de teste com porcentagem e, depois, o Windows abre com o resultado.",
+        "desfazer": "Não há o que desfazer."
+      },
+      "respostas": [
+        {
+          "id": "erro",
+          "rotulo": "Encontrou erros",
+          "fatos": {
+            "memoria": "erro"
+          }
+        },
+        {
+          "id": "limpa",
+          "rotulo": "Nenhum erro",
+          "fatos": {
+            "memoria": "limpa"
+          }
+        }
+      ],
+      "naoSei": "Se perdeu o aviso, abra o Visualizador de Eventos e procure “MemoryDiagnostics-Results”. O evento 2001 indica que não houve erro.",
+      "foto": "Fotografe a tela do resultado.",
+      "fontes": [
+        "ms-memoria",
+        "ms-evento41"
+      ]
+    },
+    {
+      "id": "frequencia",
+      "tipo": "pergunta",
+      "titulo": "Com que frequência acontece",
+      "instrucao": "Olhando suas anotações, as quedas estão ficando mais frequentes?",
+      "porque": "Isso define a urgência e quanto tempo a assistência precisa observar.",
+      "entender": {
+        "conceito": "Falha que aumenta com os dias sugere desgaste. Falha com hora certa sugere tarefa agendada.",
+        "descarta": "A frequência diz por quanto tempo observar antes de dizer que resolveu.",
+        "erroComum": "Declarar resolvido depois de uma hora quando a falha é semanal."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "piorando",
+          "rotulo": "Sim, está piorando",
+          "fatos": {}
+        },
+        {
+          "id": "igual",
+          "rotulo": "Continua no mesmo ritmo",
+          "fatos": {}
+        },
+        {
+          "id": "rara",
+          "rotulo": "É rara",
+          "fatos": {}
+        }
+      ],
+      "naoSei": "Conte as marcas de erro das últimas semanas no Monitor de Confiabilidade.",
+      "fontes": [
+        "dell-confiabilidade"
+      ]
+    },
+    {
+      "id": "verificacao_final",
+      "tipo": "verificacao",
+      "titulo": "Confirmar que resolveu",
+      "instrucao": "Use normalmente por mais tempo do que o maior intervalo entre as quedas. O computador ficou estável o tempo todo?",
+      "porque": "Uma falha intermitente pode voltar logo depois. Só encerre depois de conferir.",
+      "entender": {
+        "conceito": "Se ele caía a cada dois dias, uma tarde sem queda não prova nada.",
+        "descarta": "Funcionar em mais de uma tentativa reduz a chance de ter sido coincidência.",
+        "erroComum": "Encerrar no primeiro sinal de melhora."
+      },
+      "risco": "baixo",
+      "quando": "resolvido=sim",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Sim, continuou bom",
+          "fatos": {
+            "verificacao_final": "ok"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Não, falhou de novo",
+          "fatos": {
+            "verificacao_final": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Se não dá para esperar agora, deixe o atendimento aberto e volte depois.",
+      "fontes": []
+    }
+  ],
+  "desfechos": [
+    {
+      "id": "antes_do_windows",
+      "quando": "momento=antes",
+      "situacao": "continuar",
+      "titulo": "A queda acontece antes do Windows",
+      "texto": "Se ele cai antes de abrir o Windows, os registros não ajudam. Continue no guia de falta de energia.",
+      "paraDono": "O computador não chega a iniciar. A investigação começa pela energia.",
+      "seguirPara": "pc-sem-energia",
+      "pendencias": [
+        "Se o logotipo do Windows chega a aparecer antes da queda, comece pelo guia de falha de boot."
+      ]
+    },
+    {
+      "id": "calor",
+      "quando": "calor=sim",
+      "situacao": "continuar",
+      "causa": "calor",
+      "titulo": "O calor é o principal suspeito",
+      "texto": "Ele estava muito quente na queda. Desligar pode ser uma proteção. Continue no guia de superaquecimento.",
+      "paraDono": "O computador parece desligar para se proteger do calor. O próximo passo é ver a ventilação.",
+      "seguirPara": "superaquecimento"
+    },
+    {
+      "id": "programa_corrigido",
+      "quando": "verificacao_final=ok & correcao=driver,desinstalou",
+      "situacao": "confirmada",
+      "causa": "programa",
+      "titulo": "Resolvido: a mudança recente derrubava o Windows",
+      "texto": "As quedas pararam ao desfazer só isto: {correcao}.",
+      "paraDono": "Uma mudança recente no sistema causava os reinícios. Voltei para a versão anterior e ele ficou estável.",
+      "pendencias": [
+        "Instalar a próxima versão quando o fabricante corrigir.",
+        "Não ficar sem atualizações de segurança por muito tempo."
+      ]
+    },
+    {
+      "id": "resolvido_outros",
+      "quando": "verificacao_final=ok",
+      "situacao": "resolvido_incerto",
+      "titulo": "Resolvido, com causa incerta",
+      "texto": "As quedas pararam depois de: {correcao}. Como a falha é irregular, isso não prova sozinho a causa.",
+      "paraDono": "O computador ficou estável depois do ajuste. Como a falha ia e voltava, me avise se acontecer de novo.",
+      "pendencias": [
+        "Se desconectou acessórios, devolver um por vez.",
+        "Observar o Monitor de Confiabilidade nas próximas semanas."
+      ]
+    },
+    {
+      "id": "intermitente",
+      "quando": "verificacao_final=falhou",
+      "situacao": "encaminhar",
+      "titulo": "As quedas voltaram",
+      "texto": "Melhorou depois de: {correcao}, mas caiu de novo. A melhora pode ter sido coincidência.",
+      "paraDono": "O problema voltou. Mantenha seus arquivos copiados e leve à assistência com as anotações das quedas.",
+      "pendencias": [
+        "Copiar os arquivos importantes.",
+        "Levar data, hora e o que estava aberto em cada queda."
+      ]
+    },
+    {
+      "id": "memoria_suspeita",
+      "quando": "memoria=erro",
+      "situacao": "provavel",
+      "causa": "memoria",
+      "titulo": "Provável erro de memória",
+      "texto": "O teste do Windows encontrou erros. Pode ser um pente, o encaixe ou o ajuste de velocidade na BIOS. Falta testar um pente por vez para saber qual.",
+      "paraDono": "O teste mostrou erro na memória. Antes de comprar, é preciso descobrir qual parte está falhando.",
+      "pendencias": [
+        "Copiar os arquivos importantes: memória com erro pode estragar arquivos.",
+        "Com o cabo fora da tomada, testar um pente por vez, ou pedir isso à assistência.",
+        "Voltar a memória e o processador à velocidade padrão, se alguém aumentou."
+      ]
+    },
+    {
+      "id": "reinicio_pedido",
+      "quando": "evento=planejado & p.frequencia?",
+      "situacao": "provavel",
+      "causa": "programa",
+      "titulo": "O próprio sistema pediu o reinício",
+      "texto": "O evento 1074 mostra que um programa ou o Windows pediu o reinício. O texto do evento diz o nome do programa. Isso não é sinal de peça com defeito.",
+      "paraDono": "O computador reinicia porque um programa pede, não por defeito. Falta ajustar esse programa ou o horário das atualizações.",
+      "pendencias": [
+        "Ler no evento 1074 qual programa pediu.",
+        "Se foi o Windows Update, ajustar o horário ativo em Configurações, Windows Update, Opções avançadas.",
+        "Se o programa for desconhecido, fazer uma verificação completa com o antivírus."
+      ]
+    },
+    {
+      "id": "energia_suspeita",
+      "quando": "evento=energia & p.frequencia?",
+      "situacao": "encaminhar",
+      "titulo": "Falta testar a fonte",
+      "texto": "O Windows só registrou que parou de repente. Isso combina com falta de energia, mas travamento, ou segurar o botão para desligar, também deixa esse registro. A fonte precisa ser comparada com outra de boa qualidade e potência suficiente.",
+      "paraDono": "O computador parece perder energia de repente. A assistência deve testar com outra fonte antes de trocar qualquer peça.",
+      "pendencias": [
+        "Pedir teste com fonte boa antes de comprar.",
+        "No notebook, pedir teste de bateria e carregador.",
+        "Se as luzes da casa piscam junto, chamar um eletricista."
+      ]
+    },
+    {
+      "id": "sem_causa",
+      "quando": "p.frequencia?",
+      "situacao": "encaminhar",
+      "titulo": "Ainda não há causa isolada",
+      "texto": "Os testes seguros terminaram sem apontar um culpado. Os registros coletados evitam que a assistência comece do zero.",
+      "paraDono": "Fiz os testes seguros e a causa ainda não apareceu. A assistência precisa observar por mais tempo.",
+      "pendencias": [
+        "Copiar os arquivos importantes.",
+        "Se houve tela azul, anotar o código que aparece nela ou no evento 1001.",
+        "Não trocar peça sem um teste que aponte para ela.",
+        "Se uma peça nova entrou antes das quedas, dizer à assistência qual foi e testar sem ela."
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "id": "ms-evento41",
+      "titulo": "Event ID 41 The system has rebooted without cleanly shutting down first",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-eventos",
+      "titulo": "Troubleshoot unexpected reboots using system event logs",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs",
+      "aplicaA": "Escrita para Windows Server; os mesmos eventos existem no Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-parada",
+      "titulo": "Stop code error or bug check troubleshooting",
+      "responsavel": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-code-error-troubleshooting",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-memoria",
+      "titulo": "How to fix Error 0xA: IRQL_not_less_or_equal",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/experience/performance-optimization/how-to-fix-error-0xa-irql-not-less-or-equal",
+      "aplicaA": "Windows 10 e 11; usada pelo passo a passo do Diagnóstico de Memória",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-remover",
+      "titulo": "How to uninstall a Windows Update",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/how-to-uninstall-a-windows-update",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-recuperacao",
+      "titulo": "Recovery options in Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-driver",
+      "titulo": "Update drivers through Device Manager in Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-confiabilidade",
+      "titulo": "Como usar o Monitor de confiabilidade do Windows para identificar problemas de software",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/pt-br/000178177/como-usar-o-monitor-de-confiabilidade-do-windows-para-identificar-problemas-de-software",
+      "aplicaA": "Windows; o Monitor de Confiabilidade é igual em outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-quedas",
+      "titulo": "Computer Restarts or Shuts Down Intermittently, Locks Up, Stops Responding or an Error Occurs",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000132224/system-locks-up-freezes-or-an-error-occurs",
+      "aplicaA": "Computadores Dell; a ordem dos testes vale para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-reinicia",
+      "titulo": "Windows Randomly Restarts or Auto Reboots",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/computer-automatic-restart-or-reboot",
+      "aplicaA": "Computadores Dell com Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "intel-limite",
+      "titulo": "Information about Temperature for Intel® Processors",
+      "responsavel": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000005597/processors.html",
+      "aplicaA": "Processadores Intel",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "msi-liga-desliga",
+      "titulo": "How to fix a PC that starts up then immediately shuts down?",
+      "responsavel": "MSI",
+      "url": "https://us.msi.com/support/technical_details/MB_Boot_PowerOff",
+      "aplicaA": "Computadores com placa-mãe MSI; usada pela orientação de ligar direto na tomada",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-horario",
+      "titulo": "Keep your PC up to date with active hours",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/keep-your-pc-up-to-date-with-active-hours",
+      "aplicaA": "Windows 11; no Windows 10 o caminho do menu pode mudar",
+      "consultadoEm": "2026-12-26"
+    }
+  ],
+  "revisao": {
+    "situacao": "aprovado",
+    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "em": "2026-12-26",
+    "observacoes": "Aprovado. Falha irregular pode voltar mesmo depois da conferência. A fonte de alimentação e o teste de memória pente a pente ficam para a assistência. Detalhes em docs/revisoes/revisao-b.md."
+  }
+}

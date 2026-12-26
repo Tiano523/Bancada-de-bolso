@@ -1,0 +1,228 @@
+{
+  "id": "dois-monitores",
+  "titulo": "Um lado da mesa ficou sem imagem",
+  "nivel": "ambiguo",
+  "assunto": "Vídeo",
+  "guiaId": "tela-nao-liga",
+  "equipamento": "Computador de mesa montado, Intel Core i3-12100F, Radeon RX 580 2048 SP (marca não informada), dois monitores, Windows 11.",
+  "relato": "Uso dois monitores. Mudei a mesa de lugar no fim de semana e religuei tudo. O da esquerda funciona normal, mas o da direita diz “Sem sinal”. Será que ele queimou na mudança?",
+  "inicio": "comparar",
+  "etapas": [
+    {
+      "id": "comparar",
+      "situacao": "Você está na frente da mesa. O monitor da esquerda mostra o Windows. O da direita acende, avisa “Sem sinal” e escurece. A pessoa já está vendo preço de monitor novo.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Comprar outro monitor igual ao da esquerda",
+          "consequencia": "O monitor novo chega três dias depois e também mostra “Sem sinal”. A pessoa ficou sem o dinheiro e com a mesma falha.",
+          "avaliacao": "desperdicio",
+          "comentario": "A mensagem “Sem sinal” prova que o monitor acende e consegue desenhar algo na tela. Isso não prova que ele está perfeito, mas é pouco para condenar a peça. Compra só vem depois de um teste que isole o defeito."
+        },
+        {
+          "id": "b",
+          "rotulo": "Reinstalar o driver da placa de vídeo",
+          "consequencia": "Você gasta meia hora. O monitor da esquerda continua bom e o da direita continua sem sinal.",
+          "avaliacao": "util",
+          "comentario": "O driver atende as duas telas, então a hipótese não é absurda. Mas trocar um cabo de lugar leva um minuto e separa muito mais. Comece pelo teste mais barato."
+        },
+        {
+          "id": "c",
+          "rotulo": "Conferir se a entrada do menu combina com o cabo",
+          "consequencia": "No menu do monitor da direita está DisplayPort, e o cabo está mesmo na entrada DisplayPort dele. A entrada está certa.",
+          "avaliacao": "otima",
+          "comentario": "Boa escolha: não custa nada e elimina a causa mais simples. Como as duas informações combinam, você pode parar de mexer no menu e partir para a comparação entre os monitores.",
+          "vaiPara": "cruzar"
+        },
+        {
+          "id": "d",
+          "rotulo": "Tirar a tampa do monitor da direita para procurar algo solto",
+          "consequencia": "Pare antes de abrir. A pessoa segura a sua mão e pergunta se isso é seguro. Não é.",
+          "avaliacao": "perigosa",
+          "comentario": "Monitor guarda carga elétrica perigosa mesmo fora da tomada. Abrir não faz parte do atendimento de bancada, e ainda há vários testes por fora."
+        }
+      ]
+    },
+    {
+      "id": "cruzar",
+      "situacao": "A entrada está certa. Você tem uma ótima referência: um monitor que funciona, ligado no mesmo computador, com o próprio cabo. Os dois monitores aceitam DisplayPort.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Ligar no da direita o cabo do outro monitor",
+          "consequencia": "Sem mexer no lado do computador, você encaixa no monitor da direita o cabo que vinha do outro. A imagem aparece na hora.",
+          "avaliacao": "otima",
+          "comentario": "Esse teste usa o que funciona como referência. O monitor da direita está bom, porque mostrou imagem. Restam o cabo original dele e o ponto do computador onde esse cabo está encaixado. Atenção: você trocou cabo e saída juntos, então ainda não sabe qual dos dois é o culpado.",
+          "vaiPara": "caminho"
+        },
+        {
+          "id": "b",
+          "rotulo": "Trocar os dois monitores de lugar na mesa, cada um com o seu cabo",
+          "consequencia": "Dá trabalho, e o monitor que estava à direita continua sem sinal do outro lado da mesa.",
+          "avaliacao": "desperdicio",
+          "comentario": "Mudar a posição na mesa não muda nada na ligação elétrica. Um teste só ensina quando troca uma peça do caminho: monitor, cabo ou saída."
+        },
+        {
+          "id": "c",
+          "rotulo": "Reencaixar o cabo do monitor da direita nas duas pontas",
+          "consequencia": "O cabo estava firme. Depois de reencaixar, continua “Sem sinal”.",
+          "avaliacao": "util",
+          "comentario": "Era um teste barato e válido depois de uma mudança. Mas ele só descarta mau contato. O teste cruzado diria algo sobre o monitor inteiro."
+        },
+        {
+          "id": "d",
+          "rotulo": "Trocar a memória RAM de posição",
+          "consequencia": "Você desliga tudo, abre o gabinete e volta ao ponto de partida.",
+          "avaliacao": "desperdicio",
+          "comentario": "Se a memória impedisse o vídeo, nenhuma tela funcionaria. O monitor da esquerda mostrando o Windows já descarta essa ideia."
+        }
+      ]
+    },
+    {
+      "id": "caminho",
+      "situacao": "Cada cabo voltou para o seu monitor. O da direita está outra vez sem sinal, mas você já sabe que ele funciona. Falta examinar o cabo original e o lugar onde ele entra no computador.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Testar outro cabo de vídeo, encaixado nos mesmos dois lugares",
+          "consequencia": "Com outro cabo em bom estado, nos mesmos encaixes, continua “Sem sinal”.",
+          "avaliacao": "util",
+          "comentario": "O teste foi limpo: mudou só o cabo. O cabo original perde força como suspeito. Agora o lugar onde ele entra no computador é a principal pergunta.",
+          "vaiPara": "atras"
+        },
+        {
+          "id": "b",
+          "rotulo": "Seguir o cabo até a traseira do gabinete",
+          "consequencia": "O cabo da esquerda entra em um conjunto horizontal, mais abaixo. O da direita entra perto das portas USB.",
+          "avaliacao": "otima",
+          "comentario": "Seguir o cabo com a mão vale mais do que confiar na memória de quem montou. Você achou uma diferença real entre os dois caminhos.",
+          "vaiPara": "atras"
+        },
+        {
+          "id": "c",
+          "rotulo": "Trocar a placa de vídeo por uma mais nova, com mais saídas",
+          "consequencia": "A pessoa pergunta quanto custa, e você percebe que não tem nenhum teste que aponte para essa peça.",
+          "avaliacao": "desperdicio",
+          "comentario": "A placa está mostrando imagem no monitor da esquerda. Isso não garante que todas as saídas dela estão boas, mas não há evidência para trocar."
+        }
+      ]
+    },
+    {
+      "id": "atras",
+      "situacao": "Olhando a traseira, o cabo da direita está ligado perto das portas USB, na placa-mãe. O da esquerda está na placa de vídeo. O processador é um i3-12100F.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Forçar o conector em qualquer saída livre da placa de vídeo",
+          "consequencia": "O conector trava na metade. Você para a tempo, sem quebrar a saída.",
+          "avaliacao": "perigosa",
+          "comentario": "Conector de vídeo entra sem força. Se resiste, o formato ou o lado está errado. Forçar pode quebrar justamente a saída que funciona."
+        },
+        {
+          "id": "b",
+          "rotulo": "Procurar na BIOS uma opção que ligue o vídeo da placa-mãe",
+          "consequencia": "Você procura por vinte minutos. Nenhuma opção traz imagem.",
+          "avaliacao": "desperdicio",
+          "comentario": "Segundo a Intel, processadores de mesa com final F precisam de uma placa de vídeo dedicada. Sem vídeo no processador, não há o que ligar na BIOS. Ler o modelo inteiro economiza esse tempo."
+        },
+        {
+          "id": "c",
+          "rotulo": "Ligar o monitor da direita em um notebook",
+          "consequencia": "O monitor mostra a imagem do notebook.",
+          "avaliacao": "util",
+          "comentario": "É um teste correto, mas repete uma resposta que você já tinha: o monitor está bom. Antes de cada teste, pergunte o que ele pode mudar na sua conclusão."
+        },
+        {
+          "id": "d",
+          "rotulo": "Passar o cabo para uma saída igual na placa de vídeo",
+          "consequencia": "Com o computador desligado, vocês olham a placa e encontram uma saída livre do mesmo formato do cabo. Ao ligar, os dois monitores mostram imagem.",
+          "avaliacao": "otima",
+          "comentario": "Você conferiu na peça, e não na internet. As saídas da RX 580 2048 SP variam por fabricante. A MSI ARMOR SP 8G lista três DisplayPort, uma HDMI e uma DVI, mas a placa da pessoa pode ser diferente.",
+          "vaiPara": "fechar"
+        }
+      ]
+    },
+    {
+      "id": "fechar",
+      "situacao": "Os dois monitores funcionam. A pessoa agradece e já vai guardar as ferramentas.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Dizer que o monitor tinha um defeito que sumiu sozinho",
+          "consequencia": "A pessoa continua desconfiada e compra um monitor na semana seguinte.",
+          "avaliacao": "desperdicio",
+          "comentario": "A explicação errada gera gasto depois. Diga o que foi mudado e o que isso provou."
+        },
+        {
+          "id": "b",
+          "rotulo": "Reiniciar, usar um pouco e mostrar os cabos",
+          "consequencia": "As duas telas voltam depois de reiniciar. A pessoa fotografa a traseira para a próxima mudança.",
+          "avaliacao": "otima",
+          "comentario": "Conferir depois de reiniciar evita comemorar cedo. A foto da ligação certa previne a mesma falha na próxima mudança.",
+          "vaiPara": "fim"
+        },
+        {
+          "id": "c",
+          "rotulo": "Encerrar logo que a imagem aparece",
+          "consequencia": "Dessa vez deu certo, mas ninguém sabe se a imagem volta ao ligar de novo.",
+          "avaliacao": "util",
+          "comentario": "A imagem na tela é um bom sinal, não uma verificação. Um reinício custa dois minutos e pode evitar uma segunda visita.",
+          "vaiPara": "fim"
+        }
+      ]
+    }
+  ],
+  "causa": "Na religação, o cabo do monitor da direita foi encaixado em uma saída da placa-mãe. O i3-12100F precisa de placa de vídeo dedicada, então aquela saída não gerava imagem. O monitor, o cabo e a placa de vídeo estavam bons.",
+  "licao": "Com duas telas, a que funciona é a sua régua. Cruze uma parte do caminho, veja o que muda e só então suspeite de peça. Uma tela funcionando também não prova que o outro cabo está no lugar certo.",
+  "revisao": {
+    "pergunta": "Em outro computador, só uma de duas telas funciona. Você liga a tela com falha usando o cabo e a saída da tela boa, e ela continua sem imagem, com a entrada certa no menu. O que ficou mais provável?",
+    "opcoes": [
+      {
+        "texto": "A placa de vídeo está com defeito.",
+        "correta": false,
+        "correcao": "A mesma saída acabou de mostrar imagem na outra tela. Ela é a parte do teste que você sabe que funciona."
+      },
+      {
+        "texto": "O problema está na própria tela com falha.",
+        "correta": true,
+        "correcao": "Cabo e saída eram bons, e a entrada foi conferida. A única parte que continuou a mesma foi a tela."
+      },
+      {
+        "texto": "O cabo original da tela com falha está rompido.",
+        "correta": false,
+        "correcao": "O cabo original nem participou desse teste. Ele até pode ter defeito, mas não explica a falha com o cabo bom."
+      },
+      {
+        "texto": "O Windows precisa ser reinstalado.",
+        "correta": false,
+        "correcao": "O Windows estava mostrando imagem na outra tela por aquela mesma saída. Reinstalar seria gasto de tempo e risco sem evidência."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "id": "intel-f",
+      "titulo": "Does My Computer with Intel Core Processor Number Ending with \"F\" Need a Discrete Graphics Card?",
+      "responsavel": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000058487/processors.html",
+      "aplicaA": "Processadores Intel Core de mesa com final F, como o i3-12100F",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "msi-rx580",
+      "titulo": "Radeon RX 580 ARMOR SP 8G: especificações",
+      "responsavel": "MSI",
+      "url": "https://www.msi.com/Graphics-Card/Radeon-RX-580-ARMOR-SP-8G/Specification",
+      "aplicaA": "Só a MSI RX 580 ARMOR SP 8G (2048 SP). Outras RX 580 2048 SP podem ter saídas diferentes",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-exibicao",
+      "titulo": "Correção de problemas de exibição em monitores Dell",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/pt-br/000132110/corre%C3%A7%C3%A3o-de-problemas-de-exibi%C3%A7%C3%A3o-em-monitores-dell",
+      "aplicaA": "Monitores Dell; nomes de menu mudam em outras marcas",
+      "consultadoEm": "2026-12-26"
+    }
+  ]
+}

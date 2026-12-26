@@ -1,0 +1,1081 @@
+{
+  "id": "lentidao",
+  "versao": 1,
+  "atualizadoEm": "2026-12-26",
+  "titulo": "O computador está lento",
+  "tipo": "falha",
+  "resumo": "Descobre se a lentidão vem de um programa, da inicialização cheia, do disco, do calor ou de um vírus, sem formatar nem comprar peça à toa.",
+  "sintomas": [
+    "o pc está muito lento",
+    "computador travando",
+    "notebook lento",
+    "demora para ligar",
+    "demora para abrir os programas",
+    "o windows está pesado",
+    "trava toda hora",
+    "disco em 100%",
+    "o pc ficou lerdo do nada",
+    "navegador travando",
+    "mouse travando",
+    "fica lento depois de um tempo"
+  ],
+  "componentes": [
+    "processador",
+    "memória RAM",
+    "HD",
+    "SSD",
+    "Windows",
+    "programas de inicialização"
+  ],
+  "codigos": [
+    "Disco 100%",
+    "CPU 100%",
+    "Memória 100%"
+  ],
+  "risco": "medio",
+  "precisaModelo": "Só para avaliar troca de disco ou memória: o modelo define o encaixe, o limite e se a memória é soldada.",
+  "preRequisitos": [
+    "Conseguir entrar no Windows, mesmo que demore."
+  ],
+  "ferramentas": [
+    "Opcional: HD externo ou pendrive com espaço para copiar os arquivos"
+  ],
+  "criteriosDeParada": [
+    "Estalos, raspados ou erros ao abrir arquivos: pare os testes e copie os dados primeiro.",
+    "Cheiro de queimado, bateria estufada ou aparelho quente demais para encostar: desligue e não continue.",
+    "Se um programa pedir pagamento para “limpar” ou “acelerar” o PC, feche e não instale."
+  ],
+  "verificacaoFinal": [
+    "O computador liga e fica pronto para uso em um tempo parecido com o de antes.",
+    "Os programas do dia a dia abrem sem travar.",
+    "A melhora continua depois de reiniciar."
+  ],
+  "enquanto": "resolvido!=sim",
+  "fatos": {
+    "padrao": {
+      "rotulo": "Quando fica lento",
+      "valores": {
+        "sempre": "O tempo todo",
+        "um_programa": "Só em um programa ou site",
+        "ao_ligar": "Só nos primeiros minutos",
+        "com_tempo": "Depois de um tempo de uso"
+      }
+    },
+    "disco_sinais": {
+      "rotulo": "Sinais de falha no disco",
+      "valores": {
+        "sim": "Estalos, erros ou arquivos que somem",
+        "nao": "Nenhum sinal"
+      }
+    },
+    "copia": {
+      "rotulo": "Cópia dos arquivos",
+      "valores": {
+        "feita": "Copiada e conferida",
+        "falhou": "A cópia deu erro"
+      }
+    },
+    "reinicio": {
+      "rotulo": "Reiniciar o computador",
+      "valores": {
+        "melhorou": "Ficou rápido",
+        "sem_mudanca": "Continua lento"
+      }
+    },
+    "recurso": {
+      "rotulo": "Recurso no limite",
+      "valores": {
+        "cpu": "CPU",
+        "memoria": "Memória",
+        "disco": "Disco",
+        "nenhum": "Nenhum"
+      }
+    },
+    "programa": {
+      "rotulo": "Fechar o programa que mais consome",
+      "valores": {
+        "melhorou": "Ficou rápido",
+        "sem_mudanca": "Continua lento"
+      }
+    },
+    "calor": {
+      "rotulo": "Sinais de calor",
+      "valores": {
+        "sim": "Muito quente ou ventoinha no máximo",
+        "nao": "Temperatura normal ao toque"
+      }
+    },
+    "inicializacao": {
+      "rotulo": "Reduzir programas da inicialização",
+      "valores": {
+        "melhorou": "Ficou rápido",
+        "sem_mudanca": "Continua lento"
+      }
+    },
+    "espaco": {
+      "rotulo": "Espaço livre no disco do Windows",
+      "valores": {
+        "pouco": "Menos de 10%",
+        "ok": "10% ou mais"
+      }
+    },
+    "limpeza": {
+      "rotulo": "Liberar espaço",
+      "valores": {
+        "melhorou": "Ficou rápido",
+        "sem_mudanca": "Continua lento"
+      }
+    },
+    "virus": {
+      "rotulo": "Verificação de vírus",
+      "valores": {
+        "limpo": "Nada encontrado",
+        "achou": "Encontrou ameaça e continua lento"
+      }
+    },
+    "tipo_disco": {
+      "rotulo": "Tipo do disco do Windows",
+      "valores": {
+        "hd": "HD",
+        "ssd": "SSD"
+      }
+    },
+    "correcao": {
+      "rotulo": "O que ajudou",
+      "valores": {
+        "reinicio": "Reiniciar",
+        "programa": "Fechar o programa pesado",
+        "inicializacao": "Menos programas na inicialização",
+        "espaco": "Liberar espaço no disco",
+        "virus": "Remover a ameaça encontrada"
+      }
+    },
+    "resolvido": {
+      "rotulo": "Problema",
+      "valores": {
+        "sim": "Parou"
+      }
+    },
+    "verificacao_final": {
+      "rotulo": "Verificação final",
+      "valores": {
+        "ok": "Funcionando",
+        "falhou": "Falhou de novo"
+      }
+    }
+  },
+  "extratores": [
+    {
+      "padrao": "(?<!\\b(nem|nao)\\b.{0,8})\\b(sempre|o tempo todo|tudo) .{0,15}(lent|trav|demor)|(lent|trav|demor)\\w*(?:(?!\\b(nem|nao)\\b).){0,15}\\b(sempre|o tempo todo|em tudo|pra tudo|para tudo)",
+      "fatos": {
+        "padrao": "sempre"
+      }
+    },
+    {
+      "padrao": "(so|somente|apenas) .{0,12}(no|na|em um|num|quando abro o|quando uso o) (chrome|navegador|jogo|programa|excel|word|edge|firefox|photoshop|site)",
+      "fatos": {
+        "padrao": "um_programa"
+      }
+    },
+    {
+      "padrao": "(demora|lent[oa]|trava).{0,20}(pra|para|ao|quando|na hora de) (ligar?|iniciar?|liga|inicia)\\b",
+      "fatos": {
+        "padrao": "ao_ligar"
+      }
+    },
+    {
+      "padrao": "(depois|apos) (de )?(um tempo|uns? minutos|algum tempo|meia hora|\\d+ minutos|uma hora)|vai ficando lent",
+      "fatos": {
+        "padrao": "com_tempo"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|sem|nem)\\b[^.,;]{0,15})\\b(estalos?|estalando|clique estranho|raspando)\\b|(?<!\\b(nao|sem|nem)\\b[^.,;]{0,15})(arquivos? (corrompid|sumindo|sumiram)|erro (de leitura|ao abrir (os )?arquivos?))",
+      "fatos": {
+        "disco_sinais": "sim"
+      }
+    },
+    {
+      "padrao": "(?<!nao )(?<!nunca )\\b(reiniciei|dei um restart|desliguei e liguei)(?!(?:(?!\\bnao\\b).){0,40}(voltou|resolveu|funcionou|melhorou|parou))",
+      "fatos": {
+        "reinicio": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "\\b(disco|hd|ssd)\\b(?:(?!\\bnao\\b).){0,20}(100 ?%|em 100|no maximo|cem por cento)",
+      "fatos": {
+        "recurso": "disco"
+      }
+    },
+    {
+      "padrao": "\\b(cpu|processador)\\b(?:(?!\\bnao\\b).){0,20}(100 ?%|9\\d ?%|no maximo)|(100|9\\d) ?% (da|de) (cpu|processador)",
+      "fatos": {
+        "recurso": "cpu"
+      }
+    },
+    {
+      "padrao": "\\b(memoria|ram)\\b(?:(?!\\bnao\\b).){0,20}(100 ?%|9\\d ?%|cheia|no maximo)",
+      "fatos": {
+        "recurso": "memoria"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nem|nunca)\\b[^.,;]{0,12})(esta |fica |ta |muito )(quente|fervendo|pelando)|(?<!\\b(nao|nem|nunca)\\b[^.,;]{0,12})esquenta(ndo)?\\b|\\b(ventoinha|cooler|fan)\\b(?:(?!\\b(nao|nem|sem)\\b).){0,20}(alt[oa]|barulh|maximo|disparad)",
+      "fatos": {
+        "calor": "sim"
+      }
+    },
+    {
+      "padrao": "\\b(disco|hd|ssd|armazenamento|c:)(?:(?!\\bnao\\b).){0,12}(cheio|lotado|sem espaco)|pouco espaco|sem espaco no (disco|hd|ssd|pc)",
+      "fatos": {
+        "espaco": "pouco"
+      }
+    },
+    {
+      "padrao": "(antivirus|verificacao|defender).{0,30}(nao (achou|encontrou|deu nada)|limpo|nada)",
+      "fatos": {
+        "virus": "limpo"
+      }
+    }
+  ],
+  "hipoteses": [
+    {
+      "id": "programas",
+      "titulo": "Programas demais ou um programa pesado",
+      "peso": 4,
+      "aFavor": [
+        {
+          "se": "recurso=cpu,memoria",
+          "texto": "O Gerenciador mostra processador ou memória no limite."
+        },
+        {
+          "se": "padrao=um_programa",
+          "texto": "A lentidão aparece em um programa só."
+        },
+        {
+          "se": "padrao=ao_ligar",
+          "texto": "O pior momento é logo depois de ligar."
+        }
+      ],
+      "contra": [
+        {
+          "se": "programa=sem_mudanca",
+          "texto": "Fechar o programa mais pesado não mudou nada."
+        },
+        {
+          "se": "inicializacao=sem_mudanca",
+          "texto": "Reduzir a inicialização não mudou nada."
+        }
+      ],
+      "descartada": "programa=sem_mudanca & inicializacao=sem_mudanca & recurso!=memoria,cpu",
+      "provavel": "recurso=memoria,cpu & inicializacao=sem_mudanca",
+      "confirmada": "correcao=programa,inicializacao & verificacao_final!=falhou"
+    },
+    {
+      "id": "disco_cheio",
+      "titulo": "Disco do Windows quase cheio",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "espaco=pouco",
+          "texto": "Sobra menos de 10% de espaço livre."
+        }
+      ],
+      "contra": [
+        {
+          "se": "espaco=ok",
+          "texto": "Há espaço livre suficiente."
+        },
+        {
+          "se": "limpeza=sem_mudanca",
+          "texto": "Liberar espaço não mudou nada."
+        }
+      ],
+      "descartada": "espaco=ok",
+      "provavel": "espaco=pouco | correcao=espaco"
+    },
+    {
+      "id": "disco",
+      "titulo": "Disco lento ou começando a falhar",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "disco_sinais=sim",
+          "texto": "Há estalos, erros ou arquivos sumindo."
+        },
+        {
+          "se": "recurso=disco",
+          "texto": "O disco trabalha no limite."
+        },
+        {
+          "se": "tipo_disco=hd",
+          "texto": "O Windows está em um HD, mais lento que um SSD."
+        },
+        {
+          "se": "copia=falhou",
+          "texto": "A cópia dos arquivos deu erro."
+        }
+      ],
+      "contra": [
+        {
+          "se": "recurso=cpu,memoria",
+          "texto": "O limite está em outro recurso."
+        },
+        {
+          "se": "tipo_disco=ssd",
+          "texto": "O Windows já está em um SSD."
+        }
+      ],
+      "provavel": "disco_sinais=sim | recurso=disco & tipo_disco=hd"
+    },
+    {
+      "id": "calor",
+      "titulo": "Calor fazendo o processador reduzir a velocidade",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "calor=sim",
+          "texto": "O aparelho está muito quente ou com a ventoinha no máximo."
+        },
+        {
+          "se": "padrao=com_tempo",
+          "texto": "A lentidão chega depois de um tempo de uso."
+        }
+      ],
+      "contra": [
+        {
+          "se": "calor=nao",
+          "texto": "A temperatura ao toque está normal."
+        },
+        {
+          "se": "padrao=ao_ligar",
+          "texto": "Fica lento logo ao ligar, ainda frio."
+        }
+      ],
+      "provavel": "calor=sim & recurso=nenhum | calor=sim & programa=sem_mudanca"
+    },
+    {
+      "id": "virus",
+      "titulo": "Vírus ou programa indesejado",
+      "peso": 1,
+      "aFavor": [
+        {
+          "se": "virus=achou",
+          "texto": "A verificação encontrou uma ameaça."
+        }
+      ],
+      "contra": [
+        {
+          "se": "virus=limpo",
+          "texto": "A verificação não encontrou nada."
+        }
+      ],
+      "provavel": "virus=achou | correcao=virus"
+    }
+  ],
+  "passos": [
+    {
+      "id": "sinais_disco",
+      "tipo": "pergunta",
+      "titulo": "O disco dá sinais de falha?",
+      "instrucao": "O computador faz estalos ou raspados? Arquivos somem ou dão erro ao abrir?",
+      "observar": "Encoste o ouvido perto do gabinete ou do notebook enquanto ele trabalha.",
+      "porque": "Disco falhando também causa lentidão. Se for o caso, salvar os arquivos vem antes de qualquer teste.",
+      "entender": {
+        "conceito": "HD tem peças que se movem, e estalo repetido é aviso sério. SSD falha em silêncio: o sinal são erros e arquivos corrompidos.",
+        "descarta": "Sem sinais, a falha fica menos provável, mas não impossível.",
+        "erroComum": "Rodar limpeza e otimização em um disco que está morrendo."
+      },
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Sim, tem algum desses sinais",
+          "fatos": {
+            "disco_sinais": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Não, nada disso",
+          "fatos": {
+            "disco_sinais": "nao"
+          }
+        }
+      ],
+      "naoSei": "Abra três ou quatro fotos antigas. Se todas abrirem sem erro e não houver estalos, siga em frente.",
+      "fontes": [
+        "dell-disco"
+      ]
+    },
+    {
+      "id": "copiar_dados",
+      "tipo": "acao",
+      "titulo": "Copiar os arquivos importantes agora",
+      "instrucao": "Conecte um HD externo ou pendrive e copie primeiro o que não pode ser perdido. Depois abra alguns arquivos direto da cópia.",
+      "observar": "A cópia terminou e os arquivos abriram?",
+      "porque": "Um disco falhando pode parar a qualquer momento. Cada teste a mais gasta o tempo que resta.",
+      "entender": {
+        "conceito": "Cópia só conta depois de aberta e conferida.",
+        "descarta": "Se a cópia der erro, a suspeita sobre o disco aumenta.",
+        "erroComum": "Copiar tudo de uma vez, começando pelos programas, e perder as fotos."
+      },
+      "quando": "disco_sinais=sim",
+      "risco": "baixo",
+      "alerta": "Se os estalos forem fortes, desligue e procure recuperação de dados. Insistir piora.",
+      "respostas": [
+        {
+          "id": "feita",
+          "rotulo": "Copiei e os arquivos abriram",
+          "fatos": {
+            "copia": "feita"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Deu erro ou travou",
+          "fatos": {
+            "copia": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Comece por Documentos, Imagens e Área de Trabalho. Pergunte ao dono quais pastas são insubstituíveis.",
+      "semFerramenta": "Sem outro disco, use a nuvem que o dono já tem para os arquivos mais importantes. Evite usar o computador até lá.",
+      "fontes": [
+        "dell-disco",
+        "ms-backup"
+      ]
+    },
+    {
+      "id": "quando_lento",
+      "tipo": "pergunta",
+      "titulo": "Quando ele fica lento",
+      "instrucao": "Em que momento a lentidão aparece?",
+      "porque": "O momento separa as causas: programa pesado, excesso na inicialização ou calor.",
+      "entender": {
+        "conceito": "Lentidão não é um defeito só. É um sintoma com horário, e o horário dá a pista.",
+        "descarta": "Se só um programa trava, o computador inteiro deixa de ser o principal suspeito.",
+        "erroComum": "Responder “está lento” e já partir para formatar."
+      },
+      "quando": "disco_sinais!=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sempre",
+          "rotulo": "O tempo todo, em tudo",
+          "fatos": {
+            "padrao": "sempre"
+          }
+        },
+        {
+          "id": "um",
+          "rotulo": "Só em um programa ou site",
+          "fatos": {
+            "padrao": "um_programa"
+          }
+        },
+        {
+          "id": "ligar",
+          "rotulo": "Só logo depois de ligar",
+          "fatos": {
+            "padrao": "ao_ligar"
+          }
+        },
+        {
+          "id": "tempo",
+          "rotulo": "Começa bem e piora com o uso",
+          "fatos": {
+            "padrao": "com_tempo"
+          }
+        }
+      ],
+      "naoSei": "Use por dez minutos e repare: já começa lento ou vai piorando?",
+      "fontes": [
+        "ms-desempenho"
+      ]
+    },
+    {
+      "id": "reiniciar",
+      "tipo": "acao",
+      "titulo": "Reiniciar de verdade",
+      "instrucao": "Salve o que estiver aberto. Clique em Iniciar, Energia e Reiniciar, e use o computador por cinco minutos.",
+      "observar": "Ficou mais rápido?",
+      "porque": "Reiniciar limpa a memória e encerra programas presos. É grátis e não altera nada.",
+      "entender": {
+        "conceito": "“Desligar” no Windows pode guardar parte do sistema para ligar mais rápido. “Reiniciar” começa do zero.",
+        "descarta": "Se continuar igual, não era só um programa preso.",
+        "erroComum": "Fechar a tampa do notebook e achar que reiniciou."
+      },
+      "quando": "disco_sinais!=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "melhorou",
+          "rotulo": "Ficou rápido",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "reinicio",
+            "reinicio": "melhorou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Continua lento",
+          "fatos": {
+            "reinicio": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Compare com uma tarefa simples, como abrir o navegador, antes e depois.",
+      "fontes": [
+        "ms-desempenho",
+        "dell-lento"
+      ]
+    },
+    {
+      "id": "gerenciador",
+      "tipo": "teste",
+      "titulo": "Ver o que está no limite",
+      "instrucao": "Com o PC lento, aperte Ctrl + Shift + Esc. Na aba Processos, olhe os números no topo das colunas CPU, Memória e Disco.",
+      "observar": "Qual deles fica acima de 90% por mais de um minuto?",
+      "porque": "O recurso que fica no limite mostra onde procurar. Os outros deixam de ser prioridade.",
+      "entender": {
+        "conceito": "CPU faz contas, memória guarda o que está aberto e disco lê arquivos. O computador anda na velocidade do mais sobrecarregado.",
+        "descarta": "Se nada passa do limite, a causa pode ser calor, rede ou o próprio programa.",
+        "erroComum": "Olhar por dois segundos: picos rápidos são normais."
+      },
+      "quando": "disco_sinais!=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "cpu",
+          "rotulo": "CPU",
+          "fatos": {
+            "recurso": "cpu"
+          }
+        },
+        {
+          "id": "memoria",
+          "rotulo": "Memória",
+          "fatos": {
+            "recurso": "memoria"
+          }
+        },
+        {
+          "id": "disco",
+          "rotulo": "Disco",
+          "fatos": {
+            "recurso": "disco"
+          }
+        },
+        {
+          "id": "nenhum",
+          "rotulo": "Nenhum passa de 90%",
+          "fatos": {
+            "recurso": "nenhum"
+          }
+        }
+      ],
+      "naoSei": "Se aparecer só uma lista simples, clique em “Mais detalhes”. No Linux, o programa equivalente é o Monitor do Sistema.",
+      "foto": "Fotografe a janela inteira do Gerenciador de Tarefas, com o topo das colunas visível.",
+      "fontes": [
+        "ms-desempenho"
+      ]
+    },
+    {
+      "id": "calor",
+      "tipo": "pergunta",
+      "titulo": "Sinais de calor",
+      "instrucao": "O aparelho está muito quente ao toque, ou a ventoinha fica no máximo o tempo todo?",
+      "observar": "Compare com um uso leve, como ler um texto.",
+      "porque": "Quando esquenta demais, o processador reduz a própria velocidade para se proteger.",
+      "entender": {
+        "conceito": "Essa redução se chama limitação térmica. Ela parece “PC velho”, mas pode ser poeira.",
+        "descarta": "Temperatura normal ao toque torna o calor menos provável. Em computador de mesa, o toque não mostra a temperatura de dentro.",
+        "erroComum": "Esquentar durante um jogo pesado é esperado; em uso leve, não."
+      },
+      "quando": "disco_sinais!=sim & padrao=com_tempo | disco_sinais!=sim & recurso=cpu,nenhum",
+      "risco": "baixo",
+      "alerta": "Se estiver quente demais para encostar, com cheiro de queimado ou com a carcaça estufada, desligue e pare.",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Sim, quente ou ventoinha no máximo",
+          "fatos": {
+            "calor": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Não, parece normal",
+          "fatos": {
+            "calor": "nao"
+          }
+        }
+      ],
+      "naoSei": "Encoste as costas da mão perto da saída de ar por dois segundos.",
+      "fontes": [
+        "dell-calor"
+      ]
+    },
+    {
+      "id": "fechar_programa",
+      "tipo": "acao",
+      "titulo": "Fechar o programa que mais consome",
+      "instrucao": "No Gerenciador de Tarefas, clique no título da coluna que está no limite. Feche normalmente o primeiro programa da lista que você reconhece.",
+      "observar": "O computador destravou?",
+      "porque": "Fechar um programa por vez mostra qual deles pesa, sem desinstalar nada.",
+      "entender": {
+        "conceito": "Ordenar a coluna coloca o maior consumidor no topo.",
+        "descarta": "Se nada mudar, o peso vem de vários programas juntos ou de outra causa.",
+        "erroComum": "Encerrar processos do Windows que você não conhece."
+      },
+      "quando": "disco_sinais!=sim & recurso=cpu,memoria,disco | disco_sinais!=sim & padrao=um_programa",
+      "risco": "baixo",
+      "alerta": "Salve o trabalho antes. Não encerre itens com nome de sistema nem o antivírus.",
+      "respostas": [
+        {
+          "id": "melhorou",
+          "rotulo": "Sim, destravou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "programa",
+            "programa": "melhorou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não mudou",
+          "fatos": {
+            "programa": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Navegador com muitas abas costuma ser um bom primeiro teste.",
+      "foto": "Fotografe a lista ordenada, com os nomes e os números.",
+      "fontes": [
+        "ms-desempenho",
+        "dell-calor"
+      ]
+    },
+    {
+      "id": "inicializacao",
+      "tipo": "acao",
+      "titulo": "Diminuir o que abre sozinho",
+      "instrucao": "No Gerenciador de Tarefas, abra “Aplicativos de inicialização”. Desabilite os que você reconhece e não precisa ao ligar. Reinicie.",
+      "observar": "Ligou e respondeu mais rápido?",
+      "porque": "Cada programa que abre sozinho disputa memória e disco. Desabilitar não desinstala e dá para voltar atrás.",
+      "entender": {
+        "conceito": "O programa continua instalado: só deixa de abrir sem você pedir.",
+        "descarta": "Se não melhorar, a inicialização não era o gargalo.",
+        "erroComum": "Desabilitar o antivírus junto com o resto."
+      },
+      "quando": "disco_sinais!=sim",
+      "risco": "baixo",
+      "alerta": "Deixe ligados o antivírus e itens de som, vídeo e touchpad. Anote o que mudou.",
+      "respostas": [
+        {
+          "id": "melhorou",
+          "rotulo": "Sim, ficou mais rápido",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "inicializacao",
+            "inicializacao": "melhorou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Não mudou",
+          "fatos": {
+            "inicializacao": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Na dúvida sobre um nome, deixe como está. Para desfazer, clique nele e escolha Habilitar.",
+      "foto": "Fotografe a lista antes de mudar qualquer item.",
+      "fontes": [
+        "ms-desempenho",
+        "dell-lento"
+      ]
+    },
+    {
+      "id": "espaco",
+      "tipo": "teste",
+      "titulo": "Conferir o espaço livre",
+      "instrucao": "Abra o Explorador de Arquivos e clique em “Este Computador”. Veja quanto está livre no disco C:.",
+      "observar": "Sobra pelo menos um décimo do tamanho total?",
+      "porque": "O Windows precisa de espaço livre para arquivos temporários e atualizações.",
+      "entender": {
+        "conceito": "Uma referência da Microsoft é deixar de 10% a 15% livres. Em um disco de 240 GB, são uns 24 GB.",
+        "descarta": "Com espaço sobrando, não perca tempo com limpeza.",
+        "erroComum": "Olhar outro disco e não o C:, onde fica o Windows."
+      },
+      "quando": "disco_sinais!=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "pouco",
+          "rotulo": "Menos de 10% livre",
+          "fatos": {
+            "espaco": "pouco"
+          }
+        },
+        {
+          "id": "ok",
+          "rotulo": "10% ou mais",
+          "fatos": {
+            "espaco": "ok"
+          }
+        }
+      ],
+      "naoSei": "Se a barra do disco C: estiver vermelha, considere que há pouco espaço.",
+      "foto": "Fotografe a janela “Este Computador” com as barras dos discos.",
+      "fontes": [
+        "ms-desempenho",
+        "ms-parada"
+      ]
+    },
+    {
+      "id": "limpeza",
+      "tipo": "acao",
+      "titulo": "Liberar espaço sem apagar o que importa",
+      "instrucao": "Em Configurações, Sistema, Armazenamento, abra “Arquivos temporários”. Desmarque Downloads, Lixeira e instalações anteriores do Windows. Confira o resto e remova.",
+      "observar": "O espaço aumentou e o PC respondeu melhor?",
+      "porque": "Arquivos temporários podem sair sem perda. Downloads e Lixeira podem guardar coisas do dono.",
+      "entender": {
+        "conceito": "Limpar temporários é diferente de apagar arquivos pessoais. A lista mostra os dois juntos.",
+        "descarta": "Se houver espaço e continuar lento, a causa é outra.",
+        "erroComum": "Usar “limpadores” da internet, que podem trazer programas indesejados."
+      },
+      "quando": "disco_sinais!=sim & espaco=pouco",
+      "risco": "medio",
+      "alerta": "O que for removido aqui não volta. Leia cada item marcado e pergunte ao dono antes.",
+      "respostas": [
+        {
+          "id": "melhorou",
+          "rotulo": "Sim, melhorou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "espaco",
+            "limpeza": "melhorou"
+          }
+        },
+        {
+          "id": "igual",
+          "rotulo": "Continua lento",
+          "fatos": {
+            "limpeza": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se tiver dúvida em um item, deixe desmarcado. Outra saída é mover vídeos grandes para um HD externo.",
+      "foto": "Fotografe a lista com os itens marcados antes de remover.",
+      "fontes": [
+        "ms-desempenho"
+      ]
+    },
+    {
+      "id": "virus",
+      "tipo": "teste",
+      "titulo": "Procurar vírus com a ferramenta do Windows",
+      "instrucao": "Abra “Segurança do Windows”, depois “Proteção contra vírus e ameaças”. Faça a verificação rápida e siga o que ela recomendar.",
+      "observar": "Ela encontrou alguma ameaça?",
+      "porque": "Programas maliciosos gastam processador e internet escondidos. A ferramenta já vem no Windows.",
+      "entender": {
+        "conceito": "A verificação rápida olha os lugares mais comuns. A completa olha tudo e demora bem mais.",
+        "descarta": "Resultado limpo torna vírus menos provável.",
+        "erroComum": "Instalar dois ou três antivírus juntos, o que deixa o PC ainda mais lento."
+      },
+      "quando": "disco_sinais!=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "limpo",
+          "rotulo": "Nada encontrado",
+          "fatos": {
+            "virus": "limpo"
+          }
+        },
+        {
+          "id": "removeu",
+          "rotulo": "Achou, removeu e melhorou",
+          "fatos": {
+            "resolvido": "sim",
+            "correcao": "virus"
+          }
+        },
+        {
+          "id": "achou",
+          "rotulo": "Achou e continua lento",
+          "fatos": {
+            "virus": "achou"
+          }
+        }
+      ],
+      "naoSei": "Se houver outro antivírus instalado, use a verificação dele.",
+      "foto": "Fotografe a tela com o resultado da verificação.",
+      "fontes": [
+        "ms-virus",
+        "ms-desempenho"
+      ]
+    },
+    {
+      "id": "tipo_disco",
+      "tipo": "pergunta",
+      "titulo": "O Windows está em HD ou SSD?",
+      "instrucao": "No Gerenciador de Tarefas, abra a aba Desempenho e clique no disco que mostra C:. Veja se está escrito HDD ou SSD.",
+      "porque": "Só agora, com o resto testado, o tipo do disco ajuda a explicar a lentidão que sobrou.",
+      "entender": {
+        "conceito": "HD usa pratos que giram e uma cabeça que se move. SSD usa memória e lê muito mais rápido.",
+        "descarta": "Se já é SSD, trocar de disco dificilmente é o próximo passo.",
+        "erroComum": "Comprar um SSD antes de saber se o disco era o gargalo."
+      },
+      "quando": "disco_sinais!=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "hd",
+          "rotulo": "HDD ou HD",
+          "fatos": {
+            "tipo_disco": "hd"
+          }
+        },
+        {
+          "id": "ssd",
+          "rotulo": "SSD",
+          "fatos": {
+            "tipo_disco": "ssd"
+          }
+        }
+      ],
+      "naoSei": "Copie o modelo que aparece no canto e pesquise no site do fabricante.",
+      "foto": "Fotografe a aba Desempenho com o disco selecionado.",
+      "fontes": [
+        "dell-hdd-ssd",
+        "ms-desempenho"
+      ]
+    },
+    {
+      "id": "verificacao_final",
+      "tipo": "verificacao",
+      "titulo": "Confirmar que resolveu",
+      "instrucao": "Reinicie, abra os programas do dia a dia e use por quinze minutos. A melhora continuou?",
+      "porque": "Uma falha que vai e volta pode sumir por alguns minutos. Só encerre depois de conferir.",
+      "entender": {
+        "conceito": "“Melhorou agora” e “está resolvido” são coisas diferentes. A verificação separa coincidência de correção.",
+        "descarta": "Funcionar depois de reiniciar reduz a chance de falha intermitente.",
+        "erroComum": "Devolver o computador assim que o sintoma some."
+      },
+      "quando": "resolvido=sim",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Sim, continuou rápido",
+          "fatos": {
+            "verificacao_final": "ok"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Não, ficou lento de novo",
+          "fatos": {
+            "verificacao_final": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Se não dá para esperar agora, deixe o atendimento aberto e volte depois.",
+      "fontes": []
+    }
+  ],
+  "desfechos": [
+    {
+      "id": "causa_encontrada",
+      "quando": "verificacao_final=ok & correcao=programa,inicializacao",
+      "situacao": "confirmada",
+      "titulo": "Resolvido: programa pesado ou programas demais",
+      "texto": "O computador melhorou com: {correcao}. Nenhuma peça precisou ser trocada.",
+      "paraDono": "Um ou mais programas estavam ocupando o computador. Reduzi o que abre sozinho ou fica aberto. Nada foi apagado.",
+      "causa": "programas",
+      "pendencias": [
+        "Se o programa pesado for necessário, atualizar ou reinstalar pelo site oficial."
+      ]
+    },
+    {
+      "id": "resolvido_outros",
+      "quando": "verificacao_final=ok",
+      "situacao": "resolvido_incerto",
+      "titulo": "Resolvido, com causa incerta",
+      "texto": "O computador melhorou depois de: {correcao}. Isso ajudou, mas não prova sozinho qual era a causa.",
+      "paraDono": "O computador voltou a responder bem. A causa exata não ficou provada, então me avise se a lentidão voltar.",
+      "pendencias": [
+        "Observar por uma semana.",
+        "Se uma ameaça foi removida, trocar as senhas importantes usando outro aparelho."
+      ]
+    },
+    {
+      "id": "voltou",
+      "quando": "verificacao_final=falhou",
+      "situacao": "encaminhar",
+      "titulo": "A lentidão voltou",
+      "texto": "Melhorou com: {correcao}, mas voltou. Falta descobrir o que se repete antes de cada piora.",
+      "paraDono": "A melhora não durou. Vale anotar o que estava aberto quando ficou lento, para o próximo atendimento.",
+      "pendencias": [
+        "Anotar horário, programa aberto e o recurso no limite no Gerenciador de Tarefas.",
+        "Manter uma cópia recente dos arquivos."
+      ]
+    },
+    {
+      "id": "disco_falhando",
+      "quando": "disco_sinais=sim & copia? & resolvido!=sim | disco_sinais=sim & p.copiar_dados? & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "Suspeita de disco falhando",
+      "texto": "Os sinais apontam para o disco. O passo seguinte é um teste de disco do fabricante, só depois de salvar os arquivos. Ainda não compre outro sem esse teste.",
+      "paraDono": "O disco dá sinais de que pode parar. Os arquivos são a prioridade: use o computador o mínimo possível até a cópia estar garantida.",
+      "causa": "disco",
+      "pendencias": [
+        "Se a cópia não foi concluída, desligar e procurar recuperação de dados.",
+        "Rodar o diagnóstico de disco do fabricante.",
+        "Conferir a garantia do computador ou do disco."
+      ]
+    },
+    {
+      "id": "calor",
+      "quando": "calor=sim & recurso=nenhum & resolvido!=sim | calor=sim & programa=sem_mudanca & resolvido!=sim | calor=sim & p.fechar_programa? & resolvido!=sim | calor=sim & p.gerenciador? & !recurso? & padrao!=um_programa & resolvido!=sim",
+      "situacao": "continuar",
+      "titulo": "O calor pode estar causando a lentidão",
+      "texto": "Há sinais de aquecimento, e fechar programas não explicou a lentidão. Isso ainda não prova que o calor é a causa. Continue no guia de superaquecimento.",
+      "paraDono": "O computador mostra sinais de aquecimento, e isso pode reduzir a velocidade. O próximo passo é conferir o calor.",
+      "causa": "calor",
+      "seguirPara": "superaquecimento"
+    },
+    {
+      "id": "ameaca",
+      "quando": "virus=achou & p.tipo_disco? & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "Ameaça encontrada e lentidão continua",
+      "texto": "A ferramenta encontrou algo, mas o computador não normalizou. Use a verificação offline do Microsoft Defender, que roda antes de o Windows carregar.",
+      "paraDono": "Foi encontrado um programa malicioso. Até terminar a limpeza, evite entrar no banco por este computador.",
+      "causa": "virus",
+      "pendencias": [
+        "Rodar a verificação offline do Microsoft Defender.",
+        "Trocar senhas importantes usando outro aparelho."
+      ]
+    },
+    {
+      "id": "hd_gargalo",
+      "quando": "recurso=disco & tipo_disco=hd & p.tipo_disco? & resolvido!=sim",
+      "situacao": "provavel",
+      "titulo": "Provável gargalo no HD",
+      "texto": "O disco fica no limite e o Windows está em um HD. As tentativas sem custo não bastaram. Um SSD costuma ajudar neste caso, depois de confirmar que o HD está saudável.",
+      "paraDono": "O disco deste computador é do tipo mais lento e está no limite. A troca por um SSD é uma melhoria a avaliar, não uma emergência.",
+      "causa": "disco",
+      "pendencias": [
+        "Fazer cópia dos arquivos antes de qualquer troca.",
+        "Rodar o diagnóstico de disco.",
+        "Conferir no manual o tipo e o encaixe de SSD aceitos.",
+        "Conferir se a memória também fica no limite: falta de memória faz o disco trabalhar mais."
+      ]
+    },
+    {
+      "id": "memoria_pouca",
+      "quando": "recurso=memoria & p.tipo_disco? & resolvido!=sim",
+      "situacao": "provavel",
+      "titulo": "Provável falta de memória para este uso",
+      "texto": "A memória ficou no limite, e os ajustes sem custo não bastaram. Um programa com defeito também causa isso. Antes de comprar, confira quanto há instalado e o máximo que o modelo aceita.",
+      "paraDono": "A memória do computador fica cheia no uso atual. Fechar abas ajuda; aumentar a memória é uma opção a avaliar depois de mais um teste.",
+      "causa": "programas",
+      "pendencias": [
+        "Usar um dia com os mesmos programas e anotar qual ocupa mais memória.",
+        "Anotar a memória instalada em Configurações, Sistema, Sobre.",
+        "Conferir no manual o limite, o tipo e se a memória é soldada."
+      ]
+    },
+    {
+      "id": "sem_causa",
+      "quando": "p.tipo_disco? & resolvido!=sim",
+      "situacao": "encaminhar",
+      "titulo": "Causa ainda não isolada",
+      "texto": "Os testes simples não mostraram a causa. Faltam o diagnóstico do fabricante e um teste no modo de segurança, que separa programa de peça.",
+      "paraDono": "Já descartei as causas mais comuns. Falta um teste mais completo antes de gastar com peça ou formatação.",
+      "pendencias": [
+        "Se só os sites demoram, testar a internet em outro aparelho.",
+        "Rodar o diagnóstico de hardware do fabricante.",
+        "Comparar o desempenho no modo de segurança.",
+        "Conferir atualizações do Windows."
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "id": "dell-disco",
+      "titulo": "Fix Hard Drive and SSD Issues",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/data-storage-backup-and-recovery/hard-drive-ssd-issues",
+      "aplicaA": "Computadores Dell; teclas e nomes de menu mudam em outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-backup",
+      "titulo": "Backup, restauração e recuperação no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/backup-recovery/backup-restore-and-recovery-in-windows",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-desempenho",
+      "titulo": "Dicas para melhorar o desempenho do PC no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/dicas-para-melhorar-o-desempenho-do-pc-no-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-lento",
+      "titulo": "Troubleshoot and fix a Dell computer that is running slow",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000178928/how-to-troubleshoot-slow-performance-issues",
+      "aplicaA": "Computadores Dell; o raciocínio vale para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-calor",
+      "titulo": "How to Stop Computer and Laptop Overheating and Shut Down Issues",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000130867/how-to-troubleshoot-a-overheating-shutdown-or-thermal-issue-on-a-dell-pc",
+      "aplicaA": "Computadores Dell; os sintomas valem para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-parada",
+      "titulo": "Solução de problemas de reinicializações inesperadas do Windows e erros de código de parada",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/performance-optimization/troubleshooting-windows-unexpected-restarts-and-stop-code-errors",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-virus",
+      "titulo": "Proteção contra vírus e ameaças na aplicação Segurança do Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app",
+      "aplicaA": "Windows, aplicativo Segurança do Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-hdd-ssd",
+      "titulo": "Understanding Hard Disk Drive or Solid State Drives on Dell Computers",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000179003/understanding-and-troubleshooting-your-hard-drive-hdd-or-ssd",
+      "aplicaA": "Computadores Dell; a diferença entre HD e SSD vale para qualquer marca",
+      "consultadoEm": "2026-12-26"
+    }
+  ],
+  "revisao": {
+    "situacao": "aprovado",
+    "revisor": "Agente de revisão técnica (IA), sem revisão humana",
+    "em": "2026-12-26",
+    "observacoes": "Fontes principais abertas e conferidas; ms-virus não foi aberta por limite de consultas e sustenta só a verificação de vírus, de baixo risco, também descrita em ms-desempenho. Ver HDD ou SSD no Gerenciador e desmarcar instalações anteriores do Windows são orientações sem fonte citada que as sustente. Compra de SSD ou memória segue só como opção a avaliar."
+  }
+}

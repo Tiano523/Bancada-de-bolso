@@ -1,0 +1,1909 @@
+{
+  "id": "tela-nao-liga",
+  "versao": 1,
+  "atualizadoEm": "2026-12-26",
+  "titulo": "A tela parou de ligar",
+  "tipo": "falha",
+  "resumo": "Descobre se a falha está no monitor, na entrada escolhida, no cabo, na saída de vídeo ou no próprio computador.",
+  "sintomas": [
+    "a tela parou de ligar",
+    "monitor não liga",
+    "monitor sem sinal",
+    "aparece sem sinal no monitor",
+    "o pc dá sinal de vida mas não dá imagem",
+    "o pc liga mas não dá imagem",
+    "tela preta",
+    "tela apagada",
+    "sem vídeo",
+    "no signal",
+    "não aparece nada na tela",
+    "uma das telas não funciona",
+    "segundo monitor não liga",
+    "tela do notebook não acende"
+  ],
+  "componentes": [
+    "monitor",
+    "cabo de vídeo",
+    "HDMI",
+    "DisplayPort",
+    "placa de vídeo",
+    "memória RAM"
+  ],
+  "codigos": [
+    "No signal",
+    "Sem sinal",
+    "Check signal cable",
+    "Input not supported"
+  ],
+  "risco": "medio",
+  "precisaModelo": "Para escolher a saída de vídeo é preciso saber o modelo exato do processador (alguns não têm vídeo integrado) e quais conectores a placa de vídeo tem. As saídas variam entre marcas da mesma placa.",
+  "preRequisitos": [
+    "Conseguir ver a parte de trás do monitor e do computador."
+  ],
+  "ferramentas": [
+    "Opcional: outro cabo de vídeo",
+    "Opcional: outra tela, TV ou aparelho com saída HDMI"
+  ],
+  "criteriosDeParada": [
+    "Cheiro de queimado, fumaça, faísca, líquido ou bateria estufada: pare e desligue da tomada só se for seguro alcançar.",
+    "Nunca abra o monitor nem a fonte: guardam carga perigosa mesmo fora da tomada.",
+    "Cabo de energia com fio aparente, derretido ou pino torto: não use."
+  ],
+  "verificacaoFinal": [
+    "A imagem continua por pelo menos dez minutos.",
+    "A imagem volta depois de reiniciar o computador.",
+    "A tela responde ao mexer nos cabos de leve."
+  ],
+  "enquanto": "imagem!=voltou",
+  "fatos": {
+    "tipo_tela": {
+      "rotulo": "Tipo de tela",
+      "valores": {
+        "monitor": "Monitor separado",
+        "notebook": "Tela de notebook"
+      }
+    },
+    "painel": {
+      "rotulo": "O que a tela mostra",
+      "valores": {
+        "apagado": "Nenhuma luz ou mensagem",
+        "sem_sinal": "Aviso “Sem sinal”",
+        "logo_preto": "Logo e depois tela preta",
+        "luz_sem_imagem": "Luz acesa, sem mensagem"
+      }
+    },
+    "entrada_monitor": {
+      "rotulo": "Entrada selecionada no monitor",
+      "valores": {
+        "hdmi1": "HDMI 1",
+        "hdmi2": "HDMI 2",
+        "dp": "DisplayPort",
+        "vga_dvi": "VGA ou DVI",
+        "usbc": "USB-C",
+        "hdmi": "HDMI, sem número",
+        "auto": "Automático"
+      }
+    },
+    "entrada_cabo": {
+      "rotulo": "Entrada onde o cabo está, no monitor",
+      "valores": {
+        "hdmi1": "HDMI 1",
+        "hdmi2": "HDMI 2",
+        "dp": "DisplayPort",
+        "vga_dvi": "VGA ou DVI",
+        "usbc": "USB-C",
+        "hdmi": "HDMI, sem número"
+      }
+    },
+    "entrada_teste": {
+      "rotulo": "Depois de selecionar a entrada certa",
+      "valores": {
+        "voltou": "Imagem voltou",
+        "sem_mudanca": "Continua sem sinal"
+      }
+    },
+    "imagem": {
+      "rotulo": "Imagem",
+      "valores": {
+        "voltou": "Voltou"
+      }
+    },
+    "correcao": {
+      "rotulo": "O que foi corrigido",
+      "valores": {
+        "entrada": "Entrada do monitor",
+        "encaixe": "Encaixe do cabo",
+        "cabo": "Troca do cabo",
+        "saida": "Cabo na saída da placa de vídeo",
+        "outra_saida": "Outra saída de vídeo",
+        "energia_monitor": "Alimentação do monitor",
+        "memoria": "Reencaixe da memória",
+        "driver_reset": "Reinício do vídeo no Windows",
+        "descarga": "Desligamento completo",
+        "projecao": "Modo de projeção do Windows",
+        "brilho": "Brilho da tela"
+      }
+    },
+    "outra_tela": {
+      "rotulo": "Outra tela no mesmo PC",
+      "valores": {
+        "funciona": "Funciona",
+        "tambem_falha": "Também falha",
+        "nao_ha": "Não há outra tela"
+      }
+    },
+    "cruzado": {
+      "rotulo": "Cabo que funciona, ligado na tela com falha",
+      "valores": {
+        "acendeu": "A tela com falha mostrou imagem",
+        "nada": "A tela com falha continuou sem imagem"
+      }
+    },
+    "pc_liga": {
+      "rotulo": "Computador",
+      "valores": {
+        "normal": "Liga e fica ligado",
+        "liga_desliga": "Liga e desliga sozinho",
+        "nao": "Não dá sinal"
+      }
+    },
+    "saida_pc": {
+      "rotulo": "Saída usada no PC",
+      "valores": {
+        "placa_mae_com_gpu": "Placa-mãe, mas existe placa de vídeo",
+        "placa_video": "Placa de vídeo",
+        "unica": "Única saída disponível"
+      }
+    },
+    "mover_cabo": {
+      "rotulo": "Cabo passado para a placa de vídeo",
+      "valores": {
+        "voltou": "Imagem voltou",
+        "sem_mudanca": "Continua sem imagem"
+      }
+    },
+    "encaixe": {
+      "rotulo": "Cabo reencaixado",
+      "valores": {
+        "voltou": "Imagem voltou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "cabo_testado": {
+      "rotulo": "Teste com outro cabo",
+      "valores": {
+        "voltou": "Imagem voltou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "monitor_outra_fonte": {
+      "rotulo": "Monitor ligado em outro aparelho",
+      "valores": {
+        "funciona": "Mostrou imagem",
+        "nao_funciona": "Não mostrou imagem"
+      }
+    },
+    "outra_saida": {
+      "rotulo": "Outra saída de vídeo do PC",
+      "valores": {
+        "voltou": "Imagem voltou",
+        "sem_mudanca": "Sem mudança",
+        "nao_ha": "Não há outra saída"
+      }
+    },
+    "descarga": {
+      "rotulo": "Desligamento completo",
+      "valores": {
+        "voltou": "Imagem voltou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "luz_placa": {
+      "rotulo": "Luz de diagnóstico da placa-mãe",
+      "valores": {
+        "memoria": "DRAM ou memória",
+        "video": "VGA ou vídeo",
+        "cpu": "CPU",
+        "boot": "BOOT",
+        "nenhuma": "Nenhuma luz ou não tem"
+      }
+    },
+    "mudou_peca": {
+      "rotulo": "Alguma peça foi mexida antes da falha",
+      "valores": {
+        "sim": "Sim",
+        "nao": "Não"
+      }
+    },
+    "memoria_reencaixe": {
+      "rotulo": "Memória reencaixada",
+      "valores": {
+        "voltou": "Imagem voltou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "tomada": {
+      "rotulo": "Energia do monitor",
+      "valores": {
+        "acendeu": "Monitor acendeu",
+        "nada": "Continuou apagado"
+      }
+    },
+    "cabo_forca": {
+      "rotulo": "Outro cabo de força no monitor",
+      "valores": {
+        "acendeu": "Monitor acendeu",
+        "nada": "Continuou apagado"
+      }
+    },
+    "atalho_video": {
+      "rotulo": "Atalho que reinicia o vídeo",
+      "valores": {
+        "voltou": "Imagem voltou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "projecao": {
+      "rotulo": "Alternar modo de projeção",
+      "valores": {
+        "voltou": "Imagem voltou",
+        "sem_mudanca": "Sem mudança"
+      }
+    },
+    "note_sinais": {
+      "rotulo": "Sinais do notebook",
+      "valores": {
+        "ligado": "Luz ou som de ligado",
+        "nada": "Nenhum sinal"
+      }
+    },
+    "note_externa": {
+      "rotulo": "Notebook em tela externa",
+      "valores": {
+        "funciona": "Aparece na externa",
+        "nada": "Nada na externa"
+      }
+    },
+    "verificacao_final": {
+      "rotulo": "Verificação final",
+      "valores": {
+        "ok": "Funcionando",
+        "falhou": "Falhou de novo"
+      }
+    },
+    "bateria": {
+      "rotulo": "Carcaça do notebook",
+      "valores": {
+        "estufada": "Abaulada ou touchpad levantado"
+      }
+    }
+  },
+  "extratores": [
+    {
+      "padrao": "(?<!nao (aparece|mostra|diz|fala) (nem )?)(sem sinal|no signal|sem_sinal)",
+      "fatos": {
+        "painel": "sem_sinal"
+      }
+    },
+    {
+      "padrao": "(luz do monitor (esta |fica |ficou |continua )?apagada|monitor.{0,20}(nenhuma luz|sem luz)|nenhuma luz (no|do) monitor|monitor (esta |fica )?(totalmente|todo) apagado)",
+      "fatos": {
+        "painel": "apagado",
+        "tipo_tela": "monitor"
+      }
+    },
+    {
+      "padrao": "\\b(logo(?!( em seguida)?,? (depois|apos|que|quando))|logotipo|marca|simbolo)\\b.{0,40}\\b(depois|e ai|ai|entao)\\b.{0,25}(preta|preto|apaga|some)",
+      "fatos": {
+        "painel": "logo_preto"
+      }
+    },
+    {
+      "padrao": "^(?!.*\\b(monitor|tv)\\b).*(tela d[oe] (meu |um )?(notebook|note|laptop)|(notebook|laptop).{0,30}tela)",
+      "fatos": {
+        "tipo_tela": "notebook"
+      }
+    },
+    {
+      "padrao": "(?<!cabo (do|no) )monitor(?:(?!cabo|hdmi).){0,40}(selecionad|configurad|esta |na entrada |em )(?:(?!cabo|hdmi).){0,12}hdmi ?1\\b(?![.,]\\d| ?metro)",
+      "fatos": {
+        "entrada_monitor": "hdmi1"
+      }
+    },
+    {
+      "padrao": "(?<!cabo (do|no) )monitor(?:(?!cabo|hdmi).){0,40}(selecionad|configurad|esta |na entrada |em )(?:(?!cabo|hdmi).){0,12}hdmi ?2\\b(?![.,]\\d| ?metro)",
+      "fatos": {
+        "entrada_monitor": "hdmi2"
+      }
+    },
+    {
+      "padrao": "cabo( hdmi)?( do monitor)?(?:(?!hdmi|monitor).){0,30}hdmi ?1\\b(?![.,]\\d| ?metro)",
+      "fatos": {
+        "entrada_cabo": "hdmi1"
+      }
+    },
+    {
+      "padrao": "cabo( hdmi)?( do monitor)?(?:(?!hdmi|monitor).){0,30}hdmi ?2\\b(?![.,]\\d| ?metro)",
+      "fatos": {
+        "entrada_cabo": "hdmi2"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nunca|nem|sem)( ja)? )(testei|tentei|usei|troquei)( com| de| o| por)* outro cabo(?! (de )?(forca|energia|rede))(?!.{0,30}(voltou|funcionou|resolveu))|(?<!\\b(nao|nunca|nem) (ja )?)troquei (o|de) cabo(?! (de )?(forca|energia|rede|lugar|porta|entrada))(?!.{0,30}(voltou|funcionou|resolveu))",
+      "fatos": {
+        "cabo_testado": "sem_mudanca"
+      }
+    },
+    {
+      "padrao": "(outr[ao]|segund[ao]) (tela|monitor)(?:(?!\\b(nao|nem|sem|parou|tambem)\\b).){0,25}\\b(funciona|funcionando|normal|pega|liga)\\b",
+      "fatos": {
+        "outra_tela": "funciona"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(nao|nem|sem) .{0,8})(ventoinha|cooler|\\bfan)(?:(?!\\b(nao|nem)\\b).){0,20}\\b(gira|girando|rodando|liga|ligada)\\b(?! e (logo )?(desliga|apaga|para))|\\b(pc|computador) (liga|esta ligado|da sinal de vida)\\b(?! e (logo )?(desliga|apaga))",
+      "fatos": {
+        "pc_liga": "normal"
+      }
+    },
+    {
+      "padrao": "(?<!\\b(?:sem|nem|nunca|nenhum|nenhuma|nada de|nao(?: e)?)(?: (?:tem|ha|havia|houve|teve|tinha|esta|ta|estava|ficou|fica|foi|era|parece|sinto|senti|sente|vi|vejo|viu|percebi|notei|apareceu|existe|sai|saiu|saindo|solta|soltou|deu|da|sinal de|sinais de|cheiro|de|nenhum|nenhuma|qualquer|algum|alguma|um|uma|pouco|muito|o|a|fumaca|faisca|queimado|ou))* )(touchpad|carcaca|(base|tampa)(?! d[aeo] (monitor|tv|tela|gabinete|mesa|pc)))[^.;!?]{0,40}(?<!\\b(?:sem|nem|nunca|nenhum|nenhuma|nada de|nao(?: e)?)(?: (?:tem|ha|havia|houve|teve|tinha|esta|ta|estava|ficou|fica|foi|era|parece|sinto|senti|sente|vi|vejo|viu|percebi|notei|apareceu|existe|sai|saiu|saindo|solta|soltou|deu|da|sinal de|sinais de|cheiro|de|nenhum|nenhuma|qualquer|algum|alguma|um|uma|pouco|muito|o|a|fumaca|faisca|queimado|ou))* )(levantad|abaulad|inchad|estufad)|(?<!\\b(?:sem|nem|nunca|nenhum|nenhuma|nada de|nao(?: e)?)(?: (?:tem|ha|havia|houve|teve|tinha|esta|ta|estava|ficou|fica|foi|era|parece|sinto|senti|sente|vi|vejo|viu|percebi|notei|apareceu|existe|sai|saiu|saindo|solta|soltou|deu|da|sinal de|sinais de|cheiro|de|nenhum|nenhuma|qualquer|algum|alguma|um|uma|pouco|muito|o|a|fumaca|faisca|queimado|ou))* )bateria[^.;!?]{0,40}(?<!\\b(?:sem|nem|nunca|nenhum|nenhuma|nada de|nao(?: e)?)(?: (?:tem|ha|havia|houve|teve|tinha|esta|ta|estava|ficou|fica|foi|era|parece|sinto|senti|sente|vi|vejo|viu|percebi|notei|apareceu|existe|sai|saiu|saindo|solta|soltou|deu|da|sinal de|sinais de|cheiro|de|nenhum|nenhuma|qualquer|algum|alguma|um|uma|pouco|muito|o|a|fumaca|faisca|queimado|ou))* )(estufad|estufou|inchad|inchou)",
+      "fatos": {
+        "bateria": "estufada",
+        "tipo_tela": "notebook"
+      }
+    }
+  ],
+  "hipoteses": [
+    {
+      "id": "entrada",
+      "titulo": "Monitor olhando para a entrada errada",
+      "peso": 4,
+      "aFavor": [
+        {
+          "se": "entrada_monitor!=$entrada_cabo & entrada_monitor!=hdmi & entrada_cabo!=hdmi | entrada_monitor=hdmi & entrada_cabo=dp,vga_dvi,usbc | entrada_cabo=hdmi & entrada_monitor=dp,vga_dvi,usbc,auto",
+          "texto": "A entrada selecionada é diferente da entrada onde o cabo está."
+        },
+        {
+          "se": "painel=sem_sinal",
+          "texto": "“Sem sinal” quer dizer que o monitor tem energia e procura imagem."
+        }
+      ],
+      "contra": [
+        {
+          "se": "entrada_monitor=$entrada_cabo",
+          "texto": "A entrada selecionada é a mesma do cabo."
+        }
+      ],
+      "descartada": "entrada_monitor=$entrada_cabo | entrada_teste=sem_mudanca | painel=apagado,logo_preto | tipo_tela=notebook",
+      "confirmada": "correcao=entrada & verificacao_final!=falhou"
+    },
+    {
+      "id": "cabo",
+      "titulo": "Cabo de vídeo solto ou com defeito",
+      "peso": 3,
+      "aFavor": [
+        {
+          "se": "painel=sem_sinal",
+          "texto": "O monitor funciona, mas nenhum sinal chega até ele."
+        },
+        {
+          "se": "cruzado=acendeu",
+          "texto": "A tela acendeu com o cabo da outra."
+        }
+      ],
+      "contra": [
+        {
+          "se": "cabo_testado=sem_mudanca",
+          "texto": "Outro cabo não mudou nada."
+        },
+        {
+          "se": "cruzado=nada",
+          "texto": "Nem o cabo que funciona trouxe imagem."
+        },
+        {
+          "se": "painel=logo_preto",
+          "texto": "O logo aparece, então o cabo leva ao menos a imagem básica."
+        }
+      ],
+      "descartada": "cabo_testado=sem_mudanca | cruzado=nada | painel=apagado | tipo_tela=notebook",
+      "provavel": "cruzado=acendeu | correcao=cabo,encaixe",
+      "confirmada": "correcao=cabo & encaixe=sem_mudanca & verificacao_final!=falhou"
+    },
+    {
+      "id": "saida",
+      "titulo": "Cabo na saída de vídeo errada do computador",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "saida_pc=placa_mae_com_gpu",
+          "texto": "Existe placa de vídeo, mas o cabo está na placa-mãe."
+        }
+      ],
+      "contra": [
+        {
+          "se": "saida_pc=placa_video,unica",
+          "texto": "O cabo já está na saída esperada."
+        }
+      ],
+      "descartada": "saida_pc=placa_video,unica | mover_cabo=sem_mudanca | painel=apagado,logo_preto | tipo_tela=notebook",
+      "confirmada": "correcao=saida & verificacao_final!=falhou"
+    },
+    {
+      "id": "monitor",
+      "titulo": "Defeito no monitor ou na alimentação dele",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "painel=apagado",
+          "texto": "O monitor não mostra nem a luz de energia."
+        },
+        {
+          "se": "cruzado=nada",
+          "texto": "Com um cabo e uma saída que funcionam, a tela não mostra imagem."
+        },
+        {
+          "se": "monitor_outra_fonte=nao_funciona",
+          "texto": "O monitor também não mostra imagem de outro aparelho."
+        },
+        {
+          "se": "cabo_forca=nada",
+          "texto": "Outra tomada e outro cabo de força não acenderam o monitor."
+        }
+      ],
+      "contra": [
+        {
+          "se": "painel=sem_sinal",
+          "texto": "O monitor acende e mostra mensagem própria."
+        },
+        {
+          "se": "monitor_outra_fonte=funciona",
+          "texto": "O monitor mostrou imagem de outro aparelho."
+        },
+        {
+          "se": "cruzado=acendeu",
+          "texto": "O monitor mostrou imagem com o cabo da outra tela."
+        },
+        {
+          "se": "painel=logo_preto",
+          "texto": "O monitor mostra o logo."
+        }
+      ],
+      "descartada": "monitor_outra_fonte=funciona | cruzado=acendeu | tipo_tela=notebook",
+      "provavel": "cruzado=nada | monitor_outra_fonte=nao_funciona & cabo_testado=sem_mudanca | cabo_forca=nada | correcao=energia_monitor"
+    },
+    {
+      "id": "computador",
+      "titulo": "Computador ligado, mas sem gerar imagem",
+      "peso": 2,
+      "aFavor": [
+        {
+          "se": "outra_tela=tambem_falha",
+          "texto": "As duas telas falham ao mesmo tempo."
+        },
+        {
+          "se": "monitor_outra_fonte=funciona",
+          "texto": "O monitor funciona com outro aparelho."
+        },
+        {
+          "se": "luz_placa=memoria,video,cpu",
+          "texto": "A placa-mãe acusa falha antes de iniciar."
+        },
+        {
+          "se": "note_externa=nada",
+          "texto": "O notebook não mostra imagem nem na tela externa."
+        }
+      ],
+      "contra": [
+        {
+          "se": "outra_tela=funciona",
+          "texto": "A outra tela recebe imagem do mesmo computador."
+        },
+        {
+          "se": "painel=logo_preto",
+          "texto": "O logo aparece, então o vídeo básico funciona."
+        }
+      ],
+      "descartada": "outra_tela=funciona",
+      "provavel": "monitor_outra_fonte=funciona & cabo_testado=sem_mudanca | luz_placa=memoria,video | note_externa=nada | correcao=memoria"
+    },
+    {
+      "id": "windows",
+      "titulo": "Falha do Windows ou do driver de vídeo",
+      "peso": 1,
+      "aFavor": [
+        {
+          "se": "painel=logo_preto",
+          "texto": "A imagem existe no início e some quando o sistema carrega."
+        }
+      ],
+      "contra": [
+        {
+          "se": "painel=sem_sinal,apagado",
+          "texto": "A imagem não aparece nem no início."
+        }
+      ],
+      "descartada": "painel=apagado",
+      "provavel": "painel=logo_preto & atalho_video=sem_mudanca | correcao=driver_reset,projecao"
+    },
+    {
+      "id": "painel_note",
+      "titulo": "Tela, cabo interno ou iluminação do notebook",
+      "peso": 1,
+      "aFavor": [
+        {
+          "se": "tipo_tela=notebook & note_externa=funciona",
+          "texto": "O notebook gera imagem na tela externa, mas não na própria."
+        }
+      ],
+      "contra": [
+        {
+          "se": "note_externa=nada",
+          "texto": "A falha aparece também na tela externa."
+        }
+      ],
+      "descartada": "tipo_tela=monitor | painel=sem_sinal | entrada_monitor? | note_externa=nada",
+      "provavel": "note_externa=funciona"
+    }
+  ],
+  "passos": [
+    {
+      "id": "o_que_aparece",
+      "tipo": "pergunta",
+      "titulo": "O que a tela mostra",
+      "instrucao": "Quando você aperta o botão do monitor, o que aparece?",
+      "observar": "Procure uma luz pequena na borda da tela, mesmo que não haja imagem.",
+      "porque": "Luz e mensagem mostram se o monitor tem energia. Isso separa defeito na tela de falta de imagem vinda do computador.",
+      "entender": {
+        "conceito": "O monitor é um aparelho independente: tem energia, botão e mensagens próprias. “Sem sinal” é o monitor falando, não o computador.",
+        "descarta": "Uma mensagem na tela praticamente descarta falta de energia no monitor.",
+        "erroComum": "Dizer “a placa de vídeo queimou” só porque a tela está preta."
+      },
+      "quando": "!painel? & tipo_tela!=notebook",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "apagado",
+          "rotulo": "Nenhuma luz ou mensagem",
+          "fatos": {
+            "painel": "apagado",
+            "tipo_tela": "monitor"
+          }
+        },
+        {
+          "id": "sem_sinal",
+          "rotulo": "Aparece “Sem sinal”",
+          "fatos": {
+            "painel": "sem_sinal"
+          }
+        },
+        {
+          "id": "luz",
+          "rotulo": "Luz acesa, mas sem mensagem",
+          "fatos": {
+            "painel": "luz_sem_imagem"
+          }
+        },
+        {
+          "id": "logo",
+          "rotulo": "Vejo o logo e depois fica preto",
+          "fatos": {
+            "painel": "logo_preto"
+          }
+        },
+        {
+          "id": "notebook",
+          "rotulo": "É a tela de um notebook",
+          "fatos": {
+            "tipo_tela": "notebook"
+          }
+        }
+      ],
+      "naoSei": "Sem problema. Aperte o botão uma vez, espere cinco segundos e procure uma luz na borda. Vamos seguir como se a tela estivesse acesa sem imagem.",
+      "foto": "Fotografe a tela inteira de frente, incluindo a borda de baixo, onde fica a luz.",
+      "fontes": [
+        "dell-nao-liga"
+      ]
+    },
+    {
+      "id": "tomada_monitor",
+      "tipo": "teste",
+      "titulo": "Dar energia direta ao monitor",
+      "instrucao": "Encaixe firme o cabo de força no monitor e ligue direto em uma tomada que funcione, sem régua. Aperte o botão e espere cinco segundos.",
+      "observar": "A luz do monitor acendeu?",
+      "porque": "Tomada, régua e encaixe são as causas mais simples de um monitor totalmente apagado.",
+      "entender": {
+        "conceito": "Teste a tomada com algo que você sabe que funciona, como um carregador. Assim você muda só uma coisa por vez.",
+        "descarta": "Se acender, o monitor não estava com defeito: faltava energia.",
+        "erroComum": "Testar em outra saída da mesma régua, que pode ser a parte com defeito."
+      },
+      "quando": "painel=apagado & tipo_tela!=notebook",
+      "risco": "baixo",
+      "alerta": "Não use cabo com fio aparente, derretido ou pino torto.",
+      "respostas": [
+        {
+          "id": "imagem",
+          "rotulo": "Acendeu e a imagem voltou",
+          "fatos": {
+            "tomada": "acendeu",
+            "imagem": "voltou",
+            "correcao": "energia_monitor"
+          }
+        },
+        {
+          "id": "acendeu",
+          "rotulo": "Acendeu, mas diz “Sem sinal”",
+          "fatos": {
+            "tomada": "acendeu",
+            "painel": "sem_sinal"
+          }
+        },
+        {
+          "id": "luz",
+          "rotulo": "Luz acesa, mas sem mensagem",
+          "fatos": {
+            "tomada": "acendeu",
+            "painel": "luz_sem_imagem"
+          }
+        },
+        {
+          "id": "nada",
+          "rotulo": "Continua apagado",
+          "fatos": {
+            "tomada": "nada"
+          }
+        }
+      ],
+      "naoSei": "Se não dá para ver a luz, apague a luz do quarto e olhe a borda de baixo da tela.",
+      "foto": "Fotografe a parte de trás do monitor, mostrando onde entra o cabo de força.",
+      "fontes": [
+        "dell-nao-liga"
+      ]
+    },
+    {
+      "id": "cabo_forca_monitor",
+      "tipo": "teste",
+      "titulo": "Testar outro cabo de força",
+      "instrucao": "Se o monitor usa cabo de força comum de três pinos, teste outro igual, em bom estado. Se ele usa uma fonte externa (caixinha), não troque por outra parecida.",
+      "observar": "A luz acendeu com o outro cabo?",
+      "porque": "O cabo é a última parte externa que pode falhar antes de suspeitarmos do monitor.",
+      "entender": {
+        "conceito": "Cabos de três pinos do mesmo tipo são padronizados. Fontes externas não: tensão, corrente e polaridade precisam ser as do modelo.",
+        "descarta": "Se continuar apagado, a falha está dentro do monitor ou na fonte dele.",
+        "erroComum": "Usar uma fonte de notebook “que encaixou” e danificar o monitor."
+      },
+      "quando": "tomada=nada",
+      "risco": "baixo",
+      "alerta": "Fonte externa só do mesmo modelo indicado na etiqueta do monitor.",
+      "respostas": [
+        {
+          "id": "acendeu",
+          "rotulo": "Acendeu e deu imagem",
+          "fatos": {
+            "cabo_forca": "acendeu",
+            "imagem": "voltou",
+            "correcao": "energia_monitor"
+          }
+        },
+        {
+          "id": "acendeu_sem",
+          "rotulo": "Acendeu, mas diz “Sem sinal”",
+          "fatos": {
+            "cabo_forca": "acendeu",
+            "painel": "sem_sinal"
+          }
+        },
+        {
+          "id": "luz",
+          "rotulo": "Luz acesa, mas sem mensagem",
+          "fatos": {
+            "cabo_forca": "acendeu",
+            "painel": "luz_sem_imagem"
+          }
+        },
+        {
+          "id": "nada",
+          "rotulo": "Continua apagado",
+          "fatos": {
+            "cabo_forca": "nada"
+          }
+        }
+      ],
+      "naoSei": "Compare o conector com o do cabo do gabinete ou de uma impressora: muitos usam o mesmo.",
+      "semFerramenta": "Tudo bem. Sem outro cabo, a causa fica entre o cabo e o monitor. Anote como pendência antes de levar à assistência.",
+      "fontes": [
+        "dell-nao-liga"
+      ]
+    },
+    {
+      "id": "entrada_monitor",
+      "tipo": "pergunta",
+      "titulo": "Entrada selecionada no monitor",
+      "instrucao": "Qual entrada está selecionada no monitor? Aperte o botão de menu ou “Input” e veja o nome que aparece.",
+      "observar": "O nome costuma aparecer por alguns segundos junto do aviso “Sem sinal”.",
+      "porque": "O monitor só mostra a entrada que está selecionada. Se o cabo está em outra, ele diz “Sem sinal” mesmo com tudo funcionando.",
+      "entender": {
+        "conceito": "Cada conector atrás do monitor é uma entrada separada. O menu, também chamado de OSD, escolhe qual delas aparece.",
+        "descarta": "Se a entrada for a mesma do cabo, eliminamos a causa mais barata de todas.",
+        "erroComum": "Trocar cabo e placa antes de olhar o menu do monitor."
+      },
+      "quando": "painel=sem_sinal,luz_sem_imagem & tipo_tela!=notebook",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "hdmi1",
+          "rotulo": "HDMI 1",
+          "fatos": {
+            "entrada_monitor": "hdmi1"
+          }
+        },
+        {
+          "id": "hdmi2",
+          "rotulo": "HDMI 2",
+          "fatos": {
+            "entrada_monitor": "hdmi2"
+          }
+        },
+        {
+          "id": "hdmi",
+          "rotulo": "HDMI, sem número",
+          "fatos": {
+            "entrada_monitor": "hdmi"
+          }
+        },
+        {
+          "id": "dp",
+          "rotulo": "DisplayPort",
+          "fatos": {
+            "entrada_monitor": "dp"
+          }
+        },
+        {
+          "id": "vga_dvi",
+          "rotulo": "VGA ou DVI",
+          "fatos": {
+            "entrada_monitor": "vga_dvi"
+          }
+        },
+        {
+          "id": "usbc",
+          "rotulo": "USB-C",
+          "fatos": {
+            "entrada_monitor": "usbc"
+          }
+        },
+        {
+          "id": "auto",
+          "rotulo": "Automático",
+          "fatos": {
+            "entrada_monitor": "auto"
+          }
+        }
+      ],
+      "naoSei": "Tire uma foto da tela logo depois de apertar o botão de menu. Se o monitor não tem menu, siga para o próximo teste.",
+      "foto": "Fotografe a tela com o menu de entradas aberto.",
+      "fontes": [
+        "dell-exibicao"
+      ]
+    },
+    {
+      "id": "entrada_cabo",
+      "tipo": "pergunta",
+      "titulo": "Entrada onde o cabo está",
+      "instrucao": "Atrás do monitor, em qual entrada o cabo de vídeo está encaixado? Leia o nome gravado ao lado do conector.",
+      "porque": "Comparando com a entrada selecionada, descobrimos se o monitor está olhando para o lugar certo.",
+      "entender": {
+        "conceito": "HDMI 1 e HDMI 2 têm o mesmo formato. Só o texto ao lado do conector diferencia as duas.",
+        "descarta": "Nomes iguais eliminam a hipótese de entrada errada.",
+        "erroComum": "Supor que o cabo está na HDMI 1 porque “sempre foi assim”."
+      },
+      "quando": "painel=sem_sinal,luz_sem_imagem & tipo_tela!=notebook & entrada_monitor?",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "hdmi1",
+          "rotulo": "HDMI 1",
+          "fatos": {
+            "entrada_cabo": "hdmi1"
+          }
+        },
+        {
+          "id": "hdmi2",
+          "rotulo": "HDMI 2",
+          "fatos": {
+            "entrada_cabo": "hdmi2"
+          }
+        },
+        {
+          "id": "hdmi",
+          "rotulo": "HDMI, sem número",
+          "fatos": {
+            "entrada_cabo": "hdmi"
+          }
+        },
+        {
+          "id": "dp",
+          "rotulo": "DisplayPort",
+          "fatos": {
+            "entrada_cabo": "dp"
+          }
+        },
+        {
+          "id": "vga_dvi",
+          "rotulo": "VGA ou DVI",
+          "fatos": {
+            "entrada_cabo": "vga_dvi"
+          }
+        },
+        {
+          "id": "usbc",
+          "rotulo": "USB-C",
+          "fatos": {
+            "entrada_cabo": "usbc"
+          }
+        }
+      ],
+      "naoSei": "Use a lanterna do celular. O nome fica gravado no plástico ou no metal, acima ou abaixo do conector. Se houver dois cabos ligados, siga com o dedo o que vai até este computador.",
+      "foto": "Mande uma foto da parte de trás do monitor, mostrando onde entra o cabo e os nomes ao lado. Pode esconder as etiquetas com números de série.",
+      "fontes": [
+        "dell-exibicao"
+      ]
+    },
+    {
+      "id": "selecionar_entrada",
+      "tipo": "acao",
+      "titulo": "Selecionar {entrada_cabo} no monitor",
+      "instrucao": "No menu do monitor, abra “Entrada” ou “Input Source” e selecione {entrada_cabo}, que é onde o cabo está. Espere dez segundos.",
+      "observar": "A imagem apareceu?",
+      "porque": "O monitor está em {entrada_monitor}, mas o cabo está em {entrada_cabo}. Mudar no menu é grátis e dá para desfazer.",
+      "entender": {
+        "conceito": "Mudar só a entrada, sem mexer no cabo, altera uma variável. Se a imagem voltar, você sabe exatamente o que corrigiu.",
+        "descarta": "Se continuar sem sinal, a entrada errada não era a única causa.",
+        "erroComum": "Mudar a entrada e o cabo ao mesmo tempo e não saber qual resolveu."
+      },
+      "quando": "entrada_monitor!=$entrada_cabo & entrada_monitor!=hdmi & entrada_cabo!=hdmi & painel=sem_sinal,luz_sem_imagem | entrada_monitor=hdmi & entrada_cabo=dp,vga_dvi,usbc & painel=sem_sinal,luz_sem_imagem | entrada_cabo=hdmi & entrada_monitor=dp,vga_dvi,usbc,auto & painel=sem_sinal,luz_sem_imagem",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "A imagem voltou",
+          "fatos": {
+            "entrada_teste": "voltou",
+            "imagem": "voltou",
+            "correcao": "entrada"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua sem imagem",
+          "fatos": {
+            "entrada_teste": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se não achar o menu, aperte os botões da borda um por vez até aparecer “Entrada”, “Source” ou “Input”.",
+      "foto": "Fotografe a tela com o menu aberto.",
+      "fontes": [
+        "dell-exibicao"
+      ]
+    },
+    {
+      "id": "outra_tela",
+      "tipo": "pergunta",
+      "titulo": "Comparar com outra tela",
+      "instrucao": "Há outra tela ligada neste mesmo computador? Ela está funcionando?",
+      "porque": "Se a outra funciona, o computador está gerando imagem e o problema fica no caminho desta tela ou na configuração.",
+      "entender": {
+        "conceito": "A tela que funciona vira referência. Comparar um caminho bom com um ruim é a forma mais rápida de isolar uma falha.",
+        "descarta": "Outra tela funcionando praticamente descarta placa-mãe, memória e processador como causa.",
+        "erroComum": "Ignorar a tela boa e começar a abrir o gabinete."
+      },
+      "quando": "painel!=apagado,logo_preto & tipo_tela!=notebook",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "funciona",
+          "rotulo": "Sim, a outra funciona",
+          "fatos": {
+            "outra_tela": "funciona"
+          }
+        },
+        {
+          "id": "falha",
+          "rotulo": "Sim, mas nenhuma funciona",
+          "fatos": {
+            "outra_tela": "tambem_falha"
+          }
+        },
+        {
+          "id": "nao_ha",
+          "rotulo": "Só tenho esta",
+          "fatos": {
+            "outra_tela": "nao_ha"
+          }
+        }
+      ],
+      "naoSei": "Tudo bem, seguimos testando esta tela sozinha.",
+      "fontes": [
+        "ms-tela-branca"
+      ]
+    },
+    {
+      "id": "projecao",
+      "tipo": "teste",
+      "titulo": "Alternar o modo de projeção",
+      "instrucao": "Aperte Windows + P, depois P de novo e Enter. Espere cinco segundos. Repita até três vezes.",
+      "observar": "A imagem apareceu nesta tela em alguma das vezes? Se a tela boa apagar, repita o atalho.",
+      "porque": "O Windows pode estar mandando a imagem só para outra tela, ou para uma que não existe mais.",
+      "entender": {
+        "conceito": "O modo de projeção decide se a imagem vai para esta tela, para outra ou para as duas.",
+        "descarta": "Se não mudar, a escolha de tela não é o problema.",
+        "erroComum": "Esquecer que o computador já foi ligado em uma TV ou projetor."
+      },
+      "quando": "painel=logo_preto & tipo_tela!=notebook | outra_tela=funciona & tipo_tela!=notebook",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "A imagem voltou",
+          "fatos": {
+            "projecao": "voltou",
+            "imagem": "voltou",
+            "correcao": "projecao"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua sem imagem",
+          "fatos": {
+            "projecao": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Espere a tela reagir antes de repetir o atalho.",
+      "fontes": [
+        "ms-tela-branca"
+      ]
+    },
+    {
+      "id": "cruzar_cabo",
+      "tipo": "teste",
+      "titulo": "Usar o cabo da tela que funciona",
+      "instrucao": "Na tela boa, solte a ponta do cabo e encaixe na tela com falha. Não mexa na ponta que está no computador e selecione a entrada usada. Anote o resultado e devolva o cabo à tela boa.",
+      "observar": "A tela com falha mostrou imagem?",
+      "porque": "O cabo e a saída já provaram que funcionam. Se a tela não acender com eles, a suspeita vai para a tela.",
+      "entender": {
+        "conceito": "Isso se chama teste cruzado: levamos a parte boa até a parte suspeita.",
+        "descarta": "Com imagem, a tela está boa. Sem imagem, e com a entrada certa no menu, a suspeita vai para a tela.",
+        "erroComum": "Trocar as duas pontas de uma vez, o que muda duas variáveis."
+      },
+      "quando": "outra_tela=funciona",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "acendeu",
+          "rotulo": "Sim, mostrou imagem",
+          "fatos": {
+            "cruzado": "acendeu"
+          }
+        },
+        {
+          "id": "nada",
+          "rotulo": "Não, continua sem imagem",
+          "fatos": {
+            "cruzado": "nada"
+          }
+        }
+      ],
+      "naoSei": "Confira se a entrada escolhida no menu é a mesma onde você encaixou o cabo e tente de novo.",
+      "semFerramenta": "Se os conectores das telas forem diferentes, siga para o teste de encaixe do cabo.",
+      "foto": "Fotografe a parte de trás das duas telas com os cabos encaixados.",
+      "fontes": [
+        "dell-exibicao"
+      ]
+    },
+    {
+      "id": "pc_sinais",
+      "tipo": "pergunta",
+      "titulo": "O computador está ligado mesmo?",
+      "instrucao": "Olhe e escute o computador: as luzes acendem e a ventoinha fica girando?",
+      "porque": "“Sem sinal” também aparece quando o computador está desligado ou suspenso.",
+      "entender": {
+        "conceito": "Luz e ventoinha mostram que há energia, mas não provam que o computador iniciou.",
+        "descarta": "Se ele não liga, o caso muda: deixa de ser falha de vídeo e passa a ser falta de energia.",
+        "erroComum": "Procurar defeito no monitor com o computador suspenso."
+      },
+      "quando": "outra_tela!=funciona & painel!=apagado,logo_preto & tipo_tela!=notebook",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "normal",
+          "rotulo": "Liga e fica ligado",
+          "fatos": {
+            "pc_liga": "normal"
+          }
+        },
+        {
+          "id": "liga_desliga",
+          "rotulo": "Liga e desliga sozinho",
+          "fatos": {
+            "pc_liga": "liga_desliga"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Não dá sinal nenhum",
+          "fatos": {
+            "pc_liga": "nao"
+          }
+        }
+      ],
+      "naoSei": "Encoste a mão perto da saída de ar atrás do gabinete, sem colocar o dedo nas grades. Se sair vento, está ligado.",
+      "fontes": [
+        "dell-exibicao"
+      ]
+    },
+    {
+      "id": "encaixe_cabo",
+      "tipo": "teste",
+      "titulo": "Reencaixar o cabo de vídeo",
+      "instrucao": "Desligue o monitor e o computador. Solte as duas pontas do cabo original desta tela, olhe os conectores e encaixe de novo até o fim. Ligue o monitor e depois o computador.",
+      "observar": "A imagem apareceu?",
+      "porque": "Cabo mal encaixado é comum depois de limpeza ou mudança de mesa, e o teste não custa nada.",
+      "entender": {
+        "conceito": "HDMI não tem trava, então pode ceder com o peso do cabo. DisplayPort costuma ter uma trava: aperte o botão do conector antes de puxar.",
+        "descarta": "Se não mudar, o encaixe não é o problema, mas o cabo ainda pode ser.",
+        "erroComum": "Reencaixar só a ponta do monitor."
+      },
+      "quando": "painel!=apagado,logo_preto & tipo_tela!=notebook & cruzado!=nada & cabo_testado!=sem_mudanca",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "A imagem voltou",
+          "fatos": {
+            "encaixe": "voltou",
+            "imagem": "voltou",
+            "correcao": "encaixe"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Nada mudou",
+          "fatos": {
+            "encaixe": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "O conector deve entrar até quase não aparecer metal. Se sentir resistência, confira o lado e não force.",
+      "foto": "Fotografe as duas pontas do cabo encaixadas: no monitor e no computador.",
+      "fontes": [
+        "dell-exibicao",
+        "ms-tela-branca"
+      ]
+    },
+    {
+      "id": "saida_video",
+      "tipo": "pergunta",
+      "titulo": "Em qual saída do computador o cabo está?",
+      "instrucao": "Atrás do gabinete, veja se o cabo sai perto das portas USB (placa-mãe) ou de um conjunto mais abaixo, na horizontal (placa de vídeo).",
+      "porque": "Vale também para a segunda tela. Com placa de vídeo instalada, a saída da placa-mãe pode ficar sem imagem. Alguns processadores nem têm vídeo próprio.",
+      "entender": {
+        "conceito": "A saída da placa-mãe depende do vídeo integrado ao processador. A Intel informa que os processadores de mesa com final “F”, como o i3-12100F, exigem placa de vídeo dedicada.",
+        "descarta": "Se o cabo já está na placa de vídeo, a saída errada deixa de ser suspeita.",
+        "erroComum": "Ligar o monitor na placa-mãe por ser a porta mais fácil de alcançar."
+      },
+      "quando": "painel!=apagado,logo_preto & tipo_tela!=notebook",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "mae",
+          "rotulo": "Perto das USB, e há outra mais abaixo",
+          "fatos": {
+            "saida_pc": "placa_mae_com_gpu"
+          }
+        },
+        {
+          "id": "gpu",
+          "rotulo": "No conjunto horizontal, mais abaixo",
+          "fatos": {
+            "saida_pc": "placa_video"
+          }
+        },
+        {
+          "id": "unica",
+          "rotulo": "Só existe um lugar",
+          "fatos": {
+            "saida_pc": "unica"
+          }
+        }
+      ],
+      "naoSei": "Mande uma foto ou compare: a placa de vídeo ocupa uma ou duas tampas horizontais, separadas das portas USB.",
+      "foto": "Mande uma foto da parte de trás do gabinete, mostrando onde entra o cabo do monitor e as portas ao redor. Pode esconder as etiquetas com números de série.",
+      "fontes": [
+        "intel-f",
+        "dell-exibicao"
+      ]
+    },
+    {
+      "id": "mover_cabo",
+      "tipo": "acao",
+      "titulo": "Passar o cabo para a placa de vídeo",
+      "instrucao": "Desligue o computador. Tire o cabo da placa-mãe e encaixe em uma saída da placa de vídeo com o mesmo formato. Ligue e confira a entrada no menu do monitor.",
+      "observar": "A imagem apareceu?",
+      "porque": "É a saída que recebe imagem quando há placa de vídeo dedicada.",
+      "entender": {
+        "conceito": "Os conectores variam por fabricante. A MSI RX 580 ARMOR SP 8G (2048 SP), por exemplo, tem três DisplayPort, uma HDMI e uma DVI. Outras marcas mudam essa combinação, então confira a sua.",
+        "descarta": "Se não mudar, a saída usada não era a única causa.",
+        "erroComum": "Forçar um conector diferente: DisplayPort e HDMI são parecidos, mas não encaixam um no outro."
+      },
+      "quando": "saida_pc=placa_mae_com_gpu",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "A imagem voltou",
+          "fatos": {
+            "mover_cabo": "voltou",
+            "imagem": "voltou",
+            "correcao": "saida"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua sem imagem",
+          "fatos": {
+            "mover_cabo": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se o formato não bater com nenhum conector da placa de vídeo, não force. Será preciso um cabo do tipo certo.",
+      "semFerramenta": "Sem cabo compatível, anote os conectores que a placa de vídeo tem e siga para o próximo teste.",
+      "foto": "Fotografe os conectores da placa de vídeo de perto.",
+      "fontes": [
+        "intel-f",
+        "msi-rx580"
+      ]
+    },
+    {
+      "id": "testar_cabo",
+      "tipo": "teste",
+      "titulo": "Testar outro cabo de vídeo",
+      "instrucao": "Troque só o cabo de vídeo por outro que você sabe que funciona. Use as mesmas entradas.",
+      "observar": "A imagem apareceu com o outro cabo?",
+      "porque": "Um cabo pode falhar por dentro sem nenhuma marca por fora.",
+      "entender": {
+        "conceito": "O melhor cabo de teste é um que está funcionando agora em outro aparelho, como o da TV.",
+        "descarta": "Se não mudar, o cabo deixa de ser suspeito.",
+        "erroComum": "Testar com um cabo guardado há anos, que também pode estar ruim."
+      },
+      "quando": "painel!=apagado,logo_preto & tipo_tela!=notebook & cruzado!=nada",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "A imagem voltou",
+          "fatos": {
+            "cabo_testado": "voltou",
+            "imagem": "voltou",
+            "correcao": "cabo"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Nada mudou",
+          "fatos": {
+            "cabo_testado": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se o outro cabo também pode estar ruim, teste ele primeiro na TV.",
+      "semFerramenta": "Sem outro cabo, vamos testar o monitor em outro aparelho usando este mesmo cabo. Isso também mostra se o cabo funciona.",
+      "fontes": [
+        "dell-exibicao",
+        "ms-tela-branca"
+      ]
+    },
+    {
+      "id": "monitor_outra_fonte",
+      "tipo": "teste",
+      "titulo": "Ligar o monitor em outro aparelho",
+      "instrucao": "Ligue este monitor em outro aparelho que você sabe que funciona, como notebook, videogame ou TV Box. Selecione no menu a entrada usada.",
+      "observar": "Apareceu imagem do outro aparelho?",
+      "porque": "Este teste divide o problema em dois: monitor de um lado, computador do outro.",
+      "entender": {
+        "conceito": "Se o monitor mostra imagem de outro aparelho, ele está bom. O problema está antes dele.",
+        "descarta": "Com imagem, descartamos o monitor. Sem imagem, restam o monitor, o cabo usado no teste e a entrada escolhida.",
+        "erroComum": "Condenar o monitor sem testar em outro aparelho."
+      },
+      "quando": "painel!=apagado,logo_preto & tipo_tela!=notebook & outra_tela!=funciona | painel!=apagado,logo_preto & tipo_tela!=notebook & p.cruzar_cabo=sem_ferramenta,nao_sei",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "funciona",
+          "rotulo": "Sim, apareceu imagem",
+          "fatos": {
+            "monitor_outra_fonte": "funciona"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Não apareceu nada",
+          "fatos": {
+            "monitor_outra_fonte": "nao_funciona"
+          }
+        }
+      ],
+      "naoSei": "Confira se o outro aparelho está ligado e se funciona em alguma outra tela.",
+      "semFerramenta": "Sem outro aparelho, desconecte o cabo de vídeo e ligue só o monitor. Se ele mostrar “Sem sinal” ou “Sem cabo”, ao menos acende e mostra mensagens. Siga para o próximo teste.",
+      "fontes": [
+        "dell-nao-liga",
+        "dell-exibicao"
+      ]
+    },
+    {
+      "id": "outra_saida",
+      "tipo": "teste",
+      "titulo": "Usar outra saída da mesma placa",
+      "instrucao": "Desligue o computador e mude o cabo para outra saída da mesma placa, se houver. Ligue e selecione a entrada certa no monitor.",
+      "observar": "A imagem apareceu?",
+      "porque": "Um conector pode falhar sozinho enquanto o restante da placa funciona.",
+      "entender": {
+        "conceito": "As saídas são independentes. Se uma funciona, a placa de vídeo está viva.",
+        "descarta": "Uma saída funcionando afasta a ideia de placa de vídeo morta.",
+        "erroComum": "Comprar outra placa por causa de um único conector."
+      },
+      "quando": "painel!=apagado,logo_preto & tipo_tela!=notebook & cruzado!=nada & monitor_outra_fonte!=nao_funciona & saida_pc!=unica",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "A imagem voltou",
+          "fatos": {
+            "outra_saida": "voltou",
+            "imagem": "voltou",
+            "correcao": "outra_saida"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Nada mudou",
+          "fatos": {
+            "outra_saida": "sem_mudanca"
+          }
+        },
+        {
+          "id": "nao_ha",
+          "rotulo": "Não há outra saída",
+          "fatos": {
+            "outra_saida": "nao_ha"
+          }
+        }
+      ],
+      "naoSei": "Procure conectores vagos no mesmo conjunto onde o cabo está.",
+      "semFerramenta": "Sem cabo do outro tipo, siga para o próximo teste.",
+      "foto": "Fotografe o conjunto de saídas de vídeo do computador.",
+      "fontes": [
+        "dell-exibicao"
+      ]
+    },
+    {
+      "id": "descarga",
+      "tipo": "teste",
+      "titulo": "Desligar por completo e religar",
+      "instrucao": "Aperte o botão do computador uma vez e espere um minuto. Só se não desligar, segure o botão até apagar. Tire o cabo da tomada, espere um minuto e ligue de novo.",
+      "observar": "A imagem apareceu na inicialização?",
+      "porque": "Limpa um estado travado que às vezes impede o vídeo de iniciar.",
+      "entender": {
+        "conceito": "Suspensão e desligamento rápido mantêm partes do computador alimentadas. Tirar da tomada força um início do zero.",
+        "descarta": "Se não mudar, um travamento temporário fica menos provável.",
+        "erroComum": "Apenas reiniciar e achar que é a mesma coisa."
+      },
+      "quando": "monitor_outra_fonte!=nao_funciona & outra_tela!=funciona & painel!=apagado,logo_preto & tipo_tela!=notebook",
+      "risco": "baixo",
+      "alerta": "Trabalho não salvo será perdido. Se havia uma atualização em andamento, espere terminar antes de desligar.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "A imagem voltou",
+          "fatos": {
+            "descarga": "voltou",
+            "imagem": "voltou",
+            "correcao": "descarga"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Nada mudou",
+          "fatos": {
+            "descarga": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Espere até dois minutos depois de ligar antes de responder.",
+      "fontes": [
+        "dell-boot"
+      ]
+    },
+    {
+      "id": "luz_placa",
+      "tipo": "pergunta",
+      "titulo": "Luzes ou bipes da placa-mãe",
+      "instrucao": "Com o computador ligado, olhe pela lateral ou pelas grades: alguma luz pequena fica acesa perto de CPU, DRAM, VGA ou BOOT?",
+      "porque": "Muitas placas acendem a luz da etapa em que travaram. É um diagnóstico pronto, sem ferramenta.",
+      "entender": {
+        "conceito": "Na inicialização, a placa confere processador, memória, vídeo e disco, nessa ordem geral. A luz fica parada onde houve falha.",
+        "descarta": "Nenhuma luz de erro diminui a suspeita de memória e processador, mas não elimina.",
+        "erroComum": "Ler o código sem conferir o manual da placa, já que o significado muda por modelo."
+      },
+      "quando": "monitor_outra_fonte!=nao_funciona & outra_tela!=funciona & painel!=apagado,logo_preto & tipo_tela!=notebook & pc_liga!=nao,liga_desliga",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "memoria",
+          "rotulo": "DRAM ou MEM",
+          "fatos": {
+            "luz_placa": "memoria"
+          }
+        },
+        {
+          "id": "video",
+          "rotulo": "VGA",
+          "fatos": {
+            "luz_placa": "video"
+          }
+        },
+        {
+          "id": "cpu",
+          "rotulo": "CPU",
+          "fatos": {
+            "luz_placa": "cpu"
+          }
+        },
+        {
+          "id": "boot",
+          "rotulo": "BOOT",
+          "fatos": {
+            "luz_placa": "boot"
+          }
+        },
+        {
+          "id": "nenhuma",
+          "rotulo": "Nenhuma ou não tem",
+          "fatos": {
+            "luz_placa": "nenhuma"
+          }
+        }
+      ],
+      "naoSei": "Nem toda placa tem essas luzes. Se não encontrar, responda “Nenhuma ou não tem”.",
+      "foto": "Fotografe a placa-mãe pela lateral, com o computador ligado e sem encostar em nada.",
+      "fontes": [
+        "msi-sem-imagem",
+        "intel-sem-video"
+      ]
+    },
+    {
+      "id": "mudou_peca",
+      "tipo": "pergunta",
+      "titulo": "Algo mudou antes da falha?",
+      "instrucao": "Alguém abriu o computador, limpou, transportou ou trocou alguma peça pouco antes de a tela parar?",
+      "porque": "A última mudança costuma ser a primeira suspeita.",
+      "entender": {
+        "conceito": "Transporte e limpeza podem soltar memória e placa de vídeo sem estragar nada.",
+        "descarta": "Se nada mudou, encaixe solto fica menos provável.",
+        "erroComum": "Não perguntar, e o dono só contar no fim."
+      },
+      "quando": "monitor_outra_fonte!=nao_funciona & outra_tela!=funciona & painel!=apagado,logo_preto & tipo_tela!=notebook & pc_liga=normal",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "sim",
+          "rotulo": "Sim, mexeram nele",
+          "fatos": {
+            "mudou_peca": "sim"
+          }
+        },
+        {
+          "id": "nao",
+          "rotulo": "Não, parou sozinho",
+          "fatos": {
+            "mudou_peca": "nao"
+          }
+        }
+      ],
+      "naoSei": "Pergunte ao dono: “Você levou o computador para algum lugar ou limpou por dentro?”",
+      "fontes": []
+    },
+    {
+      "id": "reencaixar_memoria",
+      "tipo": "teste",
+      "titulo": "Reencaixar a memória RAM",
+      "instrucao": "Desligue, tire o cabo da tomada e segure o botão de ligar por alguns segundos. Abra a lateral e toque no metal do gabinete. Solte as travas, tire a memória pelas bordas e encaixe de novo até travar.",
+      "observar": "Coloque o cabo de volta, ligue e espere dois minutos. Apareceu imagem?",
+      "porque": "Memória mal encaixada pode deixar o computador ligado e sem imagem. O teste não exige comprar nada.",
+      "entender": {
+        "conceito": "O processador precisa de memória para montar a primeira imagem. Sem ela, as ventoinhas giram e a tela fica sem sinal.",
+        "descarta": "Se não mudar, a memória não está descartada: um pente pode ter defeito. O próximo teste seria um pente por vez.",
+        "erroComum": "Encaixar com o computador na tomada ou forçar o pente invertido."
+      },
+      "quando": "monitor_outra_fonte!=nao_funciona & outra_tela!=funciona & painel!=apagado,logo_preto & tipo_tela!=notebook & pc_liga=normal & luz_placa=memoria | monitor_outra_fonte!=nao_funciona & outra_tela!=funciona & painel!=apagado,logo_preto & tipo_tela!=notebook & pc_liga=normal & mudou_peca=sim & luz_placa!=memoria,cpu,video",
+      "risco": "medio",
+      "alerta": "Só com o cabo fora da tomada. Não toque nos contatos dourados nem abra a fonte. Se o computador estiver na garantia, confira se abrir é permitido.",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "A imagem voltou",
+          "fatos": {
+            "memoria_reencaixe": "voltou",
+            "imagem": "voltou",
+            "correcao": "memoria"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Nada mudou",
+          "fatos": {
+            "memoria_reencaixe": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "Se não tiver segurança para abrir, pare aqui. O resumo já mostra ao técnico o que foi testado.",
+      "semFerramenta": "Se não der para abrir a lateral, pule este teste. Ele fica anotado como pendência.",
+      "foto": "Fotografe a memória encaixada, de cima, com as travas aparecendo.",
+      "fontes": [
+        "msi-sem-imagem",
+        "intel-sem-video"
+      ]
+    },
+    {
+      "id": "atalho_video",
+      "tipo": "teste",
+      "titulo": "Reiniciar o vídeo pelo teclado",
+      "instrucao": "Com a tela preta, aperte ao mesmo tempo Windows + Ctrl + Shift + B e espere cinco segundos.",
+      "observar": "Você ouviu um bipe, a tela piscou ou a imagem voltou?",
+      "porque": "O atalho reinicia o driver de vídeo sem desligar o computador.",
+      "entender": {
+        "conceito": "O driver é o programa que conversa com a placa de vídeo. Se ele trava, a tela apaga mesmo com o Windows funcionando.",
+        "descarta": "Se a imagem voltar, o driver travado é o principal suspeito. Isso não garante que a placa esteja perfeita.",
+        "erroComum": "Desligar no botão toda vez, sem descobrir a causa."
+      },
+      "quando": "painel=logo_preto & tipo_tela!=notebook | tipo_tela=notebook & p.olhar_bateria=normal & note_externa=nada",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "voltou",
+          "rotulo": "A imagem voltou",
+          "fatos": {
+            "atalho_video": "voltou",
+            "imagem": "voltou",
+            "correcao": "driver_reset"
+          }
+        },
+        {
+          "id": "sem_mudanca",
+          "rotulo": "Continua preta",
+          "fatos": {
+            "atalho_video": "sem_mudanca"
+          }
+        }
+      ],
+      "naoSei": "O atalho só funciona em Windows. Em outro sistema, siga para o próximo teste.",
+      "fontes": [
+        "ms-tela-branca"
+      ]
+    },
+    {
+      "id": "olhar_bateria",
+      "tipo": "pergunta",
+      "titulo": "Olhar a carcaça antes de ligar",
+      "instrucao": "Sem ligar nada, coloque o notebook fechado em uma mesa. Ele balança, a base está abaulada, a tampa não fecha direito ou o touchpad está levantado?",
+      "porque": "Esses sinais podem indicar bateria estufada. Nesse caso, carregar ou testar é perigoso.",
+      "entender": {
+        "conceito": "Uma bateria com defeito pode formar gás e inchar, empurrando a carcaça e o touchpad.",
+        "descarta": "Sem nada levantado, o teste com o carregador fica mais seguro, mas pare se sentir cheiro ou calor forte.",
+        "erroComum": "Apertar a parte levantada para “encaixar de volta”."
+      },
+      "quando": "tipo_tela=notebook",
+      "risco": "baixo",
+      "alerta": "Não aperte, não fure e não tente retirar uma bateria estufada.",
+      "respostas": [
+        {
+          "id": "normal",
+          "rotulo": "Está tudo reto",
+          "fatos": {}
+        },
+        {
+          "id": "estufada",
+          "rotulo": "Há algo levantado ou abaulado",
+          "fatos": {
+            "bateria": "estufada"
+          }
+        }
+      ],
+      "naoSei": "Olhe o notebook de lado, na altura dos olhos. Se ainda tiver dúvida, não ligue o carregador e peça ajuda.",
+      "foto": "Fotografe o notebook fechado, de lado, na altura da mesa.",
+      "fontes": [
+        "dell-notebook"
+      ]
+    },
+    {
+      "id": "note_sinais",
+      "tipo": "pergunta",
+      "titulo": "O notebook dá sinal de vida?",
+      "instrucao": "Ligue o carregador original e aperte o botão. Acende alguma luz, a ventoinha gira ou sai algum som?",
+      "porque": "Separa notebook sem energia de notebook ligado com a tela apagada.",
+      "entender": {
+        "conceito": "No notebook, tela e computador estão no mesmo corpo. Por isso começamos pela energia.",
+        "descarta": "Com luz ou som, falta de energia deixa de ser a principal suspeita.",
+        "erroComum": "Testar só na bateria, que pode estar descarregada."
+      },
+      "quando": "tipo_tela=notebook & p.olhar_bateria=normal",
+      "risco": "baixo",
+      "alerta": "Se a carcaça estiver abaulada ou o touchpad levantado, a bateria pode estar estufada. Não carregue e toque em “Perigo”.",
+      "respostas": [
+        {
+          "id": "ligado",
+          "rotulo": "Sim, há luz ou som",
+          "fatos": {
+            "note_sinais": "ligado"
+          }
+        },
+        {
+          "id": "nada",
+          "rotulo": "Nenhum sinal",
+          "fatos": {
+            "note_sinais": "nada"
+          }
+        }
+      ],
+      "naoSei": "Aperte Caps Lock algumas vezes. Se a luz da tecla acende e apaga, o notebook está ligado.",
+      "fontes": [
+        "ms-tela-branca"
+      ]
+    },
+    {
+      "id": "note_externa",
+      "tipo": "teste",
+      "titulo": "Ligar o notebook em uma TV ou monitor",
+      "instrucao": "Ligue o notebook em uma TV ou monitor por HDMI. Aperte Windows + P, depois P e Enter.",
+      "observar": "A imagem apareceu na tela externa?",
+      "porque": "Mostra se o notebook gera imagem e só a tela dele falhou.",
+      "entender": {
+        "conceito": "A tela interna usa um cabo próprio que passa pela dobradiça. A saída HDMI segue outro caminho.",
+        "descarta": "Com imagem externa, processador, memória e vídeo estão funcionando.",
+        "erroComum": "Trocar a tela sem fazer este teste."
+      },
+      "quando": "tipo_tela=notebook & note_sinais!=nada & p.olhar_bateria=normal",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "funciona",
+          "rotulo": "Apareceu na externa",
+          "fatos": {
+            "note_externa": "funciona"
+          }
+        },
+        {
+          "id": "nada",
+          "rotulo": "Nada na externa",
+          "fatos": {
+            "note_externa": "nada"
+          }
+        }
+      ],
+      "naoSei": "Confira se a TV está na entrada HDMI onde você ligou o cabo.",
+      "semFerramenta": "Sem tela externa, tente aumentar o brilho no teclado e veja se há imagem fraca com a lanterna do celular encostada na tela.",
+      "fontes": [
+        "dell-note-tela"
+      ]
+    },
+    {
+      "id": "verificacao_final",
+      "tipo": "verificacao",
+      "titulo": "Confirmar que resolveu",
+      "instrucao": "Use o computador por dez minutos e reinicie uma vez. A imagem continuou nas duas situações?",
+      "porque": "Uma falha intermitente pode voltar logo depois. Só encerre depois de conferir.",
+      "entender": {
+        "conceito": "“Voltou” e “está resolvido” são coisas diferentes. A verificação separa coincidência de correção.",
+        "descarta": "Funcionar após reiniciar reduz a chance de falha intermitente.",
+        "erroComum": "Devolver o computador assim que a imagem aparece."
+      },
+      "quando": "imagem=voltou",
+      "risco": "baixo",
+      "respostas": [
+        {
+          "id": "ok",
+          "rotulo": "Sim, continuou",
+          "fatos": {
+            "verificacao_final": "ok"
+          }
+        },
+        {
+          "id": "falhou",
+          "rotulo": "Não, falhou de novo",
+          "fatos": {
+            "verificacao_final": "falhou"
+          }
+        }
+      ],
+      "naoSei": "Se não dá para esperar agora, deixe o atendimento aberto e volte depois.",
+      "fontes": []
+    }
+  ],
+  "desfechos": [
+    {
+      "id": "bateria_suspeita",
+      "quando": "bateria=estufada | p.olhar_bateria=nao_sei",
+      "situacao": "encaminhar",
+      "titulo": "Pare: a bateria precisa ser avaliada antes",
+      "texto": "Se o carregador estiver ligado, tire-o da tomada, só se for seguro alcançar. Não carregue nem faça outros testes. Deixe o notebook desligado, longe de calor e de material que pega fogo, e leve a uma assistência qualificada.",
+      "paraDono": "A bateria pode estar estufada. Por segurança, o notebook não deve ser usado nem carregado até um técnico avaliar.",
+      "pendencias": [
+        "Levar à assistência. Não enviar pelo correio nem jogar no lixo comum."
+      ]
+    },
+    {
+      "id": "entrada_corrigida",
+      "quando": "verificacao_final=ok & correcao=entrada",
+      "situacao": "confirmada",
+      "causa": "entrada",
+      "titulo": "Resolvido: a entrada do monitor estava errada",
+      "texto": "O monitor estava em {entrada_monitor} e o cabo em {entrada_cabo}. Selecionar {entrada_cabo} trouxe a imagem de volta.",
+      "paraDono": "Seu monitor estava “olhando” para a entrada errada. Selecionei a certa no menu. Nenhuma peça precisou ser trocada."
+    },
+    {
+      "id": "cabo_corrigido",
+      "quando": "verificacao_final=ok & correcao=cabo & encaixe=sem_mudanca",
+      "situacao": "confirmada",
+      "causa": "cabo",
+      "titulo": "Resolvido: cabo de vídeo com defeito",
+      "texto": "Reencaixar não resolveu, e a imagem voltou ao trocar só o cabo.",
+      "paraDono": "O cabo que leva a imagem ao monitor estava com defeito. Com outro cabo, tudo voltou a funcionar.",
+      "pendencias": [
+        "Descartar ou marcar o cabo ruim."
+      ]
+    },
+    {
+      "id": "saida_corrigida",
+      "quando": "verificacao_final=ok & correcao=saida",
+      "situacao": "confirmada",
+      "causa": "saida",
+      "titulo": "Resolvido: o cabo estava na saída errada",
+      "texto": "O cabo estava na placa-mãe. Na placa de vídeo, a imagem voltou.",
+      "paraDono": "O cabo do monitor estava em uma porta que não envia imagem neste computador. Coloquei na porta certa."
+    },
+    {
+      "id": "memoria_corrigida",
+      "quando": "verificacao_final=ok & correcao=memoria",
+      "situacao": "provavel",
+      "causa": "computador",
+      "titulo": "Resolvido: provável mau contato na memória",
+      "texto": "A imagem voltou depois de reencaixar a memória. Isso aponta para mau contato, mas não prova que o pente está perfeito.",
+      "paraDono": "Uma peça chamada memória parecia mal encaixada. Reencaixei e o computador voltou a dar imagem.",
+      "pendencias": [
+        "Observar por alguns dias. Se repetir, testar um pente por vez."
+      ]
+    },
+    {
+      "id": "resolvido_outros",
+      "quando": "verificacao_final=ok",
+      "situacao": "resolvido_incerto",
+      "titulo": "Resolvido, com causa incerta",
+      "texto": "A imagem voltou depois de: {correcao}. Isso resolveu, mas não prova sozinho qual era o defeito.",
+      "paraDono": "O problema foi resolvido e o computador foi conferido. A causa exata não ficou provada, então me avise se voltar a acontecer.",
+      "pendencias": [
+        "Observar se a falha volta nos próximos dias."
+      ]
+    },
+    {
+      "id": "intermitente",
+      "quando": "verificacao_final=falhou",
+      "situacao": "encaminhar",
+      "titulo": "A falha é intermitente",
+      "texto": "A imagem voltou depois de: {correcao}, mas falhou de novo. Esse resultado aponta para mau contato ou peça falhando aos poucos.",
+      "paraDono": "O defeito vai e volta. O melhor é não confiar no computador para algo urgente até um teste mais completo.",
+      "pendencias": [
+        "Anotar quando falha: frio, quente ou ao mexer no cabo.",
+        "Repetir o teste com outro cabo e outra tela."
+      ]
+    },
+    {
+      "id": "sem_energia",
+      "quando": "pc_liga=nao,liga_desliga | note_sinais=nada",
+      "situacao": "continuar",
+      "titulo": "O problema está antes da imagem",
+      "texto": "O computador não está ligando direito, então a tela é só consequência. Continue no guia de PC sem energia.",
+      "paraDono": "A tela não é o problema. O computador não está conseguindo ligar.",
+      "seguirPara": "pc-sem-energia"
+    },
+    {
+      "id": "monitor_sem_energia",
+      "quando": "cabo_forca=nada",
+      "situacao": "provavel",
+      "causa": "monitor",
+      "titulo": "Provável defeito de alimentação do monitor",
+      "texto": "O monitor não acende em tomada boa nem com outro cabo de força. Resta a parte interna ou a fonte externa dele, que só a assistência deve abrir.",
+      "paraDono": "O monitor não está recebendo ou aproveitando a energia. Como abrir é perigoso, o próximo passo é uma assistência técnica.",
+      "pendencias": [
+        "Conferir garantia do monitor.",
+        "Se houver fonte externa, testar outra do mesmo modelo antes de pagar um orçamento."
+      ]
+    },
+    {
+      "id": "falta_cabo_forca",
+      "quando": "tomada=nada & p.cabo_forca_monitor=sem_ferramenta,nao_sei",
+      "situacao": "encaminhar",
+      "titulo": "Falta testar o cabo de força",
+      "texto": "O monitor não acende em tomada boa, mas o cabo de força ainda não foi testado. Não dá para culpar o monitor antes disso.",
+      "paraDono": "O monitor não acende. Falta testar outro cabo de força antes de falar em conserto ou troca.",
+      "pendencias": [
+        "Conseguir emprestado um cabo de força igual e repetir o teste.",
+        "Não abrir o monitor."
+      ]
+    },
+    {
+      "id": "monitor_defeito",
+      "quando": "cruzado=nada | monitor_outra_fonte=nao_funciona & cabo_testado=sem_mudanca",
+      "situacao": "provavel",
+      "causa": "monitor",
+      "titulo": "Provável defeito no monitor",
+      "texto": "O monitor não mostrou imagem nem com outra origem. Isso só vale se a entrada do menu era a certa e a origem funciona em outra tela. Ainda não compre outro monitor.",
+      "paraDono": "Os testes apontam para o monitor, não para o computador. Falta repetir um teste antes de decidir conserto ou troca.",
+      "pendencias": [
+        "Repetir o teste em outra entrada do monitor, conferindo o menu.",
+        "Testar o monitor em outro computador, com um cabo que funciona.",
+        "Só depois disso, conferir garantia e pedir orçamento."
+      ]
+    },
+    {
+      "id": "monitor_ou_cabo",
+      "quando": "monitor_outra_fonte=nao_funciona & cabo_testado!=sem_mudanca & p.testar_cabo?",
+      "situacao": "encaminhar",
+      "titulo": "Falta separar o monitor do cabo",
+      "texto": "O monitor não mostrou imagem em outro aparelho, mas nenhum outro cabo foi testado. A falha pode estar em qualquer um dos dois.",
+      "paraDono": "O problema parece estar no monitor ou no cabo dele. Falta testar com outro cabo antes de gastar.",
+      "pendencias": [
+        "Conseguir um cabo que funciona e repetir o teste.",
+        "Conferir a entrada escolhida no menu do monitor."
+      ]
+    },
+    {
+      "id": "caminho_da_tela",
+      "quando": "cruzado=acendeu & cabo_testado=sem_mudanca & outra_saida=sem_mudanca,nao_ha | outra_tela=funciona & monitor_outra_fonte=funciona & cabo_testado=sem_mudanca & outra_saida=sem_mudanca,nao_ha",
+      "situacao": "encaminhar",
+      "titulo": "O monitor funciona; falta achar a falha no caminho",
+      "texto": "Esta tela mostrou imagem com outro cabo e outra saída, ou em outro aparelho, e um segundo cabo não resolveu aqui. Restam a saída de vídeo original e a configuração de telas do Windows.",
+      "paraDono": "As duas telas funcionam. O defeito parece estar em uma porta do computador ou na configuração, e não no monitor.",
+      "pendencias": [
+        "Usar a porta que funciona enquanto isso.",
+        "Em Configurações, Sistema, Tela, usar “Detectar” antes de avaliar a placa."
+      ]
+    },
+    {
+      "id": "painel_note",
+      "quando": "note_externa=funciona",
+      "situacao": "provavel",
+      "causa": "painel_note",
+      "titulo": "Provável falha na tela do notebook",
+      "texto": "O notebook gera imagem em outra tela. A suspeita fica na tela, no cabo da dobradiça ou no brilho. O reparo exige desmontagem.",
+      "paraDono": "O notebook funciona, mas a tela dele não acende. Dá para usar em uma TV até o conserto.",
+      "pendencias": [
+        "Aproveitar a tela externa para copiar os arquivos importantes.",
+        "Pedir orçamento informando o modelo exato do notebook."
+      ]
+    },
+    {
+      "id": "windows_video",
+      "quando": "painel=logo_preto & atalho_video? & projecao? | painel=logo_preto & p.atalho_video? & p.projecao?",
+      "situacao": "continuar",
+      "titulo": "A imagem some quando o sistema carrega",
+      "texto": "O logo aparece, então há imagem na inicialização. Se os atalhos foram testados sem efeito, a suspeita principal passa para driver ou Windows. Se não deu para testar, isso ainda é só uma suspeita. Continue no guia de drivers.",
+      "paraDono": "A imagem aparece no começo e some quando o Windows carrega. O próximo teste é nos programas, sem trocar peça.",
+      "seguirPara": "problemas-de-driver",
+      "pendencias": [
+        "Se der, repetir com outro cabo de vídeo antes de culpar a placa."
+      ]
+    },
+    {
+      "id": "placa_video_suspeita",
+      "quando": "luz_placa=video & descarga?",
+      "situacao": "encaminhar",
+      "titulo": "A placa-mãe acusa falha de vídeo",
+      "texto": "A luz VGA indica que o vídeo não iniciou. Isso pode ser encaixe, cabo de energia da placa ou a própria placa. Ainda não há prova para comprar outra.",
+      "paraDono": "O computador avisa que não conseguiu iniciar o vídeo. Falta testar a placa em outro computador antes de decidir qualquer compra.",
+      "pendencias": [
+        "Com o computador fora da tomada, conferir o encaixe e o cabo de energia da placa de vídeo.",
+        "Testar a placa de vídeo em outro computador antes de comprar.",
+        "Consultar no manual da placa-mãe o significado da luz."
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "id": "dell-nao-liga",
+      "titulo": "Como consertar o monitor Dell quando ele não liga",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/pt-br/000132245/como-consertar-o-monitor-dell-quando-ele-n%C3%A3o-liga",
+      "aplicaA": "Monitores Dell; o raciocínio vale para outras marcas, mas cores de luz e botões mudam",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-exibicao",
+      "titulo": "Correção de problemas de exibição em monitores Dell",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/pt-br/000132110/corre%C3%A7%C3%A3o-de-problemas-de-exibi%C3%A7%C3%A3o-em-monitores-dell",
+      "aplicaA": "Monitores Dell; nomes de menu mudam em outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "ms-tela-branca",
+      "titulo": "Solução de problemas de telas em branco no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/hardware/display-graphics/troubleshooting-blank-screens-in-windows",
+      "aplicaA": "Windows",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "intel-f",
+      "titulo": "Does My Computer with Intel Core Processor Number Ending with \"F\" Need a Discrete Graphics Card?",
+      "responsavel": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000058487/processors.html",
+      "aplicaA": "Processadores Intel Core de mesa com final F, como o i3-12100F",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "intel-sem-video",
+      "titulo": "How to Fix Issues With No Boot or No Display for Self-Build Systems With Intel Processors",
+      "responsavel": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/support/articles/000021605/processors.html",
+      "aplicaA": "Computadores de mesa montados com processador Intel",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "msi-rx580",
+      "titulo": "Radeon RX 580 ARMOR SP 8G: especificações",
+      "responsavel": "MSI",
+      "url": "https://www.msi.com/Graphics-Card/Radeon-RX-580-ARMOR-SP-8G/Specification",
+      "aplicaA": "Só a MSI RX 580 ARMOR SP 8G (2048 SP). Outras RX 580 2048 SP podem ter saídas diferentes",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "msi-sem-imagem",
+      "titulo": "[Motherboard] What to do if there is no power after booting up or no display on the monitor",
+      "responsavel": "MSI",
+      "url": "https://www.msi.com/support/technical_details/MB_Boot_No_Display",
+      "aplicaA": "Placas-mãe MSI com EZ Debug LED; em outras marcas, confira o manual",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-boot",
+      "titulo": "Computer Cannot Boot into Windows",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-boot",
+      "aplicaA": "Computadores Dell; o desligamento completo vale para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-note-tela",
+      "titulo": "How to Fix a Black Screen or Display Issues on a Dell Laptop",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000134946/how-to-troubleshoot-display-or-video-issues-on-dell-laptop-lcd-panel",
+      "aplicaA": "Notebooks Dell; o teste com tela externa vale para outras marcas",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-notebook",
+      "titulo": "How to Troubleshoot Power Issues on a Dell Laptop",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000124389/how-to-troubleshoot-power-issues-on-a-dell-laptop",
+      "aplicaA": "Notebooks Dell; os sinais de bateria estufada valem para outras marcas",
+      "consultadoEm": "2026-12-26"
+    }
+  ],
+  "revisao": {
+    "situacao": "aprovado",
+    "revisor": "Dois agentes de revisão (IA), sem revisão humana",
+    "em": "2026-12-26",
+    "observacoes": "Bateria suspeita sempre encerra antes de carregar. Relatos negados corrigidos. Ressalvas: não há opção HDMI 3; alguns caminhos com vários “não sei” terminam sem conclusão; defeito do monitor fica só provável. Nenhum teste foi feito em equipamento real."
+  }
+}

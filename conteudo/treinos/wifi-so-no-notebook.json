@@ -1,0 +1,180 @@
+{
+  "id": "wifi-so-no-notebook",
+  "titulo": "Todo mundo navega, menos ela",
+  "nivel": "facil",
+  "assunto": "Rede",
+  "guiaId": "wifi-sem-internet",
+  "equipamento": "Notebook com Windows 11 e roteador da operadora. Há celulares e uma TV na mesma casa.",
+  "relato": "Desde ontem meu notebook não entra na internet. Preciso dele para a aula das sete. Já reiniciei o notebook duas vezes. Será que a operadora caiu?",
+  "inicio": "separar",
+  "etapas": [
+    {
+      "id": "separar",
+      "situacao": "São seis da tarde. O notebook está na sala, a poucos passos do roteador.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Ligar para a operadora e abrir um chamado",
+          "consequencia": "Depois de vinte e cinco minutos na espera, a operadora diz que a conexão da casa está normal.",
+          "avaliacao": "desperdicio",
+          "comentario": "A operadora só entra na história se a casa inteira estiver sem internet. Dava para descobrir isso com um celular, em um minuto."
+        },
+        {
+          "id": "b",
+          "rotulo": "Abrir um site no celular, só pelo Wi-Fi",
+          "consequencia": "O site abre no celular. A TV também funciona.",
+          "avaliacao": "otima",
+          "comentario": "A comparação divide o problema ao meio: internet, modem e roteador atendem outros aparelhos. A falha fica entre o notebook e o Wi-Fi. Desligar os dados móveis evita que o celular engane você.",
+          "vaiPara": "icone"
+        },
+        {
+          "id": "c",
+          "rotulo": "Reiniciar o modem e o roteador e esperar as luzes",
+          "consequencia": "A casa toda fica sem rede por três minutos. O resto volta, o notebook não.",
+          "avaliacao": "util",
+          "comentario": "É um teste seguro e às vezes resolve. Mas ele derruba todo mundo e, sem comparar antes, você não sabia se havia motivo para mexer no roteador.",
+          "vaiPara": "icone"
+        },
+        {
+          "id": "d",
+          "rotulo": "Comprar um roteador mais forte",
+          "consequencia": "A loja já fechou. O notebook continua a poucos passos do roteador atual.",
+          "avaliacao": "desperdicio",
+          "comentario": "Não há sinal de alcance ruim nem de roteador com defeito. Compra sem teste costuma trazer o mesmo problema em uma caixa nova."
+        }
+      ]
+    },
+    {
+      "id": "icone",
+      "situacao": "Os outros aparelhos usam a mesma rede normalmente. Só o notebook falha.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Perguntar se o notebook caiu no chão recentemente",
+          "consequencia": "Não caiu. Você riscou uma ideia pouco provável.",
+          "avaliacao": "util",
+          "comentario": "Pancada pode afetar a antena, mas aí o Windows costuma mostrar outros sinais. Olhar a tela do aparelho responde mais rápido."
+        },
+        {
+          "id": "b",
+          "rotulo": "Reinstalar o Windows",
+          "consequencia": "Você calcula o tempo e percebe que a aula das sete já teria acabado.",
+          "avaliacao": "desperdicio",
+          "comentario": "Reinstalar é a opção mais demorada e arriscada. Não faz sentido antes de ler a mensagem que o próprio Windows mostra."
+        },
+        {
+          "id": "c",
+          "rotulo": "Tentar conectar e ler a mensagem",
+          "consequencia": "A rede da casa aparece com sinal forte. Ao clicar em Conectar, surge “Não é possível conectar a esta rede”.",
+          "avaliacao": "otima",
+          "comentario": "A mensagem descarta várias coisas. O Wi-Fi está ligado, o adaptador enxerga redes e o sinal chega. A falha acontece na hora de entrar.",
+          "vaiPara": "mudou"
+        }
+      ]
+    },
+    {
+      "id": "mudou",
+      "situacao": "O notebook enxerga a rede com sinal forte, mas não consegue entrar. No celular, tudo certo.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Perguntar se algo mudou no Wi-Fi da casa ontem",
+          "consequencia": "Ela pergunta ao irmão. Ele responde: “Troquei a senha ontem e já coloquei nos celulares e na TV”.",
+          "avaliacao": "otima",
+          "comentario": "“O que mudou?” é uma das perguntas mais fortes do suporte. A resposta explica o dia em que começou e por que só um aparelho falha.",
+          "vaiPara": "entrar"
+        },
+        {
+          "id": "b",
+          "rotulo": "Trocar o adaptador de Wi-Fi do notebook",
+          "consequencia": "Você pesquisa preços e nota que o adaptador está listando as redes sem problema.",
+          "avaliacao": "desperdicio",
+          "comentario": "Um adaptador que encontra a rede com sinal forte está, no mínimo, funcionando em parte. Falta evidência para condenar a peça."
+        },
+        {
+          "id": "c",
+          "rotulo": "Ligar o notebook ao roteador com um cabo de rede",
+          "consequencia": "Com o cabo, os sites abrem. Ela já pode assistir à aula, mas o Wi-Fi continua sem entrar.",
+          "avaliacao": "util",
+          "comentario": "Foi um bom teste: o Windows navega, então a falha está só na conexão sem fio. E ainda serve de plano B para a aula. Falta entender por que o Wi-Fi não entra."
+        },
+        {
+          "id": "d",
+          "rotulo": "Desligar a senha do roteador para testar",
+          "consequencia": "A rede da casa fica aberta para os vizinhos. O irmão reclama e religa a senha.",
+          "avaliacao": "perigosa",
+          "comentario": "Rede sem senha expõe todos os aparelhos da casa. E a configuração é do dono do roteador, não sua. Existe um teste que não mexe na segurança de ninguém."
+        }
+      ]
+    },
+    {
+      "id": "entrar",
+      "situacao": "A senha do Wi-Fi mudou ontem. O notebook ainda guarda a antiga e tenta usá-la sozinho.",
+      "opcoes": [
+        {
+          "id": "a",
+          "rotulo": "Reiniciar o notebook mais uma vez",
+          "consequencia": "Ele liga, tenta a senha guardada e falha de novo.",
+          "avaliacao": "desperdicio",
+          "comentario": "Ela já tinha reiniciado duas vezes, e estava no relato. Repetir sem mudar nada só repete o resultado."
+        },
+        {
+          "id": "b",
+          "rotulo": "Esquecer essa rede e digitar a senha nova",
+          "consequencia": "Ela digita a senha, o notebook conecta e dois sites abrem. Depois de reiniciar, ele conecta sozinho.",
+          "avaliacao": "otima",
+          "comentario": "Esquecer a rede apaga a senha antiga guardada. Quem digita é a dona, sem contar a você. O reinício confirma que a senha nova ficou salva.",
+          "vaiPara": "fim"
+        },
+        {
+          "id": "c",
+          "rotulo": "Restaurar as configurações de rede do Windows inteiras",
+          "consequencia": "Funciona depois de digitar a senha, mas ela também perde as redes salvas da faculdade e do trabalho.",
+          "avaliacao": "desperdicio",
+          "comentario": "Resolveu com um efeito maior do que o necessário. Prefira a ação menor, que mexe só na rede com problema.",
+          "vaiPara": "fim"
+        }
+      ]
+    }
+  ],
+  "causa": "A senha do Wi-Fi foi trocada no roteador, e o notebook continuava tentando a senha antiga que tinha guardada. Os outros aparelhos já tinham recebido a senha nova.",
+  "licao": "Quando só um aparelho falha, compare, leia a mensagem na tela e pergunte o que mudou. O roteador e a operadora só viram suspeitos quando todos falham.",
+  "revisao": {
+    "pergunta": "Em um escritório, nenhum computador e nenhum celular abre sites pelo Wi-Fi, mas todos aparecem conectados à rede. Por onde começar?",
+    "opcoes": [
+      {
+        "texto": "Esquecer a rede em cada aparelho.",
+        "correta": false,
+        "correcao": "Eles já entraram na rede, então a senha está certa. Repetir isso em todos dá muito trabalho e não toca na parte comum."
+      },
+      {
+        "texto": "Trocar o adaptador de Wi-Fi do primeiro computador.",
+        "correta": false,
+        "correcao": "Uma peça de um computador não derruba os outros aparelhos."
+      },
+      {
+        "texto": "Olhar o que todos têm em comum: roteador, modem e operadora.",
+        "correta": true,
+        "correcao": "Se todos falham do mesmo jeito, a causa mais provável está na parte compartilhada do caminho."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "id": "ms-wifi",
+      "titulo": "Corrigir problemas de conexão Wi-Fi no Windows",
+      "responsavel": "Microsoft",
+      "url": "https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+      "aplicaA": "Windows 10 e 11",
+      "consultadoEm": "2026-12-26"
+    },
+    {
+      "id": "dell-wifi",
+      "titulo": "Troubleshoot Wi-Fi Not Working Issues and Connect to Your Wi-Fi Network",
+      "responsavel": "Dell",
+      "url": "https://www.dell.com/support/kbdoc/en-eg/000132488/windows-10-wireless-networking-usage-and-troubleshooting-guide-for-the-home",
+      "aplicaA": "Computadores Dell com Windows",
+      "consultadoEm": "2026-12-26"
+    }
+  ]
+}
