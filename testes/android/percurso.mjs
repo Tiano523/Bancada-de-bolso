@@ -27,7 +27,9 @@ await abrir();
 await etapa('Abre direto na conversa', async () => { await p.waitForSelector('.abertura h2'); ok('Abre direto na conversa', (await p.innerText('.abertura h2')).includes('O que aconteceu'), await p.innerText('.abertura h2')); await espera(1500); foto('01-abertura'); });
 await etapa('Conexão HTTPS e conta', async () => {
   await p.click('[aria-label=Menu]'); await p.click('text=Conta e servidor');
-  await p.fill('input[inputmode=url]', 'https://10.0.2.2:8443'); await p.click('text=Testar conexão'); await p.waitForSelector('text=Conexão funcionando');
+  await p.fill('input[inputmode=url]', 'https://10.0.2.2:8443'); 
+  // A rede do emulador pode demorar a subir depois da partida. Tenta de novo, como a pessoa faria.
+  for (let i = 0; ; i++) { await p.click('text=Testar conexão'); try { await p.waitForSelector('text=Conexão funcionando', { timeout: 15000 }); break; } catch (e) { if (i === 7) throw e; } }
   await p.click('text=Criar conta'); await p.fill('[name=login]', 'pessoa-teste'); await p.fill('[name=senha]', 'senha-de-teste-1'); await p.fill('[name=convite]', 'convite-de-teste');
   await p.click('form:has([name=login]) .principal'); await p.waitForSelector('text=Conectado como');
   ok('Conexão HTTPS e conta', true, await p.innerText('.pagina > p')); foto('02-conta');
