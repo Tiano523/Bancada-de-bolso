@@ -92,15 +92,23 @@ export const GUARDAS: Record<string, { rotulo: string; muda: Partial<Guardas> }>
   'guarda:alvo_incerto': { rotulo: 'Não tenho certeza', muda: { alvo: false } },
 };
 
+const SEM_COPIA = /\b(nao (tem|tenho|temos|ha|existe|fiz|foi feit[ao]) (nenhuma? |a |o )?(copia|backup)|(estao|esta|tudo|fotos|arquivos) sem (copia|backup))\b/;
+
 /** Primeiro passo de todo turno: registra o que a pessoa disse, antes de qualquer interpretação. */
 export function receber(ficha: Ficha, e: Envio): Ficha {
   const f = structuredClone(ficha);
   if (!f.objetivo && e.texto.trim()) f.objetivo = e.texto.trim().slice(0, 300);
   const perigo = e.opcao === SEM_PERIGO ? null : perigoNoTexto(e.texto);
   if (perigo) { f.perigo = perigo; f.estado = 'emergencia'; }
+  // Dizer que falta cópia só aumenta a proteção, então vale em texto. O contrário exige o botão.
+  if (SEM_COPIA.test(normalizar(e.texto)) && !e.texto.includes('?')) f.guardas = { ...f.guardas, dados: 'sem_copia' };
   if (e.opcao && GUARDAS[e.opcao]) f.guardas = { ...f.guardas, ...GUARDAS[e.opcao]!.muda };
   const t = e.tentativaId ? f.tentativas.find((x) => x.id === e.tentativaId) : null;
-  if (t && e.resultado) registrar(f, t, e.resultado, e.texto);
+  if (t && e.resultado) {
+    registrar(f, t, e.resultado, e.texto);
+    // “Funcionou” em uma ação sugere problema resolvido. Em uma verificação, diz só que o teste foi feito.
+    if (e.resultado === 'funcionou' && t.tipo === 'acao') f.estado = 'confirmando';
+  }
   else if (t?.tipo === 'pergunta' && t.estado === 'proposta' && e.texto.trim()) { t.estado = 'feita'; t.nota = e.texto.trim().slice(0, 400); }
   if (e.opcao === SEM_PERIGO) { f.perigo = null; f.estado = 'aberto'; }
   if (['resolvido', 'resolvido_causa_incerta', 'encaminhado'].includes(f.estado)) f.estado = 'aberto';
@@ -112,7 +120,6 @@ function registrar(f: Ficha, t: Tentativa, r: Resultado | 'em_andamento', nota: 
   else if (r === 'em_andamento') t.estado = 'em_andamento';
   else { t.estado = 'feita'; t.resultado = r; }
   t.nota = nota.slice(0, 400);
-  if (r === 'funcionou' && t.tipo !== 'pergunta') f.estado = 'confirmando';
 }
 
 /** Aplica o turno aprovado pelas regras. Devolve a ficha nova e o que deixou de valer. */
@@ -148,10 +155,10 @@ export function aplicarTurno(ficha: Ficha, t: Turno, mensagemId: string): { fich
   if (t.tela.tipo !== 'sem_imagem' && t.tela.qualidade !== 'insuficiente') f.tela = { tipo: t.tela.tipo, descricao: t.tela.descricao, mensagemId };
   for (const [k, v] of Object.entries(t.equipamento) as [keyof Turno['equipamento'], string | null][]) if (v) f.equipamento[k] = v;
   f.paralelos = [...new Set([...f.paralelos, ...t.paralelos])].slice(-6);
-  // Um passo novo substitui o que ainda estava só proposto. Ele não vira “feito”.
+  // Uma ação nova substitui a que estava só proposta, sem virar “feita”. Uma pergunta no meio do caminho não cancela a ação em aberto.
   const p = t.passo;
   if (p.tipo !== 'nenhum') {
-    for (const x of f.tentativas) if (x.estado === 'proposta' && x.chave !== p.chave) { x.estado = 'cancelada'; x.nota ||= 'Substituído por outro passo antes de ser feito'; }
+    for (const x of f.tentativas) if (x.estado === 'proposta' && x.chave !== p.chave && (p.tipo !== 'pergunta' || x.tipo === 'pergunta')) { x.estado = 'cancelada'; x.nota ||= 'Substituído por outro passo antes de ser feito'; }
     const aberta = f.tentativas.find((x) => (x.estado === 'proposta' || x.estado === 'em_andamento') && x.chave === p.chave);
     if (aberta) Object.assign(aberta, { titulo: p.titulo, efeito: p.efeito });
     else f.tentativas.push({ id: `${mensagemId}:t:${p.chave}`, ordem: f.tentativas.length + 1, chave: p.chave, titulo: p.titulo, tipo: p.tipo, efeito: p.efeito, estado: 'proposta', resultado: null, nota: '', baseadaEm: [...new Set(t.hipoteses.flatMap((h) => h.baseada_em))] });

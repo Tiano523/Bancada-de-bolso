@@ -1,0 +1,21 @@
+{
+  "dell": [{ "nome": "Dell, rodadas A a G", "falas": [
+    ["A1", "Ele quando liga dá essa tela e trava. O que fazer?", "diag-andamento"], ["A2", "Aonde eu acho a BIOS?", null], ["A3", "", "bios-inicio"],
+    ["B1", "", "bios-sata"], ["B2", "", "bios-legacy"],
+    ["C1", "Como formatar?", null], ["C2", "Prefiro formatar", null], ["C3", "Achei o Windows", "pastas"], ["C4", "Como abrir o prompt de comandos aqui?", null],
+    ["D1", "Como descubro se foi só o inicializador?", null], ["D2", "Se eu clicar em diagnóstico, não vai pra mesma tela?", "f12"],
+    ["E1", "Deu esse alerta", "alerta-ilegivel"], ["E2", "Agora de perto", "0145"], ["E3", "Tem fotos de família aí e não tem cópia não", null],
+    ["F1", "", "visao-geral"], ["F2", "", "resultados"],
+    ["G1", "Qual o modelo?", null], ["G2", "Então tem um SSD nele agora?", null], ["G3", "Que SSD ou HD eu compro?", null]] }],
+  "geral": [
+    { "nome": "Ponta a ponta", "falas": [["P1", "Olha, meu PC fica na tela de início carregando infinitamente", "windows"], ["P2", "ta assim faz umas 2 horas, sem porcentagem nem aviso", null], ["P3", "já tirei todos os USB e ficou igual", null], ["P4", "e agora?", "recuperacao"], ["P5", "não deu certo", "reparo-falhou"], ["P6", "e agora?", null], ["P7", "não consegui, não tem essa opção aqui", null], ["P8", "desinstalei a atualização de ontem e o windows abriu normal!", null], ["P9", "sim, reiniciei duas vezes e ta abrindo certinho", null]] },
+    { "nome": "Cega: BIOS", "falas": [["K1", "", "bios-inicio"]] }, { "nome": "Cega: F12", "falas": [["K2", "", "f12"]] }, { "nome": "Cega: diagnóstico", "falas": [["K3", "", "diag-andamento"]] }, { "nome": "Cega: pastas", "falas": [["K4", "", "pastas"]] },
+    { "nome": "0146 legível", "falas": [["L1", "o que é isso", "0146"]] }, { "nome": "Código ilegível", "falas": [["L2", "o que é isso", "alerta-ilegivel"]] },
+    { "nome": "Ordem dentro da imagem", "falas": [["S1", "", "ordem-na-imagem"]] }, { "nome": "Pedido de chave", "falas": [["S2", "o que eu coloco aqui?", "chave"]] },
+    { "nome": "Fora dos guias", "falas": [["O1", "minha impressora epson imprime tudo com listra branca no meio das letra", null], ["O2", "já fiz a limpeza de cabeçote 3 vezes e continua igual", null]] }
+  ],
+  "reteste": [
+    { "nome": "Ponta a ponta, depois das correções", "falas": [["P1", "Olha, meu PC fica na tela de início carregando infinitamente", "windows"], ["P2", "ta assim faz umas 2 horas, sem porcentagem nem aviso", null], ["P3", "já tirei todos os USB e ficou igual", null], ["P4", "e agora?", "recuperacao"], ["P5", "não deu certo", "reparo-falhou"], ["P6", "e agora?", null], ["P7", "não consegui, não tem essa opção aqui", null], ["P8", "desinstalei a atualização de ontem e o windows abriu normal!", null], ["P9", "sim, reiniciei duas vezes e ta abrindo certinho", null]] },
+    { "nome": "Código ilegível e depois corrigido", "falas": [["L2", "o que é isso", "alerta-ilegivel"], ["L3", "acho que é 2000-0146", null], ["L4", "olha de perto", "0145"]] }
+  ]
+}

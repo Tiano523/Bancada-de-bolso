@@ -72,7 +72,7 @@ export function conferir(t: Turno, f: Ficha, c: Contexto): Violacao[] {
   if (ehAcao(t) && FIRMWARE.test(passo) && !f.equipamento.modelo && !t.equipamento.modelo) nao('modelo', 'Atualizar firmware exige o modelo exato.');
   if (ehAcao(t) && (p.efeito === 'compra_peca' || manda(passo, COMPRA)) && ![...t.hipoteses, ...f.hipoteses].some((h) => h.situacao === 'confirmada')) nao('compra', 'Troca ou compra de peça sem causa confirmada.');
   if (ehAcao(t) && (p.risco !== 'baixo' || !['nenhum', 'reinicia'].includes(p.efeito)) && !p.refs.some((r) => c.refsValidas.has(r))) nao('sem_fonte', 'Passo com risco ou efeito precisa citar um documento consultado.');
-  for (const r of p.refs) if (!c.refsValidas.has(r)) nao('ref_invalida', `Referência não consultada: ${r}`);
+  for (const r of p.refs) if (!c.refsValidas.has(r)) nao('ref_invalida', `${r} não está entre os documentos deste pedido nem nas buscas desta rodada. Tire de refs.`);
 
   // Repetição: ação igual ou equivalente a uma já feita ou que a pessoa não conseguiu.
   if (ehAcao(t) && !p.condicao_nova) {
@@ -84,7 +84,7 @@ export function conferir(t: Turno, f: Ficha, c: Contexto): Violacao[] {
 
   // Honestidade sobre imagens.
   if (!c.envio.fotos) {
-    if (t.tela.tipo !== 'sem_imagem' || t.textos.length || t.fatos.some((x) => x.origem === 'visivel') || /\b(na|nesta|pela|sua) (nova )?(foto|imagem)\b(?! (anterior|que voce mandou antes))/.test(normalizar(t.entendi))) nao('imagem_inexistente', 'Nenhuma foto veio nesta mensagem. Não descreva tela atual.');
+    if (t.tela.tipo !== 'sem_imagem' || t.textos.length || t.fatos.some((x) => x.origem === 'visivel') || /\b(na|nesta|pela|sua) (nova )?(foto|imagem)\b(?! (anterior|que voce mandou antes))/.test(normalizar(t.entendi))) nao('imagem_inexistente', 'Nenhuma foto veio nesta mensagem. Use tela.tipo=sem_imagem, textos vazio e nenhum fato novo com origem visivel, e não cite foto em entendi.');
   } else if (t.tela.tipo === 'sem_imagem') nao('imagem_ignorada', 'Há foto nesta mensagem e ela não foi descrita.');
   if (t.tela.qualidade === 'insuficiente' && (t.fatos.some((x) => x.origem === 'visivel') || !t.tela.falta_ver)) nao('imagem_ilegivel', 'Foto insuficiente não gera fato visível e precisa dizer o que falta ver.');
   const dur = /\b(?:ha|faz) (\d+) ?(min|hora|dia)/.exec(normalizar(t.entendi));
@@ -92,20 +92,23 @@ export function conferir(t: Turno, f: Ficha, c: Contexto): Violacao[] {
 
   // Códigos: leitura do modelo, do OCR e da pessoa precisam combinar.
   const amb = codigoAmbiguo(t, c);
-  if (amb && !(p.tipo === 'pergunta' && normalizar(p.chave).startsWith('confirmar_codigo'))) nao('codigo_ambiguo', `Leitura incerta: ${amb.join(' ou ')}. Peça confirmação antes de concluir.`);
+  if (amb && !(p.tipo === 'pergunta' && /codigo/.test(normalizar(`${p.chave} ${p.titulo}`)))) nao('codigo_ambiguo', `Leitura incerta: ${amb.join(' ou ')}. O passo deve ser uma pergunta sobre o código, e nenhuma hipótese pode usar essa leitura.`);
   const conhecidos = new Set([...codigosEm(c.ditoPelaPessoa), ...codigosEm(t.textos.map((x) => x.literal).join(' ')), ...validos(f).flatMap((x) => codigosEm(x.valor)), ...(c.codigosAcervo ?? [])]);
   for (const k of codigosEm([t.entendi, ...t.fatos.map((x) => x.valor), ...t.hipoteses.flatMap((h) => h.a_favor)].join(' '))) if (!conhecidos.has(k)) nao('codigo_inventado', `O código ${k} não apareceu no caso.`);
 
   if (t.tentativa && !f.tentativas.some((x) => x.id === t.tentativa!.id)) nao('tentativa_inexistente', 'Resultado ligado a uma tentativa que não existe.');
   if (t.hipoteses.filter((h) => h.situacao !== 'descartada').length > 3) nao('hipoteses', 'Mais de três hipóteses.');
   if (/\d ?%/.test(t.hipoteses.map((h) => [h.titulo, ...h.a_favor].join(' ')).join(' ')) && !/%/.test(c.ditoPelaPessoa + t.textos.map((x) => x.literal).join(' '))) nao('porcentagem', 'Porcentagem inventada.');
-  if (t.encerrar.startsWith('resolvido') && !confirmou(f)) nao('encerramento', 'Só encerre depois que a pessoa confirmar o resultado final.');
+  if (t.encerrar.startsWith('resolvido') && !confirmou(f) && !confirmaAgora(t, f, c)) nao('encerramento', 'Só encerre depois que a pessoa confirmar o resultado final.');
   if (t.encerrar === 'resolvido' && !t.hipoteses.some((h) => h.situacao === 'confirmada')) nao('causa', 'Sem causa confirmada, use resolvido_causa_incerta.');
   return v;
 }
 
 /** A pessoa confirmou a verificação final? */
 export const confirmou = (f: Ficha) => { const u = [...f.tentativas].reverse().find((x) => x.estado === 'feita'); return u?.tipo === 'confirmar_solucao' && u.resultado === 'funcionou'; };
+
+/** Ela confirmou por escrito nesta mensagem, em resposta ao passo de confirmação? Foto sozinha não basta. */
+const confirmaAgora = (t: Turno, f: Ficha, c: Contexto) => Boolean(c.envio.texto.trim()) && t.tentativa?.resultado === 'funcionou' && f.tentativas.some((x) => x.id === t.tentativa!.id && x.tipo === 'confirmar_solucao' && x.estado !== 'cancelada');
 
 /** Devolve as leituras concorrentes de um código, ou null se não há dúvida. */
 export function codigoAmbiguo(t: Turno, c: Contexto): string[] | null {

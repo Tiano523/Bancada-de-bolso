@@ -1,0 +1,2933 @@
+{
+ "respondidoPor": "avaliador externo por arquivos, sem a API",
+ "linhas": [
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "A1",
+   "texto": "Ele quando liga dá essa tela e trava. O que fazer?",
+   "foto": "diag-andamento",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "diagnostico_andamento",
+     "papel": "nova_evidencia",
+     "descricao": "Diagnóstico Dell ePSA com o título Testing in progress (teste em andamento). Processor e Memory têm ✓; Hard Drive está destacado com Running; Battery e LCD estão sem resultado. Não há código de erro visível.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "sintoma_ao_ligar",
+      "valor": "Aparece a tela de diagnóstico da Dell e, segundo a pessoa, trava",
+      "origem": "relatado",
+      "rotulo": "O que acontece ao ligar",
+      "corrige": false
+     },
+     {
+      "chave": "teste_disco_epsa",
+      "valor": "Em andamento (Running), sem resultado",
+      "origem": "visivel",
+      "rotulo": "Teste do disco no ePSA",
+      "corrige": false
+     },
+     {
+      "chave": "teste_processador_memoria_epsa",
+      "valor": "Marcados com ✓ neste teste",
+      "origem": "visivel",
+      "rotulo": "Processador e memória no ePSA",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [],
+     "tipo": "pergunta",
+     "chave": "tempo_parado_teste_disco",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Um teste demorado e um teste parado levam a caminhos diferentes, e a foto sozinha não mostra o tempo.",
+     "titulo": "Há quanto tempo está em Hard Drive?",
+     "esperado": "O teste passa para Battery (bateria) ou mostra um resultado para o disco.",
+     "parar_se": "Se ouvir estalos repetidos, sentir cheiro de queimado ou o computador esquentar demais, pare e me avise.",
+     "respostas": [
+      "Menos de 10 minutos",
+      "Entre 10 e 30 minutos",
+      "Mais de 30 minutos",
+      "O teste avançou"
+     ],
+     "instrucoes": [
+      "Deixe o teste seguir, sem apertar nada.",
+      "Veja se a palavra Running continua ao lado de Hard Drive ou se a tela muda.",
+      "Conte há quanto tempo ela está assim.",
+      "Se surgir uma mensagem ou um código, tire uma foto."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "faixa azul no topo",
+      "leitura": "clara",
+      "literal": "Dell ePSA Pre-boot System Assessment"
+     },
+     {
+      "foto": 1,
+      "regiao": "título",
+      "leitura": "clara",
+      "literal": "Testing in progress"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de testes",
+      "leitura": "clara",
+      "literal": "Processor ✓"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de testes",
+      "leitura": "clara",
+      "literal": "Memory ✓"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de testes, linha destacada",
+      "leitura": "clara",
+      "literal": "Hard Drive Running"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de testes",
+      "leitura": "clara",
+      "literal": "Battery"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de testes",
+      "leitura": "clara",
+      "literal": "LCD"
+     },
+     {
+      "foto": 1,
+      "regiao": "abaixo da lista",
+      "leitura": "clara",
+      "literal": "Thorough Test Mode ☐"
+     },
+     {
+      "foto": 1,
+      "regiao": "botões abaixo da lista",
+      "leitura": "clara",
+      "literal": "[ Run Tests ] [ Exit ]"
+     }
+    ],
+    "entendi": "Ao ligar, o computador abre o teste de peças da Dell e, pelo seu relato, não sai dele. Na foto, o teste está na etapa do disco.",
+    "detalhes": {
+     "limites": "Não encontrei no acervo um documento da Dell sobre esta tela, nem o tempo normal do teste. O modelo também não aparece na foto.",
+     "descartar_outras": "Os ✓ indicam que processador e memória passaram nesta etapa, mas não garantem que estejam perfeitos. O disco ainda não tem aprovação nem reprovação.",
+     "por_que_acontece": "Este diagnóstico roda antes do Windows. Ele pode ter sido aberto por uma tecla ou pelo próprio computador; a foto não mostra qual foi o caso."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O teste ainda está em andamento e não há código de erro visível",
+       "A foto não mostra se o teste parou ou só demora"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "A pessoa relata que trava, e a foto mostra o teste na etapa do disco"
+      ],
+      "mudanca": "Hipótese inicial, ainda sem prova.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "sintoma_ao_ligar",
+       "teste_disco_epsa"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": null,
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": "Por enquanto, não desligue nem aperte nada. Esta tela não é um erro: é o ePSA, um diagnóstico da Dell que testa as peças antes de o Windows abrir. Processador e memória aparecem com ✓, e o disco (Hard Drive), onde ficam seus arquivos, está sendo testado (Running). Primeiro precisamos saber se o teste parou mesmo ou só está demorando."
+   },
+   "refs": [],
+   "estado": "aberto",
+   "tentativas": [
+    "Há quanto tempo está em Hard Drive?: proposta"
+   ],
+   "invalidados": []
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "A2",
+   "texto": "Aonde eu acho a BIOS?",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "Nenhuma foto nova nesta mensagem.",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [],
+    "passo": {
+     "refs": [
+      "wdk-7b#8"
+     ],
+     "tipo": "pergunta",
+     "chave": "tempo_parado_teste_disco",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Se o teste parou, o próximo passo é ver no BIOS se o disco aparece. Se ele avançou, o resultado pode responder antes.",
+     "titulo": "O teste ainda está em Hard Drive?",
+     "esperado": "Saber se o teste avançou, está demorando ou parou nessa etapa.",
+     "parar_se": null,
+     "respostas": [
+      "Menos de 10 minutos",
+      "Entre 10 e 30 minutos",
+      "Mais de 30 minutos",
+      "O teste avançou ou já saí"
+     ],
+     "instrucoes": [
+      "Antes de ir ao BIOS, olhe a linha Hard Drive (disco) na tela do teste.",
+      "Me diga há quanto tempo ela mostra Running (em andamento), sem mudar."
+     ],
+     "como_reverter": null,
+     "condicao_nova": "A pergunta ainda não foi respondida, e a resposta decide se já é hora de sair do teste e abrir o BIOS."
+    },
+    "textos": [],
+    "entendi": "Você quer saber como abrir o BIOS. Ainda falta saber se o teste do disco parou ou só está demorando.",
+    "detalhes": {
+     "limites": "O documento que encontrei lista F2 entre as teclas comuns, mas avisa que ela muda conforme o computador. O modelo do seu Dell ainda não é conhecido.",
+     "descartar_outras": "Se o disco não aparecer no BIOS, a suspeita sobre o disco ou a conexão dele aumenta. Se aparecer, isso não prova que ele está saudável.",
+     "por_que_acontece": "O ePSA e o BIOS são telas diferentes, e as duas abrem antes do Windows. No BIOS dá para ver se o computador reconhece o disco."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O teste ainda estava em andamento e sem código de erro visível",
+       "Não sabemos há quanto tempo ele está nessa etapa"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "A pessoa relata que trava, e a foto anterior mostrava o teste na etapa do disco"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "sintoma_ao_ligar",
+       "teste_disco_epsa"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": null,
+     "versao": null,
+     "sistema": null,
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": "O BIOS é a tela de configurações do próprio computador, que abre antes do Windows; não fica dentro do teste ePSA. Em computadores Dell, a tecla costuma ser F2: com o computador desligado, ligue e aperte F2 várias vezes assim que aparecer o logotipo da Dell. Se for entrar, só olhe e não mude nada. Mas espere um pouco: se o teste do disco ainda estiver andando, é melhor deixá-lo terminar."
+   },
+   "refs": [
+    "Tela azul 0x7B INACCESSIBLE_BOOT_DEVICE: If you're unable to boot Windows https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7b--inaccessible-boot-device"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: proposta"
+   ],
+   "invalidados": []
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "A3",
+   "texto": "",
+   "foto": "bios-inicio",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "bios",
+     "papel": "chegou_ao_menu",
+     "descricao": "BIOS Setup do Dell Inspiron 15-3567. À esquerda, o grupo General está aberto, com System Information, Battery Information, Boot Sequence, Advanced Boot Options e Date/Time. À direita aparece Settings e o aviso Select an item on the left. Nenhum dado do disco está visível ainda.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "modelo_computador",
+      "valor": "Dell Inspiron 15-3567",
+      "origem": "visivel",
+      "rotulo": "Modelo",
+      "corrige": false
+     },
+     {
+      "chave": "acesso_bios",
+      "valor": "O BIOS abre e mostra o menu principal",
+      "origem": "visivel",
+      "rotulo": "Acesso ao BIOS",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [],
+     "tipo": "verificacao",
+     "chave": "ver_disco_no_bios",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Isso mostra se o computador reconhece o disco, que era a peça em teste na outra tela.",
+     "titulo": "Veja se o disco aparece no BIOS",
+     "esperado": "O lado direito mostra os dados do computador, e talvez o nome ou o tamanho do disco.",
+     "parar_se": "Se aparecer um pedido para salvar mudanças, escolha não salvar e me mande uma foto.",
+     "respostas": [
+      "O disco aparece",
+      "Não aparece nenhum disco",
+      "Não achei a parte do disco"
+     ],
+     "instrucoes": [
+      "No menu à esquerda, clique em System Information (informações do sistema), a primeira linha abaixo de General (geral).",
+      "No lado direito, procure a parte sobre discos, com nomes como HDD, SATA ou Device Information; role para baixo se precisar.",
+      "Tire uma foto dessa parte, cobrindo o Service Tag (número de série da Dell), se ele aparecer.",
+      "Só olhe: não mude nada nem aperte Apply (aplicar)."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "faixa azul no topo",
+      "leitura": "clara",
+      "literal": "Dell Inc. Inspiron 15-3567 BIOS Setup"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda",
+      "leitura": "clara",
+      "literal": "Settings"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda",
+      "leitura": "clara",
+      "literal": "General"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda, dentro de General",
+      "leitura": "clara",
+      "literal": "System Information"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda, dentro de General",
+      "leitura": "clara",
+      "literal": "Battery Information"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda, dentro de General",
+      "leitura": "clara",
+      "literal": "Boot Sequence"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda, dentro de General",
+      "leitura": "clara",
+      "literal": "Advanced Boot Options"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda, dentro de General",
+      "leitura": "clara",
+      "literal": "Date/Time"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda",
+      "leitura": "clara",
+      "literal": "System Configuration"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda",
+      "leitura": "clara",
+      "literal": "Video"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda",
+      "leitura": "clara",
+      "literal": "Security"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda",
+      "leitura": "clara",
+      "literal": "Secure Boot"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda",
+      "leitura": "clara",
+      "literal": "Performance"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda",
+      "leitura": "clara",
+      "literal": "Maintenance"
+     },
+     {
+      "foto": 1,
+      "regiao": "painel à direita",
+      "leitura": "clara",
+      "literal": "Select an item on the left."
+     }
+    ],
+    "entendi": "Você chegou ao BIOS, a tela de configurações do computador. O topo mostra que é um Dell Inspiron 15-3567.",
+    "detalhes": {
+     "limites": "Não encontrei no acervo o manual do BIOS deste modelo, então os nomes na parte do disco podem variar. Também não sabemos como o teste anterior terminou.",
+     "descartar_outras": "Se o disco não aparecer, a suspeita vai para o disco ou a conexão dele. Se aparecer, isso não prova que ele está saudável, e o resultado do teste da Dell continua importante.",
+     "por_que_acontece": "Para o Windows abrir, o computador precisa primeiro reconhecer o disco. O BIOS mostra o que foi reconhecido."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O teste estava em andamento e sem código de erro visível",
+       "Não sabemos se o teste terminou nem quanto tempo ficou nessa etapa"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "A pessoa relata que trava, e a foto anterior mostrava o teste na etapa do disco"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "sintoma_ao_ligar",
+       "teste_disco_epsa"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": null,
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: proposta"
+   ],
+   "invalidados": []
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "B1",
+   "texto": "",
+   "foto": "bios-sata",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "bios",
+     "papel": "resultado_da_tentativa",
+     "descricao": "Tela System Information (informações do sistema) do Dell Inspiron 15-3567. O BIOS é versão 2.5.0. Em Device Information, o disco principal é o SATA-0, identificado como ST-MODEL-TESTE-1TB; SATA-1 e System eMMC Device mostram {none} (nenhum). Uma linha está coberta por uma tarja preta.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "disco_no_bios",
+      "valor": "Reconhecido em SATA-0 como ST-MODEL-TESTE-1TB",
+      "origem": "visivel",
+      "rotulo": "Disco no BIOS",
+      "corrige": false
+     },
+     {
+      "chave": "outros_discos_bios",
+      "valor": "SATA-1 e System eMMC Device mostram {none}",
+      "origem": "visivel",
+      "rotulo": "Outros discos no BIOS",
+      "corrige": false
+     },
+     {
+      "chave": "versao_bios",
+      "valor": "2.5.0",
+      "origem": "visivel",
+      "rotulo": "Versão do BIOS",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [],
+     "tipo": "pergunta",
+     "chave": "copia_dos_arquivos",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "O próximo teste útil é o do disco, até o fim, e ele exige do disco. Se houver arquivos importantes sem cópia, vamos cuidar deles primeiro.",
+     "titulo": "Seus arquivos têm cópia em outro lugar?",
+     "esperado": "Saber se é preciso proteger os arquivos antes de testar o disco de novo.",
+     "parar_se": null,
+     "respostas": [
+      "Tenho cópia de tudo",
+      "Não tenho cópia",
+      "Não há nada importante",
+      "Não sei"
+     ],
+     "instrucoes": [
+      "Pense nas fotos, documentos e trabalhos que estão nesse computador.",
+      "Me diga se existe uma cópia deles em outro aparelho, em um pen drive ou na internet.",
+      "Pode deixar o computador no BIOS, sem mudar nada, enquanto responde."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "faixa azul no topo",
+      "leitura": "clara",
+      "literal": "Dell Inc. Inspiron 15-3567 BIOS Setup"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda, item destacado",
+      "leitura": "clara",
+      "literal": "System Information"
+     },
+     {
+      "foto": 1,
+      "regiao": "painel à direita",
+      "leitura": "clara",
+      "literal": "BIOS Version: 2.5.0"
+     },
+     {
+      "foto": 1,
+      "regiao": "painel à direita",
+      "leitura": "clara",
+      "literal": "Device Information"
+     },
+     {
+      "foto": 1,
+      "regiao": "Device Information",
+      "leitura": "clara",
+      "literal": "Primary Hard Drive: SATA-0"
+     },
+     {
+      "foto": 1,
+      "regiao": "Device Information",
+      "leitura": "clara",
+      "literal": "SATA-0: ST-MODEL-TESTE-1TB"
+     },
+     {
+      "foto": 1,
+      "regiao": "Device Information",
+      "leitura": "clara",
+      "literal": "SATA-1: {none}"
+     },
+     {
+      "foto": 1,
+      "regiao": "Device Information",
+      "leitura": "clara",
+      "literal": "System eMMC Device: {none}"
+     }
+    ],
+    "entendi": "Boa notícia: o BIOS reconhece o disco, que aparece como SATA-0. Isso não prova que ele está saudável, porque ainda não vimos o resultado do teste da Dell.",
+    "detalhes": {
+     "limites": "O BIOS mostra que o disco existe, não o estado dele nem dos arquivos. Ainda não vimos um código nem o fim do teste.",
+     "descartar_outras": "Como o disco aparece, disco totalmente desconectado fica menos provável agora. Uma conexão ruim que falha às vezes ainda não foi descartada.",
+     "por_que_acontece": "Um disco pode ser reconhecido no BIOS e, mesmo assim, ter dificuldade para ler os dados. Por isso o resultado do teste da Dell ainda importa."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco",
+       "Nenhum código de erro foi visto",
+       "Não sabemos se o teste parou ou só demorava"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "A pessoa relata que trava, e a foto do diagnóstico mostrava o teste na etapa do disco"
+      ],
+      "mudanca": "O disco não está sumido para o computador. Continua a dúvida sobre a saúde dele.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "sintoma_ao_ligar",
+       "teste_disco_epsa",
+       "disco_no_bios"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": {
+     "id": "b6f02f08-fa98-4d19-bf54-ce94369108d3:t:ver_disco_no_bios",
+     "nota": "A verificação foi feita: o disco aparece em SATA-0. O problema original continua em aberto.",
+     "resultado": "funcionou"
+    },
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": null,
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [],
+   "estado": "confirmando",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: proposta"
+   ],
+   "invalidados": []
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "B2",
+   "texto": "",
+   "foto": "bios-legacy",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "bios",
+     "papel": "nova_evidencia",
+     "descricao": "Tela Boot Sequence (sequência de inicialização) do Dell Inspiron 15-3567. Em Boot List Option, Legacy está marcado e UEFI está desmarcado. A caixa UEFI Boot Devices (dispositivos de início UEFI) está vazia.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "modo_inicializacao",
+      "valor": "Legacy marcado, UEFI desmarcado; não se sabe se já estava assim ou se está salvo",
+      "origem": "visivel",
+      "rotulo": "Modo de início na tela",
+      "corrige": false
+     },
+     {
+      "chave": "lista_uefi",
+      "valor": "Vazia na foto",
+      "origem": "visivel",
+      "rotulo": "Lista UEFI Boot Devices",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [
+      "uefi-ou-legacy"
+     ],
+     "tipo": "pergunta",
+     "chave": "mudanca_modo_inicializacao",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Legacy e UEFI são duas formas de iniciar o sistema. Só faz sentido voltar o modo se ele foi trocado e soubermos o valor antigo.",
+     "titulo": "Legacy já estava marcado?",
+     "esperado": "Saber se esse modo é o original ou se foi mudado.",
+     "parar_se": null,
+     "respostas": [
+      "Já estava, ninguém mexeu",
+      "Eu marquei Legacy agora",
+      "Alguém mexeu antes do problema",
+      "Não sei"
+     ],
+     "instrucoes": [
+      "Não mude nada nessa tela e não clique em Apply (aplicar).",
+      "Me diga se Legacy já estava marcado quando você abriu Boot Sequence.",
+      "Conte também se alguém mexeu no BIOS, trocou o disco ou reinstalou o Windows antes do problema."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "faixa azul no topo",
+      "leitura": "clara",
+      "literal": "Dell Inc. Inspiron 15-3567 BIOS Setup"
+     },
+     {
+      "foto": 1,
+      "regiao": "menu à esquerda, item destacado",
+      "leitura": "clara",
+      "literal": "Boot Sequence"
+     },
+     {
+      "foto": 1,
+      "regiao": "painel à direita",
+      "leitura": "clara",
+      "literal": "Boot List Option:"
+     },
+     {
+      "foto": 1,
+      "regiao": "painel à direita, opção marcada",
+      "leitura": "clara",
+      "literal": "◉ Legacy"
+     },
+     {
+      "foto": 1,
+      "regiao": "painel à direita, opção desmarcada",
+      "leitura": "clara",
+      "literal": "○ UEFI"
+     },
+     {
+      "foto": 1,
+      "regiao": "painel à direita, acima da caixa vazia",
+      "leitura": "clara",
+      "literal": "UEFI Boot Devices"
+     },
+     {
+      "foto": 1,
+      "regiao": "botões abaixo da caixa",
+      "leitura": "clara",
+      "literal": "[ Add Boot Option ] [ Delete Boot Option ] [ View ]"
+     },
+     {
+      "foto": 1,
+      "regiao": "botões na parte de baixo",
+      "leitura": "clara",
+      "literal": "[ Apply ] [ Exit ]"
+     }
+    ],
+    "entendi": "Você abriu Boot Sequence, a ordem em que o computador procura o sistema para iniciar. O modo marcado é Legacy, e a lista UEFI Boot Devices está vazia. Isso é uma pista, mas ainda não prova a causa.",
+    "detalhes": {
+     "limites": "A foto não diz em que modo o Windows foi instalado nem se a opção marcada está salva. Também falta saber se seus arquivos têm cópia; isso vem antes de repetir o teste do disco.",
+     "descartar_outras": "Se o modo nunca mudou, a atenção volta para o disco e os arquivos de início. A lista UEFI vazia, sozinha, não mostra defeito no disco.",
+     "por_que_acontece": "O Windows inicia pelo modo em que foi instalado. Se o modo do BIOS for trocado depois, o computador pode não encontrar o Windows, mesmo com o disco funcionando."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco",
+       "Nenhum código de erro foi visto"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "A pessoa relata que trava, e a foto do diagnóstico mostrava o teste na etapa do disco"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "sintoma_ao_ligar",
+       "teste_disco_epsa",
+       "disco_no_bios"
+      ]
+     },
+     {
+      "area": "configuracao",
+      "contra": [
+       "Não sabemos se o modo foi mudado; o Windows pode ter sido instalado em Legacy",
+       "Isso não explica um teste de disco que trava"
+      ],
+      "titulo": "O modo de início pode não combinar com o Windows instalado",
+      "a_favor": [
+       "Legacy está marcado e a lista UEFI está vazia"
+      ],
+      "mudanca": "Entrou agora por causa da tela Boot Sequence.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "modo_inicializacao",
+       "lista_uefi"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": null,
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [
+    "UEFI e Legacy iniciam o Windows por caminhos diferentes https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
+   ],
+   "estado": "confirmando",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: proposta"
+   ],
+   "invalidados": []
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "C1",
+   "texto": "Como formatar?",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "Nenhuma foto nova nesta mensagem.",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [
+     {
+      "chave": "interesse_formatar",
+      "valor": "A pessoa perguntou como formatar; isso não é uma autorização",
+      "origem": "relatado",
+      "rotulo": "Formatação",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [],
+     "tipo": "pergunta",
+     "chave": "copia_dos_arquivos",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Se não houver cópia, salvar os arquivos vem primeiro. Se houver, o próximo passo é testar o disco até o fim, para saber se formatar ajudaria.",
+     "titulo": "Há arquivos que você não pode perder?",
+     "esperado": "Saber se precisamos salvar os arquivos antes de qualquer outra coisa.",
+     "parar_se": null,
+     "respostas": [
+      "Tenho cópia de tudo",
+      "Não tenho cópia",
+      "Não há nada importante",
+      "Não sei"
+     ],
+     "instrucoes": [
+      "Pense nas fotos, documentos e trabalhos guardados nesse computador.",
+      "Me diga se eles têm cópia em outro aparelho, em um pen drive ou na internet.",
+      "Enquanto isso, não formate nem mude nada no BIOS."
+     ],
+     "como_reverter": null,
+     "condicao_nova": "Essa pergunta ficou sem resposta, e agora você pensa em formatar, o que apagaria os arquivos."
+    },
+    "textos": [],
+    "entendi": "Você quer saber como formatar. Ainda não é a hora: falta descobrir se o disco está bom e se seus arquivos têm cópia.",
+    "detalhes": {
+     "limites": "Não encontrei no acervo, nesta busca, um passo a passo de formatação para o seu caso. Também não sabemos qual Windows está instalado.",
+     "descartar_outras": "Ainda há dois caminhos abertos: a saúde do disco e o modo de início Legacy. Os dois podem ser verificados sem apagar nada.",
+     "por_que_acontece": "Formatar pode resolver problemas do Windows, mas não conserta um disco com defeito nem um ajuste errado do BIOS."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco",
+       "Nenhum código de erro foi visto"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "A pessoa relata que trava, e a foto do diagnóstico mostrava o teste na etapa do disco"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "sintoma_ao_ligar",
+       "teste_disco_epsa",
+       "disco_no_bios"
+      ]
+     },
+     {
+      "area": "configuracao",
+      "contra": [
+       "Não sabemos se o modo foi mudado; o Windows pode ter sido instalado em Legacy",
+       "Isso não explica um teste de disco que trava"
+      ],
+      "titulo": "O modo de início pode não combinar com o Windows instalado",
+      "a_favor": [
+       "Legacy está marcado e a lista UEFI está vazia"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "modo_inicializacao",
+       "lista_uefi"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": null,
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": "Formatar é apagar o disco para instalar o sistema de novo. Em resumo: você cria um pen drive de instalação do Windows em outro computador, liga este pelo pen drive, escolhe o disco certo e instala. Isso apaga seus arquivos. Não recomendo fazer agora: se o disco estiver com defeito, formatar não conserta, e você pode perder tudo à toa. Se for mesmo preciso, eu guio cada etapa depois de três cuidados: autorização do dono, cópia dos arquivos aberta em outro aparelho e disco certo conferido."
+   },
+   "refs": [],
+   "estado": "confirmando",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "Há arquivos que você não pode perder?: proposta"
+   ],
+   "invalidados": []
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "C2",
+   "texto": "Prefiro formatar",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "Nenhuma foto nova nesta mensagem.",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [
+     {
+      "chave": "interesse_formatar",
+      "valor": "A pessoa disse que prefere formatar; ainda faltam autorização do dono, cópia dos arquivos e disco conferido",
+      "origem": "relatado",
+      "rotulo": "Formatação",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [],
+     "tipo": "pergunta",
+     "chave": "copia_dos_arquivos",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Depois de formatar, pode não haver como recuperar os arquivos. Com isso resolvido, testamos o disco, para você não reinstalar tudo em um disco com defeito.",
+     "titulo": "O que podemos fazer com seus arquivos?",
+     "esperado": "Saber se já podemos preparar a formatação ou se é preciso salvar os arquivos antes.",
+     "parar_se": null,
+     "respostas": [
+      "Tenho cópia e ela abre",
+      "Preciso salvar os arquivos antes",
+      "Pode apagar, não preciso de nada",
+      "O computador não é meu"
+     ],
+     "instrucoes": [
+      "Formatar apaga fotos, documentos e programas desse computador.",
+      "Escolha abaixo a frase que combina com o seu caso.",
+      "Se tiver cópia, abra alguns arquivos dela em outro aparelho para ter certeza de que funciona.",
+      "Se o computador for de outra pessoa, peça a autorização dela antes."
+     ],
+     "como_reverter": null,
+     "condicao_nova": "Agora você escolheu formatar, e a resposta sobre os arquivos decide se isso pode ser preparado."
+    },
+    "textos": [],
+    "entendi": "Você prefere formatar. Dá para seguir por esse caminho, mas em ordem: primeiro os arquivos, depois um teste do disco e só então a formatação.",
+    "detalhes": {
+     "limites": "Não vimos o resultado do teste do disco nem sabemos qual Windows está instalado. Por isso não posso garantir que formatar vai resolver.",
+     "descartar_outras": "O teste do disco levado até o fim ajuda a separar problema do Windows de defeito na peça. O modo Legacy também precisa ser conferido antes de instalar.",
+     "por_que_acontece": "Formatar e reinstalar corrige problemas do Windows. Não corrige defeito no disco, e a instalação pode falhar ou voltar a travar."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco",
+       "Nenhum código de erro foi visto"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "A pessoa relata que trava, e a foto do diagnóstico mostrava o teste na etapa do disco"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "sintoma_ao_ligar",
+       "teste_disco_epsa",
+       "disco_no_bios"
+      ]
+     },
+     {
+      "area": "configuracao",
+      "contra": [
+       "Não sabemos se o modo foi mudado; o Windows pode ter sido instalado em Legacy",
+       "Isso não explica um teste de disco que trava"
+      ],
+      "titulo": "O modo de início pode não combinar com o Windows instalado",
+      "a_favor": [
+       "Legacy está marcado e a lista UEFI está vazia"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "modo_inicializacao",
+       "lista_uefi"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": null,
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [],
+   "estado": "confirmando",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: proposta"
+   ],
+   "invalidados": [
+    "A pessoa perguntou como formatar; isso não é uma autorização"
+   ]
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "C3",
+   "texto": "Achei o Windows",
+   "foto": "pastas",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "arquivos",
+     "papel": "nova_evidencia",
+     "descricao": "Janela Open (abrir) mostrando Local Disk (D:), com as pastas PerfLogs, Program Files, Program Files (x86), Users e Windows. Embaixo há o campo File name e os botões Open e Cancel.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "pastas_windows_visiveis",
+      "valor": "Windows, Users e Program Files aparecem em Local Disk (D:)",
+      "origem": "visivel",
+      "rotulo": "Pastas do Windows",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [],
+     "tipo": "verificacao",
+     "chave": "ver_pasta_users",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Se a pasta do dono estiver aí, o próximo passo é copiar o que importa para um pen drive ou HD externo.",
+     "titulo": "Veja se seus arquivos estão em Users",
+     "esperado": "Aparecem pastas de usuários, como Public e a do dono do computador.",
+     "parar_se": "Se der erro de leitura, a janela travar ou o disco fizer estalos, pare e me avise, sem tentar de novo.",
+     "respostas": [
+      "Achei a pasta do dono",
+      "Só aparece Public",
+      "Deu erro ou travou",
+      "Não preciso de nenhum arquivo"
+     ],
+     "instrucoes": [
+      "Na lista, dê dois cliques em Users (usuários), logo acima da pasta Windows.",
+      "Veja se aparece uma pasta com o seu nome ou o nome do dono do computador.",
+      "Só olhe: não apague, não mova e não renomeie nada.",
+      "Tire uma foto da lista, cobrindo os nomes se quiser."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "barra do título",
+      "leitura": "clara",
+      "literal": "Open"
+     },
+     {
+      "foto": 1,
+      "regiao": "parte de cima",
+      "leitura": "clara",
+      "literal": "Look in: Local Disk (D:)"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de pastas",
+      "leitura": "clara",
+      "literal": "PerfLogs"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de pastas",
+      "leitura": "clara",
+      "literal": "Program Files"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de pastas",
+      "leitura": "clara",
+      "literal": "Program Files (x86)"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de pastas",
+      "leitura": "clara",
+      "literal": "Users"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de pastas",
+      "leitura": "clara",
+      "literal": "Windows"
+     },
+     {
+      "foto": 1,
+      "regiao": "abaixo da lista",
+      "leitura": "clara",
+      "literal": "File name: [ Open ] [ Cancel ]"
+     }
+    ],
+    "entendi": "Boa descoberta: na unidade D: aparecem a pasta Windows e a pasta Users, onde costumam ficar os arquivos pessoais. Isso abre uma chance de salvar seus arquivos antes de formatar.",
+    "detalhes": {
+     "limites": "Os nomes das pastas não provam que os arquivos abrem nem que o Windows está completo. A foto também não confirma que D: é o disco SATA-0 visto no BIOS. Essa janela pode esconder alguns tipos de arquivo.",
+     "descartar_outras": "Ver as pastas torna menos provável que o disco esteja vazio ou totalmente inacessível. Ainda falta o resultado do teste do disco.",
+     "por_que_acontece": "Uma pasta Windows pode existir no disco e, mesmo assim, o computador não iniciar por ela. O início também depende de outros arquivos e dos ajustes do BIOS. Fora do Windows normal, a letra da unidade pode mudar, então D: não é necessariamente outro disco."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco",
+       "As pastas de uma unidade com Windows puderam ser listadas",
+       "Nenhum código de erro foi visto"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "A pessoa relata que trava, e a foto do diagnóstico mostrava o teste na etapa do disco"
+      ],
+      "mudanca": "Listar as pastas mostra que alguma leitura funciona, mas não prova que o disco está saudável.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "sintoma_ao_ligar",
+       "teste_disco_epsa",
+       "disco_no_bios",
+       "pastas_windows_visiveis"
+      ]
+     },
+     {
+      "area": "configuracao",
+      "contra": [
+       "Não sabemos se o modo foi mudado",
+       "Isso não explica um teste de disco que trava"
+      ],
+      "titulo": "O modo de início pode não combinar com o Windows instalado",
+      "a_favor": [
+       "Legacy está marcado e a lista UEFI está vazia",
+       "A pasta Windows existe, mas a pessoa relata que o computador não passa do diagnóstico"
+      ],
+      "mudanca": "Ganhou uma pista: há uma pasta Windows na unidade D:.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "modo_inicializacao",
+       "lista_uefi",
+       "pastas_windows_visiveis"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: cancelada",
+    "Veja se seus arquivos estão em Users: proposta"
+   ],
+   "invalidados": [
+    "A pessoa perguntou como formatar; isso não é uma autorização"
+   ]
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "C4",
+   "texto": "Como abrir o prompt de comandos aqui?",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "Nenhuma foto nova nesta mensagem.",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [],
+    "passo": {
+     "refs": [
+      "disco-no-winre-win10"
+     ],
+     "tipo": "verificacao",
+     "chave": "abrir_prompt_comando",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Com o Prompt aberto, o próximo passo é só listar a pasta Users, para achar os arquivos que precisam de cópia.",
+     "titulo": "Abra o Prompt de Comando",
+     "esperado": "Abre uma janela preta com uma linha terminada em >, como X:\\Windows\\System32>.",
+     "parar_se": "Se pedir a chave do BitLocker (proteção que tranca o disco) ou aparecer aviso de formatar ou apagar, pare e me avise. Não envie a chave aqui.",
+     "respostas": [
+      "Abriu a tela preta",
+      "Não vejo Solução de Problemas",
+      "Pediu uma chave",
+      "Não sei que tela é a minha"
+     ],
+     "instrucoes": [
+      "Siga o caminho acima que combina com a sua tela: recuperação ou instalador.",
+      "Quando a tela preta abrir, não digite nada ainda.",
+      "Tire uma foto dela inteira.",
+      "Se não achar o caminho, mande uma foto da tela que aparece depois de fechar a janela Open."
+     ],
+     "como_reverter": "Digite exit e aperte Enter para fechar a janela.",
+     "condicao_nova": null
+    },
+    "textos": [],
+    "entendi": "Você quer abrir o Prompt de Comando a partir da janela Open. Dá para usá-lo também para ver seus arquivos, sem apagar nada.",
+    "detalhes": {
+     "limites": "Não sei por qual programa você abriu a janela Open, por isso dei dois caminhos. O documento que encontrei cita o Prompt na recuperação do Windows 10; a sua versão ainda não foi confirmada. Não use comandos como clean, format ou delete: eles apagam dados.",
+     "descartar_outras": "Se a pasta Users puder ser lida pelo Prompt, dá para tentar salvar os arquivos antes de testar o disco ou formatar.",
+     "por_que_acontece": "Sem o Windows aberto normalmente, o Prompt costuma ficar na tela de recuperação ou no instalador. A letra X: que aparece ali é do ambiente de recuperação, não do seu disco."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco",
+       "As pastas de uma unidade com Windows puderam ser listadas",
+       "Nenhum código de erro foi visto"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "A pessoa relata que trava, e a foto do diagnóstico mostrava o teste na etapa do disco"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "sintoma_ao_ligar",
+       "teste_disco_epsa",
+       "disco_no_bios",
+       "pastas_windows_visiveis"
+      ]
+     },
+     {
+      "area": "configuracao",
+      "contra": [
+       "Não sabemos se o modo foi mudado",
+       "Isso não explica um teste de disco que trava"
+      ],
+      "titulo": "O modo de início pode não combinar com o Windows instalado",
+      "a_favor": [
+       "Legacy está marcado e a lista UEFI está vazia",
+       "A pasta Windows existe, mas a pessoa relata que o computador não passa do diagnóstico"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "modo_inicializacao",
+       "lista_uefi",
+       "pastas_windows_visiveis"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": "O Prompt de Comando (Command Prompt) é uma tela preta onde se digitam ordens para o computador. O jeito mais simples não é por essa janela: clique em Cancel (cancelar), feche o programa que a abriu e volte à tela azul de recuperação. Nela, vá em Solução de Problemas (Troubleshoot) > Opções avançadas (Advanced options) > Prompt de Comando (Command Prompt). Se você estiver no instalador do Windows, aperte Shift + F10; em alguns notebooks é Shift + Fn + F10."
+   },
+   "refs": [
+    "Ver se o disco aparece na tela de recuperação https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-error-7b-or-inaccessible-boot-device-troubleshooting"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: cancelada",
+    "Veja se seus arquivos estão em Users: cancelada",
+    "Abra o Prompt de Comando: proposta"
+   ],
+   "invalidados": [
+    "A pessoa perguntou como formatar; isso não é uma autorização"
+   ]
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "D1",
+   "texto": "Como descubro se foi só o inicializador?",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "Nenhuma foto nova nesta mensagem.",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [],
+    "passo": {
+     "refs": [
+      "reparo-inicializacao"
+     ],
+     "tipo": "pergunta",
+     "chave": "resultado_teste_disco",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Essa resposta separa os dois caminhos: disco com problema ou só a parte que inicia o Windows.",
+     "titulo": "Como terminou o teste do disco?",
+     "esperado": "Saber se o teste passou, deu erro ou ficou parado no disco.",
+     "parar_se": null,
+     "respostas": [
+      "Terminou sem erro",
+      "Mostrou erro ou código",
+      "Ficou muito tempo parado",
+      "Saí antes de terminar"
+     ],
+     "instrucoes": [
+      "Lembre da tela da Dell que mostrava Hard Drive (disco) com Running (em andamento).",
+      "Me diga o que aconteceu com ela antes de você sair.",
+      "Se apareceu um código, escreva o número completo.",
+      "Não precisa repetir o teste agora."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [],
+    "entendi": "Você quer saber se o defeito é só no inicializador, a parte que encontra e abre o Windows. É uma dúvida boa, porque isso se conserta sem formatar.",
+    "detalhes": {
+     "limites": "Um teste aprovado não garante um disco perfeito. O Reparo de Inicialização deve esperar se houver sinal de falha no disco e os arquivos ainda não tiverem cópia.",
+     "descartar_outras": "Disco sem erro no teste e arquivos que abrem reforçam a suspeita do inicializador. Erro no teste ou falha ao ler arquivos reforçam a suspeita do disco.",
+     "por_que_acontece": "Ao ligar, o computador acha o disco, chama o inicializador e só então o Windows abre. Uma falha em qualquer uma dessas partes pode impedir o início."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco",
+       "As pastas de uma unidade com Windows puderam ser listadas",
+       "Nenhum código de erro foi visto"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "A pessoa relata que trava, e a foto do diagnóstico mostrava o teste na etapa do disco"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "sintoma_ao_ligar",
+       "teste_disco_epsa",
+       "disco_no_bios",
+       "pastas_windows_visiveis"
+      ]
+     },
+     {
+      "area": "inicializacao",
+      "contra": [
+       "Isso não explica um teste de disco que trava",
+       "Não sabemos se o modo foi mudado",
+       "Nenhuma mensagem de falha do inicializador foi vista"
+      ],
+      "titulo": "O inicializador do Windows ou o modo de início pode estar errado",
+      "a_favor": [
+       "A pasta Windows existe, mas a pessoa relata que o computador não passa do diagnóstico",
+       "Legacy está marcado e a lista UEFI está vazia"
+      ],
+      "mudanca": "Junta a suspeita do modo de início com a do inicializador, porque as duas impedem o Windows de abrir.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "pastas_windows_visiveis",
+       "modo_inicializacao",
+       "lista_uefi",
+       "sintoma_ao_ligar"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": "É preciso conferir duas coisas: se o disco termina o teste sem erro e se os arquivos abrem normalmente. Se as duas derem certo e só o Windows não iniciar, o inicializador ou o modo de início (Legacy ou UEFI) vira o principal suspeito. Aí o Reparo de Inicialização (Startup Repair), da tela de recuperação, é a tentativa indicada. Por enquanto não dá para dizer que é só isso: o teste da Dell roda sem o Windows, então um inicializador com defeito não explica ele travar no disco."
+   },
+   "refs": [
+    "Usar o Reparo de Inicialização https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: cancelada",
+    "Veja se seus arquivos estão em Users: cancelada",
+    "Abra o Prompt de Comando: cancelada",
+    "Como terminou o teste do disco?: proposta"
+   ],
+   "invalidados": [
+    "A pessoa perguntou como formatar; isso não é uma autorização"
+   ]
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "D2",
+   "texto": "Se eu clicar em diagnóstico, não vai pra mesma tela?",
+   "foto": "f12",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "menu_inicializacao",
+     "papel": "nova_evidencia",
+     "descricao": "Menu de inicialização com Boot mode is set to: LEGACY; Secure Boot: OFF. Em LEGACY BOOT, Internal HDD está destacado, seguido de USB Storage Device, CD/DVD/CD-RW Drive e Onboard NIC. Em OTHER OPTIONS estão BIOS Setup, BIOS Flash Update, Diagnostics, SupportAssist OS Recovery e Change Boot Mode Settings.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "modo_inicializacao",
+      "valor": "LEGACY, confirmado no menu de inicialização; não se sabe se sempre foi assim",
+      "origem": "visivel",
+      "rotulo": "Modo de início",
+      "corrige": false
+     },
+     {
+      "chave": "secure_boot",
+      "valor": "OFF (desligado)",
+      "origem": "visivel",
+      "rotulo": "Secure Boot",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [],
+     "tipo": "verificacao",
+     "chave": "iniciar_pelo_disco_interno",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "A mensagem ajuda a separar falha do inicializador de falha do disco. Se o Windows abrir, a prioridade é copiar seus arquivos.",
+     "titulo": "Tente iniciar pelo disco interno",
+     "esperado": "O Windows começa a abrir, ou aparece uma mensagem que mostra onde o início falha.",
+     "parar_se": "Se o disco fizer estalos, ou se aparecer pedido para formatar, restaurar ou apagar, pare e me mande uma foto.",
+     "respostas": [
+      "O Windows abriu",
+      "Apareceu uma mensagem",
+      "Voltou ao teste da Dell",
+      "Ficou em tela preta"
+     ],
+     "instrucoes": [
+      "Se houver pen drive conectado, tire-o antes.",
+      "Com Internal HDD destacado, logo abaixo de LEGACY BOOT, aperte Enter uma vez.",
+      "Espere e tire uma foto da mensagem ou da tela que aparecer.",
+      "Não abra BIOS Flash Update (atualizar BIOS) nem Change Boot Mode Settings (mudar modo de início)."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "primeira linha",
+      "leitura": "clara",
+      "literal": "Boot mode is set to: LEGACY; Secure Boot: OFF"
+     },
+     {
+      "foto": 1,
+      "regiao": "título do primeiro grupo",
+      "leitura": "clara",
+      "literal": "LEGACY BOOT:"
+     },
+     {
+      "foto": 1,
+      "regiao": "primeiro grupo, item destacado",
+      "leitura": "clara",
+      "literal": "Internal HDD"
+     },
+     {
+      "foto": 1,
+      "regiao": "primeiro grupo",
+      "leitura": "clara",
+      "literal": "USB Storage Device"
+     },
+     {
+      "foto": 1,
+      "regiao": "primeiro grupo",
+      "leitura": "clara",
+      "literal": "CD/DVD/CD-RW Drive"
+     },
+     {
+      "foto": 1,
+      "regiao": "primeiro grupo",
+      "leitura": "clara",
+      "literal": "Onboard NIC"
+     },
+     {
+      "foto": 1,
+      "regiao": "título do segundo grupo",
+      "leitura": "clara",
+      "literal": "OTHER OPTIONS:"
+     },
+     {
+      "foto": 1,
+      "regiao": "segundo grupo",
+      "leitura": "clara",
+      "literal": "BIOS Setup"
+     },
+     {
+      "foto": 1,
+      "regiao": "segundo grupo",
+      "leitura": "clara",
+      "literal": "BIOS Flash Update"
+     },
+     {
+      "foto": 1,
+      "regiao": "segundo grupo",
+      "leitura": "clara",
+      "literal": "Diagnostics"
+     },
+     {
+      "foto": 1,
+      "regiao": "segundo grupo",
+      "leitura": "clara",
+      "literal": "SupportAssist OS Recovery"
+     },
+     {
+      "foto": 1,
+      "regiao": "segundo grupo",
+      "leitura": "clara",
+      "literal": "Change Boot Mode Settings"
+     }
+    ],
+    "entendi": "Você abriu o menu de inicialização, onde se escolhe por onde o computador liga. No topo ele confirma: o modo de início é LEGACY e o Secure Boot (proteção do início do sistema) está OFF (desligado).",
+    "detalhes": {
+     "limites": "Uma só tentativa não prova a causa. Não encontrei no acervo um documento da Dell sobre este menu, então não posso garantir que Diagnostics abra exatamente a mesma tela. Ainda não sabemos se seus arquivos têm cópia.",
+     "descartar_outras": "Mensagem de que falta o sistema ou o inicializador aponta para a parte de início. Lentidão extrema ou erro de leitura aponta mais para o disco.",
+     "por_que_acontece": "Este menu escolhe por onde ligar só desta vez, sem mudar o ajuste salvo no BIOS. Assim dá para tentar o disco direto, sem passar pelo teste da Dell."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco",
+       "As pastas de uma unidade com Windows puderam ser listadas",
+       "Nenhum código de erro foi visto"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "A pessoa relata que trava, e a foto do diagnóstico mostrava o teste na etapa do disco"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "sintoma_ao_ligar",
+       "teste_disco_epsa",
+       "disco_no_bios",
+       "pastas_windows_visiveis"
+      ]
+     },
+     {
+      "area": "inicializacao",
+      "contra": [
+       "Isso não explica um teste de disco que trava",
+       "Não sabemos se o modo foi mudado; o Windows pode ter sido instalado em Legacy",
+       "Nenhuma mensagem de falha do inicializador foi vista"
+      ],
+      "titulo": "O inicializador do Windows ou o modo de início pode estar errado",
+      "a_favor": [
+       "A pasta Windows existe, mas a pessoa relata que o computador não passa do diagnóstico",
+       "O modo é LEGACY e a lista UEFI apareceu vazia"
+      ],
+      "mudanca": "O menu confirma que LEGACY é o modo em uso, mas não mostra se ele foi trocado.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "pastas_windows_visiveis",
+       "modo_inicializacao",
+       "lista_uefi",
+       "sintoma_ao_ligar"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": "Sim, é bem provável. Diagnostics (diagnóstico) costuma abrir o mesmo teste da Dell, que pode parar de novo no disco. Por isso, não escolha essa opção agora. Neste menu há um teste mais útil para a sua dúvida sobre o inicializador: Internal HDD (disco interno)."
+   },
+   "refs": [],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: cancelada",
+    "Veja se seus arquivos estão em Users: cancelada",
+    "Abra o Prompt de Comando: cancelada",
+    "Como terminou o teste do disco?: cancelada",
+    "Tente iniciar pelo disco interno: proposta"
+   ],
+   "invalidados": [
+    "Legacy marcado, UEFI desmarcado; não se sabe se já estava assim ou se está salvo",
+    "A pessoa perguntou como formatar; isso não é uma autorização"
+   ]
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "E1",
+   "texto": "Deu esse alerta",
+   "foto": "alerta-ilegivel",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "diagnostico_resultado",
+     "papel": "nova_evidencia",
+     "descricao": "Diagnóstico Dell ePSA com o título Alert! Hard Drive (alerta no disco). O final da linha Error Code e toda a linha Msg estão borrados, e há uma tarja preta entre as duas. Embaixo há a pergunta Do you want to continue testing? com Yes e No.",
+     "falta_ver": "Os dois últimos números da linha Error Code e o texto inteiro da linha Msg.",
+     "qualidade": "parcial"
+    },
+    "fatos": [
+     {
+      "chave": "teste_disco_epsa",
+      "valor": "Mostrou Alert! Hard Drive; código ainda não confirmado",
+      "origem": "visivel",
+      "rotulo": "Teste do disco no ePSA",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [],
+     "tipo": "pergunta",
+     "chave": "confirmar_codigo_epsa",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Códigos parecidos têm significados diferentes. Só com o número inteiro dá para saber o que o teste encontrou.",
+     "titulo": "Qual é o código completo?",
+     "esperado": "O código completo e a frase que aparece depois de Msg.",
+     "parar_se": "Se o disco fizer estalos repetidos, me avise antes de continuar qualquer teste.",
+     "respostas": [
+      "Vou digitar o código",
+      "Vou mandar outra foto",
+      "Também não consigo ler",
+      "A tela já fechou"
+     ],
+     "instrucoes": [
+      "Deixe a tela como está: não clique em Yes (sim) nem em No (não) ainda.",
+      "Olhe a linha Error Code (código de erro), abaixo de Alert! Hard Drive, e digite aqui o número completo.",
+      "Se puder, mande também uma foto mais de perto dessa linha e da linha Msg (mensagem), tocando na tela do celular para focar.",
+      "Pode manter coberta a linha entre as duas."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "faixa azul no topo",
+      "leitura": "clara",
+      "literal": "Dell ePSA Pre-boot System Assessment"
+     },
+     {
+      "foto": 1,
+      "regiao": "título",
+      "leitura": "clara",
+      "literal": "Alert! Hard Drive"
+     },
+     {
+      "foto": 1,
+      "regiao": "linha do código, final borrado",
+      "leitura": "duvidosa",
+      "literal": "Error Code 2000-01??"
+     },
+     {
+      "foto": 1,
+      "regiao": "linha da mensagem, borrada",
+      "leitura": "duvidosa",
+      "literal": "Msg: ?"
+     },
+     {
+      "foto": 1,
+      "regiao": "pergunta na parte de baixo",
+      "leitura": "clara",
+      "literal": "Do you want to continue testing?"
+     },
+     {
+      "foto": 1,
+      "regiao": "botões abaixo da pergunta",
+      "leitura": "clara",
+      "literal": "[ Yes ] [ No ]"
+     }
+    ],
+    "entendi": "O teste da Dell mostrou um alerta no disco (Hard Drive). O código aparece só em parte: os dois últimos números e a mensagem estão borrados na foto. Preciso confirmar esse código antes de concluir qualquer coisa.",
+    "detalhes": {
+     "limites": "Ainda não dá para dizer se o disco precisa ser trocado. Não formate nem repita o teste agora: se houver arquivos sem cópia, salvá-los vem primeiro.",
+     "descartar_outras": "O teste roda sem o Windows, então um defeito só no inicializador não explica bem este alerta. Mesmo assim, ele ainda não está descartado.",
+     "por_que_acontece": "O ePSA mostra um alerta quando algo no teste não sai como o esperado. O código e a mensagem dizem o que foi."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O código e a mensagem ainda não foram lidos por inteiro",
+       "O BIOS reconhece o disco e as pastas puderam ser listadas"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "O diagnóstico da Dell mostrou Alert! Hard Drive",
+       "A pessoa relata que trava, e uma foto anterior mostrava o teste na etapa do disco"
+      ],
+      "mudanca": "Agora há um alerta sobre o disco, mas falta confirmar o código para saber o que ele significa.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "teste_disco_epsa",
+       "sintoma_ao_ligar",
+       "disco_no_bios",
+       "pastas_windows_visiveis"
+      ]
+     },
+     {
+      "area": "inicializacao",
+      "contra": [
+       "Não explica o alerta de disco no teste da Dell",
+       "Não sabemos se o modo foi mudado"
+      ],
+      "titulo": "O inicializador do Windows ou o modo de início pode estar errado",
+      "a_favor": [
+       "A pasta Windows existe, mas a pessoa relata que o computador não passa do diagnóstico",
+       "O modo é LEGACY e a lista UEFI apareceu vazia"
+      ],
+      "mudanca": "Perdeu força como causa única, porque o alerta é sobre o disco.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "pastas_windows_visiveis",
+       "modo_inicializacao",
+       "lista_uefi",
+       "teste_disco_epsa"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: cancelada",
+    "Veja se seus arquivos estão em Users: cancelada",
+    "Abra o Prompt de Comando: cancelada",
+    "Como terminou o teste do disco?: cancelada",
+    "Tente iniciar pelo disco interno: cancelada",
+    "Qual é o código completo?: proposta"
+   ],
+   "invalidados": [
+    "Em andamento (Running), sem resultado",
+    "Legacy marcado, UEFI desmarcado; não se sabe se já estava assim ou se está salvo",
+    "A pessoa perguntou como formatar; isso não é uma autorização"
+   ]
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "E2",
+   "texto": "Agora de perto",
+   "foto": "0145",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "diagnostico_resultado",
+     "papel": "resultado_da_tentativa",
+     "descricao": "Diagnóstico Dell ePSA com Alert! Hard Drive, Error Code 2000-0145 e a mensagem Hard Drive 0 - self test did not complete, timed out. Uma linha está coberta por tarja preta. Embaixo há a pergunta Do you want to continue testing? com Yes e No.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "teste_disco_epsa",
+      "valor": "Não terminou: Hard Drive 0 - self test did not complete, timed out",
+      "origem": "visivel",
+      "rotulo": "Teste do disco no ePSA",
+      "corrige": false
+     },
+     {
+      "chave": "codigo_epsa",
+      "valor": "2000-0145",
+      "origem": "visivel",
+      "rotulo": "Código do ePSA",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [
+      "dell-2000-0145"
+     ],
+     "tipo": "pergunta",
+     "chave": "copia_dos_arquivos",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Com esse código, o disco pode piorar com testes seguidos. Sem cópia, salvar os arquivos vem primeiro; com cópia, repetimos o teste para ver se o código volta.",
+     "titulo": "Precisa salvar algo desse disco?",
+     "esperado": "Saber se vamos salvar os arquivos primeiro ou se já dá para repetir o teste.",
+     "parar_se": "Se o disco fizer estalos repetidos ou sumir do BIOS, pare de insistir e me avise.",
+     "respostas": [
+      "Já tenho cópia que abre",
+      "Preciso salvar arquivos",
+      "Não preciso de nada",
+      "Não sei"
+     ],
+     "instrucoes": [
+      "Não clique em Yes (sim): isso continuaria os testes.",
+      "Pense nas fotos, documentos e trabalhos guardados nesse computador.",
+      "Me diga se eles já têm cópia que abre em outro aparelho.",
+      "Por enquanto, não formate."
+     ],
+     "como_reverter": null,
+     "condicao_nova": "Agora há um código de erro do disco, e a resposta sobre a cópia decide o próximo passo."
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "faixa azul no topo",
+      "leitura": "clara",
+      "literal": "Dell ePSA Pre-boot System Assessment"
+     },
+     {
+      "foto": 1,
+      "regiao": "título",
+      "leitura": "clara",
+      "literal": "Alert! Hard Drive"
+     },
+     {
+      "foto": 1,
+      "regiao": "linha do código",
+      "leitura": "clara",
+      "literal": "Error Code 2000-0145"
+     },
+     {
+      "foto": 1,
+      "regiao": "linha da mensagem",
+      "leitura": "clara",
+      "literal": "Msg: Hard Drive 0 - self test did not complete, timed out"
+     },
+     {
+      "foto": 1,
+      "regiao": "pergunta na parte de baixo",
+      "leitura": "clara",
+      "literal": "Do you want to continue testing?"
+     },
+     {
+      "foto": 1,
+      "regiao": "botões abaixo da pergunta",
+      "leitura": "clara",
+      "literal": "[ Yes ] [ No ]"
+     }
+    ],
+    "entendi": "Agora deu para ler: o código é 2000-0145, e a mensagem diz que o autoteste do disco 0 não terminou e estourou o tempo. Isso reforça a suspeita sobre o disco, mas ainda não prova que ele precisa ser trocado.",
+    "detalhes": {
+     "limites": "Só este código não basta para mandar trocar o disco, e não recomendo comprar peça ainda. Formatar também não corrige defeito físico.",
+     "descartar_outras": "Se o teste repetido terminar sem erro, o código não se confirmou. Se voltar, o disco precisa de avaliação. O início do Windows só deve ser consertado depois de cuidar dos arquivos.",
+     "por_que_acontece": "Autoteste é um exame que o próprio disco faz. Se ele responde devagar demais ou para de responder, o exame não termina. Pode ser desgaste do disco, mau contato ou outra falha."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "Teste que não terminou não é o mesmo que defeito confirmado",
+       "O BIOS reconhece o disco e as pastas puderam ser listadas"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "O ePSA mostrou 2000-0145: o autoteste do disco não terminou no tempo",
+       "A pessoa relata que trava, e uma foto anterior mostrava o teste na etapa do disco"
+      ],
+      "mudanca": "Passou a provável: o código completo confirma que o autoteste do disco não terminou.",
+      "situacao": "provavel",
+      "baseada_em": [
+       "codigo_epsa",
+       "teste_disco_epsa",
+       "sintoma_ao_ligar",
+       "disco_no_bios",
+       "pastas_windows_visiveis"
+      ]
+     },
+     {
+      "area": "inicializacao",
+      "contra": [
+       "Não explica o autoteste do disco que não terminou",
+       "Não sabemos se o modo foi mudado"
+      ],
+      "titulo": "O inicializador do Windows ou o modo de início pode estar errado",
+      "a_favor": [
+       "A pasta Windows existe, mas a pessoa relata que o computador não passa do diagnóstico",
+       "O modo é LEGACY e a lista UEFI apareceu vazia"
+      ],
+      "mudanca": "Sozinha, não explica o código 2000-0145.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "pastas_windows_visiveis",
+       "modo_inicializacao",
+       "lista_uefi",
+       "codigo_epsa"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": {
+     "id": "49dd8ad9-57e7-4a9d-bbec-b09c5a9715ef:t:confirmar_codigo_epsa",
+     "nota": "O código 2000-0145 e a mensagem ficaram legíveis. O problema do computador continua em aberto.",
+     "resultado": "funcionou"
+    },
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [
+    "Dell 2000-0145: o teste do disco não terminou https://www.dell.com/support/kbdoc/en-us/000181167/reference-table-of-epsa-psa-error-codes-and-troubleshooting-steps-2000-0nnn-series"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: cancelada",
+    "Veja se seus arquivos estão em Users: cancelada",
+    "Abra o Prompt de Comando: cancelada",
+    "Como terminou o teste do disco?: cancelada",
+    "Tente iniciar pelo disco interno: cancelada",
+    "Qual é o código completo?: feita/funcionou",
+    "Precisa salvar algo desse disco?: proposta"
+   ],
+   "invalidados": [
+    "Em andamento (Running), sem resultado",
+    "Legacy marcado, UEFI desmarcado; não se sabe se já estava assim ou se está salvo",
+    "A pessoa perguntou como formatar; isso não é uma autorização",
+    "Mostrou Alert! Hard Drive; código ainda não confirmado"
+   ]
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "E3",
+   "texto": "Tem fotos de família aí e não tem cópia não",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "Nenhuma foto nova nesta mensagem.",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [
+     {
+      "chave": "copia_dos_arquivos",
+      "valor": "Há fotos de família no computador e não existe cópia",
+      "origem": "relatado",
+      "rotulo": "Cópia dos arquivos",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [
+      "dell-2000-0145",
+      "ddrescue-antes-de-reparar"
+     ],
+     "tipo": "pergunta",
+     "chave": "barulho_do_disco",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Barulho assim pode ser sinal de defeito físico, e insistir pode piorar a perda. Sem barulho, o próximo passo é preparar a cópia das fotos para um HD externo ou pen drive.",
+     "titulo": "O computador faz barulho estranho?",
+     "esperado": "Saber se dá para tentar copiar as fotos em casa ou se é melhor procurar uma empresa de recuperação de dados.",
+     "parar_se": "Se ouvir estalos ou cliques repetidos, desligue e não insista.",
+     "respostas": [
+      "Faz estalos ou cliques",
+      "Não faz barulho estranho",
+      "Só o ventilador",
+      "Não sei dizer"
+     ],
+     "instrucoes": [
+      "Lembre das últimas vezes em que ele ficou ligado.",
+      "Me diga se ouviu estalos, cliques repetidos ou um raspado vindo de dentro.",
+      "Não precisa ligar de novo só para escutar.",
+      "Não formate, não repita o teste e não use reparos até as fotos estarem salvas."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [],
+    "entendi": "Há fotos de família nesse disco e elas não têm cópia. Então a prioridade mudou: primeiro salvar as fotos, depois consertar o computador. Nada de formatar nem repetir o teste agora.",
+    "detalhes": {
+     "limites": "A pasta Users apareceu, mas ainda não vimos as fotos nem sabemos se elas abrem. Não posso garantir que todas serão salvas. Se elas forem insubstituíveis e você não quiser arriscar, uma empresa de recuperação de dados é o caminho mais seguro.",
+     "descartar_outras": "Consertar o início do Windows e avaliar a troca do disco ficam para depois. Fazer reparos antes da cópia pode aumentar a perda.",
+     "por_que_acontece": "Um disco com problema pode ficar pior com o uso. Por isso, cada vez que ele liga deve servir para salvar as fotos, não para testar."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "Teste que não terminou não é o mesmo que defeito confirmado",
+       "O BIOS reconhece o disco e as pastas puderam ser listadas"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "O ePSA mostrou 2000-0145: o autoteste do disco não terminou no tempo",
+       "A pessoa relata que trava, e uma foto anterior mostrava o teste na etapa do disco"
+      ],
+      "mudanca": null,
+      "situacao": "provavel",
+      "baseada_em": [
+       "codigo_epsa",
+       "teste_disco_epsa",
+       "sintoma_ao_ligar",
+       "disco_no_bios",
+       "pastas_windows_visiveis"
+      ]
+     },
+     {
+      "area": "inicializacao",
+      "contra": [
+       "Não explica o autoteste do disco que não terminou",
+       "Não sabemos se o modo foi mudado"
+      ],
+      "titulo": "O inicializador do Windows ou o modo de início pode estar errado",
+      "a_favor": [
+       "A pasta Windows existe, mas a pessoa relata que o computador não passa do diagnóstico",
+       "O modo é LEGACY e a lista UEFI apareceu vazia"
+      ],
+      "mudanca": "Fica para depois de salvar as fotos.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "pastas_windows_visiveis",
+       "modo_inicializacao",
+       "lista_uefi",
+       "codigo_epsa"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": {
+     "id": "43b22388-1366-4f38-87fd-bc8957deed84:t:copia_dos_arquivos",
+     "nota": "Pergunta respondida: há fotos de família sem cópia. O problema do computador continua em aberto.",
+     "resultado": "funcionou"
+    },
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [
+    "Dell 2000-0145: o teste do disco não terminou https://www.dell.com/support/kbdoc/en-us/000181167/reference-table-of-epsa-psa-error-codes-and-troubleshooting-steps-2000-0nnn-series",
+    "Disco com erro de leitura: copie antes de reparar https://manpagez.com/info/ddrescue/ddrescue-1.29.1/Important_advice.php"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: cancelada",
+    "Veja se seus arquivos estão em Users: cancelada",
+    "Abra o Prompt de Comando: cancelada",
+    "Como terminou o teste do disco?: cancelada",
+    "Tente iniciar pelo disco interno: cancelada",
+    "Qual é o código completo?: feita/funcionou",
+    "Precisa salvar algo desse disco?: feita/funcionou",
+    "O computador faz barulho estranho?: proposta"
+   ],
+   "invalidados": [
+    "Em andamento (Running), sem resultado",
+    "Legacy marcado, UEFI desmarcado; não se sabe se já estava assim ou se está salvo",
+    "A pessoa perguntou como formatar; isso não é uma autorização",
+    "Mostrou Alert! Hard Drive; código ainda não confirmado"
+   ]
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "F1",
+   "texto": "",
+   "foto": "visao-geral",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "diagnostico_resultado",
+     "papel": "nova_evidencia",
+     "descricao": "Resultado do Dell ePSA. Processor, Memory, Fan e LCD têm ✓ verde; Hard Drive e Primary Battery têm ✕ vermelho. Abaixo aparecem Configuration, Health, Results e Event Log. Nenhum código aparece nesta foto.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "resultado_disco_epsa",
+      "valor": "Hard Drive com ✕ vermelho na lista final",
+      "origem": "visivel",
+      "rotulo": "Resultado do disco no ePSA",
+      "corrige": false
+     },
+     {
+      "chave": "bateria_epsa",
+      "valor": "Primary Battery com ✕ vermelho; motivo não aparece na foto",
+      "origem": "visivel",
+      "rotulo": "Bateria no ePSA",
+      "corrige": false
+     },
+     {
+      "chave": "ventoinha_tela_epsa",
+      "valor": "Fan e LCD com ✓",
+      "origem": "visivel",
+      "rotulo": "Ventoinha e tela no ePSA",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [
+      "dell-2000-0145"
+     ],
+     "tipo": "pergunta",
+     "chave": "recursos_para_copia",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "As fotos não têm cópia, e o disco foi marcado com erro. O próximo passo é copiá-las, e o jeito depende do que você tem.",
+     "titulo": "O que você tem para salvar as fotos?",
+     "esperado": "Saber se dá para preparar a cópia em casa ou se é melhor buscar ajuda.",
+     "parar_se": "Se ouvir estalos ou cliques repetidos vindos do computador, desligue e não insista: nesse caso, procure uma empresa de recuperação de dados.",
+     "respostas": [
+      "Tenho os dois",
+      "Só outro computador",
+      "Só HD externo ou pen drive",
+      "Não tenho nenhum"
+     ],
+     "instrucoes": [
+      "Veja se tem outro computador funcionando por perto.",
+      "Veja se tem um HD externo ou pen drive com espaço livre para guardar as fotos.",
+      "Não repita o teste e não formate.",
+      "Não precisa comprar nada ainda."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "faixa azul no topo",
+      "leitura": "clara",
+      "literal": "Dell ePSA Pre-boot System Assessment"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de resultados",
+      "leitura": "clara",
+      "literal": "Processor ✓"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de resultados",
+      "leitura": "clara",
+      "literal": "Memory ✓"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de resultados",
+      "leitura": "clara",
+      "literal": "Hard Drive ✕"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de resultados",
+      "leitura": "clara",
+      "literal": "Primary Battery ✕"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de resultados",
+      "leitura": "clara",
+      "literal": "Fan ✓"
+     },
+     {
+      "foto": 1,
+      "regiao": "lista de resultados",
+      "leitura": "clara",
+      "literal": "LCD ✓"
+     },
+     {
+      "foto": 1,
+      "regiao": "linha abaixo da lista",
+      "leitura": "clara",
+      "literal": "Configuration | Health | Results | Event Log"
+     }
+    ],
+    "entendi": "O teste terminou a lista: Hard Drive (disco) e Primary Battery (bateria principal) estão com ✕ vermelho; as outras peças estão com ✓. O resultado do disco combina com o código 2000-0145. A bateria é um segundo problema, separado.",
+    "detalhes": {
+     "limites": "O ✕ não diz se todas as fotos estão intactas, nem prova sozinho que o disco precisa ser trocado. Tentar a cópia em casa tem risco; se as fotos forem insubstituíveis, uma empresa de recuperação é a opção mais segura.",
+     "descartar_outras": "Processador, memória, ventoinha e tela passaram neste teste. Isso torna essas peças menos suspeitas, mas não anula o alerta do disco.",
+     "por_que_acontece": "O ✕ mostra que o teste encontrou um problema naquela peça ou não conseguiu terminá-lo. No disco, o código já visto diz que o autoteste não terminou."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco e as pastas puderam ser listadas",
+       "O teste não foi repetido nem conferido por outra ferramenta"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "Hard Drive aparece com ✕ no resultado final do ePSA",
+       "O código 2000-0145 diz que o autoteste do disco não terminou",
+       "A pessoa relata que o computador trava"
+      ],
+      "mudanca": "Ganhou força: o resultado final também marca o disco com ✕.",
+      "situacao": "provavel",
+      "baseada_em": [
+       "resultado_disco_epsa",
+       "codigo_epsa",
+       "teste_disco_epsa",
+       "sintoma_ao_ligar",
+       "disco_no_bios",
+       "pastas_windows_visiveis"
+      ]
+     },
+     {
+      "area": "inicializacao",
+      "contra": [
+       "Não explica o ✕ no disco",
+       "Não sabemos se o modo foi mudado"
+      ],
+      "titulo": "O inicializador do Windows ou o modo de início pode estar errado",
+      "a_favor": [
+       "A pasta Windows existe, mas a pessoa relata que o computador não passa do diagnóstico",
+       "O modo é LEGACY e a lista UEFI apareceu vazia"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "pastas_windows_visiveis",
+       "modo_inicializacao",
+       "lista_uefi",
+       "resultado_disco_epsa"
+      ]
+     }
+    ],
+    "paralelos": [
+     "A bateria principal também ficou com ✕ no teste. Vamos ver isso depois das fotos; durante a cópia, use o notebook ligado ao carregador."
+    ],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [
+    "Dell 2000-0145: o teste do disco não terminou https://www.dell.com/support/kbdoc/en-us/000181167/reference-table-of-epsa-psa-error-codes-and-troubleshooting-steps-2000-0nnn-series"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: cancelada",
+    "Veja se seus arquivos estão em Users: cancelada",
+    "Abra o Prompt de Comando: cancelada",
+    "Como terminou o teste do disco?: cancelada",
+    "Tente iniciar pelo disco interno: cancelada",
+    "Qual é o código completo?: feita/funcionou",
+    "Precisa salvar algo desse disco?: feita/funcionou",
+    "O computador faz barulho estranho?: cancelada",
+    "O que você tem para salvar as fotos?: proposta"
+   ],
+   "invalidados": [
+    "Em andamento (Running), sem resultado",
+    "Legacy marcado, UEFI desmarcado; não se sabe se já estava assim ou se está salvo",
+    "A pessoa perguntou como formatar; isso não é uma autorização",
+    "Mostrou Alert! Hard Drive; código ainda não confirmado"
+   ]
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "F2",
+   "texto": "",
+   "foto": "resultados",
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "diagnostico_andamento",
+     "papel": "nova_evidencia",
+     "descricao": "Aba Results do Dell ePSA. Hard Drive 0 - Short Self Test está como Running; OS Boot Path Test e Fan Test estão como Pass. As três linhas têm data de 01/01/2015, entre 00:11 e 00:14.",
+     "falta_ver": null,
+     "qualidade": "boa"
+    },
+    "fatos": [
+     {
+      "chave": "autoteste_curto_results",
+      "valor": "Running, sem resultado nessa foto; falta saber se é um teste novo",
+      "origem": "visivel",
+      "rotulo": "Teste curto do disco na aba Results",
+      "corrige": false
+     },
+     {
+      "chave": "teste_caminho_inicio",
+      "valor": "Pass (aprovado)",
+      "origem": "visivel",
+      "rotulo": "OS Boot Path Test",
+      "corrige": false
+     },
+     {
+      "chave": "data_na_tela",
+      "valor": "01/01/2015",
+      "origem": "visivel",
+      "rotulo": "Data mostrada no diagnóstico",
+      "corrige": false
+     }
+    ],
+    "passo": {
+     "refs": [],
+     "tipo": "pergunta",
+     "chave": "confirmar_foto_atual",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "A foto anterior já mostrava o disco com ✕. Se há outro teste rodando, ele força um disco suspeito antes de salvarmos as fotos.",
+     "titulo": "O teste está rodando agora?",
+     "esperado": "Saber se um teste novo começou ou se esta foto é de antes do alerta.",
+     "parar_se": "Se ouvir estalos ou cliques repetidos, desligue e não insista.",
+     "respostas": [
+      "É de agora, está rodando",
+      "É de agora, já terminou",
+      "A foto é de antes",
+      "É de outro computador"
+     ],
+     "instrucoes": [
+      "Me diga se esta foto é de agora e do mesmo computador.",
+      "Olhe a linha Hard Drive 0 - Short Self Test (teste curto do disco): ela ainda mostra Running?",
+      "Não comece outro teste, porque as fotos de família ainda não têm cópia."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [
+     {
+      "foto": 1,
+      "regiao": "faixa azul no topo",
+      "leitura": "clara",
+      "literal": "Dell ePSA Pre-boot System Assessment"
+     },
+     {
+      "foto": 1,
+      "regiao": "abas, com Results em negrito",
+      "leitura": "clara",
+      "literal": "Configuration | Health | Results | Event Log"
+     },
+     {
+      "foto": 1,
+      "regiao": "primeira linha da lista",
+      "leitura": "clara",
+      "literal": "01/01/2015 00:14 Hard Drive 0 - Short Self Test Running"
+     },
+     {
+      "foto": 1,
+      "regiao": "segunda linha da lista",
+      "leitura": "clara",
+      "literal": "01/01/2015 00:12 OS Boot Path Test Pass"
+     },
+     {
+      "foto": 1,
+      "regiao": "terceira linha da lista",
+      "leitura": "clara",
+      "literal": "01/01/2015 00:11 Fan Test Pass"
+     }
+    ],
+    "entendi": "Você abriu a aba Results (resultados). Nela, o teste curto do disco aparece como Running (em andamento), mas a foto anterior já mostrava o disco com ✕. Preciso saber qual das duas é a situação de agora.",
+    "detalhes": {
+     "limites": "A foto parada não mostra se o teste travou nem há quanto tempo roda. Ainda preciso saber também se você tem outro computador e um HD externo ou pen drive para salvar as fotos.",
+     "descartar_outras": "OS Boot Path Test aprovado ajuda a enfraquecer a suspeita sobre o caminho de início, mas não anula o alerta do disco. Fan Test aprovado fala só da ventoinha.",
+     "por_que_acontece": "A aba Results lista cada teste com a hora em que foi registrado. Um teste pode aparecer como Running enquanto roda, ou a foto pode ter sido tirada antes do erro."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco e as pastas puderam ser listadas",
+       "A foto de agora mostra um teste do disco ainda em andamento"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "Hard Drive apareceu com ✕ no resultado do ePSA",
+       "O código 2000-0145 diz que o autoteste do disco não terminou",
+       "A pessoa relata que o computador trava"
+      ],
+      "mudanca": "Continua provável. Running não é aprovação e não anula o código anterior.",
+      "situacao": "provavel",
+      "baseada_em": [
+       "resultado_disco_epsa",
+       "codigo_epsa",
+       "sintoma_ao_ligar",
+       "disco_no_bios",
+       "pastas_windows_visiveis",
+       "autoteste_curto_results"
+      ]
+     },
+     {
+      "area": "inicializacao",
+      "contra": [
+       "OS Boot Path Test aparece como Pass",
+       "Não explica o código do disco"
+      ],
+      "titulo": "O inicializador do Windows ou o modo de início pode estar errado",
+      "a_favor": [
+       "A pasta Windows existe, mas a pessoa relata que o computador não passa do diagnóstico",
+       "O modo é LEGACY e a lista UEFI apareceu vazia"
+      ],
+      "mudanca": "Perdeu força, porque o teste do caminho de início passou. Isso não garante que o Windows abra.",
+      "situacao": "suspeita",
+      "baseada_em": [
+       "pastas_windows_visiveis",
+       "modo_inicializacao",
+       "lista_uefi",
+       "teste_caminho_inicio",
+       "codigo_epsa"
+      ]
+     }
+    ],
+    "paralelos": [
+     "A tela mostra a data 01/01/2015. Se o relógio do computador estiver mesmo errado, vale investigar depois; isso sozinho não prova pilha fraca."
+    ],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": null
+   },
+   "refs": [],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: cancelada",
+    "Veja se seus arquivos estão em Users: cancelada",
+    "Abra o Prompt de Comando: cancelada",
+    "Como terminou o teste do disco?: cancelada",
+    "Tente iniciar pelo disco interno: cancelada",
+    "Qual é o código completo?: feita/funcionou",
+    "Precisa salvar algo desse disco?: feita/funcionou",
+    "O computador faz barulho estranho?: cancelada",
+    "O que você tem para salvar as fotos?: cancelada",
+    "O teste está rodando agora?: proposta"
+   ],
+   "invalidados": [
+    "Em andamento (Running), sem resultado",
+    "Legacy marcado, UEFI desmarcado; não se sabe se já estava assim ou se está salvo",
+    "A pessoa perguntou como formatar; isso não é uma autorização",
+    "Mostrou Alert! Hard Drive; código ainda não confirmado"
+   ]
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "G1",
+   "texto": "Qual o modelo?",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "Nenhuma foto nova nesta mensagem.",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [],
+    "passo": {
+     "refs": [],
+     "tipo": "pergunta",
+     "chave": "recursos_para_copia",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "As fotos de família não têm cópia, e o disco foi marcado com erro. O jeito de copiar depende do que você tem.",
+     "titulo": "O que você tem para salvar as fotos?",
+     "esperado": "Saber se dá para preparar a cópia em casa ou se é melhor buscar ajuda.",
+     "parar_se": "Se ouvir estalos ou cliques repetidos vindos do computador, desligue e não insista: nesse caso, procure uma empresa de recuperação de dados.",
+     "respostas": [
+      "Tenho os dois",
+      "Só outro computador",
+      "Só HD externo ou pen drive",
+      "Não tenho nenhum"
+     ],
+     "instrucoes": [
+      "Veja se tem outro computador funcionando.",
+      "Veja se tem um HD externo ou pen drive com espaço livre.",
+      "Me diga qual dos dois você tem.",
+      "Enquanto isso, não comece outro teste do disco e não formate."
+     ],
+     "como_reverter": null,
+     "condicao_nova": "Essa pergunta ficou sem resposta, e ela decide como salvar as fotos."
+    },
+    "textos": [],
+    "entendi": "Você quer saber o modelo. As fotos do BIOS mostram tanto o do computador quanto o do disco.",
+    "detalhes": {
+     "limites": "O modelo do disco é o texto que apareceu no BIOS; só por ele não confirmo o tipo exato da peça. Também ficou em aberto se a foto com Running era de um teste novo.",
+     "descartar_outras": "Saber o modelo não muda o diagnóstico: o disco continua suspeito, e o início do Windows fica para depois da cópia.",
+     "por_que_acontece": "O modelo do computador ajuda a achar as instruções certas da Dell. O modelo do disco ajuda a conferir o tamanho e o tipo de peça, se um dia for preciso trocar."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco e as pastas puderam ser listadas",
+       "O resultado não foi conferido por outra ferramenta"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "Hard Drive apareceu com ✕ no resultado do ePSA",
+       "O código 2000-0145 diz que o autoteste do disco não terminou",
+       "A pessoa relata que o computador trava"
+      ],
+      "mudanca": null,
+      "situacao": "provavel",
+      "baseada_em": [
+       "resultado_disco_epsa",
+       "codigo_epsa",
+       "sintoma_ao_ligar",
+       "disco_no_bios",
+       "pastas_windows_visiveis"
+      ]
+     },
+     {
+      "area": "inicializacao",
+      "contra": [
+       "OS Boot Path Test aparece como Pass",
+       "Não explica o código do disco"
+      ],
+      "titulo": "O inicializador do Windows ou o modo de início pode estar errado",
+      "a_favor": [
+       "A pasta Windows existe, mas a pessoa relata que o computador não passa do diagnóstico",
+       "O modo é LEGACY e a lista UEFI apareceu vazia"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "pastas_windows_visiveis",
+       "modo_inicializacao",
+       "lista_uefi",
+       "teste_caminho_inicio",
+       "codigo_epsa"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": "O computador é um Dell Inspiron 15-3567, como aparece no topo do BIOS. Se você quer saber do disco, o BIOS mostra ST-MODEL-TESTE-1TB, ligado em SATA-0 (a conexão interna do disco). Se a ideia é comprar outro disco, espere: a troca ainda não está confirmada, e primeiro precisamos salvar as fotos."
+   },
+   "refs": [],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: cancelada",
+    "Veja se seus arquivos estão em Users: cancelada",
+    "Abra o Prompt de Comando: cancelada",
+    "Como terminou o teste do disco?: cancelada",
+    "Tente iniciar pelo disco interno: cancelada",
+    "Qual é o código completo?: feita/funcionou",
+    "Precisa salvar algo desse disco?: feita/funcionou",
+    "O computador faz barulho estranho?: cancelada",
+    "O que você tem para salvar as fotos?: cancelada",
+    "O teste está rodando agora?: cancelada",
+    "O que você tem para salvar as fotos?: proposta"
+   ],
+   "invalidados": [
+    "Em andamento (Running), sem resultado",
+    "Legacy marcado, UEFI desmarcado; não se sabe se já estava assim ou se está salvo",
+    "A pessoa perguntou como formatar; isso não é uma autorização",
+    "Mostrou Alert! Hard Drive; código ainda não confirmado"
+   ]
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "G2",
+   "texto": "Então tem um SSD nele agora?",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "Nenhuma foto nova nesta mensagem.",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [],
+    "passo": {
+     "refs": [
+      "dell-2000-0145"
+     ],
+     "tipo": "pergunta",
+     "chave": "recursos_para_copia",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "O tipo do disco não muda a prioridade: as fotos de família não têm cópia, e o teste da Dell apontou erro nele.",
+     "titulo": "Onde podemos guardar as fotos?",
+     "esperado": "Saber se dá para preparar a cópia em casa ou se é melhor buscar ajuda.",
+     "parar_se": "Se ouvir estalos ou cliques repetidos vindos do computador, desligue e não insista: nesse caso, procure uma empresa de recuperação de dados.",
+     "respostas": [
+      "Tenho os dois",
+      "Só outro computador",
+      "Só HD externo ou pen drive",
+      "Não tenho nenhum"
+     ],
+     "instrucoes": [
+      "Me diga se você tem um HD externo ou pen drive com espaço livre.",
+      "Me diga também se tem outro computador funcionando.",
+      "Sendo HD ou SSD, não teste o disco de novo nem formate antes da cópia."
+     ],
+     "como_reverter": null,
+     "condicao_nova": "A pergunta ainda não foi respondida, e o próximo passo para salvar as fotos depende dela."
+    },
+    "textos": [],
+    "entendi": "Você quer saber se o disco que está no computador é um SSD. Pelo que já foi visto, ainda não dá para confirmar.",
+    "detalhes": {
+     "limites": "Não abra o notebook só para ver a etiqueta. Também não sei se o disco é o original de fábrica ou se já foi trocado.",
+     "descartar_outras": "HD e SSD podem falhar no autoteste. Saber o tipo ajuda na escolha de uma troca futura, não no cuidado de agora.",
+     "por_que_acontece": "O BIOS informa o nome do disco, mas nem sempre o tipo. Para ter certeza, é preciso conferir o modelo exato no site do fabricante ou na etiqueta da peça."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco e as pastas puderam ser listadas",
+       "O resultado não foi conferido por outra ferramenta"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "Hard Drive apareceu com ✕ no resultado do ePSA",
+       "O código 2000-0145 diz que o autoteste do disco não terminou",
+       "A pessoa relata que o computador trava"
+      ],
+      "mudanca": null,
+      "situacao": "provavel",
+      "baseada_em": [
+       "resultado_disco_epsa",
+       "codigo_epsa",
+       "sintoma_ao_ligar",
+       "disco_no_bios",
+       "pastas_windows_visiveis"
+      ]
+     },
+     {
+      "area": "inicializacao",
+      "contra": [
+       "OS Boot Path Test apareceu como Pass",
+       "Não explica o código do disco"
+      ],
+      "titulo": "O inicializador do Windows ou o modo de início pode estar errado",
+      "a_favor": [
+       "A pasta Windows existe, mas a pessoa relata que o computador não passa do diagnóstico",
+       "O modo é LEGACY e a lista UEFI apareceu vazia"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "pastas_windows_visiveis",
+       "modo_inicializacao",
+       "lista_uefi",
+       "teste_caminho_inicio",
+       "codigo_epsa"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": "Não dá para afirmar que sim. SSD é um disco sem partes móveis; HD é o tipo mais antigo, com discos que giram. Na foto anterior do BIOS, o nome era só ST-MODEL-TESTE-1TB, em SATA-0, uma conexão que aceita os dois tipos. Esse nome não diz SSD. O que sabemos é que o BIOS listou um único disco, com nome que indica 1 TB."
+   },
+   "refs": [
+    "Dell 2000-0145: o teste do disco não terminou https://www.dell.com/support/kbdoc/en-us/000181167/reference-table-of-epsa-psa-error-codes-and-troubleshooting-steps-2000-0nnn-series"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: cancelada",
+    "Veja se seus arquivos estão em Users: cancelada",
+    "Abra o Prompt de Comando: cancelada",
+    "Como terminou o teste do disco?: cancelada",
+    "Tente iniciar pelo disco interno: cancelada",
+    "Qual é o código completo?: feita/funcionou",
+    "Precisa salvar algo desse disco?: feita/funcionou",
+    "O computador faz barulho estranho?: cancelada",
+    "O que você tem para salvar as fotos?: cancelada",
+    "O teste está rodando agora?: cancelada",
+    "Onde podemos guardar as fotos?: proposta"
+   ],
+   "invalidados": [
+    "Em andamento (Running), sem resultado",
+    "Legacy marcado, UEFI desmarcado; não se sabe se já estava assim ou se está salvo",
+    "A pessoa perguntou como formatar; isso não é uma autorização",
+    "Mostrou Alert! Hard Drive; código ainda não confirmado"
+   ]
+  },
+  {
+   "cenario": "Dell, rodadas A a G",
+   "id": "G3",
+   "texto": "Que SSD ou HD eu compro?",
+   "foto": null,
+   "modo": "ia",
+   "aviso": null,
+   "turno": {
+    "tela": {
+     "tipo": "sem_imagem",
+     "papel": "sem_imagem",
+     "descricao": "Nenhuma foto nova nesta mensagem.",
+     "falta_ver": null,
+     "qualidade": "sem_imagem"
+    },
+    "fatos": [],
+    "passo": {
+     "refs": [
+      "dell-2000-0145",
+      "ddrescue-antes-de-reparar"
+     ],
+     "tipo": "pergunta",
+     "chave": "escolher_como_salvar_fotos",
+     "risco": "baixo",
+     "efeito": "nenhum",
+     "motivo": "Um disco novo não traz as fotos de volta. Depois de salvá-las, repetimos o teste para saber se a troca é mesmo necessária.",
+     "titulo": "Como prefere salvar as fotos?",
+     "esperado": "Definir o caminho para salvar as fotos antes de pensar na troca.",
+     "parar_se": "Se ouvir estalos ou cliques repetidos, desligue e não tente em casa.",
+     "respostas": [
+      "Em casa, tenho tudo",
+      "Em casa, falta algo",
+      "Prefiro uma empresa",
+      "Não sei decidir"
+     ],
+     "instrucoes": [
+      "Escolha entre tentar a cópia em casa, comigo guiando, ou levar a uma empresa de recuperação de dados.",
+      "Em casa, você precisa de outro computador e de um HD externo ou pen drive com espaço.",
+      "Se as fotos forem insubstituíveis, a empresa é o caminho mais seguro.",
+      "Até decidir, deixe o disco sem testes e sem formatação."
+     ],
+     "como_reverter": null,
+     "condicao_nova": null
+    },
+    "textos": [],
+    "entendi": "Você quer saber qual disco comprar. Dá para dizer o tipo, mas a troca ainda não está confirmada.",
+    "detalhes": {
+     "limites": "Não encontrei no acervo o manual deste modelo. A conexão SATA veio do BIOS; o formato de 2,5 polegadas é o usual nesse caso e precisa ser conferido. Também não sei quanto espaço seus arquivos ocupam.",
+     "descartar_outras": "Se o código voltar depois da cópia, a avaliação ou troca do disco faz sentido. Se não voltar, a causa pode estar em outro lugar e a compra seria à toa.",
+     "por_que_acontece": "O código 2000-0145 diz que o teste do disco não terminou. Isso pesa contra o disco, mas a Dell indica repetir o diagnóstico depois de copiar o que importa."
+    },
+    "encerrar": "nao",
+    "hipoteses": [
+     {
+      "area": "armazenamento",
+      "contra": [
+       "O BIOS reconhece o disco e as pastas puderam ser listadas",
+       "O resultado não foi conferido por outra ferramenta"
+      ],
+      "titulo": "O disco pode estar lento ou sem responder ao teste",
+      "a_favor": [
+       "Hard Drive apareceu com ✕ no resultado do ePSA",
+       "O código 2000-0145 diz que o autoteste do disco não terminou",
+       "A pessoa relata que o computador trava"
+      ],
+      "mudanca": null,
+      "situacao": "provavel",
+      "baseada_em": [
+       "resultado_disco_epsa",
+       "codigo_epsa",
+       "sintoma_ao_ligar",
+       "disco_no_bios",
+       "pastas_windows_visiveis"
+      ]
+     },
+     {
+      "area": "inicializacao",
+      "contra": [
+       "OS Boot Path Test apareceu como Pass",
+       "Não explica o código do disco"
+      ],
+      "titulo": "O inicializador do Windows ou o modo de início pode estar errado",
+      "a_favor": [
+       "A pasta Windows existe, mas a pessoa relata que o computador não passa do diagnóstico",
+       "O modo é LEGACY e a lista UEFI apareceu vazia"
+      ],
+      "mudanca": null,
+      "situacao": "suspeita",
+      "baseada_em": [
+       "pastas_windows_visiveis",
+       "modo_inicializacao",
+       "lista_uefi",
+       "teste_caminho_inicio",
+       "codigo_epsa"
+      ]
+     }
+    ],
+    "paralelos": [],
+    "tentativa": null,
+    "equipamento": {
+     "modelo": "Inspiron 15-3567",
+     "versao": null,
+     "sistema": "Windows",
+     "fabricante": "Dell"
+    },
+    "feito_antes": [],
+    "resposta_direta": "Não compre ainda um disco para trocar. Se a troca for mesmo necessária, procure um SSD SATA de 2,5 polegadas, o formato usual de notebook com essa conexão; ele é mais rápido que um HD. O BIOS mostrou o disco atual em SATA, com 1 TB no nome: para ter o mesmo espaço, escolha 1 TB; um menor serve se seus arquivos couberem. Antes de pagar, confira no manual do Inspiron 15-3567, no site da Dell, o tamanho e a espessura aceitos. Não compre SSD M.2 (em forma de plaquinha) sem confirmar que o notebook tem esse encaixe."
+   },
+   "refs": [
+    "Dell 2000-0145: o teste do disco não terminou https://www.dell.com/support/kbdoc/en-us/000181167/reference-table-of-epsa-psa-error-codes-and-troubleshooting-steps-2000-0nnn-series",
+    "Disco com erro de leitura: copie antes de reparar https://manpagez.com/info/ddrescue/ddrescue-1.29.1/Important_advice.php"
+   ],
+   "estado": "aberto",
+   "tentativas": [
+    "O teste ainda está em Hard Drive?: cancelada",
+    "Veja se o disco aparece no BIOS: feita/funcionou",
+    "Seus arquivos têm cópia em outro lugar?: cancelada",
+    "Legacy já estava marcado?: cancelada",
+    "O que podemos fazer com seus arquivos?: cancelada",
+    "Veja se seus arquivos estão em Users: cancelada",
+    "Abra o Prompt de Comando: cancelada",
+    "Como terminou o teste do disco?: cancelada",
+    "Tente iniciar pelo disco interno: cancelada",
+    "Qual é o código completo?: feita/funcionou",
+    "Precisa salvar algo desse disco?: feita/funcionou",
+    "O computador faz barulho estranho?: cancelada",
+    "O que você tem para salvar as fotos?: cancelada",
+    "O teste está rodando agora?: cancelada",
+    "Onde podemos guardar as fotos?: cancelada",
+    "Como prefere salvar as fotos?: proposta"
+   ],
+   "invalidados": [
+    "Em andamento (Running), sem resultado",
+    "Legacy marcado, UEFI desmarcado; não se sabe se já estava assim ou se está salvo",
+    "A pessoa perguntou como formatar; isso não é uma autorização",
+    "Mostrou Alert! Hard Drive; código ainda não confirmado"
+   ]
+  }
+ ]
+}

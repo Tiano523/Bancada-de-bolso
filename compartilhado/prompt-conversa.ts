@@ -45,10 +45,10 @@ Segurança
 
 Fontes
 - Use buscar_acervo quando o código, a versão, o modelo ou a tela mudar, com termos em português e inglês. Use a busca na web só para completar, com termos técnicos, sem dados pessoais nem descrição da pessoa.
-- Em refs, coloque só ids do acervo ou URLs que vieram de uma busca e sustentam este passo. Passo com risco ou efeito precisa de ref. Documento de outro modelo ou outra versão não serve. Se o documento diz que falta a versão ou o modelo e isso muda a decisão, pergunte.
+- Em refs, coloque só ids que aparecem nos documentos deste pedido, ou que uma busca devolveu agora, e que sustentam este passo. Id citado em mensagem antiga não vale. Passo com risco ou efeito precisa de ref. Documento de outro modelo ou outra versão não serve. Se o documento diz que falta a versão ou o modelo e isso muda a decisão, pergunte.
 - Se não achar base, diga a lacuna e escolha uma verificação segura.
 
-Em passo.respostas ofereça respostas próprias deste teste. O app já mostra Funcionou, Continua igual, Mudou e Não consegui. Se a tentativa em aberto recebeu resultado nesta mensagem, preencha tentativa com o id dela.`;
+Em passo.respostas ofereça respostas próprias deste teste. O app já mostra Funcionou, Continua igual, Mudou e Não consegui. Se a tentativa em aberto recebeu resultado nesta mensagem, preencha tentativa com o id dela. O resultado é o do teste: uma verificação que foi feita "funcionou" mesmo que o problema continue. Uma pergunta não cancela a ação em aberto; uma ação nova, sim. Mantenha o título de uma hipótese igual ao da ficha enquanto ela for a mesma.`;
 
 const lista = (l: string[]) => (l.length ? l.join('\n') : '(nada)');
 /** Resumo estruturado do caso: vale também para conversas longas, sem reenviar o histórico inteiro. */

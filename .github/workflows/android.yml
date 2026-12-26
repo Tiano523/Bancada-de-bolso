@@ -5,7 +5,7 @@ on:
     paths: ['app/**', 'android/**', 'compartilhado/**', 'servidor/**', 'conteudo/**', 'testes/android/**', 'package-lock.json', 'capacitor.config.json', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write # publica o APK de teste em Releases
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -48,3 +48,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: teste-android, path: saida-teste, retention-days: 30 }
+      # Baixar pelo celular exige um link direto; os artefatos do Actions pedem login.
+      - if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          [ -d saida-teste ] && zip -qr saida/teste-android.zip saida-teste
+          gh release delete apk-teste --cleanup-tag -y || true
+          gh release create apk-teste saida/* --prerelease --target "$GITHUB_SHA" --title "FaroPC 3.0.0, APK de teste" --notes "Gerado do commit $GITHUB_SHA. Assinado com chave de depuração, para teste. Instalação em docs/INSTALAR.md."

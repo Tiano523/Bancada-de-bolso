@@ -155,3 +155,34 @@ describe('compatibilidade', () => {
     expect([compatibilidade(e, eq({ sistema: 'Windows', versao: '11 24H2' })).ok, compatibilidade(e, eq({ sistema: 'Windows', versao: '11 23H2' })).ok, compatibilidade(e, eq({ sistema: 'Windows', versao: '10' })).ok, compatibilidade(e, eq({ sistema: 'Windows', versao: '11' })).ok]).toEqual(['sim', 'nao', 'nao', 'falta']);
   });
 });
+
+describe('defeitos achados na avaliação às cegas', () => {
+  const abrir = (tipo: Turno['passo']['tipo'], chave: string, f = fichaVazia()) => aplicarTurno(f, turnoVazio({ passo: passo({ tipo, chave, titulo: chave }) }), `m-${chave}`).ficha;
+  const deu = (f: Ficha): Partial<Turno> => ({ tentativa: { id: tentativaAtual(f)!.id, resultado: 'funcionou', nota: '' } });
+  it('verificação feita não vira “problema resolvido”; ação que funcionou pede confirmação', () => {
+    const v = abrir('verificacao', 'ver_disco');
+    expect(aplicarTurno(v, turnoVazio({ ...deu(v), passo: passo({ tipo: 'pergunta', chave: 'p' }) }), 'b').ficha.estado).toBe('aberto');
+    expect(receber(v, envio({ tentativaId: tentativaAtual(v)!.id, resultado: 'funcionou' })).estado).toBe('aberto');
+    const a = abrir('acao', 'tirar_usb');
+    expect(receber(a, envio({ tentativaId: tentativaAtual(a)!.id, resultado: 'funcionou' })).estado).toBe('confirmando');
+  });
+  it('pergunta no meio não cancela a ação em aberto, e “não consegui” ainda se liga a ela', () => {
+    const f = abrir('pergunta', 'que_tela', abrir('acao', 'modo_seguro'));
+    expect(f.tentativas.map((t) => t.estado)).toEqual(['proposta', 'proposta']);
+    const d = aplicarTurno(f, turnoVazio({ tentativa: { id: f.tentativas[0]!.id, resultado: 'nao_conseguiu', nota: 'sem essa opção' }, passo: passo({ tipo: 'verificacao', chave: 'mostrar_opcoes' }) }), 'c').ficha;
+    expect(d.tentativas[0]).toMatchObject({ estado: 'nao_testada', resultado: null });
+  });
+  it('confirmação escrita encerra; foto sozinha não', () => {
+    const f = abrir('confirmar_solucao', 'confirmar'), t = turnoVazio({ ...deu(f), encerrar: 'resolvido_causa_incerta' });
+    expect(regras(t, f, ctx({ texto: 'reiniciei duas vezes e abriu' }))).toEqual([]);
+    expect(regras(t, f, ctx({ fotos: 1 }))).toContain('encerramento');
+  });
+  it('pergunta própria sobre o código ilegível é aceita', () => {
+    const t = turnoVazio({ ...foto('Error Code 2000-01??', 'duvidosa'), passo: passo({ tipo: 'pergunta', chave: 'codigo_epsa', titulo: 'Qual é o código completo?' }) });
+    expect(regras(t, fichaVazia(), ctx({ fotos: 1 }, { codigosOcr: [] }))).toEqual([]);
+  });
+  it('“não tem cópia” em texto liga a proteção; pergunta não', () => {
+    expect(receber(fichaVazia(), envio({ texto: 'Tem fotos de família aí e não tem cópia não' })).guardas.dados).toBe('sem_copia');
+    expect(receber(fichaVazia(), envio({ texto: 'e se não tem cópia?' })).guardas.dados).toBe('desconhecido');
+  });
+});
