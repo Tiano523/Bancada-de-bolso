@@ -20,6 +20,13 @@ async function cenario() {
 }
 
 describe('atualização muda a busca, só na versão certa', () => {
+  it('código com zeros à esquerda acha o documento que o escreve curto', async () => {
+    const { banco, d, paginas, cadastrar } = await cenario();
+    await cadastrar('curto'); paginas.set('curto', '# Parada 0x7E\n\n' + 'Texto sobre a parada artificial 0x7E. '.repeat(12));
+    await executarVerificacao(d, 'manual');
+    expect((await buscar(banco, 'apareceu 0x0000007E', eq()))[0]?.url).toBe('https://exemplo.test/curto');
+    expect((await buscar(banco, '0x00000070', eq()))).toEqual([]);
+  });
   it('antes nada; depois a versão B recebe, a A não, e sem versão o sistema pede; retirada, some', async () => {
     const { banco, d, paginas, cadastrar } = await cenario();
     const pergunta = 'tela zebrada ZX-9981 depois de suspender';

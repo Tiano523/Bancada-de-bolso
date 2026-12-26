@@ -1,4 +1,10 @@
-# Fontes iniciais
+# Fontes
+
+O acervo tem duas listas: `conteudo/acervo/fontes.json`, com 96 fontes que viram trechos pesquisáveis, e as fontes citadas nos guias, listadas abaixo. A tela **O que mudou** mostra a situação de cada uma: última tentativa, última leitura válida e motivo da falha. A cobertura por assunto está em [ACEITE.md](ACEITE.md).
+
+Os dois links do Ubuntu que a primeira versão apontou como quebrados foram reconferidos em 26/12/2026. Continuam em 404, agora em `wiki.ubuntu.com`, e a pasta `WifiDocs` inteira saiu do ar. O guia de Wi-Fi passou a citar o manual do `rfkill` e a documentação do kernel Linux, que explicam o mesmo comando.
+
+## Fontes citadas nos guias
 
 Gerado a partir de `conteudo/guias/`. A lista vale para a versão de 26/12/2026. As datas são da última consulta feita por um agente. Parte das páginas foi lida por resumo ou cópia em cache; as que não abriram estão nas revisões em `docs/revisoes/`.
 
@@ -181,8 +187,8 @@ Situação: aprovado. Comandos do Windows conferidos em páginas da Microsoft. O
 
 - [Corrigir problemas de conexão Wi-Fi no Windows](https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows). Microsoft. Vale para: Windows 10 e 11. Publicação: não informada. Consulta: 2026-12-26.
 - [Captive Portal Detection and User Experience in Windows](https://learn.microsoft.com/en-us/windows-hardware/drivers/mobilebroadband/captive-portals). Microsoft. Vale para: Windows; descreve como a página de login de redes públicas é aberta. Publicação: não informada. Consulta: 2026-12-26.
-- [WifiDocs/WirelessTroubleShootingGuide/Commands](https://help.ubuntu.com/community/WifiDocs/WirelessTroubleShootingGuide/Commands). Comunidade Ubuntu. Vale para: Ubuntu; página da comunidade, sem data visível. Publicação: não informada. Consulta: 2026-12-26.
-- [WifiDocs/WirelessTroubleShootingGuide/Drivers](https://help.ubuntu.com/community/WifiDocs/WirelessTroubleShootingGuide/Drivers). Comunidade Ubuntu. Vale para: Ubuntu; página da comunidade, com trechos antigos. Publicação: não informada. Consulta: 2026-12-26.
+- [rfkill(8): manual do comando](https://raw.githubusercontent.com/util-linux/util-linux/master/sys-utils/rfkill.8.adoc). util-linux. Vale para: Linux; o próprio manual avisa que o formato da lista pode mudar. Consulta: 2026-12-26.
+- [rfkill: bloqueio por programa e por tecla física](https://raw.githubusercontent.com/torvalds/linux/master/Documentation/driver-api/rfkill.rst). Kernel Linux. Vale para: Linux. Consulta: 2026-12-26.
 - [Troubleshoot Wi-Fi Not Working Issues and Connect to Your Wi-Fi Network](https://www.dell.com/support/kbdoc/en-eg/000132488/windows-10-wireless-networking-usage-and-troubleshooting-guide-for-the-home). Dell. Vale para: Computadores Dell com Windows. Publicação: não informada. Consulta: 2026-12-26.
 - [Códigos de erro no Gerenciador de Dispositivos no Windows](https://support.microsoft.com/pt-br/windows/hardware/drivers/error-codes-in-device-manager-in-windows). Microsoft. Vale para: Windows. Publicação: não informada. Consulta: 2026-12-26.
 - [netsh winsock](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-winsock). Microsoft. Vale para: Windows; referência do comando, em inglês. Publicação: não informada. Consulta: 2026-12-26.

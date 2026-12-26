@@ -9,7 +9,9 @@ import type { Banco } from './banco';
 export interface Achado { ref: string; titulo: string; texto: string; url: string; responsavel: string; versao: number; lidaEm: string | null; valePara: string; compat: 'sim' | 'falta'; falta?: string; tipo: 'ficha' | 'trecho' }
 
 const COD_EXTRA = /\b(?:KB\d{6,8}|(?:BIOS|UEFI|DPC|IRQL|PXE)[-_][A-Z0-9_-]+|[A-Z]{2,}-?\d{2,}[A-Z0-9-]*)\b/g;
-export const codigosDe = (t: string) => [...new Set([...codigosEm(t), ...[...t.matchAll(COD_EXTRA)].map((m) => m[0].toUpperCase())])].slice(0, 80);
+/** 0x0000007B e 0x7B são o mesmo código. */
+const semZeros = (k: string) => k.replace(/^0X0+(?=[0-9A-F]{2})/, '0X');
+export const codigosDe = (t: string) => [...new Set([...codigosEm(t), ...[...t.matchAll(COD_EXTRA)].map((m) => m[0].toUpperCase())].map(semZeros))].slice(0, 80);
 
 /** Corta em seções pelos títulos; seções longas viram trechos de até ~1100 caracteres. */
 export function trechosDe(texto: string): { titulo: string; texto: string }[] {
@@ -69,8 +71,8 @@ export async function buscar(b: Banco, consulta: string, eq: Turno['equipamento'
   const nq = normalizar(consulta);
   const doc = new Map((await b.fontes()).map((f) => [f.id, f]));
   for (const f of await b.fichas()) {
-    const n = (f.codigos.some((c) => cods.includes(c.toUpperCase()) || (c.length > 3 && nq.includes(normalizar(c)))) ? 12 : 0) + f.conceitos.filter((c) => ss.includes(c)).length * 3 + palavras(`${f.titulo} ${f.pergunta}`).filter((w) => termos.includes(w)).length * 0.6;
-    const c = n >= 1.2 ? compatibilidade(f.escopo, eq) : null;
+    const n = (f.codigos.some((c) => cods.includes(semZeros(c.toUpperCase())) || (c.length > 3 && nq.includes(normalizar(c)))) ? 12 : 0) + f.conceitos.filter((c) => ss.includes(c)).length * 3 + palavras(`${f.titulo} ${f.pergunta}`).filter((w) => termos.includes(w)).length * 0.6;
+    const c = n >= 1.8 ? compatibilidade(f.escopo, eq) : null;
     if (c && c.ok !== 'nao') achados.push({ n, ref: f.id, tipo: 'ficha', titulo: f.titulo, texto: fichaEmTexto(f), url: f.url!, responsavel: doc.get(f.fonte)?.responsavel ?? '', versao: f.versao ?? 1, lidaEm: f.lidaEm ?? null, valePara: descreve(f.escopo), compat: c.ok, ...(c.campo ? { falta: c.campo } : {}) });
   }
   if (termos.length || cods.length) {
@@ -81,6 +83,8 @@ export async function buscar(b: Banco, consulta: string, eq: Turno['equipamento'
     for (const t of l) {
       const f = doc.get(t.fonte_id)!, c = compatibilidade(f.escopo, eq), k = porFonte.get(f.id) ?? 0;
       if (c.ok === 'nao' || k >= 2) continue;
+      // Página da Microsoft citada em guia vem sem escopo. Em máquina Linux só interessa se a pessoa falou de Windows.
+      if (f.responsavel === 'Microsoft' && /linux/i.test(eq.sistema ?? '') && !nq.includes('windows')) continue;
       porFonte.set(f.id, k + 1);
       // Sem licença aberta, só um trecho curto sai do banco, sempre com o link.
       achados.push({ n: Number(t.n), ref: t.id, tipo: 'trecho', titulo: t.titulo, texto: t.texto.slice(0, f.licenca ? 1100 : 400), url: f.pagina, responsavel: f.responsavel, versao: t.versao, lidaEm: f.ultimaLeitura, valePara: descreve(f.escopo), compat: c.ok, ...(c.campo ? { falta: c.campo } : {}) });

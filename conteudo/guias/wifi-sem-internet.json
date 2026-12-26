@@ -1,6 +1,6 @@
 {
   "id": "wifi-sem-internet",
-  "versao": 1,
+  "versao": 2,
   "atualizadoEm": "2026-12-26",
   "titulo": "Wi-Fi sem internet ou que não conecta",
   "tipo": "falha",
@@ -786,8 +786,8 @@
       "naoSei": "Fotografe a tela do Terminal. Para desbloquear, tente a tecla de antena ou o botão de Wi-Fi do menu do sistema.",
       "foto": "Fotografe o Terminal com o resultado do comando.",
       "fontes": [
-        "ubuntu-wifi-comandos",
-        "ubuntu-wifi-driver"
+        "rfkill-manual",
+        "rfkill-kernel"
       ]
     },
     {
@@ -1167,19 +1167,19 @@
       "consultadoEm": "2026-12-26"
     },
     {
-      "id": "ubuntu-wifi-comandos",
-      "titulo": "WifiDocs/WirelessTroubleShootingGuide/Commands",
-      "responsavel": "Comunidade Ubuntu",
-      "url": "https://help.ubuntu.com/community/WifiDocs/WirelessTroubleShootingGuide/Commands",
-      "aplicaA": "Ubuntu; página da comunidade, sem data visível",
+      "id": "rfkill-manual",
+      "titulo": "rfkill(8): manual do comando",
+      "responsavel": "util-linux",
+      "url": "https://raw.githubusercontent.com/util-linux/util-linux/master/sys-utils/rfkill.8.adoc",
+      "aplicaA": "Linux; o próprio manual avisa que o formato da lista pode mudar",
       "consultadoEm": "2026-12-26"
     },
     {
-      "id": "ubuntu-wifi-driver",
-      "titulo": "WifiDocs/WirelessTroubleShootingGuide/Drivers",
-      "responsavel": "Comunidade Ubuntu",
-      "url": "https://help.ubuntu.com/community/WifiDocs/WirelessTroubleShootingGuide/Drivers",
-      "aplicaA": "Ubuntu; página da comunidade, com trechos antigos",
+      "id": "rfkill-kernel",
+      "titulo": "rfkill: bloqueio por programa e por tecla física",
+      "responsavel": "Kernel Linux",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/driver-api/rfkill.rst",
+      "aplicaA": "Linux; explica “soft block” e “hard block”",
       "consultadoEm": "2026-12-26"
     },
     {
@@ -1211,6 +1211,6 @@
     "situacao": "aprovado",
     "revisor": "Agente de revisão técnica (IA), sem revisão humana",
     "em": "2026-12-26",
-    "observacoes": "Comandos do Windows conferidos em páginas da Microsoft. O efeito do netsh winsock reset foi corrigido com a referência do comando. As fontes dell-wifi e ubuntu-wifi-driver não foram abertas nesta revisão, e a explicação de “soft” e “hard blocked” não está na página aberta. Nenhum teste foi feito em equipamento real."
+    "observacoes": "Comandos do Windows conferidos em páginas da Microsoft. O efeito do netsh winsock reset foi corrigido com a referência do comando. As fontes dell-wifi e rfkill-kernel não foram abertas nesta revisão, e a explicação de “soft” e “hard blocked” não está na página aberta. Nenhum teste foi feito em equipamento real."
   }
 }

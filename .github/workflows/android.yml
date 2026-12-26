@@ -24,6 +24,9 @@ jobs:
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - run: npm ci
       - run: npm run build && npx cap sync android
+      # Mesma chave de depuração em toda compilação, para uma versão nova instalar por cima da anterior.
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: chave-de-depuracao }
       # APK de entrega: só aceita HTTPS com certificado reconhecido pelo Android.
       - run: ./gradlew assembleDebug --no-daemon
         working-directory: android

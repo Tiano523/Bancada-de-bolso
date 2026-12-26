@@ -17,6 +17,7 @@ async function abrir() {
   sh(`am start -n ${PKG}/.MainActivity`);
   p = await (await aparelho.webView({ pkg: PKG }, { timeout: 60000 })).page();
   p.setDefaultTimeout(30000);
+  await p.emulateMedia({ colorScheme: null }); // sem isto o Playwright força o tema claro
 }
 const respostas = () => p.locator('.faro-diz').count();
 const enviar = async () => { const n = await respostas(); await p.click('.ferramentas-msg .principal'); await p.waitForFunction((k) => document.querySelectorAll('.faro-diz').length > k, n); };
@@ -46,11 +47,13 @@ await etapa('Foto da galeria', async () => {
 });
 await etapa('Câmera abre', async () => {
   await espera(1500);
-  // A câmera do sistema só abre com toque de verdade, por isso o toque vem do adb.
-  const r = await p.evaluate(() => { const b = document.querySelector('[aria-label="Tirar foto"]').getBoundingClientRect(); return { x: (b.x + b.width / 2) * devicePixelRatio, y: (b.y + b.height / 2) * devicePixelRatio, topo: (screen.height - innerHeight) * devicePixelRatio }; });
-  const jan = () => sh('dumpsys activity activities | grep -m1 -E "topResumedActivity|ResumedActivity" 2>/dev/null').trim();
-  sh(`input tap ${Math.round(r.x)} ${Math.round(r.y)}`); await espera(4000);
-  let j = jan(); if (j.includes(PKG)) { sh(`input tap ${Math.round(r.x)} ${Math.round(r.y + r.topo)}`); await espera(4000); j = jan(); }
+  // A câmera do sistema só abre com toque de verdade. O lugar do botão vem da árvore de acessibilidade do Android.
+  const jan = () => sh('dumpsys activity activities | grep -E "topResumedActivity" | head -1').trim();
+  let m = null;
+  for (let i = 0; i < 4 && !m; i++) { sh('uiautomator dump /sdcard/j.xml'); m = /="Tirar foto"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(sh('cat /sdcard/j.xml')); if (!m) await espera(1500); }
+  if (!m) throw new Error('botão da câmera não apareceu na acessibilidade');
+  sh(`input tap ${(+m[1] + +m[3]) / 2 | 0} ${(+m[2] + +m[4]) / 2 | 0}`); await espera(5000);
+  const j = jan();
   foto('06-camera'); ok('Câmera abre', !j.includes(PKG), j); sh('input keyevent 4'); await espera(1500); if (!jan().includes(PKG)) sh('input keyevent 4'); await espera(1000);
 });
 await etapa('Fechar e reabrir', async () => {

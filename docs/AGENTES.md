@@ -1,23 +1,29 @@
-# Agentes e responsabilidades
+# Componentes, o que recebem e o que devolvem
 
-## Durante a construção
+O pedido fala em especialistas. No app eles são funções com entrada e saída definidas, e não programas independentes. Uma única chamada de IA junta tudo e responde. A matéria (hardware, software, redes) entra pelas fichas que a busca traz.
 
-| Papel | Quem fez | O que entregou |
+| Componente | Arquivo | Recebe | Devolve |
+|---|---|---|---|
+| Leitura da mensagem | `compartilhado/leitura.ts` | Texto da pessoa | Sinais, resultado contado, testes já feitos |
+| Leitura da imagem | `servidor/leitor-imagem.ts` | Foto | Foto sem dados pessoais e códigos lidos por OCR |
+| Pesquisa no acervo | `servidor/acervo.ts` | Consulta e equipamento | Fichas e trechos compatíveis, com link, versão e data |
+| Conversa (IA) | `servidor/ia.ts` | Ficha do caso, histórico, fotos, achados | Um `Turno` validado (`compartilhado/conversa.ts`) |
+| Conversa sem IA | `compartilhado/guiado.ts` | Ficha, mensagem, guias e fichas | O mesmo `Turno` |
+| Regras | `compartilhado/politica.ts` | `Turno` e ficha | Lista de violações ou o passo trocado |
+| Coordenação | `servidor/conversas.ts` | Mensagem | Resposta gravada no banco |
+| Coleta diária | `servidor/atualizador.ts` | Fila de fontes | Documentos versionados, mudanças e falhas por fonte |
+| Curadoria (IA) | `servidor/atualizador.ts` | Diferença entre versões | Proposta de mudança |
+| Revisão (IA, outra chamada) | `servidor/atualizador.ts` | Proposta | Aprovação ou recusa com motivo |
+| Pessoa | tela “O que mudou” | Proposta de risco médio ou alto | Decisão |
+
+## Quem revisou esta versão
+
+Todos os revisores são IA da mesma família e podem errar juntos. **Nenhum técnico humano revisou o conteúdo.**
+
+| O quê | Quem | Resultado |
 |---|---|---|
-| Coordenação e arquitetura | Agente principal | Motor, integração, decisões |
-| Pesquisa e curadoria | Subagentes separados | Rascunho dos guias com fontes |
-| Revisão técnica e segurança | Três subagentes que não escreveram os itens revisados | `docs/revisoes/revisao-a.md`, `revisao-b.md`, `revisao-c.md` |
-| Qualidade e ensino | Subagente separado | `docs/revisoes/qualidade-e-ensino.md` |
-| Telas, servidor e testes | Agente principal | **Autorrevisão:** o código das telas e do servidor não teve revisor independente |
-
-Todos são agentes de IA da mesma família, portanto podem errar juntos. Nenhuma pessoa revisou o conteúdo ainda.
-
-## Dentro do app, na atualização diária
-
-1. **Verificador (código):** lê as fontes, respeita `robots.txt` e compara com a versão anterior.
-2. **Curadoria (IA):** diz se a mudança afeta o guia e propõe um texto.
-3. **Revisão técnica (IA, outra chamada):** tenta derrubar a proposta e registra explicação alternativa e riscos.
-4. **Teste dos caminhos (código):** percorre o guia alterado.
-5. **Pessoa:** decide tudo o que tem risco médio ou alto, dúvida de segurança ou link quebrado.
-
-Só mudanças de baixo risco, aprovadas nas etapas 3 e 4, são publicadas sozinhas. Toda versão pode ser restaurada.
+| 40 fichas do acervo | Revisor que não as escreveu | 28 corrigidas. 30 citações achadas no documento baixado; 10 só conferidas por leitor de páginas, prova mais fraca |
+| Código do servidor e do app | Revisor que não o escreveu | 12 problemas, todos corrigidos com teste ou conferência. As correções não tiveram segunda revisão |
+| Qualidade da conversa | Avaliador às cegas, uma mensagem por vez | Ver [ACEITE.md](ACEITE.md) |
+| Troca das duas fontes de Wi-Fi no Linux | Autorrevisão | O texto do passo não mudou |
+| Guias da primeira versão | Três revisores | `docs/revisoes/` |
