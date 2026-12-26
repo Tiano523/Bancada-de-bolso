@@ -66,4 +66,5 @@ No navegador onde você usava o Bancada de Bolso, abra o FaroPC no **mesmo ender
 
 - A verificação das fontes roda às 6h (America/Bahia) enquanto o servidor estiver ligado. Se o computador estava desligado, ela roda quando ele voltar.
 - **Cópia de segurança:** com o banco embutido, pare o servidor e copie a pasta `dados/`. Com Docker: `docker compose exec banco pg_dump -U faropc faropc > copia.sql`.
+- **Rede com proxy** (empresa ou faculdade): defina `NODE_USE_ENV_PROXY=1` e `HTTPS_PROXY` antes de `npm start`. Sem isso, a coleta das fontes falha com “fetch failed”.
 - **Voz:** usa o reconhecimento do aparelho, que pode enviar o áudio ao fabricante. Para outro serviço, preencha `TRANSCRICAO_URL`.

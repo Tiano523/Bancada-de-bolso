@@ -87,7 +87,8 @@ export async function buscar(b: Banco, consulta: string, eq: Turno['equipamento'
       if (f.responsavel === 'Microsoft' && /linux/i.test(eq.sistema ?? '') && !nq.includes('windows')) continue;
       porFonte.set(f.id, k + 1);
       // Sem licença aberta, só um trecho curto sai do banco, sempre com o link.
-      achados.push({ n: Number(t.n), ref: t.id, tipo: 'trecho', titulo: t.titulo, texto: t.texto.slice(0, f.licenca ? 1100 : 400), url: f.pagina, responsavel: f.responsavel, versao: t.versao, lidaEm: f.ultimaLeitura, valePara: descreve(f.escopo), compat: c.ok, ...(c.campo ? { falta: c.campo } : {}) });
+      // O manual daquele modelo vale mais que uma dica geral.
+      achados.push({ n: Number(t.n) + (f.escopo.modelo && c.ok === 'sim' ? 4 : 0), ref: t.id, tipo: 'trecho', titulo: t.titulo, texto: t.texto.slice(0, f.licenca ? 1100 : 400), url: f.pagina, responsavel: f.responsavel, versao: t.versao, lidaEm: f.ultimaLeitura, valePara: descreve(f.escopo), compat: c.ok, ...(c.campo ? { falta: c.campo } : {}) });
     }
   }
   const fichas = achados.filter((a) => a.tipo === 'ficha').sort((x, y) => y.n - x.n).slice(0, Math.ceil(limite / 2)), trechos = achados.filter((a) => a.tipo === 'trecho').sort((x, y) => y.n - x.n);

@@ -50,6 +50,8 @@ export class Banco {
     const usos = new Map<string, { f: Guia['fontes'][number]; g: Set<string> }>();
     for (const g of await this.guias()) for (const f of g.fontes) { const u = usos.get(f.url) ?? { f, g: new Set() }; u.g.add(g.id); usos.set(f.url, u); }
     for (const e of extras) { const u = usos.get(e.fonte.url) ?? { f: e.fonte, g: new Set() }; u.g.add(e.guiaId); usos.set(e.fonte.url, u); }
+    // O que nenhum guia cita mais sai da fila; o histórico fica.
+    await this.c.q("UPDATE fontes SET guias='{}' WHERE cardinality(guias) > 0 AND NOT url = ANY($1::text[])", [[...usos.keys()]]);
     for (const [url, { f, g }] of usos) {
       await this.cadastrarFonte({ id: `guia:${[...g][0]}:${f.id}`, url, pagina: url, titulo: f.titulo, responsavel: f.responsavel, leitor: /\.pdf($|\?)/i.test(url) ? 'pdf' : 'html', autoridade: 'guia', idioma: 'pt', licenca: null, assuntos: [], escopo: {} }, false);
       await this.c.q('UPDATE fontes SET guias=$2 WHERE url=$1', [url, [...g]]);

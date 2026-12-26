@@ -11,7 +11,7 @@ export interface Vigiada { guiaId: string; fonte: Fonte }
 export type Buscar = (url: string, init: { headers: Record<string, string>; signal: AbortSignal; redirect: 'follow' }) => Promise<Response>;
 export interface Deps { banco: Banco; ia: Ia | null; buscar?: Buscar; extras?: Vigiada[]; pausaMs?: number; maxFontes?: number }
 
-const AGENTE = 'FaroPC/0.3 (verificador pessoal de documentacao; 1 acesso por dia)';
+const AGENTE = 'FaroPC/3.0 (verificador pessoal de documentacao; 1 acesso por dia)';
 const sha = (s: string) => createHash('sha256').update(s).digest('hex');
 const agora = () => new Date().toISOString();
 let emCurso: Promise<Execucao> | null = null;
@@ -46,7 +46,7 @@ const espera = (falhas: number) => new Date(Date.now() + Math.min(7, 2 ** falhas
 async function percorrer(d: Deps, ex: Execucao) {
   const { banco } = d;
   await banco.ligarFontesDosGuias(d.extras);
-  const vez = (f: EstadoFonte) => f.situacao !== 'pendente' && !f.suspensa && (ex.origem !== 'agendada' || !f.falhas || !f.proximaTentativa || f.proximaTentativa <= agora());
+  const vez = (f: EstadoFonte) => (f.noAcervo || f.guias.length > 0) && f.situacao !== 'pendente' && !f.suspensa && (ex.origem !== 'agendada' || !f.falhas || !f.proximaTentativa || f.proximaTentativa <= agora());
   const fila = (await banco.fontes()).filter(vez).sort((x, y) => urgente(x) - urgente(y) || (x.ultimaLeitura ?? '').localeCompare(y.ultimaLeitura ?? '')).slice(0, d.maxFontes ?? 400);
   const robos = new Map<string, string[]>();
   const nota = (f: EstadoFonte) => `${f.responsavel}: ${f.titulo}`;
