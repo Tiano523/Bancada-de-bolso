@@ -4,7 +4,7 @@ type Ret = { x: number; y: number; w: number; h: number };
 const MAX = 1600;
 
 /** Recorte e tarja no próprio aparelho. Gerar um JPEG novo também remove localização e outros metadados. */
-export function EditorFoto({ arquivo, indice, total, pronto, cancelar }: { arquivo: File; indice: number; total: number; pronto: (b: Blob) => void; cancelar: () => void }) {
+export function EditorFoto({ arquivo, indice, total, pronto, cancelar }: { arquivo: Blob; indice: number; total: number; pronto: (b: Blob) => void; cancelar: () => void }) {
   const tela = useRef<HTMLCanvasElement>(null);
   const base = useRef<HTMLCanvasElement | null>(null);
   const [modo, setModo] = useState<'tarja' | 'recorte'>('tarja');

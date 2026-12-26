@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Execucao, Proposta } from '../../../compartilhado/tipos';
 import { Topo } from '../componentes/Topo';
 import { dataBr, useLoja } from '../nucleo/loja';
-import { api, DEMO } from '../nucleo/ponte';
+import { api } from '../nucleo/ponte';
 
 export const TEXTO_RESULTADO: Record<NonNullable<Execucao['resultado']>, string> = {
   sem_mudancas: 'Tudo verificado, sem mudanças', com_novidades: 'Há novidades para revisar', parcial: 'Algumas fontes falharam', falhou: 'A verificação falhou. O conteúdo válido foi mantido',
@@ -14,14 +14,13 @@ export function TelaAtualizacao() {
   const [rodando, setRodando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [vers, setVers] = useState<{ id: string; l: Awaited<ReturnType<typeof api.versoes>> } | null>(null);
-  const carregar = useCallback(() => { if (!DEMO) api.propostas().then(setProps, () => {}); }, []);
+  const carregar = useCallback(() => { api.propostas().then(setProps, () => {}); }, []);
   useEffect(carregar, [carregar]);
   const fazer = async (f: () => Promise<unknown>) => { setErro(null); try { await f(); } catch (e) { setErro((e as Error).message); } await sincronizar(); carregar(); };
-  if (DEMO) return <><Topo titulo="Atualização dos guias" volta="mais" /><div className="pagina"><p>A verificação diária roda no servidor do projeto, que não faz parte desta demonstração. Os guias aqui são os do pacote inicial, com fontes consultadas em 26/12/2026.</p></div></>;
-  if (!servidor) return <><Topo titulo="Atualização dos guias" volta="mais" /><div className="pagina"><p>{conexao === 'sem_codigo' ? 'Informe o código de acesso em Mais.' : 'Sem conexão com o servidor.'} Os guias baixados continuam valendo, mas podem estar desatualizados.</p></div></>;
+  if (!servidor) return <><Topo titulo="Propostas e versões" volta="acervo" /><div className="pagina"><p>{conexao === 'sem_conta' ? 'Entre na conta para ver as propostas.' : 'Sem conexão com o servidor.'} Os guias baixados continuam valendo, mas podem estar desatualizados.</p></div></>;
   const b = servidor.base, u = b.execucoes[0];
   const atrasada = !b.ultimoSucesso || Date.now() - Date.parse(b.ultimoSucesso) > 2 * 86_400_000;
-  return <><Topo titulo="Atualização dos guias" volta="mais" /><div className="pagina">
+  return <><Topo titulo="Propostas e versões" volta="acervo" /><div className="pagina">
     {b.suspensos.length > 0 && <p className="alerta">Suspenso por segurança: {b.suspensos.map((i) => guias.find((g) => g.id === i)?.titulo ?? i).join(', ')}.</p>}
     {u?.resultado && <p className={`resultado ${u.resultado}`} role="status"><b>{TEXTO_RESULTADO[u.resultado]}</b><span>{u.detalhe}</span></p>}
     {atrasada && <p className="dica">A base está sem verificação completa há mais de dois dias. Confira a fonte antes de passos importantes.</p>}

@@ -15,8 +15,15 @@ const D: Record<string, string> = {
   ok: 'M5 12l5 5 9-11',
   cadeado: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
   lixo: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',
+  fechar: 'M6 6l12 12M18 6L6 18',
+  nova: 'M12 5v14M5 12h14',
+  ficha: 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',
+  pc: 'M4 5h16v11H4zM9 20h6M12 16v4',
+  estudo: 'M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5',
+  relogio: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  pessoa: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6',
   busca: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5',
 };
 export function Icone({ n, t = 22 }: { n: keyof typeof D | string; t?: number }) {
-  return <svg width={t} height={t} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={D[n]} /></svg>;
+  return <svg width={t} height={t} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={D[n]} /></svg>;
 }

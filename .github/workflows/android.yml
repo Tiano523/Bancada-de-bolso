@@ -1,0 +1,50 @@
+name: Android
+on:
+  push:
+    branches: [primeira-versao, main]
+    paths: ['app/**', 'android/**', 'compartilhado/**', 'servidor/**', 'conteudo/**', 'testes/android/**', 'package-lock.json', 'capacitor.config.json', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: teste, POSTGRES_DB: faropc }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm run build && npx cap sync android
+      # APK de entrega: só aceita HTTPS com certificado reconhecido pelo Android.
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: android
+      - run: mkdir -p saida && cp android/app/build/outputs/apk/debug/app-debug.apk saida/FaroPC-3.0.0.apk && sha256sum saida/*.apk | tee saida/SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: FaroPC-apk, path: saida, retention-days: 90 }
+      # APK de teste: mesmo código, mais a autoridade certificadora descartável criada aqui para o servidor de teste.
+      - run: bash testes/android/preparar.sh
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: android
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          DATABASE_URL: postgres://postgres:teste@127.0.0.1:5432/faropc
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash testes/android/rodar.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: teste-android, path: saida-teste, retention-days: 30 }

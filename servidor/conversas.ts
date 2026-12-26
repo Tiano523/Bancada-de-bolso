@@ -1,6 +1,6 @@
 /** Atendimentos no banco: recebe uma mensagem, decide a resposta e grava tudo em uma transação. */
 import { randomUUID } from 'node:crypto';
-import { aplicarTurno, fichaVazia, receber, tentativaAtual, type Envio, type Ficha, type Turno } from '../compartilhado/conversa';
+import { aplicarTurno, fichaVazia, receber, type Envio, type Ficha, type Turno } from '../compartilhado/conversa';
 import { responderGuiado, rotuloOpcao, turnoEmergencia } from '../compartilhado/guiado';
 import { codigosEm, conferir, garantir, rotuloResposta, type Contexto } from '../compartilhado/politica';
 import { pedidoConversa } from '../compartilhado/prompt-conversa';
@@ -16,7 +16,9 @@ export type Modo = 'ia' | 'guiado';
 export interface EnvioServidor extends Omit<Envio, 'fotos'> { fotos: Buffer[]; reter?: boolean; modo?: 'guiado' }
 export interface MensagemSalva { id: string; ordem: number; envio: Envio; turno: Turno | null; modo: Modo | null; aviso: string | null; situacao: 'processando' | 'respondida' | 'falhou'; em: string; fotos: { id: string; disponivel: boolean }[]; refs: Ref[] }
 export interface Ref { ref: string; titulo: string; url: string | null; versao: number | null; lidaEm: string | null; revogada?: boolean }
-export interface CasoCompleto { id: string; titulo: string; ficha: Ficha; equipamentoId: string | null; criadoEm: string; atualizadoEm: string; mensagens: MensagemSalva[] }
+/** A mensagem respondida e a ficha já atualizada. */
+export type Resposta = MensagemSalva & { ficha: Ficha };
+export interface CasoCompleto { id: string; titulo: string; ficha: Ficha; equipamentoId: string | null; criadoEm: string; atualizadoEm: string; mensagens: MensagemSalva[]; legado?: unknown }
 const j = (v: unknown) => JSON.stringify(v);
 const iso = (d: unknown) => (d ? new Date(d as string).toISOString() : null);
 
@@ -53,7 +55,7 @@ async function lerMensagens(c: Conexao, id: string): Promise<MensagemSalva[]> {
 export async function lerCaso(c: Conexao, usuarioId: string, id: string): Promise<CasoCompleto> {
   const a = (await c.q('SELECT * FROM atendimentos WHERE id=$1 AND usuario_id=$2', [id, usuarioId]))[0];
   if (!a) throw new ErroCaso('Atendimento não encontrado.', 404);
-  return { id, titulo: a.titulo, equipamentoId: a.equipamento_id, criadoEm: iso(a.criado_em)!, atualizadoEm: iso(a.atualizado_em)!, ficha: await lerFicha(c, id), mensagens: await lerMensagens(c, id) };
+  return { id, titulo: a.titulo, equipamentoId: a.equipamento_id, criadoEm: iso(a.criado_em)!, atualizadoEm: iso(a.atualizado_em)!, ficha: await lerFicha(c, id), mensagens: await lerMensagens(c, id), ...(a.legado ? { legado: a.legado } : {}) };
 }
 export const listarCasos = (c: Conexao, usuarioId: string) => c.q('SELECT id, titulo, estado, equipamento_id AS "equipamentoId", criado_em AS "criadoEm", atualizado_em AS "atualizadoEm" FROM atendimentos WHERE usuario_id=$1 ORDER BY atualizado_em DESC LIMIT 500', [usuarioId]);
 /** Fotos vencidas somem do banco; a descrição e os textos lidos ficam na conversa. */
@@ -61,16 +63,16 @@ export const limparAnexos = (c: Conexao) => c.q('UPDATE anexos SET dados=NULL WH
 
 /* ---------- Envio ---------- */
 
-const emCurso = new Map<string, Promise<MensagemSalva>>();
+const emCurso = new Map<string, Promise<Resposta>>();
 /** Reenviar a mesma mensagem devolve a mesma resposta. */
-export function enviar(d: Deps, usuarioId: string, casoId: string, e: EnvioServidor): Promise<MensagemSalva> {
+export function enviar(d: Deps, usuarioId: string, casoId: string, e: EnvioServidor): Promise<Resposta> {
   const k = `${usuarioId}:${e.id}`;
   let p = emCurso.get(k);
   if (!p) emCurso.set(k, p = processar(d, usuarioId, casoId, e).finally(() => emCurso.delete(k)));
   return p;
 }
 
-async function processar(d: Deps, usuarioId: string, casoId: string, e: EnvioServidor): Promise<MensagemSalva> {
+async function processar(d: Deps, usuarioId: string, casoId: string, e: EnvioServidor): Promise<Resposta> {
   const { c } = d.banco;
   const envio: Envio = { id: e.id, texto: e.texto, fotos: e.fotos.length, tentativaId: e.tentativaId ?? null, resultado: e.resultado ?? null, opcao: e.opcao ?? null };
   const repetida = await c.tx(async (s) => {
@@ -91,7 +93,7 @@ async function processar(d: Deps, usuarioId: string, casoId: string, e: EnvioSer
     await c.q("UPDATE mensagens SET situacao='falhou' WHERE id=$1 AND situacao='processando'", [e.id]);
     throw x;
   }
-  return (await lerMensagens(c, casoId)).find((m) => m.id === e.id)!;
+  return { ...(await lerMensagens(c, casoId)).find((m) => m.id === e.id)!, ficha: await lerFicha(c, casoId) };
 }
 
 const texto = (m: MensagemSalva): { de: 'pessoa' | 'faro'; texto: string }[] => [
@@ -169,20 +171,4 @@ async function perguntar(d: Deps, f: Ficha, envio: Envio, historico: MensagemSal
   if (k.v.length) { r = await pedir(k.v.map((v) => v.detalhe)); k = checar(r); }
   if (k.v.length) console.warn('[regras]', k.v.map((v) => v.regra).join(', '));
   return { turno: garantir(r.turno, k.v, f, k.ctx), achados };
-}
-
-/* ---------- Resumo para o técnico ---------- */
-
-export function resumoTecnico(k: CasoCompleto): string {
-  const f = k.ficha, l = (t: string, xs: string[]) => (xs.length ? `${t}\n${xs.map((x) => `- ${x}`).join('\n')}\n` : '');
-  const aberta = tentativaAtual(f);
-  const R: Record<string, string> = { funcionou: 'funcionou', igual: 'continuou igual', mudou: 'mudou' };
-  return [`RESUMO DO ATENDIMENTO (FaroPC)\nAberto em ${k.criadoEm.slice(0, 10)}. Estado: ${f.estado.replace(/_/g, ' ')}.\n`,
-    `Relato: ${f.objetivo || 'não informado'}\n`, l('Computador', Object.entries(f.equipamento).filter(([, v]) => v).map(([a, b]) => `${a}: ${b}`)),
-    l('Fatos', f.fatos.filter((x) => x.estado === 'valido').map((x) => `${x.rotulo}: ${x.valor} (${x.origem})`)),
-    l('Testes feitos', f.tentativas.filter((t) => t.estado === 'feita' && t.tipo !== 'pergunta').map((t) => `${t.titulo}: ${R[t.resultado ?? ''] ?? 'feito'}${t.nota ? `. ${t.nota}` : ''}`)),
-    l('Não testado', f.tentativas.filter((t) => t.estado === 'nao_testada' || t.estado === 'em_andamento' || t === aberta).filter((t) => t.tipo !== 'pergunta').map((t) => t.titulo)),
-    l('Hipóteses em aberto', f.hipoteses.filter((h) => ['suspeita', 'provavel', 'confirmada'].includes(h.situacao)).map((h) => `${h.titulo} (${h.situacao})${h.aFavor.length ? `: ${h.aFavor.join('; ')}` : ''}`)),
-    l('Descartadas ou retiradas', f.hipoteses.filter((h) => ['descartada', 'invalidada'].includes(h.situacao)).map((h) => `${h.titulo}${h.mudanca ? `: ${h.mudanca}` : ''}`)),
-    l('Outros problemas vistos', f.paralelos), `Cópia dos arquivos: ${{ desconhecido: 'não informada', sem_copia: 'há arquivos sem cópia', copia_conferida: 'conferida em outro aparelho', nada_importante: 'nada a salvar' }[f.guardas.dados]}.`].filter(Boolean).join('\n');
 }

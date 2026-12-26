@@ -13,7 +13,7 @@ export function TelaGuias() {
   const { guias, ajustes } = useLoja();
   const [q, setQ] = useState('');
   const l = q.trim() ? buscarGuias(guias, q).map((r) => r.guia) : [...guias].sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt'));
-  return <><Topo titulo="Guias baixados" /><div className="pagina">
+  return <><Topo titulo="Guias" volta="menu" /><div className="pagina">
     <label className="buscar">Sintoma, tarefa, peça, modelo ou código<input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ex.: dá sinal de vida, mas não dá imagem" /></label>
     {l.length === 0 && <p>Nenhum guia combina com “{q}”. Tente descrever o que aparece na tela.</p>}
     <div className="lista">{l.map((g) => <button key={g.id} className="cartao" onClick={() => ir(`guia-${g.id}`)}><b>{g.titulo}</b><span>{g.resumo}</span><small className={g.revisao.situacao}>{selo(g)}</small></button>)}</div>

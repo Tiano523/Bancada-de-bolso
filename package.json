@@ -1,9 +1,9 @@
 {
-  "name": "bancada-de-bolso",
-  "version": "0.1.0",
+  "name": "faropc",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Assistente de bancada para suporte em informática (PWA + servidor)",
+  "description": "Conversa de suporte em informática com o Faro (web, Android e servidor)",
   "engines": {
     "node": ">=22.13"
   },
@@ -14,15 +14,17 @@
     "build": "vite build",
     "start": "tsx --env-file-if-exists=.env servidor/index.ts",
     "atualizar": "tsx --env-file-if-exists=.env servidor/cli-atualizar.ts",
-    "demo:atualizacao": "tsx scripts/demo-atualizacao.ts",
+    "android": "vite build && cap sync android",
     "validar": "tsx scripts/validar-conteudo.ts",
     "tipos": "tsc --noEmit",
     "test": "vitest run",
-    "verificar": "npm run tipos && npm run validar && npm test",
-    "build:demo": "tsx scripts/build-demo.ts"
+    "verificar": "npm run tipos && npm run validar && npm test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
+    "@capacitor-community/speech-recognition": "^9.0.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
     "@electric-sql/pglite": "^0.6.4",
     "@fontsource/barlow": "^6.0.0",
     "@fontsource/barlow-semi-condensed": "^6.0.0",
@@ -40,6 +42,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
     "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",

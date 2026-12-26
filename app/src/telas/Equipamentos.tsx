@@ -9,7 +9,7 @@ const CAMPOS: [keyof Equipamento['config'], string, string][] = [['sistema', 'Si
 export function TelaEquipamentos() {
   const { equipamentos, salvarEquip, apagarEquip } = useLoja();
   const [e, setE] = useState<Equipamento | null>(null);
-  if (e) return <><Topo titulo={e.apelido || 'Novo equipamento'} volta="mais" /><form className="pagina livre" onSubmit={(x) => { x.preventDefault(); salvarEquip({ ...e, apelido: e.apelido.trim() }); setE(null); }}>
+  if (e) return <><Topo titulo={e.apelido || 'Novo equipamento'} volta="menu" /><form className="pagina livre" onSubmit={(x) => { x.preventDefault(); salvarEquip({ ...e, apelido: e.apelido.trim() }); setE(null); }}>
     <label>Apelido<input required value={e.apelido} placeholder="Ex.: PC da bancada, Notebook da tia" onChange={(x) => setE({ ...e, apelido: x.target.value })} /></label>
     <label>De quem é<select value={e.dono} onChange={(x) => setE({ ...e, dono: x.target.value as Equipamento['dono'] })}><option value="meu">Meu</option><option value="outra_pessoa">De outra pessoa</option></select></label>
     <label>Tipo<select value={e.tipo} onChange={(x) => setE({ ...e, tipo: x.target.value as Equipamento['tipo'] })}><option value="desktop">Computador de mesa</option><option value="notebook">Notebook</option><option value="outro">Outro</option></select></label>
@@ -17,7 +17,7 @@ export function TelaEquipamentos() {
     {CAMPOS.map(([k, r, ex]) => <label key={k}>{r}<input value={e.config[k] ?? ''} placeholder={ex} onChange={(x) => setE({ ...e, config: { ...e.config, [k]: x.target.value } })} /></label>)}
     <button className="principal cheio">Salvar</button><button type="button" className="secundario cheio" onClick={() => setE(null)}>Cancelar</button>
     {equipamentos.some((x) => x.id === e.id) && <button type="button" className="link" onClick={() => { apagarEquip(e.id); setE(null); }}>Apagar este equipamento</button>}</form></>;
-  return <><Topo titulo="Equipamentos" volta="mais" /><div className="pagina">
+  return <><Topo titulo="Equipamentos" volta="menu" /><div className="pagina">
     <p>Cadastre os computadores que você atende. Em cada caso, o app pergunta qual está na bancada.</p>
     <div className="lista">{equipamentos.map((x) => <button key={x.id} className="cartao" onClick={() => setE(x)}><b>{x.apelido}</b><span>{[x.config.cpu, x.config.gpu, x.config.sistema].filter(Boolean).join(' · ') || 'Sem configuração cadastrada'}</span><small>{x.dono === 'meu' ? 'Meu' : 'De outra pessoa'}</small></button>)}</div>
     <button className="principal cheio" onClick={() => setE({ id: novoId(), apelido: '', dono: 'meu', tipo: 'desktop', config: {} })}>Cadastrar equipamento</button></div></>;

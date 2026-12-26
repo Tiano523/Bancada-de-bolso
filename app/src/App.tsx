@@ -1,33 +1,33 @@
 import { useLayoutEffect } from 'react';
-import { Icone } from './componentes/Icone';
-import { ir, useLoja, useRota } from './nucleo/loja';
+import { conversaAtual, useLoja, useRota } from './nucleo/loja';
+import { TelaAcervo } from './telas/Acervo';
+import { TelaAtualizacao } from './telas/Atualizacao';
 import { TelaCaso } from './telas/Caso';
+import { TelaConta } from './telas/Conta';
+import { TelaConversa } from './telas/Conversa';
+import { TelaEquipamentos } from './telas/Equipamentos';
 import { TelaGuia, TelaGuias } from './telas/Guias';
 import { TelaHistorico } from './telas/Historico';
-import { TelaInicio } from './telas/Inicio';
-import { TelaAtualizacao } from './telas/Atualizacao';
-import { TelaEquipamentos } from './telas/Equipamentos';
-import { TelaMais } from './telas/Mais';
+import { TelaMenu } from './telas/Menu';
 import { TelaCasoTreino, TelaTreinar } from './telas/Treinar';
 
-const ABAS = [['', 'Início', 'inicio'], ['guias', 'Guias', 'guias'], ['historico', 'Histórico', 'historico'], ['mais', 'Mais', 'mais']] as const;
-
+/** A conversa com o Faro é a tela inicial. O resto fica no menu. */
 export function App() {
   const rota = useRota();
   const { pronto, aviso, setAviso } = useLoja();
   useLayoutEffect(() => { void scrollTo(0, 0); }, [rota]);
-  if (!pronto) return <p className="espera">Abrindo a bancada…</p>;
+  if (!pronto) return <p className="espera">Abrindo o FaroPC</p>;
   const [nome, ...resto] = rota.split('-');
   const id = resto.join('-');
-  const tela = nome === 'caso' ? <TelaCaso key={id} id={id} /> : nome === 'guia' ? <TelaGuia key={id} id={id} /> : nome === 'simulado' ? <TelaCasoTreino key={id} n={Number(id)} />
-    : rota === 'guias' ? <TelaGuias /> : rota === 'historico' ? <TelaHistorico /> : rota === 'treinar' ? <TelaTreinar /> : rota === 'mais' ? <TelaMais />
-      : rota === 'equipamentos' ? <TelaEquipamentos /> : rota === 'atualizacao' ? <TelaAtualizacao /> : <TelaInicio />;
-  const aba = nome === 'guia' ? 'guias' : ['equipamentos', 'atualizacao', 'mais'].includes(rota) ? 'mais' : rota;
+  const TELAS: Record<string, () => React.ReactNode> = {
+    menu: () => <TelaMenu />, conta: () => <TelaConta />, guias: () => <TelaGuias />, historico: () => <TelaHistorico />, treinar: () => <TelaTreinar />, equipamentos: () => <TelaEquipamentos />, acervo: () => <TelaAcervo />, atualizacao: () => <TelaAtualizacao />,
+    caso: () => <TelaCaso key={id} id={id} />, guia: () => <TelaGuia key={id} id={id} />, simulado: () => <TelaCasoTreino key={id} n={Number(id)} />,
+  };
+  const conversa = nome === 'conversa' ? id : conversaAtual.garantir();
   return (
     <>
       {aviso && <div className="faixa" role="alert">{aviso}<button onClick={() => setAviso(null)}>Fechar</button></div>}
-      <main className={nome === 'caso' || nome === 'simulado' ? 'sem-abas' : undefined}>{tela}</main>
-      {nome !== 'caso' && nome !== 'simulado' && <nav aria-label="Principal">{ABAS.map(([r, t, i]) => <button key={r} aria-current={aba === r ? 'page' : undefined} onClick={() => ir(r)}><Icone n={i} />{t}</button>)}</nav>}
+      <main>{TELAS[nome!]?.() ?? <TelaConversa key={conversa} id={conversa} />}</main>
     </>
   );
 }

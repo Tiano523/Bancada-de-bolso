@@ -32,7 +32,7 @@
     "contra": [
       "O mesmo teste, repetido, termina sem erro."
     ],
-    "proximo_teste": "Copie o que for importante. Anote o código completo e repita o diagnóstico. A Dell também indica atualizar BIOS e firmware do disco e reconectar o disco com o computador desligado.",
+    "proximo_teste": "Copie o que for importante. Anote o código completo e repita o diagnóstico. A Dell também indica atualizar BIOS e firmware do disco e reconectar o disco com o computador desligado. Antes de atualizar o BIOS, guarde a chave do BitLocker fora do computador e deixe o carregador ligado.",
     "resultados": [
       {
         "se": "O teste termina sem erro",
@@ -51,7 +51,12 @@
     "alternativa": "Não abrir o notebook: repetir o teste e levar o código ao suporte da Dell.",
     "parar_se": "Há arquivos sem cópia e o disco faz barulho, some ou dá erro de leitura: pare e procure ajuda para copiar os dados.",
     "reconhecido_por": "fabricante",
-    "conferencia": "webfetch"
+    "conferencia": "webfetch",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): significa autoteste não terminado, como a ficha diz; faltava cuidado com BitLocker e energia na atualização de BIOS."
+    }
   },
   {
     "id": "dell-2000-0146",
@@ -86,7 +91,7 @@
     "contra": [
       "O diagnóstico repetido não mostra mais o código."
     ],
-    "proximo_teste": "Primeiro copie seus arquivos (cuidado do FaroPC; a tabela não traz esse aviso). Depois, a Dell indica atualizar BIOS e firmware do disco, rodar chkdsk /r ou formatar e reinstalar, e repetir o teste.",
+    "proximo_teste": "Primeiro copie seus arquivos (cuidado do FaroPC; a tabela não traz esse aviso). Depois, a Dell indica atualizar BIOS e firmware do disco, rodar chkdsk /r ou formatar e reinstalar, e repetir o teste. Antes de atualizar o BIOS, guarde a chave do BitLocker fora do computador e deixe o carregador ligado. Só rode chkdsk /r ou formate depois de conferir que a cópia abre.",
     "resultados": [
       {
         "se": "O código volta depois das etapas",
@@ -101,7 +106,12 @@
     "alternativa": "Copiar os dados e trocar o disco, sem tentar reparar.",
     "parar_se": "Os arquivos ainda não foram copiados: não rode chkdsk /r e não formate. Formatar apaga tudo.",
     "reconhecido_por": "fabricante",
-    "conferencia": "webfetch"
+    "conferencia": "webfetch",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): significa erros anteriores no registro do disco, como a ficha diz; faltava cuidado com BitLocker e energia na atualização de BIOS."
+    }
   },
   {
     "id": "modo-sata-7b-win10",
@@ -157,8 +167,13 @@
     ],
     "risco": "medio",
     "alternativa": "Só fotografar as opções e pedir ajuda, sem salvar nada.",
-    "parar_se": "Você não sabe qual era o valor original, ou o BIOS pede para apagar ou recriar um conjunto RAID.",
-    "reconhecido_por": "fabricante"
+    "parar_se": "Você não sabe qual era o valor original, o disco usa BitLocker e você não tem a chave de recuperação, ou o BIOS pede para apagar ou recriar um conjunto RAID.",
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: a troca de modo do controlador é causa listada; faltava parar sem a chave do BitLocker."
+    }
   },
   {
     "id": "disco-no-winre-win10",
@@ -195,7 +210,7 @@
     "contra": [
       "O disco e a partição do Windows aparecem como íntegros (Healthy)."
     ],
-    "proximo_teste": "No Prompt de Comando (Command Prompt) da recuperação, digite diskpart e depois list disk. Só olhe a lista e digite exit para sair.",
+    "proximo_teste": "No Prompt de Comando (Command Prompt) da recuperação, digite diskpart, depois list disk e, se o disco aparecer, list vol. Só olhe as listas e digite exit para sair.",
     "resultados": [
       {
         "se": "O disco não aparece",
@@ -209,7 +224,12 @@
     "risco": "medio",
     "alternativa": "Conferir no BIOS se o nome do disco aparece.",
     "parar_se": "Qualquer instrução pedir clean, format ou delete: esses comandos apagam dados.",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: o estado Healthy só aparece em list vol, que a ficha não mandava rodar."
+    }
   },
   {
     "id": "uefi-ou-legacy",
@@ -254,8 +274,13 @@
     ],
     "risco": "medio",
     "alternativa": "desconhecido",
-    "parar_se": "Você não sabe em que modo o Windows foi instalado. Não converta nem formate o disco para testar.",
-    "reconhecido_por": "fabricante"
+    "parar_se": "Você não sabe em que modo o Windows foi instalado, ou o disco usa BitLocker e você não tem a chave de recuperação. Não converta nem formate o disco para testar.",
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: as fases de início batem e o restante é conhecimento comum correto; faltava parar sem a chave do BitLocker."
+    }
   },
   {
     "id": "fase-bios-sem-reacao",
@@ -278,7 +303,8 @@
       "A tela para na marca do fabricante ou nem isso aparece."
     ],
     "nao_aplica_se": [
-      "O Windows já começou a carregar."
+      "O Windows já começou a carregar.",
+      "O teclado não tem luz de Num Lock: nesse caso, esse sinal não vale."
     ],
     "a_favor": [
       "A luz da tecla Num Lock não muda ao apertar.",
@@ -305,7 +331,12 @@
     "risco": "baixo",
     "alternativa": "desconhecido",
     "parar_se": "Uma atualização de BIOS ou firmware estiver em andamento: não desligue.",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: os três passos batem; muitos teclados não têm luz de Num Lock, o que daria falso sinal."
+    }
   },
   {
     "id": "reparo-inicializacao",
@@ -354,7 +385,12 @@
     "risco": "medio",
     "alternativa": "desconhecido",
     "parar_se": "Há sinais de falha no disco e os arquivos ainda não têm cópia.",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: caminho, registro SrtTrail e cuidado com dados e BitLocker conferem."
+    }
   },
   {
     "id": "bitlocker-winre",
@@ -404,7 +440,12 @@
     "alternativa": "Se for computador de trabalho ou escola, peça a chave ao suporte de lá.",
     "parar_se": "Alguém pedir para formatar ou limpar o TPM sem você ter a chave: os dados podem ficar inacessíveis.",
     "reconhecido_por": "fabricante",
-    "conferencia": "webfetch"
+    "conferencia": "webfetch",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): a exigência da chave confere e a parada antes de formatar ou limpar o TPM basta."
+    }
   },
   {
     "id": "bitlocker-surface-firmware",
@@ -451,8 +492,13 @@
     ],
     "risco": "alto",
     "alternativa": "desconhecido",
-    "parar_se": "Você não tem a chave de recuperação.",
-    "reconhecido_por": "fabricante"
+    "parar_se": "Você não tem a chave de recuperação, ou alguma etapa manda restaurar o Surface (reset) e os arquivos ainda não têm cópia: a restauração pode apagar os dados.",
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: sintomas e causa conferem; o artigo inclui restaurar o aparelho, risco que a ficha não avisava."
+    }
   },
   {
     "id": "secure-boot-certificados",
@@ -499,8 +545,13 @@
     ],
     "risco": "medio",
     "alternativa": "desconhecido",
-    "parar_se": "A chave do BitLocker não está guardada fora do computador.",
-    "reconhecido_por": "fabricante"
+    "parar_se": "A chave do BitLocker não está guardada fora do computador, ou a energia não é estável. Se a atualização de BIOS já começou, não desligue.",
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: eventos 1801 e 1795 e riscos conferem; reforçada a parada na atualização de BIOS."
+    }
   },
   {
     "id": "tela-preta-apos-senha",
@@ -550,7 +601,12 @@
     "risco": "baixo",
     "alternativa": "desconhecido",
     "parar_se": "A tela mostra atualização em andamento.",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: atalho, exclusões e teste do Gerenciador de Tarefas conferem."
+    }
   },
   {
     "id": "atualizacao-parada-15min",
@@ -594,7 +650,12 @@
     "risco": "baixo",
     "alternativa": "desconhecido",
     "parar_se": "A tela diz para não desligar: não corte a energia para testar.",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: os 15 minutos e o reinício conferem; a parada proíbe cortar a energia."
+    }
   },
   {
     "id": "win11-0x800f081f",
@@ -647,7 +708,12 @@
     "alternativa": "Esperar o reparo automático pelo Windows Update.",
     "parar_se": "Os arquivos importantes não têm cópia ou o carregador não está ligado.",
     "reconhecido_por": "fabricante",
-    "conferencia": "webfetch"
+    "conferencia": "webfetch",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): KB, erro, versões afetadas, reparo automático e Reinstalar agora conferem."
+    }
   },
   {
     "id": "win11-pxhlpa64",
@@ -690,7 +756,7 @@
     "contra": [
       "O driver tem versão mais nova."
     ],
-    "proximo_teste": "Se o Windows abre, veja a versão de PxHlpa64.sys em C:\\Windows\\System32\\drivers. Se não abre, deixe com internet na tela de recuperação: a Microsoft liberou o reparo KB5143112.",
+    "proximo_teste": "Se o Windows abre, veja a versão de PxHlpa64.sys em C:\\Windows\\System32\\drivers. Se não abre, conecte à internet na tela de recuperação e vá em Solução de Problemas (Troubleshoot) > Opções avançadas (Advanced options) > Recuperação rápida do computador (Quick machine recovery), que procura o reparo KB5143112. A chave do BitLocker pode ser pedida.",
     "resultados": [
       {
         "se": "O driver é antigo",
@@ -703,9 +769,14 @@
     ],
     "risco": "medio",
     "alternativa": "desconhecido",
-    "parar_se": "Alguém sugerir apagar arquivos de driver à mão sem cópia dos dados.",
+    "parar_se": "A tela pede a chave do BitLocker e você não a tem, ou alguém sugere apagar arquivos de driver à mão, formatar ou restaurar o computador sem cópia dos dados.",
     "reconhecido_por": "fabricante",
-    "conferencia": "webfetch"
+    "conferencia": "webfetch",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): versões e KBs conferem; faltava o caminho manual da recuperação rápida e o aviso de BitLocker."
+    }
   },
   {
     "id": "win11-velocidade-cpu",
@@ -755,7 +826,12 @@
     "alternativa": "desconhecido",
     "parar_se": "desconhecido",
     "reconhecido_por": "fabricante",
-    "conferencia": "webfetch"
+    "conferencia": "webfetch",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): erro só de exibição e versões afetadas conferem."
+    }
   },
   {
     "id": "win10-1903-bluetooth",
@@ -805,7 +881,12 @@
     "risco": "baixo",
     "alternativa": "A Microsoft também indica sfc /scannow como contorno.",
     "parar_se": "desconhecido",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: KBs, versão, sinal amarelo e contorno conferem."
+    }
   },
   {
     "id": "win10-inicio-rapido",
@@ -852,7 +933,12 @@
     "risco": "baixo",
     "alternativa": "desconhecido",
     "parar_se": "A tela mostra instalação em andamento.",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: a orientação de Reiniciar e o papel da Inicialização Rápida conferem."
+    }
   },
   {
     "id": "win10-1903-amd-raid",
@@ -900,8 +986,13 @@
     ],
     "risco": "medio",
     "alternativa": "desconhecido",
-    "parar_se": "Alguém sugerir trocar RAID por AHCI para passar do aviso: o Windows pode deixar de iniciar.",
-    "reconhecido_por": "fabricante"
+    "parar_se": "Os arquivos importantes ainda não têm cópia, ou alguém sugere trocar RAID por AHCI para passar do aviso: o Windows pode deixar de iniciar.",
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: versão 9.2.0.105 e causa conferem; faltava exigir cópia antes de trocar driver de armazenamento."
+    }
   },
   {
     "id": "whea-0x124",
@@ -945,7 +1036,7 @@
       },
       {
         "se": "A memória dá erro",
-        "entao": "Teste um pente por vez."
+        "entao": "Com o computador desligado e fora da tomada, teste um pente por vez. Se a memória é soldada ou você não se sente seguro para abrir, leve a um técnico."
       },
       {
         "se": "Continua com tudo passando",
@@ -955,7 +1046,12 @@
     "risco": "medio",
     "alternativa": "desconhecido",
     "parar_se": "Cheiro de queimado, estalos ou desligamentos seguidos.",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: calor, overclock e memória conferem; faltava desligar da tomada antes de mexer nos pentes."
+    }
   },
   {
     "id": "memoria-0x1a",
@@ -992,7 +1088,7 @@
     "resultados": [
       {
         "se": "Encontra erros",
-        "entao": "Teste os pentes um por um."
+        "entao": "Com o computador desligado e fora da tomada, teste um pente por vez. Se a memória é soldada ou você não se sente seguro para abrir, leve a um técnico."
       },
       {
         "se": "Não encontra",
@@ -1002,7 +1098,12 @@
     "risco": "baixo",
     "alternativa": "Usar o Memtest86+ por pendrive.",
     "parar_se": "O computador tem memória soldada: não tente remover.",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: o teste de memória confere; faltava desligar da tomada antes de mexer nos pentes."
+    }
   },
   {
     "id": "memtest-erros",
@@ -1048,7 +1149,12 @@
     "risco": "medio",
     "alternativa": "Levar a um técnico para testar com um pente bom.",
     "parar_se": "A memória é soldada ou você não se sente seguro para abrir o computador.",
-    "reconhecido_por": "comunidade"
+    "reconhecido_por": "comunidade",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: a troca de pentes e o limite da conclusão conferem; já manda desligar da tomada."
+    }
   },
   {
     "id": "linux-ram-corrigida",
@@ -1092,7 +1198,12 @@
     "risco": "baixo",
     "alternativa": "desconhecido",
     "parar_se": "Aparecer erro não corrigido (UE) ou fatal.",
-    "reconhecido_por": "comunidade"
+    "reconhecido_por": "comunidade",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: a diferença entre CE, UE e erro fatal confere; o uso de journalctl é conhecimento comum."
+    }
   },
   {
     "id": "video-tdr-0x116",
@@ -1144,8 +1255,13 @@
     ],
     "risco": "baixo",
     "alternativa": "desconhecido",
-    "parar_se": "Cheiro de queimado ou cabo de energia da placa derretido.",
-    "reconhecido_por": "fabricante"
+    "parar_se": "Cheiro de queimado ou cabo de energia da placa derretido. Nunca abra a fonte de energia.",
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: driver, calor, energia e overclock conferem; como cita a fonte de energia, faltava proibir abri-la."
+    }
   },
   {
     "id": "intel-driver-notebook",
@@ -1161,9 +1277,7 @@
     "codigos": [],
     "titulo": "Vídeo Intel em notebook: comece pelo driver do fabricante",
     "pergunta": "De onde baixar o driver de vídeo Intel?",
-    "escopo": {
-      "fabricante": "Intel"
-    },
+    "escopo": {},
     "aplica_se": [
       "O vídeo é Intel e o computador é de marca (Dell, HP, Lenovo...)."
     ],
@@ -1191,7 +1305,12 @@
     "alternativa": "Driver genérico no site da Intel.",
     "parar_se": "O site não é oficial ou pede para instalar outro programa.",
     "reconhecido_por": "fabricante",
-    "conferencia": "webfetch"
+    "conferencia": "webfetch",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): a recomendação confere; o escopo Intel era comparado com a marca do computador e escondia a ficha de quem tem Dell, HP ou Lenovo."
+    }
   },
   {
     "id": "disco-0x7a",
@@ -1241,7 +1360,12 @@
     "risco": "alto",
     "alternativa": "desconhecido",
     "parar_se": "Os arquivos ainda não foram copiados: não rode chkdsk /r.",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: 0xC000009C e 0xC000009D conferem; manda copiar antes do chkdsk."
+    }
   },
   {
     "id": "ntfs-0x24",
@@ -1289,7 +1413,12 @@
     "risco": "alto",
     "alternativa": "desconhecido",
     "parar_se": "Há arquivos sem cópia e o disco faz barulho, some ou dá erro de leitura: pare e procure ajuda para copiar os dados.",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: causas e consulta ao Visualizador de Eventos conferem; manda copiar antes de reparar."
+    }
   },
   {
     "id": "driver-energia-0x9f",
@@ -1336,7 +1465,12 @@
     "risco": "baixo",
     "alternativa": "desconhecido",
     "parar_se": "desconhecido",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: a causa confere; testar acessórios é conhecimento comum e de baixo risco."
+    }
   },
   {
     "id": "falha-ram-driver-0x50",
@@ -1378,7 +1512,7 @@
       },
       {
         "se": "A memória dá erro",
-        "entao": "Teste os pentes um por um."
+        "entao": "Com o computador desligado e fora da tomada, teste um pente por vez. Se a memória é soldada ou você não se sente seguro para abrir, leve a um técnico."
       },
       {
         "se": "Nada muda",
@@ -1388,7 +1522,12 @@
     "risco": "medio",
     "alternativa": "desconhecido",
     "parar_se": "Seria preciso remover o antivírus e você não tem outro para pôr no lugar.",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: driver, antivírus, disco e memória conferem; faltava desligar da tomada antes de mexer nos pentes."
+    }
   },
   {
     "id": "evento-41-energia",
@@ -1425,7 +1564,7 @@
     "resultados": [
       {
         "se": "O código não é zero",
-        "entao": "Trate como tela azul."
+        "entao": "Trate como tela azul. O número aparece em decimal: converta para hexadecimal antes de procurar (159 vira 0x9F)."
       },
       {
         "se": "É zero e está quente",
@@ -1438,8 +1577,13 @@
     ],
     "risco": "baixo",
     "alternativa": "desconhecido",
-    "parar_se": "Há cheiro de queimado, fumaça ou choque: tire da tomada.",
-    "reconhecido_por": "fabricante"
+    "parar_se": "Há cheiro de queimado, fumaça ou choque: pare e desligue da tomada só se der para fazer isso com segurança. Nunca abra a fonte de energia.",
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: os cenários conferem; faltava avisar que o código é decimal e proibir abrir a fonte de energia."
+    }
   },
   {
     "id": "temperatura-intel-linux",
@@ -1456,7 +1600,6 @@
     "titulo": "Linux: processador Intel chegando ao limite de calor",
     "pergunta": "A temperatura está perto do limite do processador?",
     "escopo": {
-      "fabricante": "Intel",
       "sistema": "linux"
     },
     "aplica_se": [
@@ -1485,7 +1628,12 @@
     "risco": "baixo",
     "alternativa": "desconhecido",
     "parar_se": "A temperatura não baixa mesmo com pouco uso: desligue e deixe esfriar.",
-    "reconhecido_por": "comunidade"
+    "reconhecido_por": "comunidade",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: o limite crit confere; o escopo Intel era comparado com a marca do computador."
+    }
   },
   {
     "id": "temperatura-amd-linux",
@@ -1497,10 +1645,9 @@
       "quente"
     ],
     "codigos": [],
-    "titulo": "Linux: a leitura Tctl da AMD não é a temperatura real",
+    "titulo": "Linux: a leitura Tctl da AMD pode não ser a temperatura real",
     "pergunta": "O número alto da AMD é mesmo a temperatura da peça?",
     "escopo": {
-      "fabricante": "AMD",
       "sistema": "linux"
     },
     "aplica_se": [
@@ -1510,7 +1657,7 @@
       "Processador Intel."
     ],
     "a_favor": [
-      "Só o Tctl está alto."
+      "O Tctl está alto e o Tdie, mostrado ao lado, está normal."
     ],
     "contra": [
       "Outra leitura, como Tdie, também está alta ou o computador desliga."
@@ -1524,12 +1671,21 @@
       {
         "se": "Tdie está alto",
         "entao": "Verifique ventoinha e saídas de ar."
+      },
+      {
+        "se": "Só aparece Tctl e ele está alto",
+        "entao": "Não descarte calor: em muitos processadores Ryzen esse valor já é próximo do real. Verifique ventoinha e saídas de ar."
       }
     ],
     "risco": "baixo",
     "alternativa": "desconhecido",
     "parar_se": "O computador desliga sozinho por calor.",
-    "reconhecido_por": "comunidade"
+    "reconhecido_por": "comunidade",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: vale para modelos antigos e alguns novos, mas a ficha podia fazer ignorar calor real quando não há Tdie; o escopo AMD era comparado com a marca do computador."
+    }
   },
   {
     "id": "bateria-relatorio-windows",
@@ -1559,7 +1715,7 @@
     "contra": [
       "A capacidade está estável e um programa gasta muito."
     ],
-    "proximo_teste": "Abra o Terminal ou Prompt de Comando, digite powercfg /batteryreport e abra o arquivo HTML indicado.",
+    "proximo_teste": "Abra o Prompt de Comando como administrador, digite powercfg /batteryreport e abra o arquivo HTML no local indicado.",
     "resultados": [
       {
         "se": "A capacidade caiu muito",
@@ -1574,7 +1730,12 @@
     "alternativa": "desconhecido",
     "parar_se": "A bateria está estufada, a carcaça abriu ou está muito quente: desligue e não carregue.",
     "reconhecido_por": "fabricante",
-    "conferencia": "webfetch"
+    "conferencia": "webfetch",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): comando e arquivo HTML conferem; a fonte manda abrir como administrador."
+    }
   },
   {
     "id": "bateria-estufada",
@@ -1589,9 +1750,7 @@
     "codigos": [],
     "titulo": "Bateria estufada: pare de usar",
     "pergunta": "A bateria está empurrando a carcaça?",
-    "escopo": {
-      "sistema": "windows"
-    },
+    "escopo": {},
     "aplica_se": [
       "A tampa, o teclado ou o touchpad subiu ou abriu."
     ],
@@ -1602,24 +1761,29 @@
       "Há uma fresta nova na carcaça ou o touchpad não clica."
     ],
     "contra": [
-      "A fresta existe desde uma queda e a bateria está plana."
+      "Um técnico examinou e confirmou que a bateria não está inchada. Na dúvida, trate como inchada."
     ],
     "proximo_teste": "Só olhe por fora, sem apertar. Desligue e tire o carregador.",
     "resultados": [
       {
-        "se": "Há inchaço",
+        "se": "Há inchaço ou dúvida",
         "entao": "Não use nem carregue; procure assistência."
       },
       {
-        "se": "Não há",
-        "entao": "Gere o relatório da bateria."
+        "se": "A carcaça está normal",
+        "entao": "Se usa Windows, gere o relatório da bateria."
       }
     ],
     "risco": "alto",
     "alternativa": "desconhecido",
     "parar_se": "Sempre que houver inchaço. Não fure, não aperte e não tente remover a bateria.",
     "reconhecido_por": "fabricante",
-    "conferencia": "webfetch"
+    "conferencia": "webfetch",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): a ordem de parar o uso confere; o campo contra levava o iniciante a julgar sozinho se a bateria está plana."
+    }
   },
   {
     "id": "sem-dhcp-windows",
@@ -1667,7 +1831,12 @@
     "risco": "baixo",
     "alternativa": "desconhecido",
     "parar_se": "É rede de trabalho ou escola: fale com o suporte antes de mudar.",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: o parâmetro renew confere; 169.254 como falta de DHCP é conhecimento comum correto."
+    }
   },
   {
     "id": "wifi-sumiu-windows",
@@ -1719,7 +1888,12 @@
     "risco": "baixo",
     "alternativa": "Usar cabo de rede ou compartilhar a internet do celular por USB.",
     "parar_se": "desconhecido",
-    "reconhecido_por": "fabricante"
+    "reconhecido_por": "fabricante",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: o serviço WlanSvc parado e a checagem do adaptador conferem."
+    }
   },
   {
     "id": "nvme-smart-linux",
@@ -1764,7 +1938,12 @@
     "risco": "baixo",
     "alternativa": "Usar o aplicativo Discos (Disks) ou o smartctl.",
     "parar_se": "Há arquivos sem cópia e o disco faz barulho, some ou dá erro de leitura: pare e procure ajuda para copiar os dados.",
-    "reconhecido_por": "comunidade"
+    "reconhecido_por": "comunidade",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: o comando confere e é só leitura; a forma antiga smart-log é conhecimento comum correto."
+    }
   },
   {
     "id": "smart-reprovado",
@@ -1808,7 +1987,12 @@
     "risco": "alto",
     "alternativa": "Procurar uma empresa de recuperação de dados.",
     "parar_se": "O disco faz estalos ou some durante a cópia.",
-    "reconhecido_por": "comunidade"
+    "reconhecido_por": "comunidade",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: a ordem de copiar logo confere e a parada é adequada."
+    }
   },
   {
     "id": "ddrescue-antes-de-reparar",
@@ -1851,7 +2035,12 @@
     "alternativa": "Empresa de recuperação de dados, se os arquivos forem insubstituíveis.",
     "parar_se": "Você não tem certeza de qual disco é a origem e qual é o destino: o destino é apagado.",
     "reconhecido_por": "comunidade",
-    "conferencia": "webfetch"
+    "conferencia": "webfetch",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação e pontos principais conferidos por WebFetch (cópia guardada, resposta resumida): não reparar, não montar e destino sobrescrito conferem."
+    }
   },
   {
     "id": "linux-inicio-5min",
@@ -1898,7 +2087,12 @@
     "risco": "baixo",
     "alternativa": "desconhecido",
     "parar_se": "Aparecem erros de leitura do disco: cuide dos dados primeiro.",
-    "reconhecido_por": "comunidade"
+    "reconhecido_por": "comunidade",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: a espera e a troca de terminal conferem."
+    }
   },
   {
     "id": "ubuntu-e-bitlocker",
@@ -1931,7 +2125,7 @@
     "contra": [
       "O instalador mostra a opção de instalar ao lado do Windows."
     ],
-    "proximo_teste": "Cancele a instalação, volte ao Windows, guarde a chave e copie seus arquivos. Só então decida se desliga o BitLocker.",
+    "proximo_teste": "Cancele a instalação, volte ao Windows, guarde a chave e copie seus arquivos. Só então decida se desliga o BitLocker. Atenção: algumas versões do Windows não deixam ligar o BitLocker de novo.",
     "resultados": [
       {
         "se": "Você desliga e a descriptografia termina",
@@ -1946,6 +2140,11 @@
     "alternativa": "Usar o Ubuntu direto do pendrive, sem instalar.",
     "parar_se": "A opção escolhida diz apagar o disco (Erase disk) e você quer manter o Windows.",
     "reconhecido_por": "comunidade",
-    "conferencia": "webfetch"
+    "conferencia": "webfetch",
+    "revisao": {
+      "estado": "revisado",
+      "revisor": "revisor independente (IA)",
+      "motivo": "Citação conferida no texto baixado da fonte: a perda de dados confere; faltava o aviso de que algumas versões do Windows não religam o BitLocker."
+    }
   }
 ]

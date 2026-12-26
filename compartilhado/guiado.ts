@@ -104,7 +104,7 @@ export function responderGuiado(f: Ficha, envio: Envio, a: Acervo): { turno: Tur
   const tentativa = tipoOp === 'guia' ? daOpcao() : r && atual && !e.resultado ? { id: atual.id, resultado: r, nota: e.texto } : null;
 
   if (e.fotos && !e.texto.trim() && !op) return pronto({
-    entendi: 'Guardei a foto no rascunho do caso, mas não a analisei: a análise por IA está indisponível.',
+    entendi: 'A foto está na conversa, mas não foi analisada: a análise por IA está indisponível.',
     passo: passo({ chave: 'descrever_tela', titulo: 'O que aparece na tela agora?', instrucoes: ['Escreva o texto principal da tela, como está escrito.'], motivo: 'Com a descrição eu sigo sem adivinhar a imagem.', respostas: ['etapa:marca', 'etapa:windows', 'etapa:reparo'] }),
   });
   if (atual?.tipo === 'confirmar_solucao' && (r === 'funcionou' || e.resultado === 'funcionou')) return pronto({ entendi: 'Ótimo, funcionou de novo do começo ao fim.', encerrar: 'resolvido_causa_incerta', passo: { ...passoVazio, tipo: 'nenhum' } });
@@ -146,7 +146,7 @@ export function responderGuiado(f: Ficha, envio: Envio, a: Acervo): { turno: Tur
       } else guiado = null;
     }
   }
-  if (guiado) { const g = vivos.find((v) => v.id === guiado!.guiaId)!; return { ...pronto({ tentativa, ...doGuia(g, guiado.eventos, vivos, r) }, guiado, true) }; }
+  if (guiado) { const g = vivos.find((v) => v.id === guiado!.guiaId)!; return { ...pronto({ tentativa, ...doGuia(g, guiado.eventos, vivos, r, etapa ? NOMES[etapa] : undefined) }, guiado, true) }; }
 
   // Sem guia: fichas do acervo que combinam com sinais ou códigos e não são incompatíveis.
   const eqAtual = { ...f.equipamento, ...Object.fromEntries(Object.entries(eq).filter(([, v]) => v)) } as Turno['equipamento'];
@@ -172,12 +172,12 @@ export const descreve = (e: Escopo) => [e.fabricante, e.modelo ?? e.familia, e.r
 const evento = (e: { tipo: 'resposta'; passoId: string; respostaId: string } | { tipo: 'fatos'; origem: 'relato'; fatos: Fatos; evidencia: string }): Evento => ({ id: globalThis.crypto.randomUUID(), em: new Date().toISOString(), ...e });
 
 const AREA_GUIA: Record<string, Turno['hipoteses'][number]['area']> = { disco: 'armazenamento', ssd: 'armazenamento', mem: 'memoria', driver: 'driver', cabo: 'video', monitor: 'video', fonte: 'energia', calor: 'temperatura' };
-function doGuia(g: Guia, eventos: Evento[], guias: Guia[], r: string | null | undefined): Partial<Turno> {
+function doGuia(g: Guia, eventos: Evento[], guias: Guia[], r: string | null | undefined, novidade?: string): Partial<Turno> {
   const est = calcular(g, eventos);
   const px = est.proximo;
   const hip: Turno['hipoteses'] = principais(est).map((h) => ({ titulo: h.titulo, area: AREA_GUIA[Object.keys(AREA_GUIA).find((k) => h.id.includes(k)) ?? ''] ?? 'outra', situacao: h.situacao, a_favor: h.aFavor, contra: h.contra, baseada_em: [], mudanca: null }));
   const ult = eventos.at(-1);
-  const entendi = r === 'nao_conseguiu' ? 'Sem problema. Esse teste fica como não feito, e seguimos por outro caminho.' : ult?.tipo === 'resposta' ? `Anotei: ${g.passos.find((p) => p.id === ult.passoId)?.respostas.find((o) => o.id === ult.respostaId)?.rotulo.replace(/[.]$/, '') ?? 'sem resposta para esse teste'}.` : 'Pelo que você contou, dá para ir direto ao próximo teste.';
+  const entendi = r === 'nao_conseguiu' ? 'Sem problema. Esse teste fica como não feito, e seguimos por outro caminho.' : ult?.tipo === 'resposta' ? `Anotei: ${g.passos.find((p) => p.id === ult.passoId)?.respostas.find((o) => o.id === ult.respostaId)?.rotulo.replace(/[.]$/, '') ?? 'sem resposta para esse teste'}.` : novidade ? `Agora ele para em: ${novidade}.` : 'Pelo que você contou, dá para ir direto ao próximo teste.';
   const usa = (p: Passo): Turno['passo'] => ({
     tipo: p.tipo === 'pergunta' ? 'pergunta' : 'acao', chave: p.id, titulo: preencher(g, p.titulo, est.fatos), instrucoes: [preencher(g, p.instrucao, est.fatos), ...(p.comando ? [`Comando: ${p.comando.texto}`] : [])], esperado: p.observar ? preencher(g, p.observar, est.fatos) : null,
     parar_se: p.alerta ?? null, motivo: preencher(g, p.porque, est.fatos), risco: p.risco, efeito: p.irreversivel ? 'apaga_dados' : 'nenhum', como_reverter: p.recuperacao ?? null, condicao_nova: 'Roteiro revisado',

@@ -1,18 +1,28 @@
-import { useState } from 'react';
-import { calcular } from '../../../compartilhado/motor';
-import { NOMES_DESFECHO } from '../../../compartilhado/casos';
-import type { Atendimento } from '../../../compartilhado/tipos';
-import { Topo } from '../componentes/Topo';
-import { dataBr, ir, useLoja } from '../nucleo/loja';
+import { useEffect, useState } from 'react';
 import { normalizar } from '../../../compartilhado/texto';
+import { Topo } from '../componentes/Topo';
+import * as arm from '../nucleo/armazenamento';
+import { pendencias, type Conversa } from '../nucleo/conversas';
+import { conversaAtual, dataBr, ir, useLoja } from '../nucleo/loja';
+import { api } from '../nucleo/ponte';
+
+interface Linha { rota: string; titulo: string; nota: string; em: string }
+const ESTADO: Record<string, string> = { aberto: 'Em andamento', confirmando: 'Confirmando a solução', resolvido: 'Resolvido', resolvido_causa_incerta: 'Voltou a funcionar, causa incerta', encaminhado: 'Encaminhado', emergencia: 'Interrompido por perigo' };
 
 export function TelaHistorico() {
-  const { casos, guia, equipamentos } = useLoja();
+  const { casos, guia, conta } = useLoja();
   const [q, setQ] = useState('');
-  const situacao = (c: Atendimento) => { const g = guia(c.guiaId); if (c.emergencia) return 'Interrompido por perigo'; if (!g) return 'Sem guia escolhido'; const p = calcular(g, c.eventos).proximo; return p.tipo === 'desfecho' ? NOMES_DESFECHO[p.desfecho.situacao] : c.encerradoEm ? 'Encerrado' : 'Em andamento'; };
-  const l = casos.filter((c) => normalizar(`${c.relato} ${guia(c.guiaId)?.titulo ?? ''} ${equipamentos.find((e) => e.id === c.equipamentoId)?.apelido ?? ''}`).includes(normalizar(q))).sort((a, b) => b.atualizadoEm.localeCompare(a.atualizadoEm));
-  return <><Topo titulo="Histórico" /><div className="pagina">
-    {casos.length > 4 && <label className="buscar">Procurar<input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Relato, guia ou equipamento" /></label>}
-    {casos.length === 0 && <div className="vazio"><p>Os atendimentos ficam aqui, só neste aparelho.</p><button className="principal" onClick={() => ir('')}>Começar o primeiro</button></div>}
-    <div className="lista">{l.map((c) => <button key={c.id} className="cartao" onClick={() => ir(`caso-${c.id}`)}><b>{c.relato || guia(c.guiaId)?.titulo || 'Sem relato'}</b><span>{situacao(c)}</span><small>{equipamentos.find((e) => e.id === c.equipamentoId)?.apelido ?? 'Equipamento não informado'} · {dataBr(c.atualizadoEm)}</small></button>)}</div></div></>;
+  const [l, setL] = useState<Linha[] | null>(null);
+  useEffect(() => { void (async () => {
+    const locais = await arm.listar<Conversa>('conversas'), m = new Map<string, Linha>();
+    // Casos abertos direto por um guia, da primeira versão ou da tela Guias.
+    for (const c of casos) m.set(c.id, { rota: `caso-${c.id}`, titulo: c.relato || guia(c.guiaId)?.titulo || 'Sem relato', nota: 'Roteiro de guia, só neste aparelho', em: c.atualizadoEm });
+    if (conta) for (const c of await api.casos().catch(() => [])) if (!m.has(c.id)) m.set(c.id, { rota: `conversa-${c.id}`, titulo: c.titulo || 'Sem relato', nota: ESTADO[c.estado] ?? c.estado, em: c.atualizadoEm });
+    for (const c of locais) { const p = pendencias(c); m.set(c.id, { rota: `conversa-${c.id}`, titulo: c.titulo || 'Foto sem relato', nota: p ? `${p} ${p === 1 ? 'mensagem espera' : 'mensagens esperam'} o servidor` : ESTADO[c.ficha.estado]!, em: c.atualizadoEm }); }
+    setL([...m.values()].sort((a, b) => b.em.localeCompare(a.em)));
+  })(); }, [casos, guia, conta]);
+  return <><Topo titulo="Histórico" volta="menu" /><div className="pagina">
+    {l && l.length > 4 && <label>Procurar<input type="search" value={q} onChange={(e) => setQ(e.target.value)} /></label>}
+    {l?.length === 0 && <p>As conversas com o Faro aparecem aqui.</p>}
+    <div className="lista">{l?.filter((x) => normalizar(x.titulo).includes(normalizar(q))).map((x) => <button key={x.rota} className="cartao" onClick={() => { if (x.rota.startsWith('conversa-')) conversaAtual.gravar(x.rota.slice(9)); ir(x.rota); }}><b>{x.titulo}</b><small>{x.nota}, {dataBr(x.em)}</small></button>)}</div></div></>;
 }

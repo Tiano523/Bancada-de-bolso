@@ -1,7 +1,7 @@
 /** Guarda tudo no aparelho (IndexedDB). Se o navegador negar, usa a memória e avisa. */
 const NOME = 'bancada-de-bolso';
-export type Colecao = 'casos' | 'equipamentos' | 'guias' | 'treinos' | 'progresso' | 'ajustes';
-const COLECOES: Colecao[] = ['casos', 'equipamentos', 'guias', 'treinos', 'progresso', 'ajustes'];
+export type Colecao = 'casos' | 'equipamentos' | 'guias' | 'treinos' | 'progresso' | 'ajustes' | 'conversas' | 'rascunhos' | 'fichas';
+const COLECOES: Colecao[] = ['casos', 'equipamentos', 'guias', 'treinos', 'progresso', 'ajustes', 'conversas', 'rascunhos', 'fichas'];
 const memoria = new Map<string, unknown>();
 export let persistente = true;
 let banco: Promise<IDBDatabase | null> | null = null;
@@ -10,7 +10,7 @@ function abrir(): Promise<IDBDatabase | null> {
   banco ??= new Promise((ok) => {
     const falhou = () => { persistente = false; ok(null); };
     try {
-      const r = indexedDB.open(NOME, 1);
+      const r = indexedDB.open(NOME, 2);
       r.onupgradeneeded = () => COLECOES.forEach((c) => r.result.objectStoreNames.contains(c) || r.result.createObjectStore(c));
       r.onsuccess = () => ok(r.result);
       r.onerror = falhou;
@@ -39,8 +39,12 @@ export async function listar<T>(c: Colecao): Promise<T[]> {
   if (await abrir()) return ((await usar(c, 'readonly', (s) => s.getAll())) as T[] | undefined) ?? [];
   return [...memoria].filter(([k]) => k.startsWith(`${c}/`)).map(([, v]) => v as T);
 }
+export async function ler<T>(c: Colecao, id: string): Promise<T | undefined> {
+  if (await abrir()) return (await usar(c, 'readonly', (s) => s.get(id))) as T | undefined;
+  return memoria.get(`${c}/${id}`) as T | undefined;
+}
 export async function apagarTudo(): Promise<void> {
   const db = await abrir();
   memoria.clear();
-  if (db) for (const c of COLECOES) if (c !== 'guias' && c !== 'treinos') await usar(c, 'readwrite', (s) => s.clear());
+  if (db) for (const c of COLECOES) if (c !== 'guias' && c !== 'treinos' && c !== 'fichas') await usar(c, 'readwrite', (s) => s.clear());
 }

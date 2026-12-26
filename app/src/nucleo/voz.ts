@@ -1,4 +1,4 @@
-import { api, capacidade, DEMO, type Ditado } from './ponte';
+import { api, NATIVO } from './ponte';
 
 export interface Escuta { parar(): void }
 export interface Ouvinte { parcial(t: string): void; final(t: string): void; fim(erro?: string): void }
@@ -13,14 +13,26 @@ const NEGADO = 'O microfone não foi autorizado. Você pode digitar normalmente.
 
 /** Escolhe o melhor caminho de voz disponível. A permissão só é pedida quando a pessoa toca no microfone. */
 export async function escolherVoz(transcricaoServidor: string | null): Promise<Voz | null> {
-  if (DEMO) {
-    const d = await capacidade<Ditado>('dictation');
-    if (!d) return null;
-    let atual: Ouvinte | null = null;
-    d.onPartial((e) => atual?.parcial(e.text));
-    d.onFinal((e) => atual?.final(e.text));
-    d.onState((e) => { if (e.state === 'idle') { atual?.fim(); atual = null; } });
-    return { destino: 'o serviço de ditado do Claude', iniciar(o) { atual = o; d.start().catch(() => { atual = null; o.fim(NEGADO); }); return { parar: () => void d.stop() }; } };
+  if (NATIVO) {
+    // O WebView do Android não tem reconhecimento de voz próprio; o plugin usa o serviço do aparelho.
+    const { SpeechRecognition: R } = await import('@capacitor-community/speech-recognition');
+    if (!(await R.available().catch(() => ({ available: false }))).available) return null;
+    return {
+      destino: 'o serviço de voz do Android (em geral, o Google)',
+      iniciar(o) {
+        let ultimo = '', acabou = false;
+        const fim = (erro?: string) => { if (acabou) return; acabou = true; void R.removeAllListeners(); if (ultimo) o.final(ultimo); o.fim(erro); };
+        void (async () => {
+          try {
+            if ((await R.requestPermissions()).speechRecognition !== 'granted') return fim(NEGADO);
+            await R.addListener('partialResults', (d) => { ultimo = d.matches?.[0] ?? ultimo; o.parcial(ultimo); });
+            await R.addListener('listeningState', (d) => { if (d.status === 'stopped') setTimeout(() => fim(), 400); });
+            await R.start({ language: 'pt-BR', partialResults: true, popup: false });
+          } catch { fim('Não consegui ouvir. Tente de novo ou digite.'); }
+        })();
+        return { parar: () => { void R.stop().catch(() => {}); setTimeout(() => fim(), 800); } };
+      },
+    };
   }
   if (transcricaoServidor && typeof MediaRecorder !== 'undefined' && navigator.mediaDevices) {
     return {

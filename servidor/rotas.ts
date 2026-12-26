@@ -11,7 +11,7 @@ import { decidir, executarVerificacao, restaurar, type Deps } from './atualizado
 import { lerTreinos } from './banco';
 import type { Config } from './config';
 import { apagarConta, criarConta, entrar, ErroConta, limitar, quem, sair, type Usuario } from './contas';
-import { enviar, ErroCaso, lerCaso, listarCasos, resumoTecnico } from './conversas';
+import { enviar, ErroCaso, lerCaso, listarCasos } from './conversas';
 import { ErroIa, inicioDoDia } from './ia';
 
 const fatos = z.record(z.string(), z.string().max(300)).default({});
@@ -71,7 +71,6 @@ export function criarApp(d: Deps, cfg: Config) {
   /* ---- Atendimentos ---- */
   app.get('/api/atendimentos', async (c) => c.json(await listarCasos(sql, c.get('u').id)));
   app.get('/api/atendimentos/:id', async (c) => c.json(await lerCaso(sql, c.get('u').id, uuid.parse(c.req.param('id')))));
-  app.get('/api/atendimentos/:id/resumo', async (c) => c.json({ texto: resumoTecnico(await lerCaso(sql, c.get('u').id, uuid.parse(c.req.param('id')))) }));
   app.delete('/api/atendimentos/:id', async (c) => { await sql.q('DELETE FROM atendimentos WHERE id=$1 AND usuario_id=$2', [uuid.parse(c.req.param('id')), c.get('u').id]); return c.json({ ok: true }); });
   app.put('/api/atendimentos/:id/equipamento', async (c) => {
     const { equipamentoId } = z.object({ equipamentoId: z.string().nullable() }).parse(await c.req.json());

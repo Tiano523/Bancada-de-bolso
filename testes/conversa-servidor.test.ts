@@ -76,7 +76,7 @@ describe('IA simulada: o que o servidor garante', () => {
     const s = await servidor(async (p) => { if (cai) throw new ErroIa('indisponivel', 'Fora do ar.'); vistos.push(p); return { urls: [], turno: turnoVazio({ entendi: 'Aparece um aviso.', tela: { tipo: 'mensagem_de_erro', descricao: 'Aviso', papel: 'nova_evidencia', qualidade: 'boa', falta_ver: null }, passo: passo({ tipo: 'pergunta', chave: 'q' }) }) }; });
     const ana = await s.cliente('ana'), caso = randomUUID();
     const a = await ana.falar(caso, { fotos: [await tela('No bootable device')] });
-    expect(a.j.modo).toBe('guiado'); expect(a.j.turno.tela.tipo).toBe('sem_imagem'); expect(a.j.turno.entendi).toContain('não a analisei');
+    expect(a.j.modo).toBe('guiado'); expect(a.j.turno.tela.tipo).toBe('sem_imagem'); expect(a.j.turno.entendi).toContain('não foi analisada');
     cai = false;
     const b = await ana.falar(caso, { texto: 'tente de novo' });
     expect(b.j.modo).toBe('ia'); expect(vistos[0]!.fotos).toHaveLength(1);
