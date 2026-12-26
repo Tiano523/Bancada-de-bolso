@@ -5,7 +5,7 @@ import { join } from 'node:path';
 const num = (v: string | undefined, padrao: number) => (v && Number.isFinite(Number(v)) ? Number(v) : padrao);
 
 export interface Config {
-  porta: number; host: string; pasta: string; codigo: string;
+  porta: number; host: string; pasta: string; bancoUrl: string; origens: string[]; codigo: string;
   modelo: string; temIa: boolean;
   limiteDia: number; limiteMes: number; chamadasDia: number;
   transcricaoUrl: string; transcricaoChave: string; transcricaoModelo: string;
@@ -16,7 +16,8 @@ export function lerConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const pasta = env.PASTA_DADOS || 'dados';
   mkdirSync(pasta, { recursive: true });
   return {
-    porta: num(env.PORTA, 8787), host: env.HOST || '0.0.0.0', pasta, codigo: env.CODIGO_ACESSO || codigoSalvo(pasta),
+    porta: num(env.PORTA, 8787), host: env.HOST || '0.0.0.0', pasta, bancoUrl: env.DATABASE_URL || '',
+    origens: (env.ORIGENS_PERMITIDAS || 'https://localhost,capacitor://localhost').split(',').map((o) => o.trim()), codigo: env.CODIGO_ACESSO || codigoSalvo(pasta),
     modelo: env.MODELO_IA || 'claude-opus-5-6', temIa: Boolean(env.ANTHROPIC_API_KEY || env.ANTHROPIC_AUTH_TOKEN),
     limiteDia: num(env.LIMITE_DIARIO_USD, 0.5), limiteMes: num(env.LIMITE_MENSAL_USD, 5), chamadasDia: num(env.LIMITE_CHAMADAS_DIA, 60),
     transcricaoUrl: env.TRANSCRICAO_URL || '', transcricaoChave: env.TRANSCRICAO_CHAVE || '', transcricaoModelo: env.TRANSCRICAO_MODELO || 'whisper-1',

@@ -6,6 +6,7 @@ import { calcular } from '../compartilhado/motor';
 import type { Atendimento, Guia } from '../compartilhado/tipos';
 import { Banco } from '../servidor/banco';
 import { lerConfig } from '../servidor/config';
+import { conectar } from '../servidor/sql';
 
 export const guia = (id: string) => JSON.parse(readFileSync(`conteudo/guias/${id}.json`, 'utf8')) as Guia;
 export const proximo = (g: Guia, c: Atendimento) => calcular(g, c.eventos).proximo;
@@ -22,8 +23,11 @@ export function seguir(g: Guia, c: Atendimento, r: Record<string, string>, texto
   }
   return { c, vistos };
 }
-export function ambiente() {
-  const pasta = mkdtempSync(join(tmpdir(), 'bancada-'));
-  const banco = new Banco(join(pasta, 't.db'));
-  return { banco, cfg: { ...lerConfig({ PASTA_DADOS: pasta, CODIGO_ACESSO: 'codigo-de-teste' }) } };
+/** Banco limpo para cada teste. Com TESTE_DATABASE_URL usa um PostgreSQL de verdade; sem ela, o embutido em memória. */
+export async function ambiente() {
+  const pasta = mkdtempSync(join(tmpdir(), 'faropc-'));
+  const url = process.env.TESTE_DATABASE_URL;
+  if (url) { const { default: pg } = await import('pg'); const c = new pg.Client(url); await c.connect(); await c.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public'); await c.end(); }
+  const banco = new Banco(await conectar(url, null));
+  return { banco, cfg: lerConfig({ PASTA_DADOS: pasta, CODIGO_ACESSO: 'codigo-de-teste' }) };
 }

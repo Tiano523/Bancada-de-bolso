@@ -7,12 +7,18 @@ import {
   pedidoInterpretacao, pedidoPesquisa, pedidoRevisao, type Curadoria, type Interpretacao, type Revisao,
 } from '../compartilhado/ia';
 import type { Fatos, Guia, LeituraFoto, LinkPesquisa, RespostaPesquisa } from '../compartilhado/tipos';
+import { esquemaTurno, type Turno } from '../compartilhado/conversa';
+import { REGRAS_CONVERSA } from '../compartilhado/prompt-conversa';
 import type { Banco } from './banco';
 import type { Config } from './config';
 import { classificarFonte } from '../compartilhado/fontes';
+import { ocultarDados } from '../compartilhado/texto';
 
 export type Contexto = { sistema?: string; modelo?: string; codigo?: string; guia?: string };
+export interface PedidoTurno { texto: string; fotos: Buffer[]; anterior: Buffer | null; buscar(consulta: string): Promise<string> }
 export interface Ia {
+  /** Um turno da conversa. `urls` são páginas que a busca na web realmente devolveu. */
+  conversar(p: PedidoTurno): Promise<{ turno: Turno; urls: { url: string; titulo: string }[] }>;
   interpretar(guias: Guia[], texto: string, atual: Guia | null, fatos: Fatos): Promise<Interpretacao>;
   lerFotos(imagens: { tipo: 'image/jpeg' | 'image/png' | 'image/webp'; base64: string }[], g: Guia | null, fatos: Fatos, momento: string): Promise<LeituraFoto>;
   pesquisar(pergunta: string, c: Contexto): Promise<RespostaPesquisa>;
@@ -36,23 +42,23 @@ export class IaClaude implements Ia {
   private cliente = new Anthropic({ timeout: 120_000, maxRetries: 1 });
   constructor(private cfg: Config, private banco: Banco) {}
 
-  private conferirLimite() {
+  private async conferirLimite() {
     const agora = new Date();
     const data = new Intl.DateTimeFormat('en-CA', { timeZone: this.cfg.fuso }).format(agora);
-    const dia = this.banco.uso(inicioDoDia(data, this.cfg.fuso));
-    const mes = this.banco.uso(inicioDoDia(`${data.slice(0, 8)}01`, this.cfg.fuso));
+    const dia = await this.banco.uso(inicioDoDia(data, this.cfg.fuso));
+    const mes = await this.banco.uso(inicioDoDia(`${data.slice(0, 8)}01`, this.cfg.fuso));
     if (dia.chamadas >= this.cfg.chamadasDia || dia.usd >= this.cfg.limiteDia) throw new ErroIa('limite', 'O limite diário de uso da IA foi atingido. Os guias continuam funcionando.');
     if (mes.usd >= this.cfg.limiteMes) throw new ErroIa('limite', 'O limite mensal de uso da IA foi atingido. Os guias continuam funcionando.');
   }
-  private anotar(funcao: string, modelo: string, u: Uso) {
+  private async anotar(funcao: string, modelo: string, u: Uso) {
     const [pe, ps] = PRECOS[modelo] ?? PRECOS['claude-opus-5-6']!;
     const buscas = u.server_tool_use?.web_search_requests ?? 0;
     const entrada = u.input_tokens + (u.cache_creation_input_tokens ?? 0) * 1.25 + (u.cache_read_input_tokens ?? 0) * 0.1;
-    this.banco.registrarUso({ funcao, modelo, entrada: Math.round(entrada), saida: u.output_tokens, buscas, usd: (entrada * pe + u.output_tokens * ps) / 1e6 + buscas * USD_POR_BUSCA });
+    await this.banco.registrarUso({ funcao, modelo, entrada: Math.round(entrada), saida: u.output_tokens, buscas, usd: (entrada * pe + u.output_tokens * ps) / 1e6 + buscas * USD_POR_BUSCA });
   }
 
   private async estruturado<T extends z.ZodType>(funcao: string, formato: T, content: Anthropic.Beta.BetaContentBlockParam[], effort: 'low' | 'medium'): Promise<z.infer<T>> {
-    this.conferirLimite();
+    await this.conferirLimite();
     try {
       const r = await this.cliente.beta.messages.create({
         model: this.cfg.modelo, max_tokens: 8000, system: REGRAS,
@@ -60,13 +66,53 @@ export class IaClaude implements Ia {
         output_config: { effort, format: betaZodOutputFormat(formato) },
         messages: [{ role: 'user', content }],
       });
-      this.anotar(funcao, r.model, r.usage);
+      await this.anotar(funcao, r.model, r.usage);
       if (r.stop_reason === 'refusal') throw new ErroIa('recusada', 'A IA não respondeu a este pedido. Siga pelo guia.');
       if (r.stop_reason !== 'end_turn') throw new ErroIa('formato', 'A resposta da IA veio incompleta. Tente de novo ou preencha à mão.');
       const texto = r.content.map((b) => (b.type === 'text' ? b.text : '')).join('');
       const v = formato.safeParse(JSON.parse(texto));
       if (!v.success) throw new ErroIa('formato', 'A resposta da IA veio fora do formato. Tente de novo ou preencha à mão.');
       return v.data;
+    } catch (e) { throw traduzir(e); }
+  }
+
+  async conversar(p: PedidoTurno) {
+    await this.conferirLimite();
+    const imagem = (b: Buffer): Anthropic.Beta.BetaContentBlockParam => ({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b.toString('base64') } });
+    const content: Anthropic.Beta.BetaContentBlockParam[] = [
+      ...(p.anterior ? [{ type: 'text' as const, text: 'Imagem ANTERIOR, já vista:' }, imagem(p.anterior)] : []),
+      ...p.fotos.flatMap((f, i) => [{ type: 'text' as const, text: `Foto nova ${i + 1}:` }, imagem(f)]), { type: 'text', text: p.texto },
+    ];
+    const messages: Anthropic.Beta.BetaMessageParam[] = [{ role: 'user', content }];
+    const urls = new Map<string, string>();
+    let container: string | undefined;
+    try {
+      for (let i = 0; i < 6; i++) {
+        const r = await this.cliente.beta.messages.create({
+          model: this.cfg.modelo, max_tokens: 12_000, messages, system: [{ type: 'text', text: REGRAS_CONVERSA, cache_control: { type: 'ephemeral' } }],
+          betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: 'medium', format: betaZodOutputFormat(esquemaTurno) },
+          tools: [
+            { name: 'buscar_acervo', description: 'Procura no acervo técnico revisado por código de erro, modelo, versão ou sintoma. Devolve trechos com id e link.', input_schema: { type: 'object', properties: { consulta: { type: 'string', description: 'Termos técnicos, em português e inglês. Sem dados pessoais.' } }, required: ['consulta'], additionalProperties: false }, strict: true },
+            { type: 'web_search_20260318', name: 'web_search', max_uses: 2, user_location: { type: 'approximate', country: 'BR', timezone: this.cfg.fuso } },
+          ],
+          ...(container ? { container } : {}),
+        });
+        await this.anotar('conversa', r.model, r.usage);
+        container = r.container?.id ?? container;
+        for (const b of r.content) if (b.type === 'web_search_tool_result' && Array.isArray(b.content)) for (const x of b.content) if (x.url.startsWith('https://')) urls.set(x.url, x.title);
+        if (r.stop_reason === 'refusal') throw new ErroIa('recusada', 'A IA não respondeu a esta mensagem.');
+        if (r.stop_reason === 'pause_turn') { messages.push({ role: 'assistant', content: r.content }); continue; }
+        if (r.stop_reason === 'tool_use') {
+          const usos = r.content.filter((b) => b.type === 'tool_use');
+          messages.push({ role: 'assistant', content: r.content }, { role: 'user', content: await Promise.all(usos.map(async (b) => ({ type: 'tool_result' as const, tool_use_id: b.id, content: await p.buscar(ocultarDados(String((b.input as { consulta?: unknown }).consulta ?? '')).slice(0, 400)) }))) });
+          continue;
+        }
+        if (r.stop_reason !== 'end_turn') throw new ErroIa('formato', 'A resposta da IA veio incompleta.');
+        const v = esquemaTurno.safeParse(JSON.parse(r.content.map((b) => (b.type === 'text' ? b.text : '')).join('')));
+        if (!v.success) throw new ErroIa('formato', 'A resposta da IA veio fora do formato.');
+        return { turno: v.data, urls: [...urls].map(([url, titulo]) => ({ url, titulo })) };
+      }
+      throw new ErroIa('indisponivel', 'A IA demorou demais para concluir.');
     } catch (e) { throw traduzir(e); }
   }
 
@@ -90,7 +136,7 @@ export class IaClaude implements Ia {
   }
 
   async pesquisar(pergunta: string, c: Contexto): Promise<RespostaPesquisa> {
-    this.conferirLimite();
+    await this.conferirLimite();
     try {
       const messages: Anthropic.Beta.BetaMessageParam[] = [{ role: 'user', content: pedidoPesquisa(pergunta, c) }];
       const blocos: Anthropic.Beta.BetaContentBlock[] = [];
@@ -103,7 +149,7 @@ export class IaClaude implements Ia {
           tools: [{ type: 'web_search_20260318', name: 'web_search', max_uses: 4, user_location: { type: 'approximate', country: 'BR', timezone: this.cfg.fuso } }],
           ...(container ? { container } : {}),
         });
-        this.anotar('pesquisa', r.model, r.usage);
+        await this.anotar('pesquisa', r.model, r.usage);
         blocos.push(...r.content);
         container = r.container?.id ?? container;
         if (r.stop_reason === 'pause_turn') { messages.push({ role: 'assistant', content: r.content }); continue; }

@@ -1,0 +1,1951 @@
+[
+  {
+    "id": "dell-2000-0145",
+    "fonte": "dell-epsa-2000",
+    "secao": "2000-0145",
+    "citacao": "The Hard Drive test did not complete the last test attempted.",
+    "area": "hardware",
+    "conceitos": [
+      "erro_disco",
+      "diagnostico_dell",
+      "dados_em_risco"
+    ],
+    "codigos": [
+      "2000-0145",
+      "1000-0145"
+    ],
+    "titulo": "Dell 2000-0145: o teste do disco não terminou",
+    "pergunta": "O disco está ruim ou o teste apenas não terminou?",
+    "escopo": {
+      "fabricante": "Dell"
+    },
+    "aplica_se": [
+      "O diagnóstico da Dell mostrou exatamente 2000-0145 (ou 1000-0145 no PSA)."
+    ],
+    "nao_aplica_se": [
+      "O código é 2000-0146 ou 2000-0142: o significado é outro.",
+      "O computador não é Dell."
+    ],
+    "a_favor": [
+      "A mensagem diz que o autoteste não foi concluído (Self-test did not complete)."
+    ],
+    "contra": [
+      "O mesmo teste, repetido, termina sem erro."
+    ],
+    "proximo_teste": "Copie o que for importante. Anote o código completo e repita o diagnóstico. A Dell também indica atualizar BIOS e firmware do disco e reconectar o disco com o computador desligado.",
+    "resultados": [
+      {
+        "se": "O teste termina sem erro",
+        "entao": "O código não se confirmou; mantenha cópia dos dados e observe."
+      },
+      {
+        "se": "O código volta",
+        "entao": "Use a ferramenta de suporte online da Dell com o código anotado; o disco pode precisar de avaliação."
+      },
+      {
+        "se": "Aparece outro código",
+        "entao": "Procure o significado do novo código, sem misturar com o 0145."
+      }
+    ],
+    "risco": "medio",
+    "alternativa": "Não abrir o notebook: repetir o teste e levar o código ao suporte da Dell.",
+    "parar_se": "Há arquivos sem cópia e o disco faz barulho, some ou dá erro de leitura: pare e procure ajuda para copiar os dados.",
+    "reconhecido_por": "fabricante",
+    "conferencia": "webfetch"
+  },
+  {
+    "id": "dell-2000-0146",
+    "fonte": "dell-epsa-2000",
+    "secao": "2000-0146",
+    "citacao": "Hard Drive - The self-test log contains previous errors.",
+    "area": "hardware",
+    "conceitos": [
+      "erro_disco",
+      "diagnostico_dell",
+      "dados_em_risco"
+    ],
+    "codigos": [
+      "2000-0146",
+      "1000-0146"
+    ],
+    "titulo": "Dell 2000-0146: o disco já registrou erros",
+    "pergunta": "O registro do disco mostra falhas anteriores?",
+    "escopo": {
+      "fabricante": "Dell"
+    },
+    "aplica_se": [
+      "O diagnóstico da Dell mostrou exatamente 2000-0146 (ou 1000-0146 no PSA)."
+    ],
+    "nao_aplica_se": [
+      "O código é 2000-0145: ali o teste não terminou, o que é diferente.",
+      "O computador não é Dell."
+    ],
+    "a_favor": [
+      "A tabela da Dell diz que o disco indicou uma falha."
+    ],
+    "contra": [
+      "O diagnóstico repetido não mostra mais o código."
+    ],
+    "proximo_teste": "Primeiro copie seus arquivos (cuidado do FaroPC; a tabela não traz esse aviso). Depois, a Dell indica atualizar BIOS e firmware do disco, rodar chkdsk /r ou formatar e reinstalar, e repetir o teste.",
+    "resultados": [
+      {
+        "se": "O código volta depois das etapas",
+        "entao": "Use a ferramenta de suporte online da Dell e trate o disco como suspeito."
+      },
+      {
+        "se": "O código não volta",
+        "entao": "Mantenha cópia dos dados e repita o teste mais tarde."
+      }
+    ],
+    "risco": "alto",
+    "alternativa": "Copiar os dados e trocar o disco, sem tentar reparar.",
+    "parar_se": "Os arquivos ainda não foram copiados: não rode chkdsk /r e não formate. Formatar apaga tudo.",
+    "reconhecido_por": "fabricante",
+    "conferencia": "webfetch"
+  },
+  {
+    "id": "modo-sata-7b-win10",
+    "fonte": "ms-7b",
+    "secao": "Causes of the Inaccessible_Boot_Device stop error",
+    "citacao": "Changes to the storage controller mode or settings in the BIOS",
+    "area": "software",
+    "conceitos": [
+      "tela_azul",
+      "inicio_travado",
+      "bios_configuracao",
+      "disco_nao_detectado"
+    ],
+    "codigos": [
+      "0x7B",
+      "INACCESSIBLE_BOOT_DEVICE"
+    ],
+    "titulo": "Tela INACCESSIBLE_BOOT_DEVICE depois de mexer no BIOS",
+    "pergunta": "O modo do disco (AHCI, RAID ou IDE) foi mudado?",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10"
+      ]
+    },
+    "aplica_se": [
+      "O erro começou depois de mexer no BIOS, restaurar o padrão ou trocar a bateria da placa."
+    ],
+    "nao_aplica_se": [
+      "O erro surgiu sem nenhuma mudança no BIOS ou no disco."
+    ],
+    "a_favor": [
+      "O disco aparece no BIOS, mas o Windows não inicia.",
+      "O modo SATA atual é diferente do que estava na instalação."
+    ],
+    "contra": [
+      "O disco não aparece no BIOS."
+    ],
+    "proximo_teste": "Abra o BIOS e fotografe a tela do modo SATA (SATA Mode). Se você sabe qual era o valor antigo, volte só esse valor.",
+    "resultados": [
+      {
+        "se": "O Windows volta a iniciar",
+        "entao": "O modo do disco era a causa."
+      },
+      {
+        "se": "O erro continua",
+        "entao": "Desfaça a mudança e investigue disco, cabo e arquivos de início."
+      },
+      {
+        "se": "O disco não aparece",
+        "entao": "Siga a investigação de disco não detectado."
+      }
+    ],
+    "risco": "medio",
+    "alternativa": "Só fotografar as opções e pedir ajuda, sem salvar nada.",
+    "parar_se": "Você não sabe qual era o valor original, ou o BIOS pede para apagar ou recriar um conjunto RAID.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "disco-no-winre-win10",
+    "fonte": "ms-7b",
+    "secao": "Verify that the boot disk is connected and accessible",
+    "citacao": "If the disk that contains the OS isn't listed in the output, you'll have to engage the OEM",
+    "area": "software",
+    "conceitos": [
+      "tela_azul",
+      "disco_nao_detectado",
+      "reparo_automatico"
+    ],
+    "codigos": [
+      "0x7B",
+      "INACCESSIBLE_BOOT_DEVICE"
+    ],
+    "titulo": "Ver se o disco aparece na tela de recuperação",
+    "pergunta": "O ambiente de recuperação enxerga o disco?",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10"
+      ]
+    },
+    "aplica_se": [
+      "O Windows 10 não inicia e a tela de recuperação abre."
+    ],
+    "nao_aplica_se": [
+      "O Windows inicia normalmente."
+    ],
+    "a_favor": [
+      "O disco não aparece na lista."
+    ],
+    "contra": [
+      "O disco e a partição do Windows aparecem como íntegros (Healthy)."
+    ],
+    "proximo_teste": "No Prompt de Comando (Command Prompt) da recuperação, digite diskpart e depois list disk. Só olhe a lista e digite exit para sair.",
+    "resultados": [
+      {
+        "se": "O disco não aparece",
+        "entao": "Procure o fabricante do computador; pode ser disco, cabo, porta ou configuração."
+      },
+      {
+        "se": "O disco aparece",
+        "entao": "O problema pode estar nos arquivos de início ou em drivers."
+      }
+    ],
+    "risco": "medio",
+    "alternativa": "Conferir no BIOS se o nome do disco aparece.",
+    "parar_se": "Qualquer instrução pedir clean, format ou delete: esses comandos apagam dados.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "uefi-ou-legacy",
+    "fonte": "ms-boot",
+    "secao": "Phases of the startup process",
+    "citacao": "When a UEFI-based computer enters this phase, the firmware loads and starts the Windows Boot Manager EFI application.",
+    "area": "software",
+    "conceitos": [
+      "inicio_travado",
+      "bios_configuracao",
+      "instalar_sistema"
+    ],
+    "codigos": [],
+    "titulo": "UEFI e Legacy iniciam o Windows por caminhos diferentes",
+    "pergunta": "O modo de início combina com o Windows instalado?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "O Windows parou de iniciar depois de trocar UEFI, Legacy ou CSM."
+    ],
+    "nao_aplica_se": [
+      "O modo de início não foi mudado."
+    ],
+    "a_favor": [
+      "O item Windows Boot Manager sumiu da ordem de início.",
+      "A configuração do BIOS foi restaurada."
+    ],
+    "contra": [
+      "O Windows chega a carregar e só depois dá erro."
+    ],
+    "proximo_teste": "No BIOS, veja se está em UEFI ou Legacy/CSM e se existe a opção Windows Boot Manager. Fotografe antes de mudar.",
+    "resultados": [
+      {
+        "se": "O modo foi trocado e você sabe o valor antigo",
+        "entao": "Volte ao valor antigo e teste."
+      },
+      {
+        "se": "O modo não mudou",
+        "entao": "Investigue o disco e os arquivos de início."
+      }
+    ],
+    "risco": "medio",
+    "alternativa": "desconhecido",
+    "parar_se": "Você não sabe em que modo o Windows foi instalado. Não converta nem formate o disco para testar.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "fase-bios-sem-reacao",
+    "fonte": "ms-boot",
+    "secao": "Troubleshoot issues in the BIOS phase",
+    "citacao": "If the system is stuck at the BIOS phase, there might be a hardware issue.",
+    "area": "hardware",
+    "conceitos": [
+      "inicio_travado",
+      "logo_marca",
+      "nao_liga"
+    ],
+    "codigos": [],
+    "titulo": "Travado antes do Windows: testar com o mínimo ligado",
+    "pergunta": "O travamento acontece antes de o Windows começar?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "A tela para na marca do fabricante ou nem isso aparece."
+    ],
+    "nao_aplica_se": [
+      "O Windows já começou a carregar."
+    ],
+    "a_favor": [
+      "A luz da tecla Num Lock não muda ao apertar.",
+      "A luz do disco não acende."
+    ],
+    "contra": [
+      "A luz da tecla Num Lock acende e apaga."
+    ],
+    "proximo_teste": "Desligue, tire pendrives, HD externo, impressora e outros acessórios, ligue de novo e aperte Num Lock.",
+    "resultados": [
+      {
+        "se": "Inicia sem os acessórios",
+        "entao": "Reconecte um por vez para achar o culpado."
+      },
+      {
+        "se": "Continua parado e Num Lock não responde",
+        "entao": "A etapa do BIOS travou; pode ser peça."
+      },
+      {
+        "se": "Num Lock responde",
+        "entao": "O computador talvez tenha passado dessa etapa."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "Uma atualização de BIOS ou firmware estiver em andamento: não desligue.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "reparo-inicializacao",
+    "fonte": "ms-boot",
+    "secao": "Method 1: Use the Startup repair tool",
+    "citacao": "The Startup Repair tool automatically fixes many common issues.",
+    "area": "software",
+    "conceitos": [
+      "reparo_automatico",
+      "inicio_travado",
+      "windows_carregando"
+    ],
+    "codigos": [],
+    "titulo": "Usar o Reparo de Inicialização",
+    "pergunta": "O Reparo de Inicialização consegue corrigir o começo do Windows?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "O Windows não inicia e o disco aparece no BIOS."
+    ],
+    "nao_aplica_se": [
+      "O disco dá erro de leitura ou não aparece."
+    ],
+    "a_favor": [
+      "Aparece Reparo Automático (Automatic Repair) ou a tela de recuperação."
+    ],
+    "contra": [
+      "O Windows só falha depois de entrar na conta."
+    ],
+    "proximo_teste": "Vá em Solução de Problemas (Troubleshoot) > Opções avançadas (Advanced options) > Reparo de Inicialização (Startup Repair).",
+    "resultados": [
+      {
+        "se": "O Windows inicia",
+        "entao": "Copie seus arquivos e observe se volta a falhar."
+      },
+      {
+        "se": "O reparo diz que não conseguiu",
+        "entao": "Anote a mensagem e o arquivo SrtTrail.txt; não repita várias vezes."
+      },
+      {
+        "se": "Pede chave do BitLocker",
+        "entao": "Consiga a chave antes de continuar."
+      }
+    ],
+    "risco": "medio",
+    "alternativa": "desconhecido",
+    "parar_se": "Há sinais de falha no disco e os arquivos ainda não têm cópia.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "bitlocker-winre",
+    "fonte": "ms-recuperacao",
+    "secao": "Recovery options in Windows",
+    "citacao": "you'll need your BitLocker recovery key to access most recovery options from WinRE.",
+    "area": "software",
+    "conceitos": [
+      "bitlocker",
+      "reparo_automatico",
+      "dados_em_risco"
+    ],
+    "codigos": [],
+    "titulo": "A recuperação pede a chave do BitLocker",
+    "pergunta": "Você tem a chave de recuperação do BitLocker?",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10",
+        "11"
+      ]
+    },
+    "aplica_se": [
+      "Uma tela azul do BitLocker pede a chave de recuperação."
+    ],
+    "nao_aplica_se": [
+      "A tela pede apenas o PIN ou a senha da sua conta."
+    ],
+    "a_favor": [
+      "O disco está protegido por BitLocker ou criptografia do dispositivo."
+    ],
+    "contra": [
+      "O disco não é protegido."
+    ],
+    "proximo_teste": "Procure a chave na conta Microsoft usada no computador, em papel, em pendrive ou com a empresa ou escola. Confira o identificador (Key ID).",
+    "resultados": [
+      {
+        "se": "A chave funciona",
+        "entao": "Copie os arquivos antes de tentar outros reparos."
+      },
+      {
+        "se": "Você não acha a chave",
+        "entao": "Não formate. Procure em outras contas e com quem configurou o computador."
+      }
+    ],
+    "risco": "alto",
+    "alternativa": "Se for computador de trabalho ou escola, peça a chave ao suporte de lá.",
+    "parar_se": "Alguém pedir para formatar ou limpar o TPM sem você ter a chave: os dados podem ficar inacessíveis.",
+    "reconhecido_por": "fabricante",
+    "conferencia": "webfetch"
+  },
+  {
+    "id": "bitlocker-surface-firmware",
+    "fonte": "ms-bl-recovery",
+    "secao": "After installing UEFI or TPM firmware updates on Surface",
+    "citacao": "At startup, the Surface device prompts for a BitLocker recovery password.",
+    "area": "software",
+    "conceitos": [
+      "bitlocker",
+      "firmware_atualizando",
+      "inicio_travado"
+    ],
+    "codigos": [],
+    "titulo": "Surface pede BitLocker depois de atualizar o firmware",
+    "pergunta": "O pedido começou logo depois de uma atualização de UEFI ou TPM?",
+    "escopo": {
+      "fabricante": "Microsoft",
+      "familia": "Surface",
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "É um Surface com BitLocker ligado e o firmware acabou de ser atualizado."
+    ],
+    "nao_aplica_se": [
+      "Notebook de outra marca: esta fonte não confirma a mesma causa."
+    ],
+    "a_favor": [
+      "O Secure Boot está desligado.",
+      "O computador reinicia sem parar ou abre a tela UEFI."
+    ],
+    "contra": [
+      "Não houve atualização de firmware."
+    ],
+    "proximo_teste": "Tenha a chave de recuperação em mãos e verifique, na tela UEFI, se o Secure Boot está ligado. Não mude nada sem a chave.",
+    "resultados": [
+      {
+        "se": "O Secure Boot está desligado",
+        "entao": "Combina com a causa descrita pela Microsoft; siga o artigo com ajuda."
+      },
+      {
+        "se": "O Secure Boot está ligado",
+        "entao": "A causa pode ser outra configuração do TPM."
+      }
+    ],
+    "risco": "alto",
+    "alternativa": "desconhecido",
+    "parar_se": "Você não tem a chave de recuperação.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "secure-boot-certificados",
+    "fonte": "ms-sb-cert",
+    "secao": "Higher risk scenarios for affected devices",
+    "citacao": "BitLocker recovery prompts (including repeated prompts/loops)",
+    "area": "software",
+    "conceitos": [
+      "bitlocker",
+      "inicio_travado",
+      "firmware_atualizando"
+    ],
+    "codigos": [
+      "1801",
+      "1795"
+    ],
+    "titulo": "Certificados antigos do Secure Boot e pedidos do BitLocker",
+    "pergunta": "Os certificados do Secure Boot foram atualizados?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "O firmware é antigo ou a troca de certificados não terminou bem."
+    ],
+    "nao_aplica_se": [
+      "O Secure Boot não existe ou não é usado no computador."
+    ],
+    "a_favor": [
+      "O Visualizador de Eventos (Event Viewer) mostra os eventos 1801 ou 1795."
+    ],
+    "contra": [
+      "O estado do certificado consta como atualizado (Updated)."
+    ],
+    "proximo_teste": "Com o Windows aberto, guarde a chave do BitLocker e veja se há atualização de BIOS no site do fabricante e no Windows Update.",
+    "resultados": [
+      {
+        "se": "Há atualização de firmware",
+        "entao": "Leia as instruções do fabricante e faça com o carregador ligado."
+      },
+      {
+        "se": "Não há atualização",
+        "entao": "Mantenha o Windows Update em dia e consulte o fabricante."
+      }
+    ],
+    "risco": "medio",
+    "alternativa": "desconhecido",
+    "parar_se": "A chave do BitLocker não está guardada fora do computador.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "tela-preta-apos-senha",
+    "fonte": "ms-tela-preta",
+    "secao": "Reset the graphics driver",
+    "citacao": "Reset the graphics driver by pressing the Windows logo key+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.",
+    "area": "software",
+    "conceitos": [
+      "apos_senha",
+      "sem_video",
+      "driver"
+    ],
+    "codigos": [],
+    "titulo": "Tela preta depois de digitar a senha",
+    "pergunta": "A tela fica preta só depois de entrar na conta?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "A senha foi aceita e a área de trabalho não apareceu."
+    ],
+    "nao_aplica_se": [
+      "A tela já era preta antes de pedir a senha.",
+      "A área de trabalho aparece depois de alguns minutos."
+    ],
+    "a_favor": [
+      "O ponteiro do mouse aparece na tela preta."
+    ],
+    "contra": [
+      "Nada aparece na tela desde que o computador liga."
+    ],
+    "proximo_teste": "Aperte Windows + Ctrl + Shift + B. Se não resolver, aperte Ctrl + Alt + Del e veja se o Gerenciador de Tarefas (Task Manager) abre.",
+    "resultados": [
+      {
+        "se": "A imagem volta",
+        "entao": "O driver de vídeo pode ter travado."
+      },
+      {
+        "se": "O Gerenciador de Tarefas abre",
+        "entao": "O Windows está vivo; o problema pode ser na área de trabalho."
+      },
+      {
+        "se": "Nada responde",
+        "entao": "Investigue vídeo, driver e inicialização."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "A tela mostra atualização em andamento.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "atualizacao-parada-15min",
+    "fonte": "ms-wu-trava",
+    "secao": "Symptoms",
+    "citacao": "the system appears to stop responding (hangs) for about 15 minutes.",
+    "area": "software",
+    "conceitos": [
+      "atualizacao_andamento",
+      "inicio_travado"
+    ],
+    "codigos": [],
+    "titulo": "Atualização parece travada ao reiniciar",
+    "pergunta": "A atualização parou mesmo ou ainda está trabalhando?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "A tela mostra Trabalhando nas atualizações (Working on updates) e a porcentagem não muda."
+    ],
+    "nao_aplica_se": [
+      "A tela é de atualização de BIOS ou firmware: siga o fabricante."
+    ],
+    "a_favor": [
+      "Depois da espera, o computador reinicia sozinho e as atualizações somem."
+    ],
+    "contra": [
+      "A porcentagem ainda anda."
+    ],
+    "proximo_teste": "Deixe no carregador e espere. O caso descrito pela Microsoft fica cerca de 15 minutos parado e depois reinicia sozinho.",
+    "resultados": [
+      {
+        "se": "Reinicia e as atualizações foram desfeitas",
+        "entao": "Combina com o tempo esgotado descrito no artigo."
+      },
+      {
+        "se": "A atualização termina",
+        "entao": "Não havia travamento."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "A tela diz para não desligar: não corte a energia para testar.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "win11-0x800f081f",
+    "fonte": "ms-status-24h2",
+    "secao": "December 2026 security update might fail with error 0x800f081f",
+    "citacao": "Some Windows devices might repeatedly fail to install the December 2026 security update (KB5135566) and later updates.",
+    "area": "software",
+    "conceitos": [
+      "atualizacao_andamento"
+    ],
+    "codigos": [
+      "0x800f081f",
+      "KB5135566"
+    ],
+    "titulo": "Windows 11 24H2 ou mais novo: erro 0x800f081f",
+    "pergunta": "É a falha conhecida da atualização de dezembro de 2026?",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "11 24H2",
+        "11 25H2",
+        "11 26H2"
+      ]
+    },
+    "aplica_se": [
+      "Windows 11 24H2, 25H2 ou 26H2 com erro 0x800f081f no KB5135566."
+    ],
+    "nao_aplica_se": [
+      "Windows 10.",
+      "Windows 11 26H1: não está na lista desse problema."
+    ],
+    "a_favor": [
+      "O histórico do Windows Update mostra o mesmo número KB e o mesmo erro."
+    ],
+    "contra": [
+      "O erro ou o número KB é outro."
+    ],
+    "proximo_teste": "Veja o erro no histórico do Windows Update e tente de novo; a Microsoft diz que o reparo agora começa sozinho. Se não começar, vá em Configurações > Sistema > Recuperação (Settings > System > Recovery) e use Reinstalar agora (Reinstall now).",
+    "resultados": [
+      {
+        "se": "A atualização instala",
+        "entao": "O reparo funcionou."
+      },
+      {
+        "se": "O erro continua",
+        "entao": "Confira na página de problemas conhecidos se há orientação nova."
+      }
+    ],
+    "risco": "medio",
+    "alternativa": "Esperar o reparo automático pelo Windows Update.",
+    "parar_se": "Os arquivos importantes não têm cópia ou o carregador não está ligado.",
+    "reconhecido_por": "fabricante",
+    "conferencia": "webfetch"
+  },
+  {
+    "id": "win11-pxhlpa64",
+    "fonte": "ms-status-24h2",
+    "secao": "Windows might not start on devices with old versions of the PxHlpa64.sys driver",
+    "citacao": "Affected devices might restart repeatedly, stop responding at the Windows logo, or open Automatic Repair or the Windows recovery screen.",
+    "area": "software",
+    "conceitos": [
+      "inicio_travado",
+      "reparo_automatico",
+      "driver",
+      "windows_carregando"
+    ],
+    "codigos": [
+      "PxHlpa64.sys",
+      "KB5143112",
+      "KB5135566"
+    ],
+    "titulo": "Windows 11 não inicia por causa do driver antigo PxHlpa64.sys",
+    "pergunta": "Existe o driver PxHlpa64.sys em versão antiga?",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "11 24H2",
+        "11 25H2",
+        "11 26H1",
+        "11 26H2"
+      ]
+    },
+    "aplica_se": [
+      "Windows 11 atualizado que passou a reiniciar ou parar no logotipo."
+    ],
+    "nao_aplica_se": [
+      "Windows 10.",
+      "O arquivo PxHlpa64.sys não existe no computador."
+    ],
+    "a_favor": [
+      "A versão do driver é 3.1.16 ou anterior."
+    ],
+    "contra": [
+      "O driver tem versão mais nova."
+    ],
+    "proximo_teste": "Se o Windows abre, veja a versão de PxHlpa64.sys em C:\\Windows\\System32\\drivers. Se não abre, deixe com internet na tela de recuperação: a Microsoft liberou o reparo KB5143112.",
+    "resultados": [
+      {
+        "se": "O driver é antigo",
+        "entao": "Instale a versão nova e a atualização KB5135566 ou posterior."
+      },
+      {
+        "se": "O driver não existe",
+        "entao": "Procure outra causa para a falha."
+      }
+    ],
+    "risco": "medio",
+    "alternativa": "desconhecido",
+    "parar_se": "Alguém sugerir apagar arquivos de driver à mão sem cópia dos dados.",
+    "reconhecido_por": "fabricante",
+    "conferencia": "webfetch"
+  },
+  {
+    "id": "win11-velocidade-cpu",
+    "fonte": "ms-status-24h2",
+    "secao": "Task Manager might display incorrect CPU speed after Windows updates",
+    "citacao": "It does not affect actual device or CPU performance.",
+    "area": "software",
+    "conceitos": [
+      "lento"
+    ],
+    "codigos": [],
+    "titulo": "Gerenciador de Tarefas mostra velocidade errada do processador",
+    "pergunta": "O número estranho significa que o computador ficou lento?",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "11 24H2",
+        "11 25H2",
+        "11 26H1",
+        "11 26H2"
+      ]
+    },
+    "aplica_se": [
+      "A velocidade mostrada mudou depois de uma atualização do Windows 11."
+    ],
+    "nao_aplica_se": [
+      "O computador está lento de verdade ou muito quente."
+    ],
+    "a_favor": [
+      "Os programas continuam rápidos como antes."
+    ],
+    "contra": [
+      "Os programas ficaram lentos."
+    ],
+    "proximo_teste": "Compare o uso real: abra os mesmos programas de sempre e veja se demoram mais.",
+    "resultados": [
+      {
+        "se": "Tudo está normal",
+        "entao": "É só o número exibido; aguarde a correção."
+      },
+      {
+        "se": "Está lento",
+        "entao": "Investigue temperatura, disco e programas."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "desconhecido",
+    "reconhecido_por": "fabricante",
+    "conferencia": "webfetch"
+  },
+  {
+    "id": "win10-1903-bluetooth",
+    "fonte": "ms-bt-som",
+    "secao": "Symptoms",
+    "citacao": "A Bluetooth speaker can't connect to the computer.",
+    "area": "software",
+    "conceitos": [
+      "sem_som"
+    ],
+    "codigos": [
+      "KB4505903",
+      "KB4515384"
+    ],
+    "titulo": "Windows 10 1903: caixa Bluetooth parou após KB4505903",
+    "pergunta": "O som Bluetooth parou depois dessa atualização?",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10 1903"
+      ]
+    },
+    "aplica_se": [
+      "Windows 10 versão 1903, com alto-falante interno, depois do KB4505903."
+    ],
+    "nao_aplica_se": [
+      "Windows 11.",
+      "Outra versão do Windows 10: esta fonte não cobre."
+    ],
+    "a_favor": [
+      "Microsoft Bluetooth A2dp Source aparece com sinal amarelo no Gerenciador de Dispositivos (Device Manager)."
+    ],
+    "contra": [
+      "O KB4505903 não está instalado."
+    ],
+    "proximo_teste": "Aperte Windows + R, digite winver e confira a versão. Depois veja o sinal amarelo no Gerenciador de Dispositivos.",
+    "resultados": [
+      {
+        "se": "É 1903 com o sinal amarelo",
+        "entao": "A correção indicada é o KB4515384 ou posterior."
+      },
+      {
+        "se": "É outra versão",
+        "entao": "Procure outra causa."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "A Microsoft também indica sfc /scannow como contorno.",
+    "parar_se": "desconhecido",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "win10-inicio-rapido",
+    "fonte": "ms-faststart",
+    "secao": "Summary",
+    "citacao": "This behavior doesn't occur when you restart your computer.",
+    "area": "software",
+    "conceitos": [
+      "atualizacao_andamento"
+    ],
+    "codigos": [],
+    "titulo": "Windows 10: atualização que nunca termina ao desligar",
+    "pergunta": "Você está desligando em vez de reiniciar?",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10"
+      ]
+    },
+    "aplica_se": [
+      "A atualização pede para concluir de novo todos os dias."
+    ],
+    "nao_aplica_se": [
+      "O erro aparece mesmo depois de Reiniciar.",
+      "Windows 11: esta fonte fala só do Windows 10."
+    ],
+    "a_favor": [
+      "A Inicialização Rápida (Fast Startup) está ligada."
+    ],
+    "contra": [
+      "Você já usa Reiniciar (Restart)."
+    ],
+    "proximo_teste": "Salve tudo e escolha Iniciar > Energia > Reiniciar (Restart), e não Desligar.",
+    "resultados": [
+      {
+        "se": "A atualização conclui",
+        "entao": "Era o desligamento parcial da Inicialização Rápida."
+      },
+      {
+        "se": "A atualização falha",
+        "entao": "Anote o código do erro."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "A tela mostra instalação em andamento.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "win10-1903-amd-raid",
+    "fonte": "ms-amd-raid",
+    "secao": "Cause",
+    "citacao": "certain versions of AMD RAID drivers are not compatible with the Windows 10 May 2019 update.",
+    "area": "software",
+    "conceitos": [
+      "instalar_sistema",
+      "driver",
+      "bios_configuracao"
+    ],
+    "codigos": [],
+    "titulo": "Atualização de maio de 2019 bloqueada por driver AMD RAID",
+    "pergunta": "O computador usa AMD Ryzen em modo RAID?",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10"
+      ]
+    },
+    "aplica_se": [
+      "AMD Ryzen ou Threadripper em modo RAID, instalando a atualização de maio de 2019 do Windows 10."
+    ],
+    "nao_aplica_se": [
+      "O disco está em modo AHCI.",
+      "Computador Intel."
+    ],
+    "a_favor": [
+      "A instalação para com aviso de driver que causa instabilidade."
+    ],
+    "contra": [
+      "O driver AMD RAID já é 9.2.0.105 ou mais novo."
+    ],
+    "proximo_teste": "Veja a versão do driver RAID no Gerenciador de Dispositivos (Device Manager).",
+    "resultados": [
+      {
+        "se": "É anterior a 9.2.0.105",
+        "entao": "Baixe o driver novo no site da AMD e tente de novo."
+      },
+      {
+        "se": "É igual ou mais novo",
+        "entao": "Procure outra causa."
+      }
+    ],
+    "risco": "medio",
+    "alternativa": "desconhecido",
+    "parar_se": "Alguém sugerir trocar RAID por AHCI para passar do aviso: o Windows pode deixar de iniciar.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "whea-0x124",
+    "fonte": "wdk-124",
+    "secao": "Cause",
+    "citacao": "This bug check is typically related to physical hardware failures.",
+    "area": "hardware",
+    "conceitos": [
+      "tela_azul",
+      "quente",
+      "memoria",
+      "desliga_sozinho"
+    ],
+    "codigos": [
+      "0x124",
+      "WHEA_UNCORRECTABLE_ERROR"
+    ],
+    "titulo": "Tela azul WHEA: o hardware avisou um erro",
+    "pergunta": "O erro vem de calor, overclock ou peça com defeito?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "A tela azul mostra WHEA_UNCORRECTABLE_ERROR ou 0x124."
+    ],
+    "nao_aplica_se": [
+      "O código da tela é outro."
+    ],
+    "a_favor": [
+      "O computador esquenta muito ou a ventoinha não gira.",
+      "Há overclock ligado."
+    ],
+    "contra": [
+      "O erro surgiu uma única vez e os testes de peças passam."
+    ],
+    "proximo_teste": "Desfaça qualquer overclock, veja se as ventoinhas giram e rode o teste de memória.",
+    "resultados": [
+      {
+        "se": "Para com o overclock desligado",
+        "entao": "O ajuste era a causa provável."
+      },
+      {
+        "se": "A memória dá erro",
+        "entao": "Teste um pente por vez."
+      },
+      {
+        "se": "Continua com tudo passando",
+        "entao": "Pode ser processador, placa ou fonte; leve a um técnico."
+      }
+    ],
+    "risco": "medio",
+    "alternativa": "desconhecido",
+    "parar_se": "Cheiro de queimado, estalos ou desligamentos seguidos.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "memoria-0x1a",
+    "fonte": "wdk-1a",
+    "secao": "Resolution",
+    "citacao": "helpful to run the Windows Memory Diagnostic tool to check for problems that affect physical memory modules.",
+    "area": "hardware",
+    "conceitos": [
+      "tela_azul",
+      "memoria"
+    ],
+    "codigos": [
+      "0x1A",
+      "MEMORY_MANAGEMENT"
+    ],
+    "titulo": "Tela azul MEMORY_MANAGEMENT: testar a memória",
+    "pergunta": "A memória RAM passa no teste do Windows?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "A tela azul mostra MEMORY_MANAGEMENT ou 0x1A."
+    ],
+    "nao_aplica_se": [
+      "O código da tela é outro."
+    ],
+    "a_favor": [
+      "O teste de memória encontra erro."
+    ],
+    "contra": [
+      "O erro só começou depois de instalar um driver."
+    ],
+    "proximo_teste": "Salve tudo, abra Diagnóstico de Memória do Windows (Windows Memory Diagnostic) e escolha reiniciar agora.",
+    "resultados": [
+      {
+        "se": "Encontra erros",
+        "entao": "Teste os pentes um por um."
+      },
+      {
+        "se": "Não encontra",
+        "entao": "Rode um teste mais longo ou investigue drivers."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "Usar o Memtest86+ por pendrive.",
+    "parar_se": "O computador tem memória soldada: não tente remover.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "memtest-erros",
+    "fonte": "memtest",
+    "secao": "Trouble-shooting Memory Errors",
+    "citacao": "not all errors reported by Memtest86+ are due to bad memory.",
+    "area": "hardware",
+    "conceitos": [
+      "memoria",
+      "tela_azul"
+    ],
+    "codigos": [],
+    "titulo": "Memtest86+ mostrou erro: ainda não é certeza de pente ruim",
+    "pergunta": "Qual peça está causando o erro de memória?",
+    "escopo": {},
+    "aplica_se": [
+      "O Memtest86+ mostrou um ou mais erros."
+    ],
+    "nao_aplica_se": [
+      "O teste foi interrompido sem erro."
+    ],
+    "a_favor": [
+      "O erro acompanha o mesmo pente em outro encaixe."
+    ],
+    "contra": [
+      "O erro fica no mesmo encaixe com qualquer pente."
+    ],
+    "proximo_teste": "Com o computador desligado e fora da tomada, teste um pente por vez e anote qual estava instalado.",
+    "resultados": [
+      {
+        "se": "Só um pente dá erro",
+        "entao": "Esse pente é o principal suspeito."
+      },
+      {
+        "se": "Todos dão erro no mesmo encaixe",
+        "entao": "Suspeite da placa-mãe."
+      },
+      {
+        "se": "Todos dão erro em qualquer encaixe",
+        "entao": "Pode ser processador, placa ou ajuste no BIOS."
+      }
+    ],
+    "risco": "medio",
+    "alternativa": "Levar a um técnico para testar com um pente bom.",
+    "parar_se": "A memória é soldada ou você não se sente seguro para abrir o computador.",
+    "reconhecido_por": "comunidade"
+  },
+  {
+    "id": "linux-ram-corrigida",
+    "fonte": "lx-ras",
+    "secao": "Types of errors",
+    "citacao": "the error detection mechanism detected and corrected the error.",
+    "area": "hardware",
+    "conceitos": [
+      "memoria"
+    ],
+    "codigos": [],
+    "titulo": "Linux registrou erro de memória corrigido (CE)",
+    "pergunta": "O erro foi corrigido ou não?",
+    "escopo": {
+      "sistema": "linux"
+    },
+    "aplica_se": [
+      "O registro do Linux mostra Correctable Error (CE), comum em máquinas com memória ECC."
+    ],
+    "nao_aplica_se": [
+      "O registro mostra erro não corrigido (UE).",
+      "A memória não tem ECC: talvez não haja registro."
+    ],
+    "a_favor": [
+      "O contador de erros corrigidos está subindo."
+    ],
+    "contra": [
+      "Há um único aviso antigo."
+    ],
+    "proximo_teste": "No terminal, use journalctl -k e procure por EDAC ou Hardware Error. Anote o encaixe indicado.",
+    "resultados": [
+      {
+        "se": "São CE e aumentam",
+        "entao": "Planeje testar ou trocar o pente indicado."
+      },
+      {
+        "se": "Aparece UE",
+        "entao": "Salve seus dados e pare de usar a máquina para trabalho importante."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "Aparecer erro não corrigido (UE) ou fatal.",
+    "reconhecido_por": "comunidade"
+  },
+  {
+    "id": "video-tdr-0x116",
+    "fonte": "wdk-116",
+    "secao": "Resolution",
+    "citacao": "You may need to install the latest updates for your display driver, so it properly supports the TDR process.",
+    "area": "hardware",
+    "conceitos": [
+      "tela_azul",
+      "artefatos_video",
+      "driver",
+      "quente"
+    ],
+    "codigos": [
+      "0x116",
+      "VIDEO_TDR_FAILURE"
+    ],
+    "titulo": "Tela azul de vídeo: a placa parou de responder",
+    "pergunta": "É driver, calor, energia ou defeito na placa de vídeo?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "A tela azul mostra VIDEO_TDR_FAILURE ou 0x116."
+    ],
+    "nao_aplica_se": [
+      "A tela só fica preta, sem esse código."
+    ],
+    "a_favor": [
+      "Acontece em jogos ou programas pesados."
+    ],
+    "contra": [
+      "Acontece com o computador parado e sem carga."
+    ],
+    "proximo_teste": "Atualize o driver de vídeo pelo site do fabricante e desfaça overclock. Veja se as ventoinhas giram.",
+    "resultados": [
+      {
+        "se": "Para de acontecer",
+        "entao": "Era driver ou ajuste."
+      },
+      {
+        "se": "Só ocorre em uso pesado",
+        "entao": "Verifique temperatura e fonte."
+      },
+      {
+        "se": "Há riscos e cores na tela até no BIOS",
+        "entao": "Suspeite da placa de vídeo."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "Cheiro de queimado ou cabo de energia da placa derretido.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "intel-driver-notebook",
+    "fonte": "intel-graficos-faq",
+    "secao": "Frequently Asked Questions about Intel Graphics Drivers",
+    "citacao": "recommends using drivers from your computer manufacturer.",
+    "area": "software",
+    "conceitos": [
+      "driver",
+      "artefatos_video",
+      "sem_video"
+    ],
+    "codigos": [],
+    "titulo": "Vídeo Intel em notebook: comece pelo driver do fabricante",
+    "pergunta": "De onde baixar o driver de vídeo Intel?",
+    "escopo": {
+      "fabricante": "Intel"
+    },
+    "aplica_se": [
+      "O vídeo é Intel e o computador é de marca (Dell, HP, Lenovo...)."
+    ],
+    "nao_aplica_se": [
+      "O problema está em uma placa AMD ou NVIDIA."
+    ],
+    "a_favor": [
+      "O fabricante oferece driver para o seu modelo exato."
+    ],
+    "contra": [
+      "O fabricante não oferece driver para seu sistema."
+    ],
+    "proximo_teste": "Procure o modelo exato no site do fabricante do computador e veja a data do driver de vídeo.",
+    "resultados": [
+      {
+        "se": "Há driver para o modelo",
+        "entao": "Instale esse primeiro."
+      },
+      {
+        "se": "Não há",
+        "entao": "Use o driver oficial da Intel."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "Driver genérico no site da Intel.",
+    "parar_se": "O site não é oficial ou pede para instalar outro programa.",
+    "reconhecido_por": "fabricante",
+    "conferencia": "webfetch"
+  },
+  {
+    "id": "disco-0x7a",
+    "fonte": "wdk-7a",
+    "secao": "Cause",
+    "citacao": "typically indicates bad blocks (sectors) on the hard disk.",
+    "area": "hardware",
+    "conceitos": [
+      "tela_azul",
+      "erro_disco",
+      "dados_em_risco",
+      "memoria"
+    ],
+    "codigos": [
+      "0x7A",
+      "KERNEL_DATA_INPAGE_ERROR",
+      "0xC000009C"
+    ],
+    "titulo": "Tela azul KERNEL_DATA_INPAGE_ERROR com 0xC000009C",
+    "pergunta": "O disco falhou ao ler dados?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "A tela ou o registro mostra 0x7A junto com 0xC000009C."
+    ],
+    "nao_aplica_se": [
+      "O segundo código é outro: 0xC000009D, por exemplo, aponta para cabo ou conexão."
+    ],
+    "a_favor": [
+      "O disco está lento ou dá erro ao copiar."
+    ],
+    "contra": [
+      "O teste do disco passa e a memória dá erro."
+    ],
+    "proximo_teste": "Copie os arquivos importantes antes de qualquer reparo. Depois verifique a saúde do disco com a ferramenta do fabricante.",
+    "resultados": [
+      {
+        "se": "A saúde do disco é ruim",
+        "entao": "Troque o disco."
+      },
+      {
+        "se": "O disco passa",
+        "entao": "Teste a memória e os cabos."
+      }
+    ],
+    "risco": "alto",
+    "alternativa": "desconhecido",
+    "parar_se": "Os arquivos ainda não foram copiados: não rode chkdsk /r.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "ntfs-0x24",
+    "fonte": "wdk-24",
+    "secao": "Cause",
+    "citacao": "One possible cause of this bug check is disk corruption.",
+    "area": "hardware",
+    "conceitos": [
+      "tela_azul",
+      "erro_disco",
+      "dados_em_risco"
+    ],
+    "codigos": [
+      "0x24",
+      "NTFS_FILE_SYSTEM"
+    ],
+    "titulo": "Tela azul NTFS_FILE_SYSTEM",
+    "pergunta": "O disco ou o sistema de arquivos está danificado?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "A tela azul mostra NTFS_FILE_SYSTEM ou 0x24."
+    ],
+    "nao_aplica_se": [
+      "O código da tela é outro."
+    ],
+    "a_favor": [
+      "Houve queda de energia ou erro de disco antes."
+    ],
+    "contra": [
+      "O disco passa em todos os testes."
+    ],
+    "proximo_teste": "Copie os arquivos e abra o Visualizador de Eventos (Event Viewer) > Sistema, procurando erros de disco.",
+    "resultados": [
+      {
+        "se": "Há erros de disco",
+        "entao": "Verifique a saúde do disco antes de reparar."
+      },
+      {
+        "se": "Não há",
+        "entao": "Investigue drivers de disco e memória."
+      }
+    ],
+    "risco": "alto",
+    "alternativa": "desconhecido",
+    "parar_se": "Há arquivos sem cópia e o disco faz barulho, some ou dá erro de leitura: pare e procure ajuda para copiar os dados.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "driver-energia-0x9f",
+    "fonte": "wdk-9f",
+    "secao": "Cause",
+    "citacao": "Power state transition timed out",
+    "area": "software",
+    "conceitos": [
+      "tela_azul",
+      "driver"
+    ],
+    "codigos": [
+      "0x9F",
+      "DRIVER_POWER_STATE_FAILURE"
+    ],
+    "titulo": "Tela azul ao suspender ou acordar",
+    "pergunta": "Algum driver travou na troca de energia?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "A tela azul mostra DRIVER_POWER_STATE_FAILURE ou 0x9F."
+    ],
+    "nao_aplica_se": [
+      "O código da tela é outro."
+    ],
+    "a_favor": [
+      "Acontece ao suspender, acordar ou desligar."
+    ],
+    "contra": [
+      "Acontece durante o uso normal."
+    ],
+    "proximo_teste": "Tire os acessórios USB e repita a suspensão. Se parar, reconecte um por vez.",
+    "resultados": [
+      {
+        "se": "Para sem um acessório",
+        "entao": "O driver desse acessório é suspeito."
+      },
+      {
+        "se": "Continua",
+        "entao": "Atualize Wi-Fi, vídeo e chipset pelo site do fabricante."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "desconhecido",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "falha-ram-driver-0x50",
+    "fonte": "wdk-50",
+    "secao": "Cause",
+    "citacao": "Antivirus software can also trigger this error, as can a corrupted NTFS volume.",
+    "area": "software",
+    "conceitos": [
+      "tela_azul",
+      "memoria",
+      "driver"
+    ],
+    "codigos": [
+      "0x50",
+      "PAGE_FAULT_IN_NONPAGED_AREA"
+    ],
+    "titulo": "Tela azul PAGE_FAULT_IN_NONPAGED_AREA",
+    "pergunta": "O que mudou antes do erro: driver, antivírus ou peça?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "A tela azul mostra PAGE_FAULT_IN_NONPAGED_AREA ou 0x50."
+    ],
+    "nao_aplica_se": [
+      "O código da tela é outro."
+    ],
+    "a_favor": [
+      "Um driver, antivírus ou pente de memória foi instalado há pouco."
+    ],
+    "contra": [
+      "Nada mudou no computador."
+    ],
+    "proximo_teste": "Liste o que mudou nos últimos dias e desfaça uma coisa por vez. Depois teste a memória.",
+    "resultados": [
+      {
+        "se": "Para depois de desfazer",
+        "entao": "Achou o suspeito."
+      },
+      {
+        "se": "A memória dá erro",
+        "entao": "Teste os pentes um por um."
+      },
+      {
+        "se": "Nada muda",
+        "entao": "Verifique o disco, com cópia dos dados."
+      }
+    ],
+    "risco": "medio",
+    "alternativa": "desconhecido",
+    "parar_se": "Seria preciso remover o antivírus e você não tem outro para pôr no lugar.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "evento-41-energia",
+    "fonte": "ms-id41",
+    "secao": "Scenario 3",
+    "citacao": "Check for overheating. Examine the internal temperature of the hardware and check for any overheating components.",
+    "area": "hardware",
+    "conceitos": [
+      "desliga_sozinho",
+      "quente"
+    ],
+    "codigos": [
+      "41"
+    ],
+    "titulo": "Computador desliga sozinho e aparece o Evento 41",
+    "pergunta": "Foi falta de energia, calor ou tela azul?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "O Visualizador de Eventos mostra Kernel-Power 41."
+    ],
+    "nao_aplica_se": [
+      "Você segurou o botão de ligar para desligar."
+    ],
+    "a_favor": [
+      "O código BugcheckCode é zero.",
+      "Desliga em uso pesado."
+    ],
+    "contra": [
+      "O evento traz um código de tela azul: investigue esse código."
+    ],
+    "proximo_teste": "Abra o evento 41 e veja se BugcheckCode é zero. Depois observe temperatura, tomada e fonte.",
+    "resultados": [
+      {
+        "se": "O código não é zero",
+        "entao": "Trate como tela azul."
+      },
+      {
+        "se": "É zero e está quente",
+        "entao": "Cuide da ventilação."
+      },
+      {
+        "se": "É zero e está frio",
+        "entao": "Suspeite de fonte, bateria ou tomada."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "Há cheiro de queimado, fumaça ou choque: tire da tomada.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "temperatura-intel-linux",
+    "fonte": "lx-coretemp",
+    "secao": "Description",
+    "citacao": "At this temperature, protection mechanism will perform actions to forcibly cool down the processor.",
+    "area": "hardware",
+    "conceitos": [
+      "quente",
+      "lento",
+      "desliga_sozinho"
+    ],
+    "codigos": [],
+    "titulo": "Linux: processador Intel chegando ao limite de calor",
+    "pergunta": "A temperatura está perto do limite do processador?",
+    "escopo": {
+      "fabricante": "Intel",
+      "sistema": "linux"
+    },
+    "aplica_se": [
+      "Processador Intel no Linux, com leitura do coretemp."
+    ],
+    "nao_aplica_se": [
+      "Processador AMD: use o sensor k10temp."
+    ],
+    "a_favor": [
+      "A leitura chega perto do valor crítico (crit) mostrado."
+    ],
+    "contra": [
+      "A leitura fica bem abaixo do limite."
+    ],
+    "proximo_teste": "Instale lm-sensors, rode sensors parado e depois em uso pesado, e compare com o valor crit.",
+    "resultados": [
+      {
+        "se": "Chega perto do limite",
+        "entao": "Limpe as saídas de ar e veja a ventoinha."
+      },
+      {
+        "se": "Fica longe do limite",
+        "entao": "Procure outra causa para a lentidão."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "A temperatura não baixa mesmo com pouco uso: desligue e deixe esfriar.",
+    "reconhecido_por": "comunidade"
+  },
+  {
+    "id": "temperatura-amd-linux",
+    "fonte": "lx-k10temp",
+    "secao": "Description",
+    "citacao": "Tctl is a non-physical temperature on an",
+    "area": "hardware",
+    "conceitos": [
+      "quente"
+    ],
+    "codigos": [],
+    "titulo": "Linux: a leitura Tctl da AMD não é a temperatura real",
+    "pergunta": "O número alto da AMD é mesmo a temperatura da peça?",
+    "escopo": {
+      "fabricante": "AMD",
+      "sistema": "linux"
+    },
+    "aplica_se": [
+      "Processador AMD no Linux, com leitura Tctl do k10temp."
+    ],
+    "nao_aplica_se": [
+      "Processador Intel."
+    ],
+    "a_favor": [
+      "Só o Tctl está alto."
+    ],
+    "contra": [
+      "Outra leitura, como Tdie, também está alta ou o computador desliga."
+    ],
+    "proximo_teste": "Rode sensors e veja se há Tdie além de Tctl. Compare parado e em uso.",
+    "resultados": [
+      {
+        "se": "Tdie está normal",
+        "entao": "Não conclua superaquecimento só pelo Tctl."
+      },
+      {
+        "se": "Tdie está alto",
+        "entao": "Verifique ventoinha e saídas de ar."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "O computador desliga sozinho por calor.",
+    "reconhecido_por": "comunidade"
+  },
+  {
+    "id": "bateria-relatorio-windows",
+    "fonte": "ms-bateria",
+    "secao": "Caring for your battery in Windows",
+    "citacao": "type powercfg /batteryreport, then press Enter.",
+    "area": "hardware",
+    "conceitos": [
+      "bateria"
+    ],
+    "codigos": [],
+    "titulo": "Gerar o relatório da bateria no Windows",
+    "pergunta": "A bateria perdeu capacidade?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "Notebook com Windows cuja bateria dura pouco."
+    ],
+    "nao_aplica_se": [
+      "Computador de mesa.",
+      "A bateria está estufada: não teste."
+    ],
+    "a_favor": [
+      "O relatório mostra a capacidade caindo com o tempo."
+    ],
+    "contra": [
+      "A capacidade está estável e um programa gasta muito."
+    ],
+    "proximo_teste": "Abra o Terminal ou Prompt de Comando, digite powercfg /batteryreport e abra o arquivo HTML indicado.",
+    "resultados": [
+      {
+        "se": "A capacidade caiu muito",
+        "entao": "A bateria está gasta; veja a troca com o fabricante."
+      },
+      {
+        "se": "Está estável",
+        "entao": "Veja quais programas gastam mais energia."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "A bateria está estufada, a carcaça abriu ou está muito quente: desligue e não carregue.",
+    "reconhecido_por": "fabricante",
+    "conferencia": "webfetch"
+  },
+  {
+    "id": "bateria-estufada",
+    "fonte": "ms-bateria",
+    "secao": "Caring for your battery in Windows",
+    "citacao": "stop using the device immediately.",
+    "area": "hardware",
+    "conceitos": [
+      "bateria",
+      "quente"
+    ],
+    "codigos": [],
+    "titulo": "Bateria estufada: pare de usar",
+    "pergunta": "A bateria está empurrando a carcaça?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "A tampa, o teclado ou o touchpad subiu ou abriu."
+    ],
+    "nao_aplica_se": [
+      "A carcaça está normal."
+    ],
+    "a_favor": [
+      "Há uma fresta nova na carcaça ou o touchpad não clica."
+    ],
+    "contra": [
+      "A fresta existe desde uma queda e a bateria está plana."
+    ],
+    "proximo_teste": "Só olhe por fora, sem apertar. Desligue e tire o carregador.",
+    "resultados": [
+      {
+        "se": "Há inchaço",
+        "entao": "Não use nem carregue; procure assistência."
+      },
+      {
+        "se": "Não há",
+        "entao": "Gere o relatório da bateria."
+      }
+    ],
+    "risco": "alto",
+    "alternativa": "desconhecido",
+    "parar_se": "Sempre que houver inchaço. Não fure, não aperte e não tente remover a bateria.",
+    "reconhecido_por": "fabricante",
+    "conferencia": "webfetch"
+  },
+  {
+    "id": "sem-dhcp-windows",
+    "fonte": "ms-ipconfig",
+    "secao": "Parameters",
+    "citacao": "Renews DHCP configuration for all adapters (if an adapter is not specified)",
+    "area": "software",
+    "conceitos": [
+      "sem_rede"
+    ],
+    "codigos": [],
+    "titulo": "Conectado, mas sem endereço de rede (DHCP)",
+    "pergunta": "O computador recebeu endereço do roteador?",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "aplica_se": [
+      "O Wi-Fi ou cabo aparece conectado, mas não há internet."
+    ],
+    "nao_aplica_se": [
+      "O adaptador de rede nem aparece no Windows.",
+      "O endereço foi configurado à mão."
+    ],
+    "a_favor": [
+      "O ipconfig mostra endereço que começa com 169.254."
+    ],
+    "contra": [
+      "O endereço e o gateway aparecem normais."
+    ],
+    "proximo_teste": "No Prompt de Comando, digite ipconfig /all. Se o endereço começar com 169.254, use ipconfig /renew e reinicie o roteador.",
+    "resultados": [
+      {
+        "se": "Recebe um endereço normal",
+        "entao": "Teste a internet."
+      },
+      {
+        "se": "Continua sem endereço",
+        "entao": "Teste outro aparelho na mesma rede."
+      },
+      {
+        "se": "O endereço já era normal",
+        "entao": "Investigue DNS ou o provedor."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "É rede de trabalho ou escola: fale com o suporte antes de mudar.",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "wifi-sumiu-windows",
+    "fonte": "ms-wifi",
+    "secao": "Start with the reported symptom",
+    "citacao": "If WlanSvc is stopped, the Wi-Fi control is hidden",
+    "area": "software",
+    "conceitos": [
+      "sem_rede",
+      "driver"
+    ],
+    "codigos": [],
+    "titulo": "O botão de Wi-Fi sumiu do Windows",
+    "pergunta": "O adaptador existe e o serviço de Wi-Fi está ligado?",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10",
+        "11"
+      ]
+    },
+    "aplica_se": [
+      "O controle de Wi-Fi não aparece no Windows 10 ou 11."
+    ],
+    "nao_aplica_se": [
+      "O Wi-Fi aparece, mas não conecta."
+    ],
+    "a_favor": [
+      "Começou depois de uma atualização, suspensão ou troca de driver."
+    ],
+    "contra": [
+      "O computador nunca teve Wi-Fi."
+    ],
+    "proximo_teste": "No Gerenciador de Dispositivos (Device Manager), veja se há adaptador Wi-Fi. Depois confira o serviço WLAN AutoConfig em Serviços (Services).",
+    "resultados": [
+      {
+        "se": "O serviço está parado",
+        "entao": "Inicie o serviço e teste."
+      },
+      {
+        "se": "O adaptador não aparece",
+        "entao": "Veja o driver no site do fabricante e a opção no BIOS."
+      },
+      {
+        "se": "Os dois estão certos",
+        "entao": "Verifique o modo avião."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "Usar cabo de rede ou compartilhar a internet do celular por USB.",
+    "parar_se": "desconhecido",
+    "reconhecido_por": "fabricante"
+  },
+  {
+    "id": "nvme-smart-linux",
+    "fonte": "nvme-log-smart",
+    "secao": "DESCRIPTION",
+    "citacao": "Retrieves the NVMe SMART log page from an NVMe device and provides the returned structure.",
+    "area": "hardware",
+    "conceitos": [
+      "erro_disco",
+      "disco_lento",
+      "dados_em_risco"
+    ],
+    "codigos": [],
+    "titulo": "Linux: ler a saúde de um SSD NVMe",
+    "pergunta": "O SSD NVMe registra desgaste ou erros?",
+    "escopo": {
+      "sistema": "linux"
+    },
+    "aplica_se": [
+      "O disco aparece como /dev/nvme0 no Linux."
+    ],
+    "nao_aplica_se": [
+      "Disco SATA ou USB: use o smartctl."
+    ],
+    "a_favor": [
+      "O campo de aviso crítico (critical_warning) não é zero ou há erros de mídia."
+    ],
+    "contra": [
+      "Os avisos e erros estão em zero."
+    ],
+    "proximo_teste": "No terminal, rode sudo nvme log smart /dev/nvme0. Em versões antigas do nvme-cli, o comando é sudo nvme smart-log /dev/nvme0.",
+    "resultados": [
+      {
+        "se": "Há aviso ou erro de mídia",
+        "entao": "Copie os dados e planeje a troca."
+      },
+      {
+        "se": "Tudo em zero",
+        "entao": "A leitura não mostrou falha, mas mantenha cópia dos dados."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "Usar o aplicativo Discos (Disks) ou o smartctl.",
+    "parar_se": "Há arquivos sem cópia e o disco faz barulho, some ou dá erro de leitura: pare e procure ajuda para copiar os dados.",
+    "reconhecido_por": "comunidade"
+  },
+  {
+    "id": "smart-reprovado",
+    "fonte": "smartctl",
+    "secao": "-H, --health",
+    "citacao": "get your data off the disk and to someplace safe as soon as you can.",
+    "area": "hardware",
+    "conceitos": [
+      "erro_disco",
+      "dados_em_risco",
+      "disco_lento"
+    ],
+    "codigos": [],
+    "titulo": "SMART reprovado: copie os dados primeiro",
+    "pergunta": "O próprio disco avisa que está falhando?",
+    "escopo": {},
+    "aplica_se": [
+      "O smartctl -H mostrou falha de saúde (FAILED)."
+    ],
+    "nao_aplica_se": [
+      "O teste passou (PASSED).",
+      "O adaptador USB não deixa ler o SMART."
+    ],
+    "a_favor": [
+      "O disco está lento, faz barulho ou dá erro de leitura."
+    ],
+    "contra": [
+      "A mensagem é apenas que o SMART não foi lido."
+    ],
+    "proximo_teste": "Não faça mais testes: copie agora os arquivos mais importantes para outro disco.",
+    "resultados": [
+      {
+        "se": "A cópia funciona",
+        "entao": "Troque o disco."
+      },
+      {
+        "se": "A cópia dá erros",
+        "entao": "Pare e faça uma imagem com ddrescue ou procure recuperação de dados."
+      }
+    ],
+    "risco": "alto",
+    "alternativa": "Procurar uma empresa de recuperação de dados.",
+    "parar_se": "O disco faz estalos ou some durante a cópia.",
+    "reconhecido_por": "comunidade"
+  },
+  {
+    "id": "ddrescue-antes-de-reparar",
+    "fonte": "ddrescue-conselhos",
+    "secao": "Important advice",
+    "citacao": "Never try to repair a file system on a drive with I/O errors; you will probably lose even more data.",
+    "area": "hardware",
+    "conceitos": [
+      "erro_disco",
+      "dados_em_risco"
+    ],
+    "codigos": [],
+    "titulo": "Disco com erro de leitura: copie antes de reparar",
+    "pergunta": "Os dados já foram copiados para outro disco?",
+    "escopo": {},
+    "aplica_se": [
+      "O disco dá erros de leitura (I/O error) e ainda tem dados importantes."
+    ],
+    "nao_aplica_se": [
+      "O disco está saudável e só há um arquivo com problema."
+    ],
+    "a_favor": [
+      "O sistema registra erros de leitura do disco."
+    ],
+    "contra": [
+      "A saúde do disco está boa."
+    ],
+    "proximo_teste": "Sem montar o disco ruim, faça uma imagem dele em outro disco com o ddrescue, usando um arquivo de mapa. Repare só a cópia.",
+    "resultados": [
+      {
+        "se": "A imagem termina",
+        "entao": "Trabalhe na cópia e guarde o original."
+      },
+      {
+        "se": "O disco piora ou some",
+        "entao": "Pare e procure recuperação profissional."
+      }
+    ],
+    "risco": "alto",
+    "alternativa": "Empresa de recuperação de dados, se os arquivos forem insubstituíveis.",
+    "parar_se": "Você não tem certeza de qual disco é a origem e qual é o destino: o destino é apagado.",
+    "reconhecido_por": "comunidade",
+    "conferencia": "webfetch"
+  },
+  {
+    "id": "linux-inicio-5min",
+    "fonte": "sd-debug",
+    "secao": "Diagnosing Boot Problems",
+    "citacao": "let it retry for up to 5 minutes before declaring it definitely stuck.",
+    "area": "software",
+    "conceitos": [
+      "inicio_travado"
+    ],
+    "codigos": [],
+    "titulo": "Linux parece travado ao iniciar: espere até 5 minutos",
+    "pergunta": "O Linux travou ou um serviço está demorando?",
+    "escopo": {
+      "sistema": "linux"
+    },
+    "aplica_se": [
+      "O Linux começou a carregar e parou sem pedir a senha."
+    ],
+    "nao_aplica_se": [
+      "O computador nem passa da marca do fabricante."
+    ],
+    "a_favor": [
+      "Aparece mensagem de serviço em espera (A start job is running)."
+    ],
+    "contra": [
+      "O teclado não responde a nada."
+    ],
+    "proximo_teste": "Espere até 5 minutos. Depois tente Ctrl + Alt + F3 para abrir outra tela de entrada.",
+    "resultados": [
+      {
+        "se": "Entra depois da espera",
+        "entao": "Use journalctl -b para achar o serviço lento."
+      },
+      {
+        "se": "Outra tela abre",
+        "entao": "O problema pode ser só na parte gráfica."
+      },
+      {
+        "se": "Nada acontece",
+        "entao": "Tente o modo de recuperação (rescue)."
+      }
+    ],
+    "risco": "baixo",
+    "alternativa": "desconhecido",
+    "parar_se": "Aparecem erros de leitura do disco: cuide dos dados primeiro.",
+    "reconhecido_por": "comunidade"
+  },
+  {
+    "id": "ubuntu-e-bitlocker",
+    "fonte": "ubuntu-bitlocker",
+    "secao": "BitLocker during Ubuntu installation",
+    "citacao": "the Ubuntu installer can’t correctly map data, and can’t install alongside Windows without data loss.",
+    "area": "software",
+    "conceitos": [
+      "dual_boot",
+      "bitlocker",
+      "instalar_sistema",
+      "dados_em_risco"
+    ],
+    "codigos": [],
+    "titulo": "Instalar Ubuntu ao lado do Windows com BitLocker ligado",
+    "pergunta": "O BitLocker está ligado no disco do Windows?",
+    "escopo": {
+      "sistema": "linux"
+    },
+    "aplica_se": [
+      "Você quer manter o Windows e instalar o Ubuntu no mesmo disco."
+    ],
+    "nao_aplica_se": [
+      "O disco será todo apagado de propósito.",
+      "O BitLocker já está desligado."
+    ],
+    "a_favor": [
+      "O instalador avisa que é preciso desativar o BitLocker."
+    ],
+    "contra": [
+      "O instalador mostra a opção de instalar ao lado do Windows."
+    ],
+    "proximo_teste": "Cancele a instalação, volte ao Windows, guarde a chave e copie seus arquivos. Só então decida se desliga o BitLocker.",
+    "resultados": [
+      {
+        "se": "Você desliga e a descriptografia termina",
+        "entao": "O instalador pode oferecer a instalação lado a lado."
+      },
+      {
+        "se": "Não quer desligar",
+        "entao": "Mantenha só o Windows ou use outro disco."
+      }
+    ],
+    "risco": "alto",
+    "alternativa": "Usar o Ubuntu direto do pendrive, sem instalar.",
+    "parar_se": "A opção escolhida diz apagar o disco (Erase disk) e você quer manter o Windows.",
+    "reconhecido_por": "comunidade",
+    "conferencia": "webfetch"
+  }
+]

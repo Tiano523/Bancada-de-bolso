@@ -221,6 +221,8 @@ export interface Execucao {
   /** Sites que não permitem leitura automática: a pessoa confere. Não contam como falha. */
   manuais: { fonteId: string; motivo: string }[];
   propostas: string[];
+  /** Documentos cujo texto mudou nesta execução. */
+  mudancas?: number;
   detalhe: string;
 }
 

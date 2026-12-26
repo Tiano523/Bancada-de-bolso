@@ -1,0 +1,1897 @@
+[
+  {
+    "id": "ms-7b",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/stop-error-7b-or-inaccessible-boot-device-troubleshooting.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-error-7b-or-inaccessible-boot-device-troubleshooting",
+    "titulo": "Stop error 7B ou Inaccessible_Boot_Device",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "inicializacao",
+      "armazenamento",
+      "tela_azul"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "ms-ata-bios",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/changing-bios-ata-drive-causes-reboot-loop.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/changing-bios-ata-drive-causes-reboot-loop",
+    "titulo": "Trocar o modo ATA/AHCI no BIOS causa reinício em ciclo",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "inicializacao",
+      "armazenamento"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "8"
+      ]
+    }
+  },
+  {
+    "id": "ms-boot",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/windows-boot-issues-troubleshooting.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting",
+    "titulo": "Diagnóstico avançado de inicialização do Windows",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "inicializacao",
+      "tela_azul"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-stop",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/stop-code-error-troubleshooting.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-code-error-troubleshooting",
+    "titulo": "Diagnóstico avançado de telas azuis",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul",
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-id41",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/event-id-41-restart.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart",
+    "titulo": "Evento 41: reinício sem desligamento correto",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "energia",
+      "temperatura",
+      "tela_azul"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-freeze",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/windows-based-computer-freeze-troubleshooting.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting",
+    "titulo": "Diagnóstico de travamentos do Windows",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "desempenho"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "ms-thinkpad",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/stop-error-lenovo-thinkpad-kb4568831-uefi.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-error-lenovo-thinkpad-kb4568831-uefi",
+    "titulo": "Tela azul em ThinkPad com KB4568831 e biometria avançada",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul",
+      "atualizacao",
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "fabricante": "Lenovo",
+      "familia": "ThinkPad",
+      "sistema": "windows",
+      "versoes": [
+        "10 2004"
+      ]
+    }
+  },
+  {
+    "id": "ms-kb4041676",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/windows-devices-fail-boot-after-installing-kb4041676-kb4041691.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-devices-fail-boot-after-installing-kb4041676-kb4041691",
+    "titulo": "Falha ao iniciar após KB4041676/KB4041691",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "inicializacao",
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10 1607",
+        "10 1703"
+      ]
+    }
+  },
+  {
+    "id": "ms-copia-lenta",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/troubleshooting-slow-file-copying-in-windows.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/troubleshooting-slow-file-copying-in-windows",
+    "titulo": "Cópia de arquivos lenta no Windows",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "armazenamento",
+      "desempenho"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-wu",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting",
+    "titulo": "Diagnóstico do Windows Update",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "ms-wu-trava",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/installing-updates-features-roles/windows-update-hangs-updates-uninstalled.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-hangs-updates-uninstalled",
+    "titulo": "Windows Update trava e desfaz atualizações",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-wu-0570",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/installing-updates-features-roles/troubleshoot-windows-update-error-0x80070570.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/troubleshoot-windows-update-error-0x80070570",
+    "titulo": "Windows Update: erro 0x80070570",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-wu-comuns",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/installing-updates-features-roles/common-windows-update-errors.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors",
+    "titulo": "Erros comuns do Windows Update",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10",
+        "11"
+      ]
+    }
+  },
+  {
+    "id": "ms-cpu-incompat",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/installing-updates-features-roles/processor-not-supported-together-with-windows-version.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/processor-not-supported-together-with-windows-version",
+    "titulo": "Windows Update: processador não suportado",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "atualizacao",
+      "instalacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-wifi",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/networking/wireless-network-connectivity-issues-troubleshooting.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/wireless-network-connectivity-issues-troubleshooting",
+    "titulo": "Diagnóstico avançado de Wi-Fi",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "rede",
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10",
+        "11"
+      ]
+    }
+  },
+  {
+    "id": "ms-tcpip",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/networking/tcp-ip-connectivity-issues-troubleshooting.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcp-ip-connectivity-issues-troubleshooting",
+    "titulo": "Diagnóstico de conexão TCP/IP",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "rede"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-dns",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/networking/troubleshoot-dns-client-resolution-issues.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues",
+    "titulo": "Diagnóstico de resolução de nomes DNS",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "rede"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-aviao",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/networking/wireless-devices-disabled-airplane-mode-off.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/wireless-devices-disabled-airplane-mode-off",
+    "titulo": "Wi-Fi e Bluetooth desativados após modo avião",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "rede",
+      "perifericos"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "ms-uefi-entrar",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/setup-upgrade-and-drivers/cant-enter-uefi-firmware-setup.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/cant-enter-uefi-firmware-setup",
+    "titulo": "Não consigo entrar na configuração UEFI",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "inicializacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10"
+      ]
+    },
+    "nota": "O título do documento fala em Windows 7 e 8, mas o campo de aplicação diz Windows 10."
+  },
+  {
+    "id": "ms-hibernar",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/setup-upgrade-and-drivers/disable-and-re-enable-hibernation.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/disable-and-re-enable-hibernation",
+    "titulo": "Desativar e reativar a hibernação",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "energia"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-bt-som",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/setup-upgrade-and-drivers/bluetooth-speakers-not-work-after-kb4505903-installed.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/bluetooth-speakers-not-work-after-kb4505903-installed",
+    "titulo": "Caixa Bluetooth não funciona após KB4505903",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "audio",
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10 1903"
+      ]
+    }
+  },
+  {
+    "id": "ms-amd-raid",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/setup-upgrade-and-drivers/cannot-install-may-2019-update-windows-10-amd-raid-drivers.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/cannot-install-may-2019-update-windows-10-amd-raid-drivers",
+    "titulo": "Atualização de maio de 2019 e drivers AMD RAID",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "instalacao",
+      "armazenamento",
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "ms-0818-w11",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/setup-upgrade-and-drivers/error-0x800f0818-during-upgrade-to-windows-11.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/error-0x800f0818-during-upgrade-to-windows-11",
+    "titulo": "Erro 0x800F0818 - 0x20003 ao migrar do Windows 10 para o 11",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "instalacao",
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10 22H2",
+        "11 23H2",
+        "11 24H2"
+      ]
+    }
+  },
+  {
+    "id": "ms-c1900101",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/setup-upgrade-and-drivers/upgrade-fails-with-error-0xc1900101-0x20017.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/upgrade-fails-with-error-0xc1900101-0x20017",
+    "titulo": "Atualização falha com 0xC1900101 - 0x20017",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "instalacao",
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-upg-quick",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/setup-upgrade-and-drivers/windows-10-upgrade-quick-fixes.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/windows-10-upgrade-quick-fixes",
+    "titulo": "Correções rápidas de atualização do Windows 10",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "instalacao",
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "ms-faststart",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/setup-upgrade-and-drivers/updates-not-install-with-fast-startup.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/updates-not-install-with-fast-startup",
+    "titulo": "Inicialização Rápida pode adiar atualizações",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "atualizacao",
+      "energia"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "ms-hdmi-audio",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor",
+    "titulo": "Erro de áudio em monitor HDMI/DisplayPort após suspender",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "audio",
+      "video"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10 1709",
+        "10 1803",
+        "10 1809",
+        "10 1909",
+        "10 2004"
+      ]
+    }
+  },
+  {
+    "id": "ms-tela-preta",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/shell-experience/scenario-guide-black-screen-after-sign-in.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/scenario-guide-black-screen-after-sign-in",
+    "titulo": "Tela preta depois de entrar na conta",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "video",
+      "inicializacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-bl-problemas",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/windows-security/bitlocker-issues-troubleshooting.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/bitlocker-issues-troubleshooting",
+    "titulo": "BitLocker: guia de diagnóstico",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "dados",
+      "inicializacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-bl-recovery",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/windows-security/bitlocker-recovery-known-issues.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/bitlocker-recovery-known-issues",
+    "titulo": "BitLocker: problemas conhecidos de recuperação",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "dados",
+      "inicializacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-sb-cert",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/windows-security/update-secure-boot-certificates.md",
+    "pagina": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/update-secure-boot-certificates",
+    "titulo": "Certificados de Secure Boot de 2011 e atualização",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "inicializacao",
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-7b",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0x7b--inaccessible-boot-device.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7b--inaccessible-boot-device",
+    "titulo": "Tela azul 0x7B INACCESSIBLE_BOOT_DEVICE",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul",
+      "armazenamento",
+      "inicializacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-124",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0x124---whea-uncorrectable-error.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error",
+    "titulo": "Tela azul 0x124 WHEA_UNCORRECTABLE_ERROR",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul",
+      "temperatura"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-1a",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0x1a--memory-management.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1a--memory-management",
+    "titulo": "Tela azul 0x1A MEMORY_MANAGEMENT",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul",
+      "memoria"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-116",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0x116---video-tdr-failure.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116---video-tdr-failure",
+    "titulo": "Tela azul 0x116 VIDEO_TDR_FAILURE",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul",
+      "video",
+      "driver"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-133",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0x133-dpc-watchdog-violation.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x133-dpc-watchdog-violation",
+    "titulo": "Tela azul 0x133 DPC_WATCHDOG_VIOLATION",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul",
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-9f",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0x9f--driver-power-state-failure.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure",
+    "titulo": "Tela azul 0x9F DRIVER_POWER_STATE_FAILURE",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul",
+      "driver",
+      "energia"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-ef",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0xef--critical-process-died.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xef--critical-process-died",
+    "titulo": "Tela azul 0xEF CRITICAL_PROCESS_DIED",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-50",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0x50--page-fault-in-nonpaged-area.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x50--page-fault-in-nonpaged-area",
+    "titulo": "Tela azul 0x50 PAGE_FAULT_IN_NONPAGED_AREA",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul",
+      "memoria",
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-7a",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0x7a--kernel-data-inpage-error.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7a--kernel-data-inpage-error",
+    "titulo": "Tela azul 0x7A KERNEL_DATA_INPAGE_ERROR",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul",
+      "armazenamento",
+      "memoria"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-24",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0x24--ntfs-file-system.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x24--ntfs-file-system",
+    "titulo": "Tela azul 0x24 NTFS_FILE_SYSTEM",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul",
+      "armazenamento"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-21a",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0xc000021a--winlogin-fatal-error.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--winlogin-fatal-error",
+    "titulo": "Tela azul 0xC000021A",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-d1",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0xd1--driver-irql-not-less-or-equal.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xd1--driver-irql-not-less-or-equal",
+    "titulo": "Tela azul 0xD1 DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul",
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-101",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/debugger/bug-check-0x101---clock-watchdog-timeout.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x101---clock-watchdog-timeout",
+    "titulo": "Tela azul 0x101 CLOCK_WATCHDOG_TIMEOUT",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "tela_azul"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "wdk-pnputil",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/devtest/pnputil-command-syntax.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax",
+    "titulo": "Comando pnputil para drivers",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-chkdsk",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/administration/windows-commands/chkdsk.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk",
+    "titulo": "Comando chkdsk",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "armazenamento"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-ipconfig",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/administration/windows-commands/ipconfig.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig",
+    "titulo": "Comando ipconfig",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "rede"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "ms-sfc",
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/administration/windows-commands/sfc.md",
+    "pagina": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc",
+    "titulo": "Comando sfc",
+    "responsavel": "Microsoft",
+    "leitor": "markdown",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "desempenho"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    }
+  },
+  {
+    "id": "lx-ras",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/RAS/main.rst",
+    "pagina": "https://docs.kernel.org/admin-guide/RAS/main.html",
+    "titulo": "Kernel Linux: confiabilidade e erros de memória (RAS/EDAC)",
+    "responsavel": "Projeto do kernel Linux",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "memoria"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "lx-mce",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/arch/x86/x86_64/machinecheck.rst",
+    "pagina": "https://docs.kernel.org/arch/x86/x86_64/machinecheck.html",
+    "titulo": "Kernel Linux: machine check em x86-64",
+    "responsavel": "Projeto do kernel Linux",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "memoria",
+      "temperatura"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "lx-sysrq",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/sysrq.rst",
+    "pagina": "https://docs.kernel.org/admin-guide/sysrq.html",
+    "titulo": "Kernel Linux: teclas SysRq",
+    "responsavel": "Projeto do kernel Linux",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "inicializacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "lx-coretemp",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/hwmon/coretemp.rst",
+    "pagina": "https://docs.kernel.org/hwmon/coretemp.html",
+    "titulo": "Kernel Linux: sensor de temperatura Intel (coretemp)",
+    "responsavel": "Projeto do kernel Linux",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "temperatura"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "lx-k10temp",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/hwmon/k10temp.rst",
+    "pagina": "https://docs.kernel.org/hwmon/k10temp.html",
+    "titulo": "Kernel Linux: sensor de temperatura AMD (k10temp)",
+    "responsavel": "Projeto do kernel Linux",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "temperatura"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "lx-drivetemp",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/hwmon/drivetemp.rst",
+    "pagina": "https://docs.kernel.org/hwmon/drivetemp.html",
+    "titulo": "Kernel Linux: temperatura de discos SATA (drivetemp)",
+    "responsavel": "Projeto do kernel Linux",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "temperatura",
+      "armazenamento"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "lx-hda",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/sound/hd-audio/notes.rst",
+    "pagina": "https://docs.kernel.org/sound/hd-audio/notes.html",
+    "titulo": "Kernel Linux: notas do driver HD-Audio",
+    "responsavel": "Projeto do kernel Linux",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "audio",
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "lx-psy",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/power/power_supply_class.rst",
+    "pagina": "https://docs.kernel.org/power/power_supply_class.html",
+    "titulo": "Kernel Linux: classe de fontes de energia e bateria",
+    "responsavel": "Projeto do kernel Linux",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "bateria",
+      "energia"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "lx-dell-smm",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/hwmon/dell-smm-hwmon.rst",
+    "pagina": "https://docs.kernel.org/hwmon/dell-smm-hwmon.html",
+    "titulo": "Kernel Linux: ventoinhas e temperatura em Dell (dell-smm-hwmon)",
+    "responsavel": "Projeto do kernel Linux",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "temperatura"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "fabricante": "Dell",
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "lx-thinkpad",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/laptops/thinkpad-acpi.rst",
+    "pagina": "https://docs.kernel.org/admin-guide/laptops/thinkpad-acpi.html",
+    "titulo": "Kernel Linux: driver thinkpad-acpi",
+    "responsavel": "Projeto do kernel Linux",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "bateria",
+      "temperatura",
+      "perifericos"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "fabricante": "Lenovo",
+      "familia": "ThinkPad",
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "smartctl",
+    "url": "https://raw.githubusercontent.com/smartmontools/smartmontools/main/src/smartctl.8.in",
+    "pagina": "https://github.com/smartmontools/smartmontools/blob/main/src/smartctl.8.in",
+    "titulo": "Manual do smartctl (SMART)",
+    "responsavel": "smartmontools",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "armazenamento",
+      "dados"
+    ],
+    "area": "hardware",
+    "escopo": {},
+    "nota": "Texto bruto em formato de manual (roff)."
+  },
+  {
+    "id": "memtest",
+    "url": "https://raw.githubusercontent.com/memtest86plus/memtest86plus/main/README.md",
+    "pagina": "https://github.com/memtest86plus/memtest86plus/blob/main/README.md",
+    "titulo": "Memtest86+: guia de uso",
+    "responsavel": "Memtest86+",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "memoria"
+    ],
+    "area": "hardware",
+    "escopo": {}
+  },
+  {
+    "id": "sd-boot",
+    "url": "https://raw.githubusercontent.com/systemd/systemd/main/docs/BOOT.md",
+    "pagina": "https://github.com/systemd/systemd/blob/main/docs/BOOT.md",
+    "titulo": "systemd-boot: gerenciador de inicialização UEFI",
+    "responsavel": "systemd",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "LGPL-2.1-or-later",
+    "assuntos": [
+      "inicializacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "sd-debug",
+    "url": "https://raw.githubusercontent.com/systemd/systemd/main/docs/DEBUGGING.md",
+    "pagina": "https://github.com/systemd/systemd/blob/main/docs/DEBUGGING.md",
+    "titulo": "systemd: diagnosticar problemas de inicialização",
+    "responsavel": "systemd",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "LGPL-2.1-or-later",
+    "assuntos": [
+      "inicializacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "sd-nomes",
+    "url": "https://raw.githubusercontent.com/systemd/systemd/main/docs/PREDICTABLE_INTERFACE_NAMES.md",
+    "pagina": "https://github.com/systemd/systemd/blob/main/docs/PREDICTABLE_INTERFACE_NAMES.md",
+    "titulo": "systemd: nomes previsíveis das placas de rede",
+    "responsavel": "systemd",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "LGPL-2.1-or-later",
+    "assuntos": [
+      "rede"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "fwupd",
+    "url": "https://raw.githubusercontent.com/fwupd/fwupd/main/README.md",
+    "pagina": "https://github.com/fwupd/fwupd/blob/main/README.md",
+    "titulo": "fwupd: atualizar firmware no Linux",
+    "responsavel": "fwupd / LVFS",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "LGPL-2.1",
+    "assuntos": [
+      "atualizacao",
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "fwupdmgr",
+    "url": "https://raw.githubusercontent.com/fwupd/fwupd/main/src/fwupdmgr.md",
+    "pagina": "https://github.com/fwupd/fwupd/blob/main/src/fwupdmgr.md",
+    "titulo": "Manual do fwupdmgr",
+    "responsavel": "fwupd / LVFS",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "LGPL-2.1",
+    "assuntos": [
+      "atualizacao",
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "ventoy",
+    "url": "https://raw.githubusercontent.com/ventoy/Ventoy/master/README.md",
+    "pagina": "https://github.com/ventoy/Ventoy/blob/master/README.md",
+    "titulo": "Ventoy: pendrive com várias imagens de instalação",
+    "responsavel": "Ventoy",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-3.0",
+    "assuntos": [
+      "instalacao",
+      "inicializacao"
+    ],
+    "area": "software",
+    "escopo": {}
+  },
+  {
+    "id": "nvme-log-smart",
+    "url": "https://raw.githubusercontent.com/linux-nvme/nvme-cli/master/Documentation/nvme-log-smart.txt",
+    "pagina": "https://github.com/linux-nvme/nvme-cli/blob/master/Documentation/nvme-log-smart.txt",
+    "titulo": "nvme-cli: ler o registro SMART de um NVMe",
+    "responsavel": "nvme-cli",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "armazenamento"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "lm-sensors",
+    "url": "https://raw.githubusercontent.com/lm-sensors/lm-sensors/master/README.md",
+    "pagina": "https://github.com/lm-sensors/lm-sensors/blob/master/README.md",
+    "titulo": "lm-sensors: ler temperaturas e ventoinhas",
+    "responsavel": "lm-sensors",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "temperatura"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "nm-exemplos",
+    "url": "https://raw.githubusercontent.com/NetworkManager/NetworkManager/main/man/nmcli-examples.xml",
+    "pagina": "https://github.com/NetworkManager/NetworkManager/blob/main/man/nmcli-examples.xml",
+    "titulo": "NetworkManager: exemplos do nmcli",
+    "responsavel": "NetworkManager",
+    "leitor": "markdown",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "rede"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "linux"
+    },
+    "nota": "Texto bruto em XML."
+  },
+  {
+    "id": "ddrescue-tldr",
+    "url": "https://raw.githubusercontent.com/tldr-pages/tldr/main/pages/linux/ddrescue.md",
+    "pagina": "https://github.com/tldr-pages/tldr/blob/main/pages/linux/ddrescue.md",
+    "titulo": "tldr: exemplos do ddrescue",
+    "responsavel": "tldr-pages",
+    "leitor": "markdown",
+    "autoridade": "comunidade",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "dados",
+      "armazenamento"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "linux"
+    }
+  },
+  {
+    "id": "idx-ms-performance",
+    "url": "https://api.github.com/repos/MicrosoftDocs/SupportArticles-docs/commits?path=support/windows-client/performance&per_page=20",
+    "pagina": "https://github.com/MicrosoftDocs/SupportArticles-docs/commits/main/support/windows-client/performance",
+    "titulo": "Novidades: artigos de desempenho e inicialização do Windows",
+    "responsavel": "MicrosoftDocs",
+    "leitor": "indice_github",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "inicializacao",
+      "tela_azul",
+      "desempenho"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "nota": "Não testado em 2026-12-26: a API do GitHub respondeu com bloqueio de acesso no ambiente da pesquisa. A pasta existe (documentos dela foram lidos)."
+  },
+  {
+    "id": "idx-ms-atualizacao",
+    "url": "https://api.github.com/repos/MicrosoftDocs/SupportArticles-docs/commits?path=support/windows-client/installing-updates-features-roles&per_page=20",
+    "pagina": "https://github.com/MicrosoftDocs/SupportArticles-docs/commits/main/support/windows-client/installing-updates-features-roles",
+    "titulo": "Novidades: artigos do Windows Update",
+    "responsavel": "MicrosoftDocs",
+    "leitor": "indice_github",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": "CC-BY-4.0",
+    "assuntos": [
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "nota": "Não testado em 2026-12-26: a API do GitHub respondeu com bloqueio de acesso no ambiente da pesquisa. A pasta existe (documentos dela foram lidos)."
+  },
+  {
+    "id": "idx-linux-hwmon",
+    "url": "https://api.github.com/repos/torvalds/linux/commits?path=Documentation/hwmon&per_page=20",
+    "pagina": "https://github.com/torvalds/linux/commits/master/Documentation/hwmon",
+    "titulo": "Novidades: sensores de hardware no Linux",
+    "responsavel": "torvalds",
+    "leitor": "indice_github",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "temperatura"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "linux"
+    },
+    "nota": "Não testado em 2026-12-26: a API do GitHub respondeu com bloqueio de acesso no ambiente da pesquisa. A pasta existe (documentos dela foram lidos)."
+  },
+  {
+    "id": "idx-nvme-cli",
+    "url": "https://api.github.com/repos/linux-nvme/nvme-cli/commits?path=Documentation&per_page=20",
+    "pagina": "https://github.com/linux-nvme/nvme-cli/commits/master/Documentation",
+    "titulo": "Novidades: documentação do nvme-cli",
+    "responsavel": "linux-nvme",
+    "leitor": "indice_github",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": "GPL-2.0",
+    "assuntos": [
+      "armazenamento"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "linux"
+    },
+    "nota": "Não testado em 2026-12-26: a API do GitHub respondeu com bloqueio de acesso no ambiente da pesquisa. A pasta existe (documentos dela foram lidos)."
+  },
+  {
+    "id": "dell-epsa-2000",
+    "url": "https://www.dell.com/support/kbdoc/en-us/000181167/reference-table-of-epsa-psa-error-codes-and-troubleshooting-steps-2000-0nnn-series",
+    "pagina": "https://www.dell.com/support/kbdoc/en-us/000181167/reference-table-of-epsa-psa-error-codes-and-troubleshooting-steps-2000-0nnn-series",
+    "titulo": "Tabela Dell de códigos ePSA/PSA (série 2000-0nnn)",
+    "responsavel": "Dell",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "armazenamento",
+      "memoria"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "fabricante": "Dell"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada de 2026-10-27; os últimos 20 mil caracteres não foram lidos)."
+  },
+  {
+    "id": "dell-3567-manual",
+    "url": "https://dl.dell.com/topicspdf/inspiron-15-3567-laptop_reference-guide_pt-br.pdf",
+    "pagina": "https://dl.dell.com/topicspdf/inspiron-15-3567-laptop_reference-guide_pt-br.pdf",
+    "titulo": "Dell Inspiron 15-3567: guia de referência",
+    "responsavel": "Dell",
+    "leitor": "pdf",
+    "autoridade": "fabricante",
+    "idioma": "pt",
+    "licenca": null,
+    "assuntos": [
+      "armazenamento",
+      "energia"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "fabricante": "Dell",
+      "familia": "Inspiron 15",
+      "modelo": "3567"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada de 2026-12-11)."
+  },
+  {
+    "id": "ms-release-health",
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/",
+    "pagina": "https://learn.microsoft.com/en-us/windows/release-health/",
+    "titulo": "Windows release health",
+    "responsavel": "Microsoft",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada de 2026-12-20)."
+  },
+  {
+    "id": "ms-status-24h2",
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2",
+    "pagina": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2",
+    "titulo": "Problemas conhecidos do Windows 11 24H2",
+    "responsavel": "Microsoft",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "11 24H2"
+      ]
+    },
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada de 2026-12-21). O estado dos problemas muda com frequência."
+  },
+  {
+    "id": "ms-status-10-22h2",
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-10-22H2",
+    "pagina": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-10-22H2",
+    "titulo": "Problemas conhecidos do Windows 10 22H2",
+    "responsavel": "Microsoft",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "atualizacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10 22H2"
+      ]
+    },
+    "nota": "Não aberta na pesquisa; endereço listado na página Windows release health em 2026-12-26."
+  },
+  {
+    "id": "ms-recuperacao",
+    "url": "https://support.microsoft.com/en-us/help/12415",
+    "pagina": "https://support.microsoft.com/en-us/help/12415",
+    "titulo": "Opções de recuperação no Windows",
+    "responsavel": "Microsoft",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "inicializacao",
+      "dados",
+      "instalacao"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "windows",
+      "versoes": [
+        "10",
+        "11"
+      ]
+    },
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada do mesmo dia)."
+  },
+  {
+    "id": "ms-bateria",
+    "url": "https://support.microsoft.com/en-US/Windows/Experience/Power-Battery/caring-for-your-battery-in-windows",
+    "pagina": "https://support.microsoft.com/en-US/Windows/Experience/Power-Battery/caring-for-your-battery-in-windows",
+    "titulo": "Cuidados com a bateria no Windows",
+    "responsavel": "Microsoft",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "bateria",
+      "energia"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "windows"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26."
+  },
+  {
+    "id": "asrock-h610m-hvs",
+    "url": "https://www.asrock.com/mb/Intel/H610M-HVS/index.asp",
+    "pagina": "https://www.asrock.com/mb/Intel/H610M-HVS/index.asp",
+    "titulo": "ASRock H610M-HVS: página do produto",
+    "responsavel": "ASRock",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "memoria",
+      "armazenamento",
+      "video"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "fabricante": "ASRock",
+      "modelo": "H610M-HVS"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26. Não vale para a variante H610M-HVS/M.2 R2.0."
+  },
+  {
+    "id": "amd-drivers",
+    "url": "https://www.amd.com/en/support/download/drivers.html",
+    "pagina": "https://www.amd.com/en/support/download/drivers.html",
+    "titulo": "AMD: drivers e suporte",
+    "responsavel": "AMD",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "driver",
+      "video"
+    ],
+    "area": "software",
+    "escopo": {
+      "fabricante": "AMD"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26."
+  },
+  {
+    "id": "nvidia-drivers",
+    "url": "https://www.nvidia.com/en-us/drivers/",
+    "pagina": "https://www.nvidia.com/en-us/drivers/",
+    "titulo": "NVIDIA: drivers oficiais",
+    "responsavel": "NVIDIA",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "driver",
+      "video"
+    ],
+    "area": "software",
+    "escopo": {
+      "fabricante": "NVIDIA"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada de 2026-12-25; a busca da página não carregou)."
+  },
+  {
+    "id": "intel-graficos-faq",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000005481/boards-and-kits.html",
+    "pagina": "https://www.intel.com/content/www/us/en/support/articles/000005481/boards-and-kits.html",
+    "titulo": "Intel: perguntas sobre drivers gráficos",
+    "responsavel": "Intel",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "driver",
+      "video"
+    ],
+    "area": "software",
+    "escopo": {
+      "fabricante": "Intel"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26."
+  },
+  {
+    "id": "lenovo-video",
+    "url": "https://support.lenovo.com/lc/en/solutions/ht510324",
+    "pagina": "https://support.lenovo.com/lc/en/solutions/ht510324",
+    "titulo": "Lenovo: problemas de tela ou monitor",
+    "responsavel": "Lenovo",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "video"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "fabricante": "Lenovo"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada, data desconhecida)."
+  },
+  {
+    "id": "lenovo-energia",
+    "url": "https://support.lenovo.com/qa/ro/solutions/ht510410",
+    "pagina": "https://support.lenovo.com/qa/ro/solutions/ht510410",
+    "titulo": "Lenovo: notebook não liga",
+    "responsavel": "Lenovo",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "energia",
+      "bateria"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "fabricante": "Lenovo"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada, data desconhecida)."
+  },
+  {
+    "id": "hp-diagnostico",
+    "url": "https://web-customer-care-pro.hp.com/us-en/help/hp-pc-hardware-diagnostics",
+    "pagina": "https://web-customer-care-pro.hp.com/us-en/help/hp-pc-hardware-diagnostics",
+    "titulo": "HP PC Hardware Diagnostics",
+    "responsavel": "HP",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "armazenamento",
+      "memoria"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "fabricante": "HP"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada de 2026-12-23)."
+  },
+  {
+    "id": "samsung-ssd",
+    "url": "https://semiconductor.samsung.com/consumer-storage/support/faqs/internalssd-trouble-shooting/",
+    "pagina": "https://semiconductor.samsung.com/consumer-storage/support/faqs/internalssd-trouble-shooting/",
+    "titulo": "Samsung: SSD interno, perguntas frequentes",
+    "responsavel": "Samsung",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "armazenamento",
+      "desempenho"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "fabricante": "Samsung"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada do mesmo dia)."
+  },
+  {
+    "id": "kingston-kc2500",
+    "url": "https://www.kingston.com/en/support/technical/products/kc2500",
+    "pagina": "https://www.kingston.com/en/support/technical/products/kc2500",
+    "titulo": "Kingston KC2500: suporte",
+    "responsavel": "Kingston",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "armazenamento"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "fabricante": "Kingston",
+      "modelo": "KC2500"
+    },
+    "nota": "Não abriu em 2026-12-26 (erro do site); endereço encontrado em busca."
+  },
+  {
+    "id": "crucial-ssd",
+    "url": "https://crucial.com/support/articles-faq-ssd/desktop-not-recognizing-ssd",
+    "pagina": "https://crucial.com/support/articles-faq-ssd/desktop-not-recognizing-ssd",
+    "titulo": "Crucial: computador não reconhece o SSD",
+    "responsavel": "Crucial",
+    "leitor": "html",
+    "autoridade": "fabricante",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "armazenamento"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "fabricante": "Crucial"
+    },
+    "nota": "Não abriu em 2026-12-26: o site respondeu 'Request Rejected'."
+  },
+  {
+    "id": "ubuntu-disco",
+    "url": "https://help.ubuntu.com/stable/ubuntu-help/disk-check.html",
+    "pagina": "https://help.ubuntu.com/stable/ubuntu-help/disk-check.html",
+    "titulo": "Ubuntu: verificar problemas no disco",
+    "responsavel": "Canonical",
+    "leitor": "html",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "armazenamento",
+      "dados"
+    ],
+    "area": "hardware",
+    "escopo": {
+      "sistema": "linux"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada, data desconhecida)."
+  },
+  {
+    "id": "ubuntu-bitlocker",
+    "url": "https://ubuntu.com/desktop/docs/en/latest/reference/bitlocker-during-ubuntu-installation/",
+    "pagina": "https://ubuntu.com/desktop/docs/en/latest/reference/bitlocker-during-ubuntu-installation/",
+    "titulo": "Ubuntu: BitLocker durante a instalação",
+    "responsavel": "Canonical",
+    "leitor": "html",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "instalacao",
+      "dados"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "linux"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada de 2026-12-24)."
+  },
+  {
+    "id": "kernel-docs",
+    "url": "https://docs.kernel.org/admin-guide/index.html",
+    "pagina": "https://docs.kernel.org/admin-guide/index.html",
+    "titulo": "Guia do administrador do kernel Linux",
+    "responsavel": "Projeto do kernel Linux",
+    "leitor": "html",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "inicializacao",
+      "driver"
+    ],
+    "area": "software",
+    "escopo": {
+      "sistema": "linux"
+    },
+    "nota": "Lida por WebFetch em 2026-12-26."
+  },
+  {
+    "id": "ddrescue-gnu",
+    "url": "https://www.gnu.org/software/ddrescue/ddrescue.html",
+    "pagina": "https://www.gnu.org/software/ddrescue/ddrescue.html",
+    "titulo": "GNU ddrescue",
+    "responsavel": "Projeto GNU",
+    "leitor": "html",
+    "autoridade": "projeto",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "dados",
+      "armazenamento"
+    ],
+    "area": "hardware",
+    "escopo": {},
+    "nota": "Lida por WebFetch em 2026-12-26 (cópia guardada). O manual completo no mesmo site não abriu."
+  },
+  {
+    "id": "ddrescue-conselhos",
+    "url": "https://manpagez.com/info/ddrescue/ddrescue-1.29.1/Important_advice.php",
+    "pagina": "https://manpagez.com/info/ddrescue/ddrescue-1.29.1/Important_advice.php",
+    "titulo": "Manual do ddrescue 1.29.1: conselhos importantes",
+    "responsavel": "Projeto GNU (cópia em manpagez.com)",
+    "leitor": "html",
+    "autoridade": "comunidade",
+    "idioma": "en",
+    "licenca": null,
+    "assuntos": [
+      "dados",
+      "armazenamento"
+    ],
+    "area": "hardware",
+    "escopo": {},
+    "nota": "Lida por WebFetch em 2026-12-26. É cópia do manual do projeto em site de terceiros."
+  }
+]
